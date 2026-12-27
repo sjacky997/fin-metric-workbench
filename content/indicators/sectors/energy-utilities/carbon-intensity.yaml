@@ -1,0 +1,68 @@
+id: sector-energy-utilities-carbon-intensity
+slug: carbon-intensity
+name_zh: 碳強度 · Carbon intensity
+name_en: Carbon intensity · Carbon intensity
+abbr: Carbon intensity
+title_zh: 碳強度 · Carbon intensity
+title_en: Carbon intensity · Carbon intensity
+subtitle_zh: 年度 · 發電排放強度
+subtitle_en: Yearly · generation emissions intensity
+category: sector
+sector_tags:
+- energy-utilities
+indicator_types:
+- risk
+frequency: yearly
+definition_zh: 將碳排放量由噸轉為千克後除以發電量，衡量每兆瓦時電力的碳排放強度。
+definition_en: Converts emissions from tonnes to kilograms and divides by generation to measure emissions per megawatt-hour.
+inputs:
+- key: emissions_tonnes
+  label_zh: 碳排放量
+  label_en: Emissions
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+- key: generation_mwh
+  label_zh: 發電量
+  label_en: Generation
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: emissions_tonnes * 1000 / generation_mwh
+  latex: \text{emissions\_tonnes} \times 1000 \div \text{generation\_mwh}
+  logic_desc_zh: 碳排放量（噸）× 1000 ÷ 發電量（兆瓦時）。
+  logic_desc_en: Emissions in tonnes × 1,000 ÷ generation in megawatt-hours.
+  edge_cases_zh: 發電量不可為零；需確認排放是否涵蓋範圍一至三及所用排放因子。
+  edge_cases_en: Generation must not be zero; confirm whether emissions cover scopes 1 to 3 and which emissions factors are
+    used.
+output:
+  unit: number
+  precision: 2
+  suffix_zh: 千克/兆瓦時
+  suffix_en: kg/MWh
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按披露口徑與期末或平均餘額的定義調整，並注意合併報表範圍。
+  adjustment_en: Sector metrics depend on disclosure definitions for period-end or average balances and on the consolidation
+    boundary.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 能源
+  - 碳排放
+  - 轉型
+relations:
+  macro_factors: []
+  related_indicators:
+  - sector-energy-utilities-lcoe
+  - sector-energy-utilities-utilization-hours
+version: '1.0'
+status: active

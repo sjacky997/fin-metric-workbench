@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Financial indicator chart">
+  <rect width="64" height="64" rx="14" fill="#0d243d"/>
+  <path d="M13 44 L25 34 L35 38 L49 18" fill="none" stroke="#64d7c5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 18 H51 V27" fill="none" stroke="#64d7c5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 50 H51" fill="none" stroke="#2e5573" stroke-width="3" stroke-linecap="round"/>
+</svg>

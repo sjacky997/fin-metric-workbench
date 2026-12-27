@@ -1,0 +1,77 @@
+id: sector-banking-nim
+slug: nim
+name_zh: NIM · 淨息差
+name_en: NIM · Net interest margin
+abbr: NIM
+title_zh: NIM · 淨息差
+title_en: NIM · Net interest margin
+subtitle_zh: 季度 · 銀行生息資產收益
+subtitle_en: Quarterly · bank earning-asset spread
+category: sector
+sector_tags:
+- banking
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: 淨利息收入除以平均生息資產，衡量銀行生息資產的盈利能力。
+definition_en: Net interest income divided by average earning assets measures the profitability of a bank lending and securities
+  portfolio.
+inputs:
+- key: interest_income
+  label_zh: 利息收入
+  label_en: Interest income
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: interest_expense
+  label_zh: 利息支出
+  label_en: Interest expense
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: average_earning_assets
+  label_zh: 平均生息資產
+  label_en: Average earning assets
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (interest_income - interest_expense) / average_earning_assets * 100
+  latex: \left( \text{interest\_income} - \text{interest\_expense} \right) \div \text{average\_earning\_assets} \times 100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 平均生息資產不可為零；需使用同一期間的平均餘額，並注意利息收入與支出的口徑。
+  edge_cases_en: Average earning assets must not be zero; use average balances from the same period and align interest income
+    and expense definitions.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按披露口徑與期末或平均餘額的定義調整，並注意合併報表範圍。
+  adjustment_en: Sector metrics depend on disclosure definitions for period-end or average balances and on the consolidation
+    boundary.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 銀行
+  - 淨息差
+  - 生息資產
+relations:
+  macro_factors: []
+  related_indicators:
+  - sector-banking-npl-ratio
+  - sector-banking-capital-adequacy
+version: '1.0'
+status: active

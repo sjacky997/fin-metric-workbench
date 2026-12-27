@@ -1,0 +1,83 @@
+id: valuation-ev-ebitda
+slug: ev-ebitda
+name_zh: 企業價值倍數 · EV/EBITDA
+name_en: EV/EBITDA · Enterprise value to EBITDA
+abbr: EV/EBITDA
+title_zh: 企業價值倍數 · EV/EBITDA
+title_en: EV/EBITDA · Enterprise value to EBITDA
+subtitle_zh: 每日 · 企業價值倍數
+subtitle_en: Daily · enterprise value multiple
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: daily
+definition_zh: 企業價值除以 EBITDA，將股權與債務融資的影響合併，衡量整體業務的估值倍數。
+definition_en: Enterprise value divided by EBITDA captures the whole business, including debt financing, in a single valuation
+  multiple.
+inputs:
+- key: market_cap
+  label_zh: 市值
+  label_en: Market capitalisation
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_debt
+  label_zh: 總負債
+  label_en: Total debt
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: cash
+  label_zh: 現金
+  label_en: Cash
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: ebitda
+  label_zh: EBITDA
+  label_en: EBITDA
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (market_cap + total_debt - cash) / ebitda
+  latex: \left( \text{market\_cap} + \text{total\_debt} - \text{cash} \right) \div \text{ebitda}
+  logic_desc_zh: 企業價值 = 市值 + 總負債 − 現金；再除以 EBITDA。
+  logic_desc_en: Enterprise value = market capitalisation + total debt - cash; then divide by EBITDA.
+  edge_cases_zh: EBITDA 不可為零；虧損或現金為負時，倍數的經濟含義需另行解讀。
+  edge_cases_en: EBITDA must not be zero; with negative EBITDA or negative cash, interpret the multiple with care.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 價格與財務數據的時點需一致；跨市場比較時另需注意匯率、股本變動與交易時段。
+  adjustment_en: Keep prices and financial data on the same date; cross-market comparisons also need care for currency, share
+    count, and trading hours.
+ui:
+  thumbnail_type: ring
+  tags:
+  - 企業價值
+  - EBITDA
+  - 倍數
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-pe
+  - general-roic
+version: '1.0'
+status: active

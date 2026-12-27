@@ -1,0 +1,66 @@
+id: macro-policy-rate
+slug: policy-rate
+name_zh: 政策利率 · 實際政策利率
+name_en: Policy rate · Real policy rate
+abbr: Policy rate
+title_zh: 政策利率 · 實際政策利率
+title_en: Policy rate · Real policy rate
+subtitle_zh: 月度 · 政策利率與通脹
+subtitle_en: Monthly · policy rate and inflation
+category: macro
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 以名義政策利率減去通脹率，衡量政策利率扣除物價變動後的實際水平。
+definition_en: The nominal policy rate less inflation measures the real level of the policy rate after price changes.
+inputs:
+- key: policy_rate
+  label_zh: 名義政策利率
+  label_en: Nominal policy rate
+  unit: percent
+  placeholder_zh: 例如 12.5
+  placeholder_en: e.g. 12.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: inflation_rate
+  label_zh: 通脹率
+  label_en: Inflation rate
+  unit: percent
+  placeholder_zh: 例如 12.5
+  placeholder_en: e.g. 12.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: policy_rate - inflation_rate
+  latex: \text{policy\_rate} - \text{inflation\_rate}
+  logic_desc_zh: 以名義政策利率減去通脹率，得到實際政策利率；兩項均以百分點輸入。
+  logic_desc_en: Subtract inflation from the nominal policy rate to obtain the real policy rate; both inputs are in percentage
+    points.
+  edge_cases_zh: 名義利率與通脹率需採用同一期間；負實際利率代表名義利率低於通脹率。
+  edge_cases_en: Match the periods for the nominal rate and inflation; a negative real rate means the nominal rate is below
+    inflation.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 採用官方統計口徑；比較不同期間時需留意基期、季節調整與編制方法變更。
+  adjustment_en: Uses the official statistical methodology. Compare periods with care for base changes, seasonal adjustment,
+    and methodology revisions.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 月度
+  - 利率
+  - 央行
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-treasury-yield
+  - macro-cpi
+version: '1.0'
+status: active

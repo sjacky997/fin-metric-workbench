@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="金融指標計算服務：查詢宏觀市場、通用財務、行業板塊與估值指標的公式、口徑與計算結果。" />
+  <meta name="theme-color" content="#0d243d" />
+  <link rel="icon" href="public/icons/favicon.svg" type="image/svg+xml" />
+  <title>金融指標計算服務</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main-content" data-zh="跳到主要內容" data-en="Skip to main content">跳到主要內容</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="page-shell">
+    <section class="hero">
+      <div class="hero__content">
+        <p class="eyebrow" data-zh="金融指標工作台" data-en="Financial indicator workbench">金融指標工作台</p>
+        <h1 data-zh="金融指標計算服務" data-en="Financial Indicator Workbench">金融指標計算服務</h1>
+        <p class="hero__tagline" data-zh="查公式、看口徑、輸入數值，即可得到可追溯的指標結果。" data-en="Look up formulas, inspect definitions, and calculate with traceable inputs.">查公式、看口徑、輸入數值，即可得到可追溯的指標結果。</p>
+        <form class="search-form" id="home-search-form" role="search">
+          <label class="sr-only" for="home-search-input" data-zh="搜尋指標" data-en="Search indicators">搜尋指標</label>
+          <input class="search-form__input" id="home-search-input" type="search" autocomplete="off" data-placeholder-zh="搜尋指標名稱、縮寫或公式變量" data-placeholder-en="Search indicator names, abbreviations, or variables" />
+          <button class="search-form__button" type="submit" data-zh="搜尋" data-en="Search">搜尋</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="toolbar__group">
+        <div class="category-pills" id="category-pills" role="group" data-aria-zh="指標分類" data-aria-en="Indicator categories"></div>
+      </div>
+      <div class="view-tabs" data-view-tabs aria-label="檢視方式"></div>
+    </div>
+
+    <div class="results-head">
+      <h2 class="results-head__title" data-zh="指標總覽" data-en="Indicator overview">指標總覽</h2>
+      <p class="results-head__count" id="home-result-count"></p>
+    </div>
+    <p class="data-source" id="home-data-source" hidden></p>
+    <section id="home-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p data-zh="金融指標計算服務 · 基本面指標查詢與計算" data-en="Financial Indicator Workbench · fundamental indicator lookup and calculation">金融指標計算服務 · 基本面指標查詢與計算</p>
+      <div class="site-footer__links">
+        <a href="macro.html" data-zh="宏觀市場" data-en="Macro">宏觀市場</a>
+        <a href="sector.html" data-zh="行業板塊" data-en="Sectors">行業板塊</a>
+        <a href="valuation.html" data-zh="估值與市場" data-en="Valuation">估值與市場</a>
+        <a href="feedback.html" data-zh="意見反饋" data-en="Feedback">意見反饋</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config/feature-flags.js"></script>
+  <script src="js/config/navigation.js"></script>
+  <script src="js/config/indicator-types.js"></script>
+  <script src="js/config/sectors.js"></script>
+  <script src="js/data/fallback.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils/format.js"></script>
+  <script src="js/utils/formula.js"></script>
+  <script src="js/components/header.js"></script>
+  <script src="js/components/view-tabs.js"></script>
+  <script src="js/components/indicator-card.js"></script>
+  <script src="js/components/formula-view.js"></script>
+  <script src="js/components/variable-form.js"></script>
+  <script src="js/components/result-panel.js"></script>
+  <script src="js/components/filters.js"></script>
+  <script src="js/pages/home.js"></script>
+</body>
+</html>

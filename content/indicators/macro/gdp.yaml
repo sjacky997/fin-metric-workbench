@@ -1,0 +1,76 @@
+id: macro-gdp
+slug: gdp
+name_zh: GDP · 支出法國內生產總值
+name_en: GDP · Expenditure-based gross domestic product
+abbr: GDP
+title_zh: GDP · 支出法國內生產總值
+title_en: GDP · Expenditure-based gross domestic product
+subtitle_zh: 季度 · 經濟總量與增長
+subtitle_en: Quarterly · economic output
+category: macro
+sector_tags: []
+indicator_types:
+- macro
+frequency: quarterly
+definition_zh: 支出法國內生產總值從最終消費、資本形成與淨出口三個角度加總，衡量一段時間內經濟體創造的最終產品與服務價值。
+definition_en: Expenditure-based GDP sums final consumption, gross capital formation, and net exports to measure the value
+  of final goods and services produced in an economy.
+inputs:
+- key: final_consumption
+  label_zh: 最終消費支出
+  label_en: Final consumption expenditure
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: gross_capital_formation
+  label_zh: 資本形成總額
+  label_en: Gross capital formation
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: net_exports
+  label_zh: 貨物和服務淨出口
+  label_en: Net exports of goods and services
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: final_consumption + gross_capital_formation + net_exports
+  latex: \text{final\_consumption} + \text{gross\_capital\_formation} + \text{net\_exports}
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 淨出口可為負值；三項金額需使用同一幣種、同一期間與同一價格口徑。
+  edge_cases_en: Net exports can be negative; all three amounts must use the same currency, period, and price basis.
+output:
+  unit: currency
+  precision: 2
+  currency: CNY
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 採用官方統計口徑；比較不同期間時需留意基期、季節調整與編制方法變更。
+  adjustment_en: Uses the official statistical methodology. Compare periods with care for base changes, seasonal adjustment,
+    and methodology revisions.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 季度
+  - 經濟增長
+  - 總量
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-cpi
+  - macro-pmi
+version: '1.0'
+status: active

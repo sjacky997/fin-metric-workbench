@@ -1,0 +1,67 @@
+id: general-gross-margin
+slug: gross-margin
+name_zh: 毛利率 · Gross profit margin
+name_en: Gross margin · Gross profit margin
+abbr: GPM
+title_zh: 毛利率 · Gross profit margin
+title_en: Gross margin · Gross profit margin
+subtitle_zh: 季度 · 毛利水平
+subtitle_en: Quarterly · gross profit level
+category: general
+sector_tags: []
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: 營業收入扣除營業成本（COGS）後佔收入的比例，反映產品或服務的初始盈利能力。
+definition_en: Revenue less COGS, expressed as a share of revenue, shows the initial profitability of products or services.
+inputs:
+- key: revenue
+  label_zh: 營業收入
+  label_en: Revenue
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: cogs
+  label_zh: 營業成本（COGS）
+  label_en: COGS
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (revenue - cogs) / revenue * 100
+  latex: \left( \text{revenue} - \text{cogs} \right) \div \text{revenue} \times 100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 營業收入不可為零；不同公司對 COGS 的歸類可能不同，比較前需調整口徑。
+  edge_cases_en: Revenue must not be zero; companies classify COGS differently, so align the basis before comparing.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債的分類可能不同，跨公司比較前應先統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently. Normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 季度
+  - 盈利
+  - 毛利率
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-net-margin
+  - general-operating-cashflow
+version: '1.0'
+status: active

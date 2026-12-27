@@ -1,0 +1,67 @@
+id: sector-banking-capital-adequacy
+slug: capital-adequacy
+name_zh: 資本充足率 · Capital adequacy ratio
+name_en: Capital adequacy · Capital adequacy ratio
+abbr: Capital adequacy
+title_zh: 資本充足率 · Capital adequacy ratio
+title_en: Capital adequacy · Capital adequacy ratio
+subtitle_zh: 季度 · 資本緩衝
+subtitle_en: Quarterly · capital buffer
+category: sector
+sector_tags:
+- banking
+indicator_types:
+- solvency
+frequency: quarterly
+definition_zh: 總資本佔風險加權資產的比例，衡量銀行資本對各類風險的緩衝能力。
+definition_en: Total capital as a share of risk-weighted assets measures a bank capital buffer against risk exposures.
+inputs:
+- key: total_capital
+  label_zh: 總資本
+  label_en: Total capital
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: risk_weighted_assets
+  label_zh: 風險加權資產
+  label_en: Risk-weighted assets
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: total_capital / risk_weighted_assets * 100
+  latex: \text{total\_capital} \div \text{risk\_weighted\_assets} \times 100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 風險加權資產不可為零；需確認資本層級（核心一級、一級或總資本）與監管口徑。
+  edge_cases_en: Risk-weighted assets must not be zero; confirm the capital measure (CET1, additional core capital, or total capital)
+    and regulatory basis.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按披露口徑與期末或平均餘額的定義調整，並注意合併報表範圍。
+  adjustment_en: Sector metrics depend on disclosure definitions for period-end or average balances and on the consolidation
+    boundary.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 銀行
+  - 資本
+  - 監管
+relations:
+  macro_factors: []
+  related_indicators:
+  - sector-banking-npl-ratio
+  - sector-banking-nim
+version: '1.0'
+status: active

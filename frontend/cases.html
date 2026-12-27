@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="金融指標案例庫：透過杜邦分析、行業對標與基礎計算理解指標的實際用法。" />
+  <meta name="theme-color" content="#0d243d" />
+  <link rel="icon" href="public/icons/favicon.svg" type="image/svg+xml" />
+  <title>案例庫 · 金融指標計算服務</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+</head>
+<body data-page="cases">
+  <a class="skip-link" href="#main-content" data-zh="跳到主要內容" data-en="Skip to main content">跳到主要內容</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="page-shell">
+    <section class="page-hero">
+      <div class="page-hero__content">
+        <p class="eyebrow" data-zh="案例庫" data-en="Case library">案例庫</p>
+        <h1 data-zh="從案例理解指標" data-en="Understand indicators through cases">從案例理解指標</h1>
+        <p class="page-hero__description" data-zh="用杜邦分析、行業對標與基礎計算，看清公式在真實問題中的組合方式。" data-en="Use DuPont analysis, sector benchmarking, and basic calculations to see how formulas fit real questions.">用杜邦分析、行業對標與基礎計算，看清公式在真實問題中的組合方式。</p>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="toolbar__group">
+        <div class="pills" id="case-type-pills" role="group" data-aria-zh="案例類型" data-aria-en="Case type"></div>
+      </div>
+    </div>
+
+    <div class="results-head">
+      <h2 class="results-head__title" data-zh="案例" data-en="Cases">案例</h2>
+      <p class="results-head__count" id="cases-result-count"></p>
+    </div>
+    <p class="data-source" id="cases-data-source" hidden></p>
+    <section id="cases-grid" aria-live="polite"></section>
+  </main>
+
+  <div class="case-detail" id="case-detail" hidden>
+    <div class="case-detail__scrim" data-case-close></div>
+    <div class="case-detail__panel" role="dialog" aria-modal="true" aria-labelledby="case-detail-title">
+      <div id="case-detail-content"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p data-zh="金融指標計算服務 · 基本面指標查詢與計算" data-en="Financial Indicator Workbench · fundamental indicator lookup and calculation">金融指標計算服務 · 基本面指標查詢與計算</p>
+      <div class="site-footer__links">
+        <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
+        <a href="sector.html" data-zh="行業板塊" data-en="Sectors">行業板塊</a>
+        <a href="valuation.html" data-zh="估值與市場" data-en="Valuation">估值與市場</a>
+        <a href="feedback.html" data-zh="意見反饋" data-en="Feedback">意見反饋</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config/feature-flags.js"></script>
+  <script src="js/config/navigation.js"></script>
+  <script src="js/config/indicator-types.js"></script>
+  <script src="js/config/sectors.js"></script>
+  <script src="js/data/fallback.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils/format.js"></script>
+  <script src="js/utils/formula.js"></script>
+  <script src="js/components/header.js"></script>
+  <script src="js/components/view-tabs.js"></script>
+  <script src="js/components/indicator-card.js"></script>
+  <script src="js/components/formula-view.js"></script>
+  <script src="js/components/variable-form.js"></script>
+  <script src="js/components/result-panel.js"></script>
+  <script src="js/components/filters.js"></script>
+  <script src="js/pages/cases.js"></script>
+</body>
+</html>

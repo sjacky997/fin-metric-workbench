@@ -1,0 +1,85 @@
+id: sector-technology-saas-ndr
+slug: ndr
+name_zh: NDR · 淨收入留存率
+name_en: NDR · Net dollar retention
+abbr: NDR
+title_zh: NDR · 淨收入留存率
+title_en: NDR · Net dollar retention
+subtitle_zh: 季度 · 客戶收入留存
+subtitle_en: Quarterly · customer revenue retention
+category: sector
+sector_tags:
+- technology-saas
+indicator_types:
+- growth
+frequency: quarterly
+definition_zh: 同一批客戶在期末的 ARR 相對期初的比率，衡量擴張收入能否抵銷收縮與流失。
+definition_en: The closing ARR from the same customer cohort as a share of opening ARR shows whether expansion offsets contraction
+  and churn.
+inputs:
+- key: starting_arr
+  label_zh: 期初 ARR
+  label_en: Starting ARR
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: expansion_arr
+  label_zh: 擴張 ARR
+  label_en: Expansion ARR
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: contraction_arr
+  label_zh: 收縮 ARR
+  label_en: Contraction ARR
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: churned_arr
+  label_zh: 流失 ARR
+  label_en: Churned ARR
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (starting_arr + expansion_arr - contraction_arr - churned_arr) / starting_arr * 100
+  latex: \left( \text{starting\_arr} + \text{expansion\_arr} - \text{contraction\_arr} - \text{churned\_arr} \right) \div
+    \text{starting\_arr} \times 100
+  logic_desc_zh: 以期初 ARR 加上擴張、減去收縮與流失，再除以期初 ARR 並乘以 100。
+  logic_desc_en: Add expansion to opening ARR, subtract contraction and churn, divide by opening ARR, and multiply by 100.
+  edge_cases_zh: 期初 ARR 不可為零；此比率通常以同一客戶群組計算，不可混入新客戶。
+  edge_cases_en: Opening ARR must not be zero; calculate the ratio on the same customer cohort and exclude new customers.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按披露口徑與期末或平均餘額的定義調整，並注意合併報表範圍。
+  adjustment_en: Sector metrics depend on disclosure definitions for period-end or average balances and on the consolidation
+    boundary.
+ui:
+  thumbnail_type: bars
+  tags:
+  - SaaS
+  - 留存
+  - 客戶成功
+relations:
+  macro_factors: []
+  related_indicators:
+  - sector-technology-saas-arr
+  - sector-technology-saas-ltv
+version: '1.0'
+status: active

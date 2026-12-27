@@ -1,0 +1,89 @@
+id: sector-energy-utilities-lcoe
+slug: lcoe
+name_zh: LCOE · 平準化能源開支
+name_en: LCOE · Levelised energy expense
+abbr: LCOE
+title_zh: LCOE · 平準化能源開支
+title_en: LCOE · Levelised energy expense
+subtitle_zh: 年度 · 發電全生命周期開支
+subtitle_en: Yearly · lifetime generation expense
+category: sector
+sector_tags:
+- energy-utilities
+indicator_types:
+- profitability
+frequency: yearly
+definition_zh: 將資本開支年度化後與營運、燃料開支相加，再除以年度發電量，估算每單位電量的平準化開支。
+definition_en: Adds annualised capital spending to operating and fuel expenses, then divides by annual generation to estimate
+  a levelised expense per unit of electricity.
+inputs:
+- key: annualized_capital_expenditure
+  label_zh: 年度化資本開支
+  label_en: Annualised capital expenditure
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: annual_operating_expense
+  label_zh: 年度營運開支
+  label_en: Annual operating expense
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: fuel_expense
+  label_zh: 年度燃料開支
+  label_en: Annual fuel expense
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: annual_generation
+  label_zh: 年度發電量
+  label_en: Annual generation
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: (annualized_capital_expenditure + annual_operating_expense + fuel_expense) / annual_generation
+  latex: \left( \text{annualized\_capital\_expenditure} + \text{annual\_operating\_expense} + \text{fuel\_expense} \right)
+    \div \text{annual\_generation}
+  logic_desc_zh: （年度化資本開支 + 年度營運開支 + 年度燃料開支）÷ 年度發電量。
+  logic_desc_en: (Annualised capital expenditure + annual operating expense + annual fuel expense) ÷ annual generation.
+  edge_cases_zh: 年度發電量不可為零；此為簡化 LCOE，未計入貼現、稅項、衰減與融資結構。
+  edge_cases_en: Annual generation must not be zero; this is a simplified LCOE and omits discounting, taxes, degradation,
+    and financing structure.
+output:
+  unit: currency
+  precision: 4
+  currency: USD
+  suffix_zh: /MWh
+  suffix_en: /MWh
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按披露口徑與期末或平均餘額的定義調整，並注意合併報表範圍。
+  adjustment_en: Sector metrics depend on disclosure definitions for period-end or average balances and on the consolidation
+    boundary.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 能源
+  - LCOE
+  - 平準化
+relations:
+  macro_factors: []
+  related_indicators:
+  - sector-energy-utilities-utilization-hours
+  - sector-energy-utilities-carbon-intensity
+version: '1.0'
+status: active

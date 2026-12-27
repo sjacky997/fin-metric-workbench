@@ -1,0 +1,67 @@
+id: general-roa
+slug: roa
+name_zh: ROA · 總資產收益率
+name_en: ROA · Return on assets
+abbr: ROA
+title_zh: ROA · 總資產收益率
+title_en: ROA · Return on assets
+subtitle_zh: 季度 · 資產使用效率
+subtitle_en: Quarterly · asset productivity
+category: general
+sector_tags: []
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: 淨利潤除以平均總資產，衡量企業運用全部資產創造利潤的效率。
+definition_en: Net income divided by average total assets measures how efficiently the asset base generates profit.
+inputs:
+- key: net_income
+  label_zh: 淨利潤
+  label_en: Net income
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: average_total_assets
+  label_zh: 平均總資產
+  label_en: Average total assets
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: net_income / average_total_assets * 100
+  latex: \text{net\_income} \div \text{average\_total\_assets} \times 100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 平均總資產不可為零；資本密集型企業與輕資產企業的比率不宜直接比較。
+  edge_cases_en: Average total assets must not be zero; capital-intensive and asset-light businesses need careful comparison.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債的分類可能不同，跨公司比較前應先統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently. Normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 季度
+  - 盈利
+  - 資產效率
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-roe
+  - general-asset-turnover
+version: '1.0'
+status: active

@@ -1,0 +1,78 @@
+id: sector-real-estate-sales-cycle
+slug: sales-cycle
+name_zh: 銷售周期 · Sales cycle
+name_en: Sales cycle · Sales cycle
+abbr: Sales cycle
+title_zh: 銷售周期 · Sales cycle
+title_en: Sales cycle · Sales cycle
+subtitle_zh: 季度 · 項目去化
+subtitle_en: Quarterly · project absorption
+category: sector
+sector_tags:
+- real-estate
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 存貨周轉天數加應收款周轉天數，再減去應付款周轉天數，估算從投入資項目到收回現金的營運周期。
+definition_en: Inventory days plus receivables days less payables days estimates the operating cycle from project spending
+  to cash collection.
+inputs:
+- key: inventory_days
+  label_zh: 存貨周轉天數
+  label_en: Inventory days
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+- key: receivables_days
+  label_zh: 應收款周轉天數
+  label_en: Receivables days
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+- key: payables_days
+  label_zh: 應付款周轉天數
+  label_en: Payables days
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: inventory_days + receivables_days - payables_days
+  latex: \text{inventory\_days} + \text{receivables\_days} - \text{payables\_days}
+  logic_desc_zh: 存貨周轉天數 + 應收款周轉天數 − 應付款周轉天數。
+  logic_desc_en: Inventory days + receivables days - payables days.
+  edge_cases_zh: 負值可能代表應付款周期長於存貨與應收款周期；需結合預售收款安排理解。
+  edge_cases_en: A negative result can mean payables take longer than inventory and receivables to turn; read it with presale
+    collection arrangements.
+output:
+  unit: number
+  precision: 1
+  suffix_zh: 天
+  suffix_en: days
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按披露口徑與期末或平均餘額的定義調整，並注意合併報表範圍。
+  adjustment_en: Sector metrics depend on disclosure definitions for period-end or average balances and on the consolidation
+    boundary.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 房地產
+  - 銷售
+  - 營運周期
+relations:
+  macro_factors: []
+  related_indicators:
+  - sector-real-estate-contract-liabilities
+  - general-operating-cashflow
+version: '1.0'
+status: active

@@ -1,0 +1,16 @@
+{
+  "name": "@fin-metric/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero-dependency frontend for the Financial Indicator Workbench.",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node tests/card.test.js && node tests/calculator.test.js",
+    "check:json": "python3 -m json.tool public/locales/zh.json > /dev/null && python3 -m json.tool public/locales/en.json > /dev/null",
+    "build:fallback": "python3 ../scripts/build_fallback_data.py",
+    "validate:content": "python3 ../scripts/validate_content.py"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

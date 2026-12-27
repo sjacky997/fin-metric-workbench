@@ -1,0 +1,77 @@
+id: sector-consumer-retail-inventory-days
+slug: inventory-days
+name_zh: 存貨周轉天數 · Inventory days
+name_en: Inventory days · Inventory days
+abbr: Inventory days
+title_zh: 存貨周轉天數 · Inventory days
+title_en: Inventory days · Inventory days
+subtitle_zh: 季度 · 存貨去化
+subtitle_en: Quarterly · inventory clearing
+category: sector
+sector_tags:
+- consumer-retail
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 以平均存貨除以營業成本，再乘以期間天數，估算存貨周轉一次所需天數。
+definition_en: Average inventory divided by COGS and multiplied by days in the period estimates how many days it takes to
+  turn inventory.
+inputs:
+- key: average_inventory
+  label_zh: 平均存貨
+  label_en: Average inventory
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: cogs
+  label_zh: 營業成本（COGS）
+  label_en: COGS
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: period_days
+  label_zh: 期間天數
+  label_en: Period days
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: average_inventory / cogs * period_days
+  latex: \text{average\_inventory} \div \text{cogs} \times \text{period\_days}
+  logic_desc_zh: 平均存貨 ÷ 營業成本 × 期間天數；季報常用 90 天、年報常用 365 天。
+  logic_desc_en: Average inventory ÷ COGS × period days; quarterly reports often use 90 days and annual reports 365 days.
+  edge_cases_zh: 營業成本不可為零；期間天數需與財務數據的覆蓋期間一致。
+  edge_cases_en: COGS must not be zero; period days must match the period covered by the financial data.
+output:
+  unit: number
+  precision: 1
+  suffix_zh: 天
+  suffix_en: days
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按披露口徑與期末或平均餘額的定義調整，並注意合併報表範圍。
+  adjustment_en: Sector metrics depend on disclosure definitions for period-end or average balances and on the consolidation
+    boundary.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 零售
+  - 存貨
+  - 周轉
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-inventory-turnover
+  - sector-consumer-retail-sales-per-area
+version: '1.0'
+status: active

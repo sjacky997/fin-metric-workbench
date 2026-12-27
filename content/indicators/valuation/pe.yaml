@@ -1,0 +1,66 @@
+id: valuation-pe
+slug: pe
+name_zh: 市盈率 · Price-to-earnings
+name_en: P/E · Price-to-earnings
+abbr: P/E
+title_zh: 市盈率 · Price-to-earnings
+title_en: P/E · Price-to-earnings
+subtitle_zh: 每日 · 盈利倍數
+subtitle_en: Daily · earnings multiple
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: daily
+definition_zh: 每股價格除以每股盈利，表示市場願意為每一元盈利支付多少價格。
+definition_en: Price per share divided by earnings per share shows how much the market is paying for each unit of earnings.
+inputs:
+- key: price_per_share
+  label_zh: 每股價格
+  label_en: Price per share
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: eps
+  label_zh: 每股盈利
+  label_en: Earnings per share
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: price_per_share / eps
+  latex: \text{price\_per\_share} \div \text{eps}
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 每股盈利不可為零；虧損企業的市盈率通常不具直接可比性，需區分基本與稀釋每股盈利。
+  edge_cases_en: EPS must not be zero; for loss-making companies the multiple is not directly comparable, and basic versus
+    diluted EPS matters.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 價格與財務數據的時點需一致；跨市場比較時另需注意匯率、股本變動與交易時段。
+  adjustment_en: Keep prices and financial data on the same date; cross-market comparisons also need care for currency, share
+    count, and trading hours.
+ui:
+  thumbnail_type: ring
+  tags:
+  - 市盈率
+  - 股價
+  - 盈利
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-pb
+  - valuation-ev-ebitda
+version: '1.0'
+status: active

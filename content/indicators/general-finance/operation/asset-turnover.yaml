@@ -1,0 +1,67 @@
+id: general-asset-turnover
+slug: asset-turnover
+name_zh: 總資產周轉率 · Asset turnover
+name_en: Asset turnover · Asset turnover
+abbr: Asset turnover
+title_zh: 總資產周轉率 · Asset turnover
+title_en: Asset turnover · Asset turnover
+subtitle_zh: 季度 · 資產運用效率
+subtitle_en: Quarterly · asset utilisation
+category: general
+sector_tags: []
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 營業收入除以平均總資產，衡量企業每一元資產在期間內產生的收入。
+definition_en: Revenue divided by average total assets measures the revenue generated per unit of assets during the period.
+inputs:
+- key: revenue
+  label_zh: 營業收入
+  label_en: Revenue
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: average_total_assets
+  label_zh: 平均總資產
+  label_en: Average total assets
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: revenue / average_total_assets
+  latex: \text{revenue} \div \text{average\_total\_assets}
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 平均總資產不可為零；季節性明顯的企業宜使用同期平均餘額。
+  edge_cases_en: Average total assets must not be zero; seasonal businesses should use averages from the matching period.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債的分類可能不同，跨公司比較前應先統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently. Normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 季度
+  - 營運
+  - 資產效率
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-roa
+  - general-inventory-turnover
+version: '1.0'
+status: active

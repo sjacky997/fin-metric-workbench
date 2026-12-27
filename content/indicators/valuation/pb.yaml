@@ -1,0 +1,66 @@
+id: valuation-pb
+slug: pb
+name_zh: 市淨率 · Price-to-book
+name_en: P/B · Price-to-book
+abbr: P/B
+title_zh: 市淨率 · Price-to-book
+title_en: P/B · Price-to-book
+subtitle_zh: 每日 · 資產倍數
+subtitle_en: Daily · asset multiple
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: daily
+definition_zh: 每股價格除以每股淨資產，表示市場價格相對會計淨資產的倍數。
+definition_en: Price per share divided by book value per share compares market price with accounting net assets.
+inputs:
+- key: price_per_share
+  label_zh: 每股價格
+  label_en: Price per share
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: book_value_per_share
+  label_zh: 每股淨資產
+  label_en: Book value per share
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: price_per_share / book_value_per_share
+  latex: \text{price\_per\_share} \div \text{book\_value\_per\_share}
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 每股淨資產不可為零或負值；輕資產行業的賬面價值可能無法反映無形資產。
+  edge_cases_en: Book value per share must be positive and non-zero; in asset-light industries book value may not reflect
+    intangible assets.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 價格與財務數據的時點需一致；跨市場比較時另需注意匯率、股本變動與交易時段。
+  adjustment_en: Keep prices and financial data on the same date; cross-market comparisons also need care for currency, share
+    count, and trading hours.
+ui:
+  thumbnail_type: ring
+  tags:
+  - 市淨率
+  - 每股淨資產
+  - 賬面價值
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-pe
+  - valuation-ev-ebitda
+version: '1.0'
+status: active

@@ -1,0 +1,69 @@
+id: sector-technology-saas-cac
+slug: cac
+name_zh: CAC · 客戶獲取成本
+name_en: CAC · Customer acquisition expense
+abbr: CAC
+title_zh: CAC · 客戶獲取成本
+title_en: CAC · Customer acquisition expense
+subtitle_zh: 季度 · 獲客效率
+subtitle_en: Quarterly · acquisition efficiency
+category: sector
+sector_tags:
+- technology-saas
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 銷售與市場費用除以同期新增客戶數，衡量取得一位新客戶所需投入。
+definition_en: Sales and marketing expense divided by new customers acquired in the same period measures the expense required
+  to win one customer.
+inputs:
+- key: sales_marketing_expense
+  label_zh: 銷售與市場費用
+  label_en: Sales and marketing expense
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: new_customers
+  label_zh: 新增客戶數
+  label_en: New customers
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: sales_marketing_expense / new_customers
+  latex: \text{sales\_marketing\_expense} \div \text{new\_customers}
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 新增客戶數不可為零；需區分新客戶與擴張收入，並確認費用與獲客期間匹配。
+  edge_cases_en: New customers must not be zero; separate new customers from expansion revenue and match expense with the
+    acquisition period.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按披露口徑與期末或平均餘額的定義調整，並注意合併報表範圍。
+  adjustment_en: Sector metrics depend on disclosure definitions for period-end or average balances and on the consolidation
+    boundary.
+ui:
+  thumbnail_type: grid
+  tags:
+  - SaaS
+  - 獲客
+  - 客戶
+relations:
+  macro_factors: []
+  related_indicators:
+  - sector-technology-saas-ltv
+  - sector-technology-saas-arr
+version: '1.0'
+status: active

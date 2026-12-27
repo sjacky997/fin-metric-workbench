@@ -1,0 +1,119 @@
+/*
+ * Indicator card tests. Run with: node tests/card.test.js
+ * No test framework or build step is required.
+ */
+'use strict';
+
+const assert = require('assert');
+const { setup, createHarness } = require('./test-env');
+
+const FM = setup([
+  'js/config/feature-flags.js',
+  'js/config/navigation.js',
+  'js/config/indicator-types.js',
+  'js/config/sectors.js',
+  'js/data/fallback.js',
+  'js/state.js',
+  'js/utils/format.js',
+  'js/components/indicator-card.js'
+]);
+
+const { check, done } = createHarness();
+const data = global.FM_FALLBACK_DATA;
+const indicators = data.indicators;
+
+function find(id) {
+  return indicators.find((item) => item.id === id);
+}
+
+console.log('indicator-card');
+
+check('loads the full indicator catalogue', () => {
+  assert.strictEqual(indicators.length, 46);
+  assert.ok(find('macro-cpi'));
+  assert.ok(find('general-roe'));
+  assert.ok(find('sector-banking-nim'));
+  assert.ok(find('valuation-pe'));
+});
+
+check('removes category badge duplicates from tags', () => {
+  const tags = FM.components.indicatorCard.filterTags(
+    ['盈利', 'ROE', '盈利', '通用財務'],
+    { item: find('general-roe'), category: 'general' }
+  );
+  assert.deepStrictEqual(tags, ['盈利', 'ROE']);
+});
+
+check('removes current-sector names and aliases on sector cards', () => {
+  const tags = FM.components.indicatorCard.filterTags(
+    ['銀行', '銀行業', '淨息差', '銀行', '專業'],
+    {
+      item: find('sector-banking-nim'),
+      category: 'sector',
+      sectorMode: true,
+      sectorId: 'banking'
+    }
+  );
+  assert.deepStrictEqual(tags, ['淨息差']);
+});
+
+check('renders a sector badge and a general-industry note on general cards', () => {
+  const html = FM.components.indicatorCard.renderCard(find('general-roe'), {
+    sectorMode: true,
+    sectorId: 'banking'
+  });
+  assert.match(html, /badge--role/);
+  assert.match(html, />通用<\/span>/);
+  assert.match(html, /class="card-note"/);
+  assert.match(html, /通用財務指標/);
+});
+
+check('renders a professional badge without a general note on sector cards', () => {
+  const html = FM.components.indicatorCard.renderCard(find('sector-banking-nim'), {
+    sectorMode: true,
+    sectorId: 'banking'
+  });
+  assert.match(html, /badge--role/);
+  assert.match(html, />專業<\/span>/);
+  assert.ok(!/class="card-note"/.test(html));
+});
+
+check('omits card-tags when every tag is filtered out', () => {
+  const item = JSON.parse(JSON.stringify(find('general-roe')));
+  item.ui.tags = ['通用財務', '通用'];
+  const html = FM.components.indicatorCard.renderCard(item);
+  assert.ok(!/class="card-tags"/.test(html));
+});
+
+check('renders one footer link and keeps the current view in the link', () => {
+  const previous = FM.state.get().view;
+  FM.state.set('view', 'encyclopedia');
+  const html = FM.components.indicatorCard.renderCard(find('general-roe'));
+  FM.state.set('view', previous);
+  assert.strictEqual((html.match(/class="card-link"/g) || []).length, 1);
+  assert.match(html, /view=encyclopedia/);
+  assert.match(html, /查看百科/);
+  assert.match(html, /class="card__footer"/);
+});
+
+check('renders the empty state for an empty list', () => {
+  const html = FM.components.indicatorCard.renderGrid([]);
+  assert.match(html, /empty-state/);
+  assert.match(html, /找不到符合條件的指標/);
+});
+
+check('produces inline SVG for every thumbnail type', () => {
+  ['trend', 'bars', 'ring', 'grid', 'flow', 'formula'].forEach((type) => {
+    const html = FM.components.indicatorCard.thumbnailSvg(type);
+    assert.match(html, /^<svg /);
+    assert.match(html, /<\/svg>$/);
+  });
+});
+
+check('renders cards from the indicator catalogue', () => {
+  const html = FM.components.indicatorCard.renderGrid(indicators.slice(0, 3));
+  assert.strictEqual((html.match(/class="card"/g) || []).length, 3);
+  assert.match(html, /class="card-grid"/);
+});
+
+done('indicator-card');

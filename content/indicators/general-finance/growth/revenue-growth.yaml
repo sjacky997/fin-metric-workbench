@@ -1,0 +1,67 @@
+id: general-revenue-growth
+slug: revenue-growth
+name_zh: 營業收入增長率 · Revenue growth
+name_en: Revenue growth · Revenue growth
+abbr: Revenue growth
+title_zh: 營業收入增長率 · Revenue growth
+title_en: Revenue growth · Revenue growth
+subtitle_zh: 季度 · 收入增長
+subtitle_en: Quarterly · top-line growth
+category: general
+sector_tags: []
+indicator_types:
+- growth
+frequency: quarterly
+definition_zh: 比較本期與上期營業收入，衡量企業收入規模的增長速度。
+definition_en: Compares current and prior-period revenue to measure the pace of top-line growth.
+inputs:
+- key: current_revenue
+  label_zh: 本期營業收入
+  label_en: Current revenue
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: prior_revenue
+  label_zh: 上期營業收入
+  label_en: Prior-period revenue
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (current_revenue - prior_revenue) / prior_revenue * 100
+  latex: \left( \text{current\_revenue} - \text{prior\_revenue} \right) \div \text{prior\_revenue} \times 100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 上期收入不可為零；併購、匯率與會計政策變動會影響可比性。
+  edge_cases_en: Prior-period revenue must not be zero; acquisitions, currency moves, and accounting changes affect comparability.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債的分類可能不同，跨公司比較前應先統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently. Normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 季度
+  - 增長
+  - 收入
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-net-profit-growth
+  - general-roe
+version: '1.0'
+status: active

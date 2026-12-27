@@ -1,0 +1,67 @@
+id: sector-manufacturing-capacity-utilization
+slug: capacity-utilization
+name_zh: 產能利用率 · Capacity utilisation
+name_en: Capacity utilisation · Capacity utilisation
+abbr: Capacity use
+title_zh: 產能利用率 · Capacity utilisation
+title_en: Capacity utilisation · Capacity utilisation
+subtitle_zh: 季度 · 產能使用程度
+subtitle_en: Quarterly · capacity use
+category: sector
+sector_tags:
+- manufacturing
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 實際產量除以設計產能，衡量生產設施的使用程度。
+definition_en: Actual output divided by designed capacity measures how fully production facilities are used.
+inputs:
+- key: actual_output
+  label_zh: 實際產量
+  label_en: Actual output
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+- key: capacity_output
+  label_zh: 設計產能
+  label_en: Designed capacity
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: actual_output / capacity_output * 100
+  latex: \text{actual\_output} \div \text{capacity\_output} \times 100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 設計產能不可為零；實際與設計產能需使用同一產品、期間與設備範圍。
+  edge_cases_en: Designed capacity must not be zero; use the same product, period, and equipment scope for actual and designed
+    capacity.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按披露口徑與期末或平均餘額的定義調整，並注意合併報表範圍。
+  adjustment_en: Sector metrics depend on disclosure definitions for period-end or average balances and on the consolidation
+    boundary.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 製造
+  - 產能
+  - 運營
+relations:
+  macro_factors: []
+  related_indicators:
+  - sector-manufacturing-raw-material-sensitivity
+  - general-asset-turnover
+version: '1.0'
+status: active

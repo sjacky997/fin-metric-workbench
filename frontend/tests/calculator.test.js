@@ -1,0 +1,137 @@
+/*
+ * Formula, formatting, validation, and result-panel tests.
+ * Run with: node tests/calculator.test.js
+ */
+'use strict';
+
+const assert = require('assert');
+const { setup, createHarness } = require('./test-env');
+
+const FM = setup([
+  'js/config/feature-flags.js',
+  'js/config/navigation.js',
+  'js/config/indicator-types.js',
+  'js/config/sectors.js',
+  'js/data/fallback.js',
+  'js/state.js',
+  'js/utils/format.js',
+  'js/utils/formula.js',
+  'js/components/variable-form.js',
+  'js/components/result-panel.js'
+]);
+
+const { check, done } = createHarness();
+const formula = FM.utils.formula;
+const format = FM.utils.format;
+const indicators = global.FM_FALLBACK_DATA.indicators;
+
+console.log('calculator');
+
+check('evaluates a plain arithmetic expression', () => {
+  const value = formula.evaluateExpression('((current_index / base_index) - 1) * 100', {
+    current_index: 103.5,
+    base_index: 100
+  });
+  assert.strictEqual(Number(value.toFixed(6)), 3.5);
+});
+
+check('supports the whitelisted functions and unary minus', () => {
+  assert.strictEqual(formula.evaluateExpression('max(0, sqrt(9) + pow(2, 2) - -1)'), 8);
+  assert.strictEqual(formula.evaluateExpression('round(1.2345, 2)'), 1.23);
+  assert.strictEqual(formula.evaluateExpression('min(4, 2, 8)'), 2);
+});
+
+check('rejects division by zero and unknown names', () => {
+  assert.strictEqual(formula.validateExpression('a / 0').valid, false);
+  assert.strictEqual(formula.validateExpression('danger(a)').valid, false);
+  assert.strictEqual(formula.validateExpression('sqrt()').valid, false);
+  assert.strictEqual(formula.validateExpression('a +').valid, false);
+});
+
+check('extracts variables in order and excludes functions', () => {
+  assert.deepStrictEqual(
+    formula.extractVariables('max(0, revenue - cogs) / revenue * 100'),
+    ['revenue', 'cogs']
+  );
+});
+
+check('builds substitution steps for display', () => {
+  const steps = formula.buildSteps('(a / b) * 100', { a: 3, b: 4 }, { formula: '公式', substitute: '代入' });
+  assert.strictEqual(steps.length, 2);
+  assert.strictEqual(steps[0].label, '公式');
+  assert.match(steps[1].text, /3[.,]00/);
+  assert.match(steps[1].text, /4[.,]00/);
+});
+
+check('formats numbers, percentages, multiples, and currency', () => {
+  assert.strictEqual(format.formatNumber(1234.5, 2, 'en'), '1,234.50');
+  assert.strictEqual(format.formatPercent(3.5, 2, 'zh'), '3.50%');
+  assert.strictEqual(format.formatTimes(2, 2, 'zh'), '2.00×');
+  assert.strictEqual(format.formatCurrency(1234.5, 2, 'en', 'USD'), '$1,234.50');
+});
+
+check('validates required and numeric inputs', () => {
+  const indicator = {
+    id: 'test-indicator',
+    inputs: [
+      { key: 'a', label_zh: 'A', required: true },
+      { key: 'b', label_zh: 'B', required: false }
+    ]
+  };
+  const errors = FM.components.variableForm.validate(indicator, { a: '', b: 'not-a-number' });
+  assert.ok(errors.a);
+  assert.ok(errors.b);
+  assert.deepStrictEqual(FM.components.variableForm.validate(indicator, { a: '1', b: '2' }), {});
+});
+
+check('renders a local-fallback result with source and working', () => {
+  const indicator = {
+    title_zh: 'ROE · 淨資產收益率',
+    title_en: 'ROE · Return on equity',
+    output: { unit: 'percent', precision: 2 },
+    version: '1.0'
+  };
+  const html = FM.components.resultPanel.renderHtml({
+    result: 20,
+    unit: 'percent',
+    source: 'local',
+    formula_version: '1.0',
+    steps: [{ label: '公式', text: '20.00%' }]
+  }, indicator);
+  assert.match(html, /20\.00%/);
+  assert.match(html, /本地示例計算/);
+  assert.match(html, /status-message is-info/);
+  assert.match(html, /result-steps/);
+});
+
+check('renders an idle result prompt and an error message', () => {
+  const indicator = { title_zh: '示例指標', title_en: 'Example', output: { unit: 'number', precision: 2 } };
+  assert.match(FM.components.resultPanel.html.idle(indicator), /等待輸入/);
+  assert.match(FM.components.resultPanel.html.error({ message: '除數不可為零' }, indicator), /status-message is-error/);
+});
+
+check('every indicator formula validates and only uses declared inputs', () => {
+  indicators.forEach((indicator) => {
+    const expression = indicator.formula && indicator.formula.expression;
+    assert.ok(expression, indicator.id + ' has no expression');
+    const validation = formula.validateExpression(expression);
+    assert.strictEqual(validation.valid, true, indicator.id + ': ' + validation.message);
+    const declared = (indicator.inputs || []).map((input) => input.key);
+    formula.extractVariables(expression).forEach((name) => {
+      assert.ok(declared.indexOf(name) !== -1, indicator.id + ' uses undeclared input ' + name);
+    });
+  });
+});
+
+check('every indicator formula produces a finite result for sample inputs', () => {
+  indicators.forEach((indicator) => {
+    const sample = {};
+    (indicator.inputs || []).forEach((input) => {
+      sample[input.key] = 1;
+    });
+    const value = formula.evaluateExpression(indicator.formula.expression, sample);
+    assert.ok(Number.isFinite(value), indicator.id + ' returned a non-finite result');
+  });
+});
+
+done('calculator');

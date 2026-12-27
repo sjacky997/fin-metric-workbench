@@ -1,0 +1,68 @@
+id: general-debt-to-asset
+slug: debt-to-asset
+name_zh: 資產負債率 · Debt-to-asset ratio
+name_en: Debt-to-asset ratio · Debt-to-asset ratio
+abbr: Debt/assets
+title_zh: 資產負債率 · Debt-to-asset ratio
+title_en: Debt-to-asset ratio · Debt-to-asset ratio
+subtitle_zh: 季度 · 財務槓桿
+subtitle_en: Quarterly · financial leverage
+category: general
+sector_tags: []
+indicator_types:
+- solvency
+frequency: quarterly
+definition_zh: 總負債佔總資產的比例，衡量企業資產中有多少由負債提供，是常用的槓桿指標。
+definition_en: Total liabilities as a share of total assets shows how much of the asset base is financed by debt and is a
+  common leverage gauge.
+inputs:
+- key: total_liabilities
+  label_zh: 總負債
+  label_en: Total liabilities
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_assets
+  label_zh: 總資產
+  label_en: Total assets
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: total_liabilities / total_assets * 100
+  latex: \text{total\_liabilities} \div \text{total\_assets} \times 100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 總資產不可為零；金融企業與一般企業的負債結構差異較大。
+  edge_cases_en: Total assets must not be zero; financial and non-financial companies have very different liability structures.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債的分類可能不同，跨公司比較前應先統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently. Normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 季度
+  - 槓桿
+  - 償債
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-current-ratio
+  - general-interest-coverage
+version: '1.0'
+status: active

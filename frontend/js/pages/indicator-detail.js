@@ -1,0 +1,381 @@
+(function (global) {
+  'use strict';
+
+  var FM = global.FM = global.FM || {};
+  var state = FM.state;
+  var indicator = null;
+  var catalog = [];
+  var currentId = '';
+  var lastResult = null;
+  var lastInputs = null;
+
+  function isPage() {
+    return global.document.body && global.document.body.getAttribute('data-page') === 'detail';
+  }
+
+  function t(zh, en) {
+    return state.t(zh, en);
+  }
+
+  function byId(id) {
+    return global.document.getElementById(id);
+  }
+
+  function esc(value) {
+    return FM.utils.format.escapeHtml(value);
+  }
+
+  function readId() {
+    var query = state.readQuery();
+    return query.id ? String(query.id).trim() : '';
+  }
+
+  function titleFor(item) {
+    var language = state.get().lang;
+    return language === 'en' ? (item.title_en || item.name_en) : (item.title_zh || item.name_zh);
+  }
+
+  function currentTitle() {
+    if (indicator) {
+      return titleFor(indicator);
+    }
+    return t(FM.config.navigation.pageTitles.detail.zh, FM.config.navigation.pageTitles.detail.en);
+  }
+
+  function updateTitle() {
+    global.document.title = t(FM.config.navigation.site.title_zh, FM.config.navigation.site.title_en) + ' · ' + currentTitle();
+  }
+
+  function updateUrl() {
+    state.replaceQuery({ id: currentId, view: state.get().view });
+  }
+
+  function categoryLink(item) {
+    var category = item.category || 'general';
+    if (category === 'sector' && item.sector_tags && item.sector_tags.length) {
+      return 'sector.html?sector=' + encodeURIComponent(item.sector_tags[0]);
+    }
+    return FM.config.navigation.categoryHref(category);
+  }
+
+  function categoryBadge(item) {
+    var language = state.get().lang;
+    var label = FM.config.navigation.categoryLabel(item.category, language);
+    return '<span class="badge badge--cat badge--' + esc(item.category || 'other') + '">' + esc(label) + '</span>';
+  }
+
+  function renderHero() {
+    var node = byId('detail-hero');
+    if (!node || !indicator) {
+      return;
+    }
+    var language = state.get().lang;
+    var item = indicator;
+    var title = titleFor(item);
+    var subtitle = language === 'en' ? item.subtitle_en : item.subtitle_zh;
+    var frequency = FM.config.indicatorTypes.frequencyLabel(item.frequency, language);
+    var type = FM.config.indicatorTypes.typeLabel(FM.config.indicatorTypes.inferType(item), language);
+    var categoryLabel = FM.config.navigation.categoryLabel(item.category, language);
+    var categoryHref = categoryLink(item);
+    var sourceNote = item.source === 'local'
+      ? '<p class="data-source">' + esc(t('後端未連線，目前顯示本地示例資料。', 'The API is unavailable; showing local example data.')) + '</p>'
+      : '';
+    node.innerHTML = '' +
+      '<nav class="breadcrumb" aria-label="' + esc(language === 'en' ? 'Breadcrumb' : '麵包屑') + '">' +
+        '<a href="index.html">' + esc(language === 'en' ? 'Home' : '首頁') + '</a>' +
+        '<span class="breadcrumb__sep" aria-hidden="true">/</span>' +
+        '<a href="' + esc(categoryHref) + '">' + esc(categoryLabel) + '</a>' +
+        '<span class="breadcrumb__sep" aria-hidden="true">/</span>' +
+        '<span aria-current="page">' + esc(title) + '</span>' +
+      '</nav>' +
+      '<div class="detail-hero__meta">' +
+        categoryBadge(item) +
+        '<span class="meta-chip">' + esc(frequency) + '</span>' +
+        '<span class="meta-chip">' + esc(type) + '</span>' +
+        (item.abbr ? '<span class="meta-chip meta-chip--code">' + esc(item.abbr) + '</span>' : '') +
+      '</div>' +
+      '<h1 class="detail-hero__title">' + esc(title) + '</h1>' +
+      '<p class="detail-hero__subtitle">' + esc(subtitle) + '</p>' +
+      sourceNote;
+  }
+
+  function relatedHtml(item) {
+    var language = state.get().lang;
+    var ids = (item.relations && item.relations.related_indicators) || [];
+    var links = [];
+    ids.forEach(function (id) {
+      var related = null;
+      catalog.some(function (entry) {
+        if (entry.id === id) {
+          related = entry;
+          return true;
+        }
+        return false;
+      });
+      if (!related) {
+        return;
+      }
+      var title = language === 'en' ? (related.title_en || related.name_en) : (related.title_zh || related.name_zh);
+      links.push('<a class="related-link" href="indicator.html?id=' + encodeURIComponent(related.id) +
+        '&amp;view=' + encodeURIComponent(state.get().view) + '">' +
+        '<span class="related-link__abbr">' + esc(related.abbr || '') + '</span>' +
+        '<span class="related-link__title">' + esc(title) + '</span>' +
+        '</a>');
+    });
+    if (!links.length) {
+      return '';
+    }
+    return '<section class="panel related-panel">' +
+      '<div class="section-heading"><h2>' + esc(t('關聯指標', 'Related indicators')) + '</h2></div>' +
+      '<div class="related-list">' + links.join('') + '</div>' +
+      '</section>';
+  }
+
+  function sectorInfo(item) {
+    var language = state.get().lang;
+    var tags = item.sector_tags || [];
+    if (!tags.length) {
+      return t('通用', 'General');
+    }
+    return tags.map(function (sectorId) {
+      return FM.config.sectors.getSectorName(sectorId, language) || sectorId;
+    }).join('、');
+  }
+
+  function infoHtml(item) {
+    var language = state.get().lang;
+    var status = item.status === 'active'
+      ? t('啟用', 'Active')
+      : (item.status || '—');
+    var rows = [
+      [t('分類', 'Category'), FM.config.navigation.categoryLabel(item.category, language)],
+      [t('類型', 'Type'), FM.config.indicatorTypes.typeLabel(FM.config.indicatorTypes.inferType(item), language)],
+      [t('頻率', 'Frequency'), FM.config.indicatorTypes.frequencyLabel(item.frequency, language)],
+      [t('行業', 'Sector'), sectorInfo(item)],
+      [t('版本', 'Version'), item.version || '1.0'],
+      [t('狀態', 'Status'), status]
+    ];
+    var tags = (item.ui && item.ui.tags) || [];
+    var tagsHtml = tags.length
+      ? '<div class="info-tags">' + tags.map(function (tag) {
+        return '<span class="tag">' + esc(tag) + '</span>';
+      }).join('') + '</div>'
+      : '';
+    return '<section class="panel info-panel">' +
+      '<div class="section-heading"><h2>' + esc(t('基本資訊', 'Basic information')) + '</h2></div>' +
+      '<dl class="info-list">' + rows.map(function (row) {
+        return '<div><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
+      }).join('') + '</dl>' +
+      tagsHtml +
+      '</section>';
+  }
+
+  function renderCalculator() {
+    var node = byId('detail-calculator');
+    if (!node || !indicator) {
+      return;
+    }
+    var language = state.get().lang;
+    node.innerHTML = '' +
+      '<div class="detail-layout">' +
+        '<div class="detail-layout__main">' +
+          '<div id="detail-formula"></div>' +
+          '<section class="panel form-panel">' +
+            '<div class="section-heading">' +
+              '<div>' +
+                '<h2>' + esc(t('輸入數值', 'Enter values')) + '</h2>' +
+                '<p class="section-heading__hint">' + esc(t('所有欄位會保留在頁面上，可切換檢視或語言後繼續。', 'Values stay on the page while you switch views or language.')) + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div id="detail-form"></div>' +
+          '</section>' +
+        '</div>' +
+        '<aside class="detail-layout__aside">' +
+          '<div id="detail-result"></div>' +
+        '</aside>' +
+      '</div>';
+    FM.components.formulaView.mount(byId('detail-formula'), indicator);
+    FM.components.variableForm.mount(byId('detail-form'), indicator, {
+      onResult: function (result, values) {
+        lastResult = result;
+        lastInputs = values || null;
+        FM.components.resultPanel.render(byId('detail-result'), lastResult, indicator);
+      },
+      onError: function (error) {
+        lastResult = null;
+        lastInputs = null;
+        FM.components.resultPanel.renderError(byId('detail-result'), error, indicator);
+      },
+      onReset: function () {
+        lastResult = null;
+        lastInputs = null;
+        FM.components.resultPanel.renderIdle(byId('detail-result'), indicator);
+      }
+    });
+    if (lastResult) {
+      FM.components.resultPanel.render(byId('detail-result'), lastResult, indicator);
+    } else {
+      FM.components.resultPanel.renderIdle(byId('detail-result'), indicator);
+    }
+  }
+
+  function renderEncyclopedia() {
+    var node = byId('detail-encyclopedia');
+    if (!node || !indicator) {
+      return;
+    }
+    var language = state.get().lang;
+    var definition = language === 'en' ? indicator.definition_en : indicator.definition_zh;
+    node.innerHTML = '' +
+      '<div class="encyclopedia-grid">' +
+        '<section class="panel definition-panel">' +
+          '<div class="section-heading"><h2>' + esc(t('定義', 'Definition')) + '</h2></div>' +
+          '<p class="definition-text">' + esc(definition || '') + '</p>' +
+        '</section>' +
+        '<div id="detail-encyclopedia-formula"></div>' +
+        infoHtml(indicator) +
+        relatedHtml(indicator) +
+      '</div>';
+    FM.components.formulaView.mount(byId('detail-encyclopedia-formula'), indicator);
+  }
+
+  function refreshLocalSteps() {
+    if (!lastResult || lastResult.source !== 'local' || !lastInputs || !indicator || !indicator.formula) {
+      return;
+    }
+    var labels = state.get().lang === 'en'
+      ? { formula: 'Formula', substitute: 'Substitution' }
+      : { formula: '公式', substitute: '代入' };
+    lastResult.steps = FM.utils.formula.buildSteps(indicator.formula.expression, lastInputs, labels);
+  }
+
+  function renderIndicator() {
+    if (!indicator) {
+      return;
+    }
+    refreshLocalSteps();
+    renderHero();
+    renderCalculator();
+    renderEncyclopedia();
+    updateTitle();
+  }
+
+  function showLoading() {
+    var loading = byId('detail-loading');
+    var toolbar = byId('detail-toolbar');
+    var calculator = byId('detail-calculator');
+    var encyclopedia = byId('detail-encyclopedia');
+    var hero = byId('detail-hero');
+    if (loading) {
+      loading.hidden = false;
+    }
+    if (toolbar) {
+      toolbar.hidden = true;
+    }
+    if (calculator) {
+      calculator.hidden = true;
+    }
+    if (encyclopedia) {
+      encyclopedia.hidden = true;
+    }
+    if (hero) {
+      hero.innerHTML = '';
+    }
+  }
+
+  function showMissing(message) {
+    var loading = byId('detail-loading');
+    var toolbar = byId('detail-toolbar');
+    var calculator = byId('detail-calculator');
+    var encyclopedia = byId('detail-encyclopedia');
+    var hero = byId('detail-hero');
+    if (loading) {
+      loading.hidden = true;
+    }
+    if (toolbar) {
+      toolbar.hidden = true;
+    }
+    if (calculator) {
+      calculator.hidden = true;
+    }
+    if (encyclopedia) {
+      encyclopedia.hidden = true;
+    }
+    if (hero) {
+      hero.innerHTML = '<div class="empty-state empty-state--page">' +
+        '<p class="empty-state__title">' + esc(t('找不到指標', 'Indicator not found')) + '</p>' +
+        '<p class="empty-state__text">' + esc(message || t('請確認指標編號是否正確。', 'Check that the indicator ID is correct.')) + '</p>' +
+        '<a class="btn btn--primary" href="index.html">' + esc(t('返回首頁', 'Back to home')) + '</a>' +
+        '</div>';
+    }
+    updateTitle();
+  }
+
+  function showError(error) {
+    showMissing(error && error.message ? error.message : t('指標載入失敗，請稍後再試。', 'The indicator could not be loaded. Please try again.'));
+  }
+
+  function boot() {
+    if (!isPage()) {
+      return;
+    }
+    currentId = readId();
+    showLoading();
+    updateTitle();
+    if (!currentId) {
+      showMissing(t('網址缺少指標編號。', 'The address is missing an indicator ID.'));
+      return;
+    }
+    state.subscribe(function (next, changedKey) {
+      if (changedKey === 'lang') {
+        if (indicator) {
+          renderIndicator();
+        } else {
+          updateTitle();
+        }
+      } else if (changedKey === 'view') {
+        updateUrl();
+      }
+    });
+    Promise.all([
+      FM.api.getIndicator(currentId),
+      FM.api.getIndicators({})
+    ]).then(function (results) {
+      indicator = results[0];
+      catalog = (results[1] && results[1].items) || [];
+      var loading = byId('detail-loading');
+      var toolbar = byId('detail-toolbar');
+      if (loading) {
+        loading.hidden = true;
+      }
+      if (toolbar) {
+        toolbar.hidden = false;
+      }
+      renderIndicator();
+      updateUrl();
+      FM.components.viewTabs.mount(byId('detail-view-tabs'), {
+        panels: {
+          calculator: 'detail-calculator',
+          encyclopedia: 'detail-encyclopedia'
+        }
+      });
+    }, function (error) {
+      showError(error);
+    });
+  }
+
+  if (global.document.readyState === 'loading') {
+    global.document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+  FM.pages = FM.pages || {};
+  FM.pages.indicatorDetail = {
+    init: function () {
+      boot();
+    }
+  };
+  global.FMIndicatorDetail = FM.pages.indicatorDetail;
+
+})(window);

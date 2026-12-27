@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="向金融指標計算服務提交意見、資料更正或功能建議。" />
+  <meta name="theme-color" content="#0d243d" />
+  <link rel="icon" href="public/icons/favicon.svg" type="image/svg+xml" />
+  <title>意見反饋 · 金融指標計算服務</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+  <link rel="stylesheet" href="css/calculator.css" />
+</head>
+<body data-page="feedback">
+  <a class="skip-link" href="#main-content" data-zh="跳到主要內容" data-en="Skip to main content">跳到主要內容</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="page-shell">
+    <section class="page-hero">
+      <div class="page-hero__content">
+        <p class="eyebrow" data-zh="意見反饋" data-en="Feedback">意見反饋</p>
+        <h1 data-zh="告訴我們哪裡可以做得更好" data-en="Tell us what could work better">告訴我們哪裡可以做得更好</h1>
+        <p class="page-hero__description" data-zh="提供指標資料更正、公式口徑疑問、使用問題或功能建議。無需登入。" data-en="Share a data correction, a formula question, a usage problem, or a feature suggestion. No sign-in required.">提供指標資料更正、公式口徑疑問、使用問題或功能建議。無需登入。</p>
+      </div>
+    </section>
+
+    <form class="panel feedback-form" id="feedback-form" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label class="field__label" for="feedback-type" data-zh="反饋類型" data-en="Feedback type">反饋類型</label>
+          <select class="field__select" id="feedback-type" aria-required="true">
+            <option value="" data-zh="請選擇" data-en="Choose one">請選擇</option>
+            <option value="general" data-zh="一般意見" data-en="General feedback">一般意見</option>
+            <option value="data" data-zh="指標資料" data-en="Indicator data">指標資料</option>
+            <option value="bug" data-zh="使用問題" data-en="Usage issue">使用問題</option>
+            <option value="suggestion" data-zh="功能建議" data-en="Feature suggestion">功能建議</option>
+          </select>
+          <p class="field__error" data-feedback-error="type" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="feedback-indicator" data-zh="相關指標（選填）" data-en="Related indicator (optional)">相關指標（選填）</label>
+          <input class="field__input field__input--plain" id="feedback-indicator" type="text" autocomplete="off" maxlength="100" data-placeholder-zh="例如 macro-cpi" data-placeholder-en="e.g. macro-cpi" />
+          <p class="field__error" data-feedback-error="indicator" role="alert"></p>
+        </div>
+
+        <div class="field field--full">
+          <label class="field__label" for="feedback-content" data-zh="內容" data-en="Content">內容</label>
+          <textarea class="field__textarea" id="feedback-content" rows="7" maxlength="1000" aria-required="true" data-placeholder-zh="請描述你遇到的問題、資料疑問或建議（5–1000 字）" data-placeholder-en="Describe the issue, data question, or suggestion (5–1000 characters)"></textarea>
+          <div class="field__meta">
+            <span class="field__hint" data-zh="至少 5 字，最多 1000 字" data-en="At least 5 characters, up to 1,000">至少 5 字，最多 1000 字</span>
+            <span class="field__hint" id="feedback-count">0 / 1000</span>
+          </div>
+          <p class="field__error" data-feedback-error="content" role="alert"></p>
+        </div>
+
+        <div class="field field--full">
+          <label class="field__label" for="feedback-contact" data-zh="聯絡方式（選填）" data-en="Contact (optional)">聯絡方式（選填）</label>
+          <input class="field__input field__input--plain" id="feedback-contact" type="text" autocomplete="email" maxlength="200" data-placeholder-zh="例如電郵地址或帳號" data-placeholder-en="e.g. email address or handle" />
+          <p class="field__error" data-feedback-error="contact" role="alert"></p>
+        </div>
+      </div>
+
+      <p class="status-message" id="feedback-status" role="status" aria-live="polite"></p>
+
+      <div class="form-actions">
+        <button class="btn btn--primary" id="feedback-submit" type="submit" data-zh="提交反饋" data-en="Send feedback">提交反饋</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p data-zh="金融指標計算服務 · 基本面指標查詢與計算" data-en="Financial Indicator Workbench · fundamental indicator lookup and calculation">金融指標計算服務 · 基本面指標查詢與計算</p>
+      <div class="site-footer__links">
+        <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
+        <a href="macro.html" data-zh="宏觀市場" data-en="Macro">宏觀市場</a>
+        <a href="sector.html" data-zh="行業板塊" data-en="Sectors">行業板塊</a>
+        <a href="valuation.html" data-zh="估值與市場" data-en="Valuation">估值與市場</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config/feature-flags.js"></script>
+  <script src="js/config/navigation.js"></script>
+  <script src="js/config/indicator-types.js"></script>
+  <script src="js/config/sectors.js"></script>
+  <script src="js/data/fallback.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils/format.js"></script>
+  <script src="js/utils/formula.js"></script>
+  <script src="js/components/header.js"></script>
+  <script src="js/components/view-tabs.js"></script>
+  <script src="js/components/indicator-card.js"></script>
+  <script src="js/components/formula-view.js"></script>
+  <script src="js/components/variable-form.js"></script>
+  <script src="js/components/result-panel.js"></script>
+  <script src="js/components/filters.js"></script>
+  <script src="js/pages/feedback.js"></script>
+</body>
+</html>

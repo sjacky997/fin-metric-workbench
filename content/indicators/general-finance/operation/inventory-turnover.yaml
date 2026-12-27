@@ -1,0 +1,67 @@
+id: general-inventory-turnover
+slug: inventory-turnover
+name_zh: 存貨周轉率 · Inventory turnover
+name_en: Inventory turnover · Inventory turnover
+abbr: Inventory turnover
+title_zh: 存貨周轉率 · Inventory turnover
+title_en: Inventory turnover · Inventory turnover
+subtitle_zh: 季度 · 存貨變現速度
+subtitle_en: Quarterly · inventory velocity
+category: general
+sector_tags: []
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 營業成本除以平均存貨，衡量存貨在期間內被消耗或售出的次數。
+definition_en: COGS divided by average inventory measures how many times inventory is consumed or sold during the period.
+inputs:
+- key: cogs
+  label_zh: 營業成本（COGS）
+  label_en: COGS
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: average_inventory
+  label_zh: 平均存貨
+  label_en: Average inventory
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: cogs / average_inventory
+  latex: \text{cogs} \div \text{average\_inventory}
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 平均存貨不可為零；不同存貨計價方法會影響可比性。
+  edge_cases_en: Average inventory must not be zero; inventory valuation methods affect comparability.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債的分類可能不同，跨公司比較前應先統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently. Normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 季度
+  - 營運
+  - 存貨
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-inventory-days
+  - general-asset-turnover
+version: '1.0'
+status: active

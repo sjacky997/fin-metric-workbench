@@ -1,0 +1,70 @@
+id: general-free-cashflow
+slug: free-cashflow
+name_zh: 自由現金流 · Free cash flow
+name_en: Free cash flow · Free cash flow
+abbr: FCF
+title_zh: 自由現金流 · Free cash flow
+title_en: Free cash flow · Free cash flow
+subtitle_zh: 季度 · 可分配現金
+subtitle_en: Quarterly · cash available after investment
+category: general
+sector_tags: []
+indicator_types:
+- cashflow
+frequency: quarterly
+definition_zh: 經營活動現金流扣除資本開支後的餘額，代表企業在維持及擴充資產後可用於償債、回購或再投資的現金。
+definition_en: Operating cash flow less capital expenditure is the cash left after maintaining and expanding assets, before
+  uses such as debt repayment or shareholder returns.
+inputs:
+- key: operating_cashflow
+  label_zh: 經營活動現金流
+  label_en: Operating cash flow
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: capital_expenditure
+  label_zh: 資本開支
+  label_en: Capital expenditure
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: operating_cashflow - capital_expenditure
+  latex: \text{operating\_cashflow} - \text{capital\_expenditure}
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 資本開支可高於經營現金流，此時結果為負；需區分維持性與擴張性資本開支。
+  edge_cases_en: Capital expenditure can exceed operating cash flow, producing a negative result; distinguish maintenance
+    from expansion spending.
+output:
+  unit: currency
+  precision: 2
+  currency: CNY
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債的分類可能不同，跨公司比較前應先統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently. Normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: flow
+  tags:
+  - 季度
+  - 現金流
+  - 自由現金流
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-operating-cashflow
+  - general-roic
+version: '1.0'
+status: active

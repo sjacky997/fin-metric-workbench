@@ -1,0 +1,66 @@
+id: macro-m1-m2-scissors
+slug: m1-m2-scissors
+name_zh: M1-M2 · 剪刀差
+name_en: M1-M2 · Growth differential
+abbr: M1-M2
+title_zh: M1-M2 · 剪刀差
+title_en: M1-M2 · Growth differential
+subtitle_zh: 月度 · 貨幣活躍程度
+subtitle_en: Monthly · monetary activity
+category: macro
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: M1 與 M2 增速之差，反映活期資金與廣義貨幣的相對活躍程度，亦稱剪刀差。
+definition_en: The gap between M1 and M2 growth reflects the relative activity of narrow and broad money, often called the
+  scissors differential.
+inputs:
+- key: m1_growth
+  label_zh: M1 同比增速
+  label_en: M1 growth rate
+  unit: percent
+  placeholder_zh: 例如 12.5
+  placeholder_en: e.g. 12.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: m2_growth
+  label_zh: M2 同比增速
+  label_en: M2 growth rate
+  unit: percent
+  placeholder_zh: 例如 12.5
+  placeholder_en: e.g. 12.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: m1_growth - m2_growth
+  latex: \text{m1\_growth} - \text{m2\_growth}
+  logic_desc_zh: 以 M1 同比增速減去 M2 同比增速，得到兩個增速之間的百分點差距。
+  logic_desc_en: Subtract the M2 growth rate from the M1 growth rate to obtain the gap in percentage points.
+  edge_cases_zh: 增速需使用同一統計口徑與同一期間；差值為負不代表貨幣供應收縮，只表示 M1 增速低於 M2。
+  edge_cases_en: Use the same methodology and period; a negative gap does not mean money supply is contracting, only that
+    M1 is growing more slowly than M2.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 採用官方統計口徑；比較不同期間時需留意基期、季節調整與編制方法變更。
+  adjustment_en: Uses the official statistical methodology. Compare periods with care for base changes, seasonal adjustment,
+    and methodology revisions.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 月度
+  - 流動性
+  - 貨幣
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-policy-rate
+  - macro-cpi
+version: '1.0'
+status: active

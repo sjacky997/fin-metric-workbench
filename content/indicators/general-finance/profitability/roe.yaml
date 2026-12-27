@@ -1,0 +1,67 @@
+id: general-roe
+slug: roe
+name_zh: ROE · 淨資產收益率
+name_en: ROE · Return on equity
+abbr: ROE
+title_zh: ROE · 淨資產收益率
+title_en: ROE · Return on equity
+subtitle_zh: 季度 · 股東資本回報
+subtitle_en: Quarterly · return on shareholder funds
+category: general
+sector_tags: []
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: 淨利潤除以平均股東權益，衡量每一元股東投入資本所產生的淨利潤。
+definition_en: Net income divided by average shareholders equity measures profit generated per unit of shareholder capital.
+inputs:
+- key: net_income
+  label_zh: 淨利潤
+  label_en: Net income
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: average_equity
+  label_zh: 平均股東權益
+  label_en: Average shareholders equity
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: net_income / average_equity * 100
+  latex: \text{net\_income} \div \text{average\_equity} \times 100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 平均股東權益不可為零；若權益為負，比率會失去一般比較意義。
+  edge_cases_en: Average equity must not be zero; a negative equity balance makes the ratio hard to compare in the usual way.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債的分類可能不同，跨公司比較前應先統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently. Normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 季度
+  - 盈利
+  - 股東回報
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-roa
+  - general-roic
+version: '1.0'
+status: active

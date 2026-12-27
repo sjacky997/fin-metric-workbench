@@ -1,0 +1,117 @@
+{
+  "site": {
+    "title": "金融指標計算服務",
+    "tagline": "查公式、看口徑、輸入數值，即可得到可追溯的指標結果。"
+  },
+  "nav": {
+    "home": "首頁",
+    "macro": "宏觀市場",
+    "sector": "行業板塊",
+    "valuation": "估值與市場",
+    "search": "搜尋",
+    "cases": "案例庫",
+    "feedback": "意見反饋",
+    "menu": "選單",
+    "language": "語言"
+  },
+  "common": {
+    "search": "搜尋",
+    "reset": "重設",
+    "loading": "載入中…",
+    "indicatorCount": "共 {count} 個指標",
+    "findIndicators": "找到 {count} 個指標",
+    "apiFallback": "後端未連線，目前顯示本地示例資料。",
+    "noResults": "找不到符合條件的指標",
+    "noResultsHint": "可嘗試更寬鬆的關鍵詞，或重設篩選條件。",
+    "viewTabs": "檢視方式",
+    "calculator": "計算服務",
+    "encyclopedia": "指標百科",
+    "formulaVersion": "公式版本",
+    "source": "計算來源",
+    "working": "計算過程",
+    "copyFormula": "複製公式",
+    "copied": "已複製",
+    "copyFailed": "複製失敗",
+    "close": "關閉"
+  },
+  "home": {
+    "eyebrow": "金融指標工作台",
+    "title": "金融指標計算服務",
+    "overview": "指標總覽"
+  },
+  "indicator": {
+    "loading": "正在載入指標…",
+    "notFound": "找不到指標",
+    "notFoundHint": "請確認指標編號是否正確。",
+    "backHome": "返回首頁",
+    "input": "輸入數值",
+    "enterValues": "輸入數值",
+    "siteLocal": "後端未連線，目前顯示本地示例資料。"
+  },
+  "macro": {
+    "eyebrow": "宏觀市場",
+    "title": "宏觀市場指標",
+    "section": "宏觀指標",
+    "description": "從物價、景氣、貨幣與利率觀察經濟週期，理解宏觀指標的計算口徑。"
+  },
+  "sector": {
+    "eyebrow": "行業板塊",
+    "title": "行業板塊",
+    "all": "全部行業",
+    "specific": "專業指標",
+    "general": "通用指標",
+    "description": "按行業查看專業指標，並以通用財務指標作對照。選擇一個行業後，通用指標會附上該行業的適用性提示。"
+  },
+  "valuation": {
+    "eyebrow": "估值與市場",
+    "title": "估值與市場指標",
+    "section": "估值指標",
+    "description": "以盈利、賬面價值、企業價值與股息角度，觀察市場願意支付的價格。"
+  },
+  "search": {
+    "eyebrow": "搜尋與篩選",
+    "title": "找到需要的指標",
+    "section": "搜尋結果",
+    "description": "以關鍵詞、分類、類型、頻率、行業或會計口徑縮小範圍。"
+  },
+  "cases": {
+    "eyebrow": "案例庫",
+    "title": "從案例理解指標",
+    "section": "案例",
+    "description": "用杜邦分析、行業對標與基礎計算，看清公式在真實問題中的組合方式。"
+  },
+  "feedback": {
+    "eyebrow": "意見反饋",
+    "title": "告訴我們哪裡可以做得更好",
+    "description": "提供指標資料更正、公式口徑疑問、使用問題或功能建議。無需登入。"
+  },
+  "filters": {
+    "keyword": "關鍵詞",
+    "category": "分類",
+    "type": "類型",
+    "frequency": "頻率",
+    "sector": "行業",
+    "accounting": "會計口徑",
+    "hint": "輸入時即時篩選，條件會同步到網址。",
+    "reset": "重設篩選"
+  },
+  "feedbackForm": {
+    "type": "反饋類型",
+    "typePlaceholder": "請選擇",
+    "general": "一般意見",
+    "data": "指標資料",
+    "bug": "使用問題",
+    "suggestion": "功能建議",
+    "indicator": "相關指標（選填）",
+    "content": "內容",
+    "contact": "聯絡方式（選填）",
+    "hint": "至少 5 字，最多 1000 字",
+    "submit": "提交反饋",
+    "submitting": "提交中…",
+    "success": "已收到你的反饋，謝謝。",
+    "localSuccess": "未能連接後端，反饋已暫存於本地（最多保留最近 20 筆）。"
+  },
+  "footer": {
+    "tagline": "金融指標計算服務 · 基本面指標查詢與計算"
+  }
+}

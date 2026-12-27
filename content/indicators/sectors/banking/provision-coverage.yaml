@@ -1,0 +1,66 @@
+id: sector-banking-provision-coverage
+slug: provision-coverage
+name_zh: 撥備覆蓋率 · Provision coverage
+name_en: Provision coverage · Provision coverage
+abbr: Provision coverage
+title_zh: 撥備覆蓋率 · Provision coverage
+title_en: Provision coverage · Provision coverage
+subtitle_zh: 季度 · 風險緩衝
+subtitle_en: Quarterly · risk buffer
+category: sector
+sector_tags:
+- banking
+indicator_types:
+- risk
+frequency: quarterly
+definition_zh: 貸款損失準備對不良貸款餘額的覆蓋程度，反映銀行吸收信貸損失的緩衝。
+definition_en: Loan loss provisions as a share of non-performing loans show the buffer available to absorb loan losses.
+inputs:
+- key: loan_loss_provisions
+  label_zh: 貸款損失準備
+  label_en: Loan loss provisions
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: non_performing_loans
+  label_zh: 不良貸款餘額
+  label_en: Non-performing loans
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: loan_loss_provisions / non_performing_loans * 100
+  latex: \text{loan\_loss\_provisions} \div \text{non\_performing\_loans} \times 100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 不良貸款餘額不可為零；需確認準備與不良貸款的定義及計提基礎。
+  edge_cases_en: Non-performing loans must not be zero; confirm the definitions and basis of provisions and NPLs.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按披露口徑與期末或平均餘額的定義調整，並注意合併報表範圍。
+  adjustment_en: Sector metrics depend on disclosure definitions for period-end or average balances and on the consolidation
+    boundary.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 銀行
+  - 撥備
+  - 風險緩衝
+relations:
+  macro_factors: []
+  related_indicators:
+  - sector-banking-npl-ratio
+  - sector-banking-capital-adequacy
+version: '1.0'
+status: active

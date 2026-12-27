@@ -1,0 +1,67 @@
+id: general-net-margin
+slug: net-margin
+name_zh: 淨利率 · Net profit margin
+name_en: Net margin · Net profit margin
+abbr: NPM
+title_zh: 淨利率 · Net profit margin
+title_en: Net margin · Net profit margin
+subtitle_zh: 季度 · 最終盈利水平
+subtitle_en: Quarterly · bottom-line profitability
+category: general
+sector_tags: []
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: 淨利潤佔營業收入的比例，衡量每一元收入最終轉化為淨利潤的程度。
+definition_en: Net income as a share of revenue measures how much of each unit of revenue reaches the bottom line.
+inputs:
+- key: net_income
+  label_zh: 淨利潤
+  label_en: Net income
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: revenue
+  label_zh: 營業收入
+  label_en: Revenue
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: net_income / revenue * 100
+  latex: \text{net\_income} \div \text{revenue} \times 100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 營業收入不可為零；一次性收益或稅務項目可能令比率波動。
+  edge_cases_en: Revenue must not be zero; one-off gains or tax items can make the ratio volatile.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債的分類可能不同，跨公司比較前應先統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently. Normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 季度
+  - 盈利
+  - 淨利率
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-gross-margin
+  - general-roe
+version: '1.0'
+status: active

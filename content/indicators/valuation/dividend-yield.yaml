@@ -1,0 +1,65 @@
+id: valuation-dividend-yield
+slug: dividend-yield
+name_zh: 股息率 · Dividend yield
+name_en: Dividend yield · Dividend yield
+abbr: Dividend yield
+title_zh: 股息率 · Dividend yield
+title_en: Dividend yield · Dividend yield
+subtitle_zh: 每日 · 現金回報
+subtitle_en: Daily · cash return
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: daily
+definition_zh: 每股股息除以每股價格，衡量投資者以當前價格持有股票所獲得的年度現金股息回報。
+definition_en: Dividend per share divided by price per share measures annual cash dividend return at the current price.
+inputs:
+- key: dividend_per_share
+  label_zh: 每股股息
+  label_en: Dividend per share
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: price_per_share
+  label_zh: 每股價格
+  label_en: Price per share
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: dividend_per_share / price_per_share * 100
+  latex: \text{dividend\_per\_share} \div \text{price\_per\_share} \times 100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 每股價格不可為零；需區分年度派息、特別股息與預期股息。
+  edge_cases_en: Price per share must not be zero; distinguish annual, special, and forward dividends.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 價格與財務數據的時點需一致；跨市場比較時另需注意匯率、股本變動與交易時段。
+  adjustment_en: Keep prices and financial data on the same date; cross-market comparisons also need care for currency, share
+    count, and trading hours.
+ui:
+  thumbnail_type: ring
+  tags:
+  - 股息
+  - 收益率
+  - 現金回報
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-pe
+  - general-operating-cashflow
+version: '1.0'
+status: active

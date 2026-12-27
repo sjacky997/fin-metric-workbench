@@ -1,0 +1,78 @@
+id: sector-technology-saas-ltv
+slug: ltv
+name_zh: LTV · 客戶終身價值
+name_en: LTV · Customer lifetime value
+abbr: LTV
+title_zh: LTV · 客戶終身價值
+title_en: LTV · Customer lifetime value
+subtitle_zh: 季度 · 客戶價值
+subtitle_en: Quarterly · customer value
+category: sector
+sector_tags:
+- technology-saas
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: 以每月每客戶收入、毛利率與月流失率估算客戶在生命周期內貢獻的毛利現值。
+definition_en: Estimates the gross profit contributed over a customer lifetime using monthly revenue per customer, gross margin,
+  and monthly churn.
+inputs:
+- key: monthly_arpu
+  label_zh: 每月每客戶收入
+  label_en: Monthly revenue per customer
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: gross_margin_rate
+  label_zh: 毛利率
+  label_en: Gross margin rate
+  unit: percent
+  placeholder_zh: 例如 12.5
+  placeholder_en: e.g. 12.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: monthly_churn_rate
+  label_zh: 每月流失率
+  label_en: Monthly churn rate
+  unit: percent
+  placeholder_zh: 例如 12.5
+  placeholder_en: e.g. 12.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: monthly_arpu * (gross_margin_rate / 100) / (monthly_churn_rate / 100)
+  latex: \text{monthly\_arpu} \times \left( \text{gross\_margin\_rate} \div 100 \right) \div \left( \text{monthly\_churn\_rate}
+    \div 100 \right)
+  logic_desc_zh: 每月每客戶收入 × 毛利率 ÷ 月流失率；毛利率與流失率以百分點輸入後先換算為小數。
+  logic_desc_en: Monthly revenue per customer × gross margin ÷ monthly churn; convert the percentage inputs to decimals first.
+  edge_cases_zh: 月流失率不可為零；此為簡化估算，未計入貼現、擴張收入與服務費用。
+  edge_cases_en: Monthly churn must not be zero; this is a simplified estimate that ignores discounting, expansion revenue,
+    and service expense.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按披露口徑與期末或平均餘額的定義調整，並注意合併報表範圍。
+  adjustment_en: Sector metrics depend on disclosure definitions for period-end or average balances and on the consolidation
+    boundary.
+ui:
+  thumbnail_type: bars
+  tags:
+  - SaaS
+  - 客戶價值
+  - 留存
+relations:
+  macro_factors: []
+  related_indicators:
+  - sector-technology-saas-cac
+  - sector-technology-saas-ndr
+version: '1.0'
+status: active

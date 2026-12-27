@@ -1,0 +1,66 @@
+id: sector-technology-saas-rule-of-40
+slug: rule-of-40
+name_zh: Rule of 40 · 四十法則
+name_en: Rule of 40 · Growth plus margin
+abbr: Rule of 40
+title_zh: Rule of 40 · 四十法則
+title_en: Rule of 40 · Growth plus margin
+subtitle_zh: 季度 · 增長與盈利平衡
+subtitle_en: Quarterly · growth and profitability balance
+category: sector
+sector_tags:
+- technology-saas
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: 將收入增長率與自由現金流利潤率相加，用單一指標觀察軟件企業在增長與盈利之間的平衡。
+definition_en: Adds revenue growth and free cash flow margin to assess the balance between growth and profitability.
+inputs:
+- key: revenue_growth_rate
+  label_zh: 收入增長率
+  label_en: Revenue growth rate
+  unit: percent
+  placeholder_zh: 例如 12.5
+  placeholder_en: e.g. 12.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: fcf_margin
+  label_zh: 自由現金流利潤率
+  label_en: Free cash flow margin
+  unit: percent
+  placeholder_zh: 例如 12.5
+  placeholder_en: e.g. 12.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: revenue_growth_rate + fcf_margin
+  latex: \text{revenue\_growth\_rate} + \text{fcf\_margin}
+  logic_desc_zh: 收入增長率加自由現金流利潤率，兩項均以百分點輸入。
+  logic_desc_en: Add the revenue growth rate to the free cash flow margin; both inputs are percentage points.
+  edge_cases_zh: 兩項應使用同一期間；結果高於 40 常被視為增長與盈利的組合較好，但行業差異較大。
+  edge_cases_en: Use the same period for both inputs; a result above 40 is often read as a balance of growth and profitability,
+    though industry norms differ.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按披露口徑與期末或平均餘額的定義調整，並注意合併報表範圍。
+  adjustment_en: Sector metrics depend on disclosure definitions for period-end or average balances and on the consolidation
+    boundary.
+ui:
+  thumbnail_type: bars
+  tags:
+  - SaaS
+  - 增長
+  - 盈利平衡
+relations:
+  macro_factors: []
+  related_indicators:
+  - sector-technology-saas-arr
+  - general-free-cashflow
+version: '1.0'
+status: active

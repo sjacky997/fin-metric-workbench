@@ -1,0 +1,94 @@
+id: sector-technology-saas-arr
+slug: arr
+name_zh: ARR · 年度經常性收入
+name_en: ARR · Annual recurring revenue
+abbr: ARR
+title_zh: ARR · 年度經常性收入
+title_en: ARR · Annual recurring revenue
+subtitle_zh: 季度 · 訂閱收入規模
+subtitle_en: Quarterly · recurring revenue base
+category: sector
+sector_tags:
+- technology-saas
+indicator_types:
+- growth
+frequency: quarterly
+definition_zh: 年度經常性收入將訂閱合約的經常性金額年化，衡量訂閱業務的收入基礎與變化。
+definition_en: Annual recurring revenue annualises recurring subscription amounts and shows the revenue base and its movement.
+inputs:
+- key: starting_arr
+  label_zh: 期初 ARR
+  label_en: Starting ARR
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: new_arr
+  label_zh: 新客戶 ARR
+  label_en: New-customer ARR
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: expansion_arr
+  label_zh: 擴張 ARR
+  label_en: Expansion ARR
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: churned_arr
+  label_zh: 流失 ARR
+  label_en: Churned ARR
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: contraction_arr
+  label_zh: 收縮 ARR
+  label_en: Contraction ARR
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: starting_arr + new_arr + expansion_arr - churned_arr - contraction_arr
+  latex: \text{starting\_arr} + \text{new\_arr} + \text{expansion\_arr} - \text{churned\_arr} - \text{contraction\_arr}
+  logic_desc_zh: 以期初 ARR 加上新客戶與擴張 ARR，再減去流失與收縮 ARR，得到期末 ARR。
+  logic_desc_en: Start with opening ARR, add new-customer and expansion ARR, then subtract churned and contraction ARR to
+    obtain closing ARR.
+  edge_cases_zh: 各項 ARR 需使用同一幣種與同一合約口徑；流失與收縮不應重複計算。
+  edge_cases_en: Use the same currency and contract basis for all ARR components; do not double-count churn and contraction.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按披露口徑與期末或平均餘額的定義調整，並注意合併報表範圍。
+  adjustment_en: Sector metrics depend on disclosure definitions for period-end or average balances and on the consolidation
+    boundary.
+ui:
+  thumbnail_type: bars
+  tags:
+  - SaaS
+  - 訂閱
+  - 經常性收入
+relations:
+  macro_factors: []
+  related_indicators:
+  - sector-technology-saas-ndr
+  - sector-technology-saas-rule-of-40
+version: '1.0'
+status: active

@@ -1,0 +1,67 @@
+id: sector-real-estate-contract-liabilities
+slug: contract-liabilities
+name_zh: 合同負債佔比 · Contract liabilities ratio
+name_en: Contract liabilities ratio · Contract liabilities ratio
+abbr: Contract liabilities
+title_zh: 合同負債佔比 · Contract liabilities ratio
+title_en: Contract liabilities ratio · Contract liabilities ratio
+subtitle_zh: 季度 · 預售回款結構
+subtitle_en: Quarterly · presale receipts structure
+category: sector
+sector_tags:
+- real-estate
+indicator_types:
+- solvency
+frequency: quarterly
+definition_zh: 合同負債佔總負債的比例，反映預售回款在負債結構中的權重。
+definition_en: Contract liabilities as a share of total liabilities show the weight of presale receipts in the liability structure.
+inputs:
+- key: contract_liabilities
+  label_zh: 合同負債
+  label_en: Contract liabilities
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_liabilities
+  label_zh: 總負債
+  label_en: Total liabilities
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: contract_liabilities / total_liabilities * 100
+  latex: \text{contract\_liabilities} \div \text{total\_liabilities} \times 100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 總負債不可為零；需確認合同負債是否包含預售物業款項及相關稅項。
+  edge_cases_en: Total liabilities must not be zero; confirm whether contract liabilities include presale property receipts
+    and related taxes.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按披露口徑與期末或平均餘額的定義調整，並注意合併報表範圍。
+  adjustment_en: Sector metrics depend on disclosure definitions for period-end or average balances and on the consolidation
+    boundary.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 房地產
+  - 合同負債
+  - 預售
+relations:
+  macro_factors: []
+  related_indicators:
+  - sector-real-estate-three-red-lines
+  - sector-real-estate-sales-cycle
+version: '1.0'
+status: active

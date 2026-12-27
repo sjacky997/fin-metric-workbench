@@ -1,0 +1,77 @@
+id: general-roic
+slug: roic
+name_zh: ROIC · 投入資本回報率
+name_en: ROIC · Return on invested capital
+abbr: ROIC
+title_zh: ROIC · 投入資本回報率
+title_en: ROIC · Return on invested capital
+subtitle_zh: 季度 · 投入資本效率
+subtitle_en: Quarterly · return on invested capital
+category: general
+sector_tags: []
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: 息稅前利潤扣除稅項後除以投入資本，衡量企業運用債權與股權資金創造稅後經營利潤的能力。
+definition_en: EBIT after tax divided by invested capital measures after-tax operating profit generated from debt and equity
+  funding.
+inputs:
+- key: ebit
+  label_zh: 息稅前利潤
+  label_en: EBIT
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: tax_rate
+  label_zh: 有效稅率
+  label_en: Effective tax rate
+  unit: percent
+  placeholder_zh: 例如 12.5
+  placeholder_en: e.g. 12.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: invested_capital
+  label_zh: 投入資本
+  label_en: Invested capital
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: ebit * (1 - tax_rate / 100) / invested_capital * 100
+  latex: \text{ebit} \times \left( 1 - \text{tax\_rate} \div 100 \right) \div \text{invested\_capital} \times 100
+  logic_desc_zh: 先以 EBIT 乘以（1 − 稅率）得到稅後經營利潤，再除以投入資本並乘以 100。
+  logic_desc_en: Multiply EBIT by (1 minus the tax rate) to obtain after-tax operating profit, then divide by invested capital
+    and multiply by 100.
+  edge_cases_zh: 投入資本不可為零；稅率通常以 0% 至 100% 表示。
+  edge_cases_en: Invested capital must not be zero; the tax rate is normally expressed between 0% and 100%.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債的分類可能不同，跨公司比較前應先統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently. Normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 季度
+  - 盈利
+  - 投入資本
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-roe
+  - general-roa
+version: '1.0'
+status: active

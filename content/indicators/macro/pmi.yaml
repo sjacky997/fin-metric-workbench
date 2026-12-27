@@ -1,0 +1,94 @@
+id: macro-pmi
+slug: pmi
+name_zh: PMI · 採購經理指數
+name_en: PMI · Purchasing Managers Index
+abbr: PMI
+title_zh: PMI · 採購經理指數
+title_en: PMI · Purchasing Managers Index
+subtitle_zh: 月度 · 景氣擴張與收縮
+subtitle_en: Monthly · expansion and contraction
+category: macro
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 採購經理指數由新訂單、生產、就業、供應商配送時間與存貨五個擴散指數加權組成，以五十作為景氣擴張與收縮的分界。
+definition_en: The Purchasing Managers' Index combines five diffusion indices, with 50 marking the boundary between expansion
+  and contraction.
+inputs:
+- key: new_orders
+  label_zh: 新訂單指數
+  label_en: New orders index
+  unit: number
+  placeholder_zh: 例如 51.2
+  placeholder_en: e.g. 51.2
+  required: true
+  step: any
+  input_mode: decimal
+- key: production
+  label_zh: 生產指數
+  label_en: Production index
+  unit: number
+  placeholder_zh: 例如 50.8
+  placeholder_en: e.g. 50.8
+  required: true
+  step: any
+  input_mode: decimal
+- key: employment
+  label_zh: 就業指數
+  label_en: Employment index
+  unit: number
+  placeholder_zh: 例如 49.5
+  placeholder_en: e.g. 49.5
+  required: true
+  step: any
+  input_mode: decimal
+- key: supplier_deliveries
+  label_zh: 供應商配送時間指數
+  label_en: Supplier deliveries index
+  unit: number
+  placeholder_zh: 例如 50.1
+  placeholder_en: e.g. 50.1
+  required: true
+  step: any
+  input_mode: decimal
+- key: inventories
+  label_zh: 存貨指數
+  label_en: Inventories index
+  unit: number
+  placeholder_zh: 例如 48.7
+  placeholder_en: e.g. 48.7
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: new_orders * 0.3 + production * 0.25 + employment * 0.2 + supplier_deliveries * 0.15 + inventories * 0.1
+  latex: \text{new\_orders} \times 0.3 + \text{production} \times 0.25 + \text{employment} \times 0.2 + \text{supplier\_deliveries}
+    \times 0.15 + \text{inventories} \times 0.1
+  logic_desc_zh: 按權重將五個分項指數加權求和：新訂單 30%、生產 25%、就業 20%、供應商配送時間 15%、存貨 10%。
+  logic_desc_en: 'Weight the five sub-indices as follows: new orders 30%, production 25%, employment 20%, supplier deliveries
+    15%, and inventories 10%.'
+  edge_cases_zh: 分項指數通常介於 0 與 100；輸入需為同一調查期間與同一統計口徑。
+  edge_cases_en: Sub-indices normally range from 0 to 100; use the same survey period and methodology for all inputs.
+output:
+  unit: number
+  precision: 1
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 採用官方統計口徑；比較不同期間時需留意基期、季節調整與編制方法變更。
+  adjustment_en: Uses the official statistical methodology. Compare periods with care for base changes, seasonal adjustment,
+    and methodology revisions.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 月度
+  - 景氣
+  - 採購
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-gdp
+  - macro-ppi
+version: '1.0'
+status: active

@@ -1,0 +1,117 @@
+{
+  "site": {
+    "title": "Financial Indicator Workbench",
+    "tagline": "Look up formulas, inspect definitions, and calculate with traceable inputs."
+  },
+  "nav": {
+    "home": "Home",
+    "macro": "Macro",
+    "sector": "Sectors",
+    "valuation": "Valuation",
+    "search": "Search",
+    "cases": "Cases",
+    "feedback": "Feedback",
+    "menu": "Menu",
+    "language": "Language"
+  },
+  "common": {
+    "search": "Search",
+    "reset": "Reset",
+    "loading": "Loading…",
+    "indicatorCount": "{count} indicators",
+    "findIndicators": "{count} indicators found",
+    "apiFallback": "The API is unavailable; showing local example data.",
+    "noResults": "No matching indicators",
+    "noResultsHint": "Try a broader keyword or reset the filters.",
+    "viewTabs": "View",
+    "calculator": "Calculator",
+    "encyclopedia": "Encyclopedia",
+    "formulaVersion": "Formula version",
+    "source": "Source",
+    "working": "Working",
+    "copyFormula": "Copy formula",
+    "copied": "Copied",
+    "copyFailed": "Copy failed",
+    "close": "Close"
+  },
+  "home": {
+    "eyebrow": "Financial indicator workbench",
+    "title": "Financial Indicator Workbench",
+    "overview": "Indicator overview"
+  },
+  "indicator": {
+    "loading": "Loading indicator…",
+    "notFound": "Indicator not found",
+    "notFoundHint": "Check that the indicator ID is correct.",
+    "backHome": "Back to home",
+    "input": "Enter values",
+    "enterValues": "Enter values",
+    "siteLocal": "The API is unavailable; showing local example data."
+  },
+  "macro": {
+    "eyebrow": "Macro market",
+    "title": "Macro market indicators",
+    "section": "Macro indicators",
+    "description": "Read the economic cycle through prices, activity, money, and interest rates, with formulas and definitions in one place."
+  },
+  "sector": {
+    "eyebrow": "Sector board",
+    "title": "Sector board",
+    "all": "All sectors",
+    "specific": "Sector-specific indicators",
+    "general": "General finance indicators",
+    "description": "Review sector-specific metrics alongside general finance indicators. Select an industry to see applicability notes for the general metrics."
+  },
+  "valuation": {
+    "eyebrow": "Valuation and market",
+    "title": "Valuation and market indicators",
+    "section": "Valuation indicators",
+    "description": "See the price the market is paying through earnings, book value, enterprise value, and dividends."
+  },
+  "search": {
+    "eyebrow": "Search and filter",
+    "title": "Find the right indicator",
+    "section": "Search results",
+    "description": "Narrow the list by keyword, category, type, frequency, sector, or accounting basis."
+  },
+  "cases": {
+    "eyebrow": "Case library",
+    "title": "Understand indicators through cases",
+    "section": "Cases",
+    "description": "Use DuPont analysis, sector benchmarking, and basic calculations to see how formulas fit real questions."
+  },
+  "feedback": {
+    "eyebrow": "Feedback",
+    "title": "Tell us what could work better",
+    "description": "Share a data correction, a formula question, a usage problem, or a feature suggestion. No sign-in required."
+  },
+  "filters": {
+    "keyword": "Keyword",
+    "category": "Category",
+    "type": "Type",
+    "frequency": "Frequency",
+    "sector": "Sector",
+    "accounting": "Accounting basis",
+    "hint": "Results update as you type. Filters are reflected in the address bar.",
+    "reset": "Reset filters"
+  },
+  "feedbackForm": {
+    "type": "Feedback type",
+    "typePlaceholder": "Choose one",
+    "general": "General feedback",
+    "data": "Indicator data",
+    "bug": "Usage issue",
+    "suggestion": "Feature suggestion",
+    "indicator": "Related indicator (optional)",
+    "content": "Content",
+    "contact": "Contact (optional)",
+    "hint": "At least 5 characters, up to 1,000",
+    "submit": "Send feedback",
+    "submitting": "Sending…",
+    "success": "Your feedback has been received. Thank you.",
+    "localSuccess": "The API is unavailable; feedback was saved locally (up to 20 recent entries)."
+  },
+  "footer": {
+    "tagline": "Financial Indicator Workbench · fundamental indicator lookup and calculation"
+  }
+}

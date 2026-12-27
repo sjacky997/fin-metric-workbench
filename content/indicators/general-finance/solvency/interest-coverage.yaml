@@ -1,0 +1,67 @@
+id: general-interest-coverage
+slug: interest-coverage
+name_zh: 利息保障倍數 · Interest coverage
+name_en: Interest coverage · Interest coverage
+abbr: Interest coverage
+title_zh: 利息保障倍數 · Interest coverage
+title_en: Interest coverage · Interest coverage
+subtitle_zh: 季度 · 利息覆蓋
+subtitle_en: Quarterly · interest cover
+category: general
+sector_tags: []
+indicator_types:
+- solvency
+frequency: quarterly
+definition_zh: 息稅前利潤對利息費用的覆蓋倍數，衡量企業以經營利潤支付利息的能力。
+definition_en: EBIT divided by interest expense measures how many times operating profit covers the interest bill.
+inputs:
+- key: ebit
+  label_zh: 息稅前利潤
+  label_en: EBIT
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: interest_expense
+  label_zh: 利息費用
+  label_en: Interest expense
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: ebit / interest_expense
+  latex: \text{ebit} \div \text{interest\_expense}
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 利息費用不可為零；若利息費用由資本化項目轉入，需注意可比性。
+  edge_cases_en: Interest expense must not be zero; check comparability when interest has been capitalised and later released.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債的分類可能不同，跨公司比較前應先統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently. Normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 季度
+  - 償債
+  - 利息
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-debt-to-asset
+  - general-roic
+version: '1.0'
+status: active

@@ -1,0 +1,65 @@
+id: macro-exchange-rate
+slug: exchange-rate
+name_zh: 匯率 · CNY/USD 即期匯率
+name_en: Exchange rate · CNY/USD spot rate
+abbr: CNY/USD
+title_zh: 匯率 · CNY/USD 即期匯率
+title_en: Exchange rate · CNY/USD spot rate
+subtitle_zh: 每日 · 外匯價格
+subtitle_en: Daily · foreign exchange
+category: macro
+sector_tags: []
+indicator_types:
+- macro
+frequency: daily
+definition_zh: 以人民幣金額除以美元金額，得到每一美元可兌換的人民幣數量。
+definition_en: Divide the CNY amount by the USD amount to obtain the number of yuan per US dollar.
+inputs:
+- key: cny_amount
+  label_zh: 人民幣金額
+  label_en: CNY amount
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: usd_amount
+  label_zh: 美元金額
+  label_en: USD amount
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: cny_amount / usd_amount
+  latex: \text{cny\_amount} \div \text{usd\_amount}
+  logic_desc_zh: 以同一時點的人民幣金額除以美元金額，得到 CNY/USD 報價。
+  logic_desc_en: Divide the CNY amount by the USD amount at the same observation time to obtain the CNY/USD quote.
+  edge_cases_zh: 美元金額不可為零；比較不同報價慣例時應確認是直接報價還是間接報價。
+  edge_cases_en: The USD amount must not be zero; confirm whether the quote convention is direct or indirect when comparing
+    sources.
+output:
+  unit: ratio
+  precision: 4
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 採用官方統計口徑；比較不同期間時需留意基期、季節調整與編制方法變更。
+  adjustment_en: Uses the official statistical methodology. Compare periods with care for base changes, seasonal adjustment,
+    and methodology revisions.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 每日
+  - 外匯
+  - 匯率
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-policy-rate
+  - macro-treasury-yield
+version: '1.0'
+status: active

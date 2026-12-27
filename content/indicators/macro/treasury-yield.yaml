@@ -1,0 +1,65 @@
+id: macro-treasury-yield
+slug: treasury-yield
+name_zh: 國債收益率 · 10Y-1Y 期限利差
+name_en: Treasury yields · 10Y-1Y term spread
+abbr: 10Y-1Y
+title_zh: 國債收益率 · 10Y-1Y 期限利差
+title_en: Treasury yields · 10Y-1Y term spread
+subtitle_zh: 每日 · 利率曲線形態
+subtitle_en: Daily · shape of the yield curve
+category: macro
+sector_tags: []
+indicator_types:
+- macro
+frequency: daily
+definition_zh: 長短期國債收益率之差，常用於觀察利率曲線形態與市場對增長及通脹的預期。
+definition_en: The spread between long- and short-term treasury yields is used to read the yield curve and expectations for
+  growth and inflation.
+inputs:
+- key: yield_10y
+  label_zh: 10 年期國債收益率
+  label_en: 10-year treasury yield
+  unit: percent
+  placeholder_zh: 例如 12.5
+  placeholder_en: e.g. 12.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: yield_1y
+  label_zh: 1 年期國債收益率
+  label_en: 1-year treasury yield
+  unit: percent
+  placeholder_zh: 例如 12.5
+  placeholder_en: e.g. 12.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: yield_10y - yield_1y
+  latex: \text{yield\_10y} - \text{yield\_1y}
+  logic_desc_zh: 以 10 年期收益率減去 1 年期收益率，得到期限利差（百分點）。
+  logic_desc_en: Subtract the 1-year yield from the 10-year yield to obtain the term spread in percentage points.
+  edge_cases_zh: 兩項收益率需為同一市場、同一時點；負值代表收益率曲線倒掛。
+  edge_cases_en: Use the same market and observation time; a negative spread indicates an inverted yield curve.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 採用官方統計口徑；比較不同期間時需留意基期、季節調整與編制方法變更。
+  adjustment_en: Uses the official statistical methodology. Compare periods with care for base changes, seasonal adjustment,
+    and methodology revisions.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 每日
+  - 利率
+  - 曲線
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-policy-rate
+  - macro-cpi
+version: '1.0'
+status: active

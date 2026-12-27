@@ -1,0 +1,69 @@
+id: sector-energy-utilities-utilization-hours
+slug: utilization-hours
+name_zh: 利用小時 · Utilisation hours
+name_en: Utilisation hours · Utilisation hours
+abbr: Util. hours
+title_zh: 利用小時 · Utilisation hours
+title_en: Utilisation hours · Utilisation hours
+subtitle_zh: 月度 · 發電設備使用
+subtitle_en: Monthly · generation asset use
+category: sector
+sector_tags:
+- energy-utilities
+indicator_types:
+- operation
+frequency: monthly
+definition_zh: 發電量除以裝機容量，得到設備在期間內的平均利用小時，衡量產能使用程度。
+definition_en: Generation divided by installed capacity gives average utilisation hours for the period and measures capacity
+  use.
+inputs:
+- key: generation_mwh
+  label_zh: 發電量
+  label_en: Generation
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+- key: capacity_mw
+  label_zh: 裝機容量
+  label_en: Installed capacity
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: generation_mwh / capacity_mw
+  latex: \text{generation\_mwh} \div \text{capacity\_mw}
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 裝機容量不可為零；需確保發電量與容量的期間及設備範圍一致。
+  edge_cases_en: Installed capacity must not be zero; keep generation and capacity on the same period and asset scope.
+output:
+  unit: number
+  precision: 1
+  suffix_zh: 小時
+  suffix_en: hours
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按披露口徑與期末或平均餘額的定義調整，並注意合併報表範圍。
+  adjustment_en: Sector metrics depend on disclosure definitions for period-end or average balances and on the consolidation
+    boundary.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 能源
+  - 發電
+  - 產能
+relations:
+  macro_factors: []
+  related_indicators:
+  - sector-energy-utilities-lcoe
+  - sector-energy-utilities-carbon-intensity
+version: '1.0'
+status: active

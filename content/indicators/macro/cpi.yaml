@@ -1,0 +1,66 @@
+id: macro-cpi
+slug: cpi
+name_zh: CPI · 居民消費價格指數
+name_en: CPI · Consumer Price Index
+abbr: CPI
+title_zh: CPI · 居民消費價格指數
+title_en: CPI · Consumer Price Index
+subtitle_zh: 月度 · 衡量通脹水平
+subtitle_en: Monthly · measures inflation
+category: macro
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 居民消費價格指數衡量一個固定消費籃子在一段時間內的價格變動，是觀察通脹壓力的核心指標。
+definition_en: The Consumer Price Index tracks price changes for a fixed basket of consumer goods and services and is a core
+  gauge of inflation.
+inputs:
+- key: current_index
+  label_zh: 當期指數
+  label_en: Current index
+  unit: number
+  placeholder_zh: 例如 103.5
+  placeholder_en: e.g. 103.5
+  required: true
+  step: any
+  input_mode: decimal
+- key: base_index
+  label_zh: 基期指數
+  label_en: Base index
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: ((current_index / base_index) - 1) * 100
+  latex: \left( \left( \text{current\_index} \div \text{base\_index} \right) - 1 \right) \times 100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 基期指數為零時不可計算；指數需使用相同的籃子、基期與編制口徑。
+  edge_cases_en: The result is undefined when the base index is zero; use the same basket, base period, and compilation methodology.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 採用官方統計口徑；比較不同期間時需留意基期、季節調整與編制方法變更。
+  adjustment_en: Uses the official statistical methodology. Compare periods with care for base changes, seasonal adjustment,
+    and methodology revisions.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 月度
+  - 通脹
+  - 物價
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-ppi
+  - macro-policy-rate
+version: '1.0'
+status: active

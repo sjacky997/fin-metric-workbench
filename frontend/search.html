@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="搜尋金融指標：按關鍵詞、分類、類型、頻率、行業與會計口徑篩選。" />
+  <meta name="theme-color" content="#0d243d" />
+  <link rel="icon" href="public/icons/favicon.svg" type="image/svg+xml" />
+  <title>搜尋與篩選 · 金融指標計算服務</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+</head>
+<body data-page="search">
+  <a class="skip-link" href="#main-content" data-zh="跳到主要內容" data-en="Skip to main content">跳到主要內容</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="page-shell">
+    <section class="page-hero">
+      <div class="page-hero__content">
+        <p class="eyebrow" data-zh="搜尋與篩選" data-en="Search and filter">搜尋與篩選</p>
+        <h1 data-zh="找到需要的指標" data-en="Find the right indicator">找到需要的指標</h1>
+        <p class="page-hero__description" data-zh="以關鍵詞、分類、類型、頻率、行業或會計口徑縮小範圍。" data-en="Narrow the list by keyword, category, type, frequency, sector, or accounting basis.">以關鍵詞、分類、類型、頻率、行業或會計口徑縮小範圍。</p>
+      </div>
+    </section>
+
+    <section id="search-filter" class="search-filter" aria-label="搜尋條件"></section>
+
+    <div class="toolbar">
+      <div class="toolbar__group"></div>
+      <div class="view-tabs" data-view-tabs aria-label="檢視方式"></div>
+    </div>
+
+    <div class="results-head">
+      <h2 class="results-head__title" data-zh="搜尋結果" data-en="Search results">搜尋結果</h2>
+      <p class="results-head__count" id="search-result-count"></p>
+    </div>
+    <p class="data-source" id="search-data-source" hidden></p>
+    <section id="search-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p data-zh="金融指標計算服務 · 基本面指標查詢與計算" data-en="Financial Indicator Workbench · fundamental indicator lookup and calculation">金融指標計算服務 · 基本面指標查詢與計算</p>
+      <div class="site-footer__links">
+        <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
+        <a href="macro.html" data-zh="宏觀市場" data-en="Macro">宏觀市場</a>
+        <a href="sector.html" data-zh="行業板塊" data-en="Sectors">行業板塊</a>
+        <a href="valuation.html" data-zh="估值與市場" data-en="Valuation">估值與市場</a>
+        <a href="feedback.html" data-zh="意見反饋" data-en="Feedback">意見反饋</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config/feature-flags.js"></script>
+  <script src="js/config/navigation.js"></script>
+  <script src="js/config/indicator-types.js"></script>
+  <script src="js/config/sectors.js"></script>
+  <script src="js/data/fallback.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils/format.js"></script>
+  <script src="js/utils/formula.js"></script>
+  <script src="js/components/header.js"></script>
+  <script src="js/components/view-tabs.js"></script>
+  <script src="js/components/indicator-card.js"></script>
+  <script src="js/components/formula-view.js"></script>
+  <script src="js/components/variable-form.js"></script>
+  <script src="js/components/result-panel.js"></script>
+  <script src="js/components/filters.js"></script>
+  <script src="js/pages/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+id: sector-consumer-retail-sales-per-area
+slug: sales-per-area
+name_zh: 坪效 · Sales per unit of area
+name_en: Sales per area · Sales per unit of area
+abbr: Sales/area
+title_zh: 坪效 · Sales per unit of area
+title_en: Sales per area · Sales per unit of area
+subtitle_zh: 季度 · 門店空間效率
+subtitle_en: Quarterly · store space productivity
+category: sector
+sector_tags:
+- consumer-retail
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 營業收入除以營業面積，衡量每單位空間所產生的銷售，常用於零售門店效率比較。
+definition_en: Revenue divided by selling area measures sales generated per unit of space and is commonly used to compare
+  retail stores.
+inputs:
+- key: revenue
+  label_zh: 營業收入
+  label_en: Revenue
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: selling_area
+  label_zh: 營業面積
+  label_en: Selling area
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: revenue / selling_area
+  latex: \text{revenue} \div \text{selling\_area}
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 營業面積不可為零；面積口徑需區分建築面積與可售面積，並保持期間一致。
+  edge_cases_en: Selling area must not be zero; distinguish gross floor area from selling area and keep the period consistent.
+output:
+  unit: currency
+  precision: 2
+  currency: CNY
+  suffix_zh: /平方米
+  suffix_en: /m²
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按披露口徑與期末或平均餘額的定義調整，並注意合併報表範圍。
+  adjustment_en: Sector metrics depend on disclosure definitions for period-end or average balances and on the consolidation
+    boundary.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 零售
+  - 門店效率
+  - 坪效
+relations:
+  macro_factors: []
+  related_indicators:
+  - sector-consumer-retail-sssg
+  - sector-consumer-retail-inventory-days
+version: '1.0'
+status: active

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="估值與市場指標：市盈率、市淨率、企業價值倍數與股息率的公式與計算。" />
+  <meta name="theme-color" content="#0d243d" />
+  <link rel="icon" href="public/icons/favicon.svg" type="image/svg+xml" />
+  <title>估值與市場 · 金融指標計算服務</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+</head>
+<body data-page="valuation">
+  <a class="skip-link" href="#main-content" data-zh="跳到主要內容" data-en="Skip to main content">跳到主要內容</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="page-shell">
+    <section class="page-hero">
+      <div class="page-hero__content">
+        <p class="eyebrow" data-zh="估值與市場" data-en="Valuation and market">估值與市場</p>
+        <h1 data-zh="估值與市場指標" data-en="Valuation and market indicators">估值與市場指標</h1>
+        <p class="page-hero__description" data-zh="以盈利、賬面價值、企業價值與股息角度，觀察市場願意支付的價格。" data-en="See the price the market is paying through earnings, book value, enterprise value, and dividends.">以盈利、賬面價值、企業價值與股息角度，觀察市場願意支付的價格。</p>
+        <form class="search-form" id="valuation-search-form" role="search">
+          <label class="sr-only" for="valuation-search-input" data-zh="搜尋估值指標" data-en="Search valuation indicators">搜尋估值指標</label>
+          <input class="search-form__input" id="valuation-search-input" type="search" autocomplete="off" data-placeholder-zh="搜尋指標名稱、縮寫或公式變量" data-placeholder-en="Search indicator names, abbreviations, or variables" />
+          <button class="search-form__button" type="submit" data-zh="搜尋" data-en="Search">搜尋</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="toolbar__group">
+        <div class="pills" id="valuation-group-pills" role="group" data-aria-zh="估值子類" data-aria-en="Valuation groups"></div>
+      </div>
+      <div class="view-tabs" data-view-tabs aria-label="檢視方式"></div>
+    </div>
+
+    <div class="results-head">
+      <h2 class="results-head__title" data-zh="估值指標" data-en="Valuation indicators">估值指標</h2>
+      <p class="results-head__count" id="valuation-result-count"></p>
+    </div>
+    <p class="data-source" id="valuation-data-source" hidden></p>
+    <section id="valuation-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p data-zh="金融指標計算服務 · 基本面指標查詢與計算" data-en="Financial Indicator Workbench · fundamental indicator lookup and calculation">金融指標計算服務 · 基本面指標查詢與計算</p>
+      <div class="site-footer__links">
+        <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
+        <a href="macro.html" data-zh="宏觀市場" data-en="Macro">宏觀市場</a>
+        <a href="sector.html" data-zh="行業板塊" data-en="Sectors">行業板塊</a>
+        <a href="feedback.html" data-zh="意見反饋" data-en="Feedback">意見反饋</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config/feature-flags.js"></script>
+  <script src="js/config/navigation.js"></script>
+  <script src="js/config/indicator-types.js"></script>
+  <script src="js/config/sectors.js"></script>
+  <script src="js/data/fallback.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils/format.js"></script>
+  <script src="js/utils/formula.js"></script>
+  <script src="js/components/header.js"></script>
+  <script src="js/components/view-tabs.js"></script>
+  <script src="js/components/indicator-card.js"></script>
+  <script src="js/components/formula-view.js"></script>
+  <script src="js/components/variable-form.js"></script>
+  <script src="js/components/result-panel.js"></script>
+  <script src="js/components/filters.js"></script>
+  <script src="js/pages/valuation.js"></script>
+</body>
+</html>

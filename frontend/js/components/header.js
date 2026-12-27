@@ -1,0 +1,148 @@
+(function (global) {
+  'use strict';
+
+  var FM = global.FM = global.FM || {};
+  var listening = false;
+
+  function esc(value) {
+    return FM.utils && FM.utils.format ? FM.utils.format.escapeHtml(value) : String(value || '');
+  }
+
+  function pageFromPath(pathname) {
+    var path = String(pathname || '');
+    var mapping = {
+      'index.html': 'home',
+      'indicator.html': 'detail',
+      'macro.html': 'macro',
+      'sector.html': 'sector',
+      'valuation.html': 'valuation',
+      'search.html': 'search',
+      'cases.html': 'cases',
+      'feedback.html': 'feedback'
+    };
+    var file = path.split('/').pop() || 'index.html';
+    if (file === '') {
+      file = 'index.html';
+    }
+    return mapping[file] || '';
+  }
+
+  function currentPage() {
+    var body = global.document.body;
+    var fromBody = body ? body.getAttribute('data-page') : '';
+    return fromBody || pageFromPath(global.location.pathname);
+  }
+
+  function build() {
+    var lang = FM.state.get().lang;
+    var active = currentPage();
+    var links = FM.config.navigation.headerLinks.map(function (item) {
+      var current = item.id === active ? ' aria-current="page"' : '';
+      return '<a class="site-nav__link" href="' + esc(item.href) + '"' + current + '>' +
+        esc(lang === 'en' ? item.label_en : item.label_zh) + '</a>';
+    }).join('');
+    var site = FM.config.navigation.site;
+    var currentLang = FM.state.get().lang;
+    return '' +
+      '<div class="site-header__inner">' +
+        '<a class="site-title" href="index.html">' + esc(lang === 'en' ? site.title_en : site.title_zh) + '</a>' +
+        '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">' +
+          esc(lang === 'en' ? 'Menu' : '選單') +
+        '</button>' +
+        '<div class="site-header__menu" id="primary-nav">' +
+          '<nav class="site-nav" aria-label="' + esc(lang === 'en' ? 'Main navigation' : '主導航') + '">' +
+            links +
+          '</nav>' +
+          '<div class="language-switch" role="group" aria-label="' + esc(lang === 'en' ? 'Language' : '語言') + '">' +
+            '<button type="button" class="lang-button' + (currentLang === 'zh' ? ' is-active' : '') + '" data-lang="zh" aria-pressed="' + (currentLang === 'zh') + '">中文</button>' +
+            '<button type="button" class="lang-button' + (currentLang === 'en' ? ' is-active' : '') + '" data-lang="en" aria-pressed="' + (currentLang === 'en') + '">EN</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function ensureStateListener() {
+    if (listening) {
+      return;
+    }
+    listening = true;
+    FM.state.subscribe(function (next, changedKey) {
+      if (changedKey === 'lang') {
+        var root = global.document.getElementById('site-header');
+        if (root) {
+          root.innerHTML = build();
+        }
+      }
+    });
+  }
+
+  function bind(container) {
+    if (!container || container.dataset.fmHeaderBound === '1') {
+      return;
+    }
+    container.dataset.fmHeaderBound = '1';
+    container.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!target || !target.closest) {
+        return;
+      }
+      var languageButton = target.closest('[data-lang]');
+      if (languageButton) {
+        FM.state.setLanguage(languageButton.getAttribute('data-lang'));
+        return;
+      }
+      var toggle = target.closest('.nav-toggle');
+      if (toggle) {
+        var menu = container.querySelector('.site-header__menu');
+        var expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        if (menu) {
+          menu.classList.toggle('is-open', !expanded);
+        }
+        return;
+      }
+      if (target.closest('.site-nav__link')) {
+        var button = container.querySelector('.nav-toggle');
+        var openMenu = container.querySelector('.site-header__menu');
+        if (button && openMenu) {
+          button.setAttribute('aria-expanded', 'false');
+          openMenu.classList.remove('is-open');
+        }
+      }
+    });
+  }
+
+  function mount(selector) {
+    var container = typeof selector === 'string' ? global.document.querySelector(selector) : selector;
+    if (!container) {
+      container = global.document.getElementById('site-header');
+    }
+    if (!container) {
+      return null;
+    }
+    ensureStateListener();
+    container.innerHTML = build();
+    bind(container);
+    return container;
+  }
+
+  var api = {
+    mount: mount,
+    render: mount
+  };
+
+  FM.components = FM.components || {};
+  FM.components.header = api;
+  global.FMHeader = api;
+
+  if (global.document) {
+    if (global.document.readyState === 'loading') {
+      global.document.addEventListener('DOMContentLoaded', function () {
+        mount('#site-header');
+      });
+    } else {
+      mount('#site-header');
+    }
+  }
+
+})(window);

@@ -1,0 +1,66 @@
+id: macro-ppi
+slug: ppi
+name_zh: PPI · 工業生產者出廠價格指數
+name_en: PPI · Producer Price Index
+abbr: PPI
+title_zh: PPI · 工業生產者出廠價格指數
+title_en: PPI · Producer Price Index
+subtitle_zh: 月度 · 觀察上游價格壓力
+subtitle_en: Monthly · upstream price pressure
+category: macro
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 工業生產者出廠價格指數衡量工業企業產品出廠價格的變動，常用於觀察上游價格壓力。
+definition_en: The Producer Price Index tracks changes in factory-gate prices and helps gauge upstream price pressure.
+inputs:
+- key: current_index
+  label_zh: 當期指數
+  label_en: Current index
+  unit: number
+  placeholder_zh: 例如 101.2
+  placeholder_en: e.g. 101.2
+  required: true
+  step: any
+  input_mode: decimal
+- key: base_index
+  label_zh: 基期指數
+  label_en: Base index
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: ((current_index / base_index) - 1) * 100
+  latex: \left( \left( \text{current\_index} \div \text{base\_index} \right) - 1 \right) \times 100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減的順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
+    addition and subtraction, and round to the output precision.
+  edge_cases_zh: 基期指數為零時不可計算；需區分同比與環比，並注意出廠價格與採購價格的差異。
+  edge_cases_en: The result is undefined when the base index is zero; distinguish year-on-year from month-on-month and note
+    the difference between factory-gate and purchase prices.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 採用官方統計口徑；比較不同期間時需留意基期、季節調整與編制方法變更。
+  adjustment_en: Uses the official statistical methodology. Compare periods with care for base changes, seasonal adjustment,
+    and methodology revisions.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 月度
+  - 工業
+  - 上游價格
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-cpi
+  - macro-pmi
+version: '1.0'
+status: active

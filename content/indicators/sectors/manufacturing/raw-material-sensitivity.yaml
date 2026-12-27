@@ -1,0 +1,77 @@
+id: sector-manufacturing-raw-material-sensitivity
+slug: raw-material-sensitivity
+name_zh: 原材料價格敏感度 · Input price sensitivity
+name_en: Input price sensitivity · Input price sensitivity
+abbr: Input sensitivity
+title_zh: 原材料價格敏感度 · Input price sensitivity
+title_en: Input price sensitivity · Input price sensitivity
+subtitle_zh: 季度 · 原材料價格傳導
+subtitle_en: Quarterly · input price pass-through
+category: sector
+sector_tags:
+- manufacturing
+indicator_types:
+- risk
+frequency: quarterly
+definition_zh: 假設其他條件不變，估算原材料價格變動對營業收入佔比的影響，衡量價格傳導壓力。
+definition_en: Holding other things constant, estimates the effect of an input price change on the share of revenue, indicating
+  pass-through pressure.
+inputs:
+- key: raw_material_expense
+  label_zh: 原材料支出
+  label_en: Raw material expense
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: material_price_change
+  label_zh: 原材料價格變動
+  label_en: Raw material price change
+  unit: percent
+  placeholder_zh: 例如 12.5
+  placeholder_en: e.g. 12.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: revenue
+  label_zh: 營業收入
+  label_en: Revenue
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (raw_material_expense * (material_price_change / 100)) / revenue * 100
+  latex: \left( \text{raw\_material\_expense} \times \left( \text{material\_price\_change} \div 100 \right) \right) \div \text{revenue}
+    \times 100
+  logic_desc_zh: 原材料支出 ×（價格變動 ÷ 100）得到新增支出，再除以營業收入並乘以 100。
+  logic_desc_en: Multiply raw material expense by the price change as a decimal, divide by revenue, and multiply by 100.
+  edge_cases_zh: 營業收入不可為零；此為局部敏感度，未考慮售價調整、採購對沖與產品組合變化。
+  edge_cases_en: Revenue must not be zero; this is a partial sensitivity and ignores selling-price adjustments, hedging, and
+    product-mix changes.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按披露口徑與期末或平均餘額的定義調整，並注意合併報表範圍。
+  adjustment_en: Sector metrics depend on disclosure definitions for period-end or average balances and on the consolidation
+    boundary.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 製造
+  - 原材料
+  - 價格傳導
+relations:
+  macro_factors: []
+  related_indicators:
+  - sector-manufacturing-capacity-utilization
+  - general-gross-margin
+version: '1.0'
+status: active
