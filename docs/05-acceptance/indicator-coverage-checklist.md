@@ -1,0 +1,92 @@
+# 指標覆蓋檢查表
+
+最後更新：2026-12-27
+
+## 內容數量
+
+| 類別 | 數量 | 狀態 |
+|---|---:|---|
+| 宏觀市場 | 8 | 完成 |
+| 通用財務 | 14 | 完成 |
+| 行業板塊 | 20（6 個行業） | 完成 |
+| 估值與市場 | 4 | 完成 |
+| 合計 | 46 | 完成 |
+
+## 宏觀市場
+
+- [x] `macro-cpi` — CPI
+- [x] `macro-ppi` — PPI
+- [x] `macro-pmi` — PMI
+- [x] `macro-gdp` — GDP
+- [x] `macro-m1-m2-scissors` — M1-M2 剪刀差
+- [x] `macro-policy-rate` — 實際政策利率
+- [x] `macro-treasury-yield` — 10Y-1Y 期限利差
+- [x] `macro-exchange-rate` — CNY/USD 匯率
+
+## 通用財務
+
+- [x] `general-roe`
+- [x] `general-roa`
+- [x] `general-roic`
+- [x] `general-gross-margin`
+- [x] `general-net-margin`
+- [x] `general-revenue-growth`
+- [x] `general-net-profit-growth`
+- [x] `general-debt-to-asset`
+- [x] `general-current-ratio`
+- [x] `general-interest-coverage`
+- [x] `general-inventory-turnover`
+- [x] `general-asset-turnover`
+- [x] `general-operating-cashflow`
+- [x] `general-free-cashflow`
+
+## 行業板塊
+
+- [x] 銀行業：`nim`、`npl-ratio`、`provision-coverage`、`capital-adequacy`
+- [x] 科技與 SaaS：`arr`、`ndr`、`cac`、`ltv`、`rule-of-40`
+- [x] 製造業：`capacity-utilization`、`raw-material-sensitivity`
+- [x] 消費零售：`sssg`、`sales-per-area`、`inventory-days`
+- [x] 房地產：`contract-liabilities`、`three-red-lines`、`sales-cycle`
+- [x] 能源與公用事業：`utilization-hours`、`lcoe`、`carbon-intensity`
+
+## 估值與市場
+
+- [x] `valuation-pe`
+- [x] `valuation-pb`
+- [x] `valuation-ev-ebitda`
+- [x] `valuation-dividend-yield`
+
+## 案例
+
+- [x] `dupont-analysis` — 杜邦分析
+- [x] `sector-benchmark` — 行業對標
+- [x] `basic-calculation` — 基礎計算
+
+## 頁面與功能
+
+- [x] 首頁：分類膠囊、視圖 tabs、搜尋、卡片
+- [x] 詳情：公式、輸入表單、計算、結果、百科、關聯指標
+- [x] 行業頁：專業／通用分區、行業提示、標籤去重
+- [x] 宏觀頁、估值頁、搜尋頁
+- [x] 案例頁：類型篩選、詳情面板
+- [x] 反饋頁：驗證、字數、防重複提交、本地降級
+- [x] 中英文切換與語言持久化
+- [x] 技術分析預設關閉
+- [x] API 失敗本地降級
+
+## 約束
+
+- [x] 頂部導航沒有品牌標誌與機構認證
+- [x] 沒有積分、付費或會員等級欄位
+- [x] 內容 JSON 合法
+- [x] 指標與案例通過 `scripts/validate_content.py`
+- [x] 前端與後端測試通過
+
+## 驗證
+
+```bash
+npm --prefix frontend test
+npm --prefix frontend run check:json
+python3 scripts/validate_content.py
+cd backend && .venv/bin/python -m pytest
+```

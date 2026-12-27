@@ -8,6 +8,7 @@ Run from the repository root:
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -164,6 +165,41 @@ def validate_indicator(path: Path, seen_ids: dict[str, Path], errors: list[str])
             fail(errors, f"{rel}: contains a forbidden term: {pattern.pattern}")
 
 
+def locale_keys(value, prefix: str = "") -> set[str]:
+    if not isinstance(value, dict):
+        return {prefix}
+    keys: set[str] = set()
+    for key, child in value.items():
+        path = f"{prefix}.{key}" if prefix else str(key)
+        keys |= locale_keys(child, path)
+    return keys
+
+
+def validate_locales(errors: list[str]) -> None:
+    locale_dir = ROOT / "frontend" / "public" / "locales"
+    documents: dict[str, dict] = {}
+    for language in ("zh", "en"):
+        path = locale_dir / f"{language}.json"
+        try:
+            documents[language] = json.loads(path.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            fail(errors, f"missing locale file: {path.relative_to(ROOT)}")
+        except json.JSONDecodeError as exc:
+            fail(errors, f"{path.relative_to(ROOT)}: invalid JSON: {exc}")
+        if language in documents:
+            for pattern in FORBIDDEN_PATTERNS:
+                if pattern.search(path.read_text(encoding="utf-8")):
+                    fail(errors, f"{path.relative_to(ROOT)}: contains a forbidden term: {pattern.pattern}")
+    if "zh" in documents and "en" in documents:
+        zh_keys = locale_keys(documents["zh"])
+        en_keys = locale_keys(documents["en"])
+        if zh_keys != en_keys:
+            fail(
+                errors,
+                "locale key mismatch: " + ", ".join(sorted(zh_keys ^ en_keys)),
+            )
+
+
 def validate_cases(errors: list[str]) -> int:
     count = 0
     for path in sorted(CASES.glob("*.md")):
@@ -198,6 +234,7 @@ def main() -> int:
     for path in indicator_paths:
         validate_indicator(path, seen_ids, errors)
     case_count = validate_cases(errors)
+    validate_locales(errors)
     if case_count != 3:
         fail(errors, f"expected 3 case files, found {case_count}")
 

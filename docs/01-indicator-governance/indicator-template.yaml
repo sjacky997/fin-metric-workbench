@@ -1,0 +1,76 @@
+# Indicator metadata template.
+# Copy to content/indicators/<category>/<slug>.yaml and adapt.
+# Keep every public field bilingual. Do not add entitlement, billing, or
+# membership fields. The formula expression must stay within the whitelist.
+
+id: example-indicator            # globally unique; category prefix recommended
+slug: example-indicator          # short, lowercase, hyphenated
+name_zh: "Example · 範例指標"
+name_en: "Example · Example indicator"
+abbr: "Example"
+title_zh: "Example · 範例指標"
+title_en: "Example · Example indicator"
+subtitle_zh: "季度 · 一句話說明"
+subtitle_en: "Quarterly · one-line explanation"
+
+category: general                # macro | general | sector | valuation | technical
+sector_tags: []                  # sector ids for sector indicators; otherwise []
+indicator_types: [profitability] # profitability | growth | solvency | operation | cashflow | valuation | risk | macro
+frequency: quarterly             # daily | monthly | quarterly | yearly
+
+definition_zh: |
+  這個指標衡量甚麼，以及它在分析中的用途。
+definition_en: |
+  What this metric measures and how it is used in analysis.
+
+inputs:
+  - key: current_value
+    label_zh: "當期數值"
+    label_en: "Current value"
+    unit: number                 # number | currency | percent | times | ratio
+    placeholder_zh: "例如 100"
+    placeholder_en: "e.g. 100"
+    required: true
+    step: any
+    input_mode: decimal
+  - key: base_value
+    label_zh: "基期數值"
+    label_en: "Base value"
+    unit: number
+    placeholder_zh: "例如 100"
+    placeholder_en: "e.g. 100"
+    required: true
+    step: any
+    input_mode: decimal
+
+formula:
+  expression: "((current_value / base_value) - 1) * 100"
+  latex: "\\left( \\left( \\frac{\\text{Current value}}{\\text{Base value}} \\right) - 1 \\right) \\times 100"
+  logic_desc_zh: "先處理括號，再按乘除、加減順序計算。"
+  logic_desc_en: "Evaluate parentheses first, then multiplication and division, then addition and subtraction."
+  edge_cases_zh: "基期為零時不可計算。"
+  edge_cases_en: "The result is undefined when the base value is zero."
+
+output:
+  unit: percent                  # number | currency | percent | times | ratio
+  precision: 2
+  currency: ""                   # optional ISO code when unit is currency
+  suffix_zh: ""                  # optional display suffix, e.g. 天
+  suffix_en: ""
+
+accounting_notes:
+  standards: ["CAS", "IFRS", "US GAAP"]
+  adjustment_zh: "說明跨準則比較時需要調整的地方。"
+  adjustment_en: "Describe the adjustments needed when comparing across standards."
+
+ui:
+  thumbnail_type: bars           # trend | bars | ring | grid | flow | formula
+  thumbnail_asset: ""            # optional; leave empty to use inline SVG
+  tags: ["季度", "範例"]           # do not repeat the category badge wording
+
+relations:
+  macro_factors: []              # P2
+  related_indicators: []         # other indicator ids
+
+version: "1.0"
+status: active

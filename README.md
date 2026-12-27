@@ -18,7 +18,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
-開啟 <http://localhost:8000/>。API 文件位於 <http://localhost:8000/docs>。
+若 `.env` 設定了 `FIN_METRIC_PORT`，也可以使用 `python run.py`。開啟 <http://localhost:8000/>。API 文件位於 <http://localhost:8000/docs>。
 
 常用頁面：
 
@@ -42,7 +42,7 @@ python3 -m http.server 8000
 
 打開 <http://localhost:8000/index.html>。所有 `/api/v1/*` 請求失敗時，頁面會自動使用本地示例資料，仍可查詢與計算。
 
-> 若要同時使用前端靜態伺服器與後端 API，請把兩者放在不同埠，並在頁面載入前透過 `window.FM_CONFIG.apiBase` 指定後端位址。預設 API 位址是同源的 `/api/v1`。
+> 若要同時使用前端靜態伺服器與後端 API，請把兩者放在不同埠，並在 `frontend/js/config/runtime.js` 設定 `FM_CONFIG.apiBase` 指向後端位址。預設值是同源的 `/api/v1`。
 
 ## 內容與資料
 
@@ -113,7 +113,7 @@ python3 scripts/validate_content.py
 - 所有資料請求失敗都要平順降級到本地示例，不讓頁面停留在空白。
 - 公式求值只允許白名單運算，不使用任意 `eval`。
 
-詳細規格見 [`docs/00-product/ai-handoff.md`](docs/00-product/ai-handoff.md)。
+詳細規格見 [`docs/00-product/ai-handoff.md`](docs/00-product/ai-handoff.md)，目前實作與已知差異見 [`docs/00-product/project-status.md`](docs/00-product/project-status.md)。
 
 ## 專案結構
 

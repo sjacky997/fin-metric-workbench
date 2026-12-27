@@ -1,0 +1,36 @@
+# 公式測試案例
+
+以下數值用來驗收前端本地求值、後端 API 與內容公式的一致性。若小數位數依輸出精度四捨五入。
+
+| 指標 | 輸入 | 公式 | 預期結果 |
+|---|---|---|---|
+| `macro-cpi` | current_index=103.5, base_index=100 | `((current_index / base_index) - 1) * 100` | 3.50% |
+| `macro-pmi` | 五個分項皆為 50 | 加權平均 | 50.0 |
+| `macro-gdp` | 消費 60、資本形成 30、淨出口 10 | 加總 | 100.00（貨幣） |
+| `macro-m1-m2-scissors` | M1=8.5、M2=10.2 | 相減 | -1.70% |
+| `general-roe` | net_income=100, average_equity=500 | 比率 × 100 | 20.00% |
+| `general-roic` | EBIT=100, 稅率=25%, 投入資本=400 | EBIT(1−稅率)/資本×100 | 18.75% |
+| `general-current-ratio` | 流動資產=200, 流動負債=100 | 相除 | 2.00× |
+| `sector-banking-nim` | 利息收入=500, 利息支出=200, 平均生息資產=10000 | 淨利息收入/生息資產×100 | 3.00% |
+| `sector-technology-saas-ltv` | 每月收入=100, 毛利率=80, 月流失率=2% | 收入×毛利率/流失率 | 4,000.00（貨幣） |
+| `sector-technology-saas-rule-of-40` | 收入增長=25%, FCF margin=10% | 相加 | 35.00% |
+| `sector-real-estate-three-red-lines` | 資產負債率=75, 淨負債率=110, 現金短債比=1.1 | 三者距門檻的平均 | -1.67 個百分點 |
+| `sector-energy-utilities-lcoe` | 資本開支=100, 營運=30, 燃料=20, 發電量=100 | 開支總和/發電量 | 1.50 USD/MWh |
+| `valuation-pe` | price=50, eps=2 | 相除 | 25.00× |
+
+## 錯誤案例
+
+| 情境 | 預期 |
+|---|---|
+| CPI 的 base_index=0 | 422；除數不可為零 |
+| ROE 缺少 average_equity | 422；缺少必填輸入 |
+| 傳入 `net_income=abc` | 422；輸入不是有效數值 |
+| 未知 `indicator_id` | 404；找不到指標 |
+| 公式包含 `danger(a)` | 公式驗證失敗，不執行 |
+
+## 自動化覆蓋
+
+- `frontend/tests/calculator.test.js`：檢查所有 46 個公式皆可驗證、變量已聲明、以樣本值求值得到有限結果。
+- `backend/tests/test_formulas.py`：同一組檢查的 Python 版本。
+- `backend/tests/test_calculation.py`：API 成功、缺輸入、除零、未知指標與英文步驟標籤。
+- `scripts/validate_content.py`：檢查公式字元白名單、變量與輸入宣告的一致性。
