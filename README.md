@@ -2,31 +2,39 @@
 
 **金融指標計算服務 / Financial Indicator Workbench**
 
-一個以基本面分析為核心的金融指標查詢與計算工作台：查公式、看定義、輸入數值、即時計算，並透過案例理解指標如何被使用。前端為零依賴的純 HTML、CSS、Vanilla JavaScript（ES5 + IIFE），後端使用 FastAPI。
+一個以基本面分析為核心、同時包含技術分析模組的金融指標查詢與計算工作台：查公式、看定義、理解判斷標準、輸入數值、即時計算，並透過案例與短長期影響說明來讀懂指標。前端為零依賴的純 HTML、CSS、Vanilla JavaScript，後端使用 FastAPI。
 
-目前完成 **方案一（MVP）**：宏觀市場、通用財務、行業板塊、估值與市場四類共 46 個指標，連同 3 個案例、雙語介面、計算器、搜尋、反饋與後端 API。
+目前完成方案一（MVP）的擴充版本：
+
+- 58 個指標：宏觀市場 8、通用財務 14、行業板塊 20、估值與市場 4、技術分析 12。
+- 3 個案例、雙語介面、計算器、判斷標準、搜尋、反饋與後端 API。
+- Apache License 2.0。
 
 ## 快速開始（完整前後端）
 
-後端會同時提供 API 與前端靜態檔案，這是最省事的本地啟動方式：
+後端會同時提供 API 與前端靜態檔案，這是最省事的本地啟動方式。預設測試埠為 **8001**：
 
 ```bash
 cd backend
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --port 8001
 ```
 
-若 `.env` 設定了 `FIN_METRIC_PORT`，也可以使用 `python run.py`。開啟 <http://localhost:8000/>。API 文件位於 <http://localhost:8000/docs>。
+若 `.env` 設定了 `FIN_METRIC_PORT`，也可以使用 `python run.py`。
+
+開啟 <http://localhost:8001/>。API 文件位於 <http://localhost:8001/docs>。
 
 常用頁面：
 
 - `index.html` — 指標總覽
 - `indicator.html?id=macro-cpi` — 指標詳情與計算器
-- `sector.html?sector=banking` — 行業板塊
 - `macro.html` — 宏觀市場
+- `general.html` — 通用財務
+- `sector.html?sector=banking` — 行業板塊
 - `valuation.html?group=pe` — 估值與市場
+- `technical.html` — 技術分析
 - `search.html?q=ROE` — 搜尋與篩選
 - `cases.html` — 案例庫
 - `feedback.html` — 意見反饋
@@ -37,12 +45,48 @@ uvicorn app.main:app --reload --port 8000
 
 ```bash
 cd frontend
-python3 -m http.server 8000
+python3 -m http.server 8001
 ```
 
-打開 <http://localhost:8000/index.html>。所有 `/api/v1/*` 請求失敗時，頁面會自動使用本地示例資料，仍可查詢與計算。
+打開 <http://localhost:8001/index.html>。所有 `/api/v1/*` 請求失敗時，頁面會自動使用本地示例資料，仍可查詢與計算。
 
 > 若要同時使用前端靜態伺服器與後端 API，請把兩者放在不同埠，並在 `frontend/js/config/runtime.js` 設定 `FM_CONFIG.apiBase` 指向後端位址。預設值是同源的 `/api/v1`。
+
+## 導航與功能定位
+
+為避免重複導航，介面採以下分工：
+
+- **頂部導航**：站點級功能：首頁、技術分析、搜尋、案例庫、意見反饋。
+- **首頁中間的分類膠囊**：基本面分類專頁入口：全部、宏觀市場、通用財務、行業板塊、估值與市場；點擊後前往 `macro.html`、`general.html`、`sector.html`、`valuation.html`。
+- **技術分析**：獨立頂部模組，入口為 `technical.html`。
+- **首頁「全部」**：列出全部 58 個指標，包括技術分析指標；搜尋頁可篩選五個分類。
+- 舊的 `index.html?category=macro` 等連結會自動轉到對應分類頁。
+
+技術分析入口目前預設顯示；可用 `?ff_technical=0` 或 `?ff=!technical` 隱藏，`featureFlags.technical` 的預設值為 `true`。
+
+## 指標百科的判斷標準
+
+每個指標的 YAML 都有：
+
+```yaml
+interpretation:
+  standard_zh: "如何判斷高低與常見閾值"
+  standard_en: "..."
+  short_term_zh: "短期影響"
+  short_term_en: "..."
+  long_term_zh: "長期影響"
+  long_term_en: "..."
+```
+
+在指標詳情頁切到「指標百科」後，會顯示：
+
+- 定義
+- 判斷標準（例如 CPI 的通縮／溫和／偏高／高通脹區間）
+- 短期影響
+- 長期影響
+- 公式、口徑、基本資訊與關聯指標
+
+內容是一般觀察，不是投資建議；實際閾值會因經濟體、行業與週期而異。
 
 ## 內容與資料
 
@@ -50,11 +94,12 @@ python3 -m http.server 8000
 
 ```text
 content/
-├── indicators/       46 個指標 YAML
+├── indicators/       58 個指標 YAML
 │   ├── macro/        8 個宏觀指標
 │   ├── general-finance/
 │   ├── sectors/      6 個行業、20 個專業指標
-│   └── valuation/    4 個估值指標
+│   ├── valuation/    4 個估值指標
+│   └── technical/    12 個技術分析指標
 └── cases/            3 個 Markdown 案例
 ```
 
@@ -64,7 +109,7 @@ content/
 python3 scripts/build_fallback_data.py
 ```
 
-修改任何 YAML 或案例後，請重新執行上述指令，並更新提交。內容驗證：
+修改任何 YAML 或案例後，請重新執行上述指令並提交。內容驗證：
 
 ```bash
 python3 scripts/validate_content.py
@@ -84,7 +129,7 @@ python3 scripts/validate_content.py
 | GET | `/api/v1/cases` | 案例列表 |
 | POST | `/api/v1/feedback` | 提交反饋 |
 
-篩選參數：`category`、`sector`、`type`、`frequency`、`q`、`group`、`standard`、`limit`。
+篩選參數：`category`、`sector`、`type`、`frequency`、`q`、`group`、`standard`、`limit`。技術分析分類為 `technical`；技術類型包含 `trend`、`momentum`、`volatility`、`volume`。
 
 環境變數見 [`.env.example`](.env.example)。回饋記錄寫入 `data/feedback.jsonl`（已加入 `.gitignore`）。
 
@@ -94,24 +139,28 @@ python3 scripts/validate_content.py
 # 前端（零依賴 runner）
 cd frontend
 npm test
+npm run check:json
 
 # 後端
 cd backend
 python -m pytest
 
-# 內容
+# 內容與 locale 對稱性
 python3 scripts/validate_content.py
 ```
+
+目前覆蓋：前端 23 項測試、後端 25 項測試、58 個指標與 3 個案例的內容驗證，以及瀏覽器中的 API 整合測試。
 
 ## 專案原則
 
 - 無品牌：導航只保留中性的站點名稱與功能連結。
 - 無積分、無付費、無登入等級：所有指標公開。
 - 標籤自動去重：卡片徽章已有的分類詞，不會在下方標籤重複出現。
-- 技術分析預設關閉，透過功能開關啟用。
 - 中英文雙語，語言偏好存於 `localStorage` 的 `fm_lang`。
 - 所有資料請求失敗都要平順降級到本地示例，不讓頁面停留在空白。
 - 公式求值只允許白名單運算，不使用任意 `eval`。
+- 技術分析預設顯示；可透過功能開關隱藏。
+- 判斷標準、短期與長期影響均只作一般觀察，不構成投資建議。
 
 詳細規格見 [`docs/00-product/ai-handoff.md`](docs/00-product/ai-handoff.md)，目前實作與已知差異見 [`docs/00-product/project-status.md`](docs/00-product/project-status.md)。
 
@@ -123,7 +172,12 @@ backend/           FastAPI 服務與測試
 content/           指標 YAML 與案例 Markdown
 scripts/           內容驗證與前端示例資料生成
 docs/              產品、指標治理、計算與驗收文件
+LICENSE            Apache License 2.0
 ```
+
+## 授權
+
+本專案採用 [Apache License 2.0](LICENSE)，Copyright 2026 sjacky997。
 
 ## 開發與版本控制
 

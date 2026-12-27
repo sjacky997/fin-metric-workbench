@@ -1,8 +1,18 @@
 金融指標計算服務（fin-metric-workbench）· AI 工作交接文檔
 
 版本：方案一（MVP · 無品牌 · 無積分付費版）
-最後更新：2026-12-27
+最後更新：2026-12-28
 文檔用途：供其他 AI 工具或開發者繼承專案，確保上下文、架構、規範、已完成代碼與待辦事項一致。
+
+> **2026-12-28 更新（優先於下方舊敘述）**
+>
+> - 指標總數更新為 58：宏觀 8、通用財務 14、行業 20、估值 4、技術分析 12。
+> - 技術分析已成為獨立頂部導航模組；`featureFlags.technical` 目前預設 `true`，可用 `?ff_technical=0` 或 `?ff=!technical` 隱藏入口。
+> - 頂部導航現為：首頁、技術分析、搜尋、案例庫、意見反饋。首頁中間的分類膠囊改為基本面分類入口：全部、宏觀市場、通用財務、行業板塊、估值與市場，分別前往 `index.html` / `macro.html` / `general.html` / `sector.html` / `valuation.html`。
+> - 指標 YAML 新增 `interpretation`（判斷標準、短期影響、長期影響），並在指標百科視圖顯示。
+> - 本地測試埠改為 8001；專案採用 Apache License 2.0。
+> - 與下方舊條款衝突時，以本節與 `docs/00-product/project-status.md` 為準。
+
 1. 專案定位與命名
 
 項目	內容
@@ -42,10 +52,11 @@ public/icons/ 與 public/thumbnails/ 只放通用圖標與中性示意圖，不�
 估值：估值與市場、估值、市場、valuation、market
 行業頁：若卡片徽章為「專業／通用」，額外剔除對應詞；選定具體行業時，剔除與當前行業名或其別名重複的標籤（如銀行頁剔除「銀行」「銀行業」）。
 案例頁：剔除與案例類型徽章重複的「杜邦分析」「行業對標」「基礎計算」「杜邦」「對標」「基礎」「案例」。
-技術分析預設關閉
+技術分析開關（2026-12-28 更新）
 
-featureFlags.technical = false；一級分類預設只含 all / macro / general / sector / valuation。
-透過 FM_CONFIG.featureFlags.technical = true 或 URL ?ff_technical=1 啟用。
+featureFlags.technical 預設 true；技術分析為獨立頂部導航模組。
+首頁分類膠囊仍為全部／宏觀市場／通用財務／行業板塊／估值與市場；技術分析由頂部導航單獨進入。
+可透過 FM_CONFIG.featureFlags.technical 或 URL ?ff_technical=0 / ?ff=!technical 隱藏入口。
 語言與文案
 
 全站支援中英文切換，持久化於 localStorage 的 fm_lang（zh | en）。
@@ -63,7 +74,7 @@ featureFlags.technical = false；一級分類預設只含 all / macro / general 
 3. 演進路線圖（P1 → P2 → P3）
 
 階段	核心交付	關鍵能力	技術開關
-P1（當前）	方案一：指標字典 + 輕量計算器	宏觀／通用／行業／估值全量指標卡片、公式查詢、基礎計算器、搜尋、案例、反饋	featureFlags 預設；technical=false
+P1（當前）	方案一：指標字典 + 輕量計算器	宏觀／通用／行業／估值／技術分析全量指標卡片、公式查詢、判斷標準、基礎計算器、搜尋、案例、反饋	technical=true（可關閉）
 P2	方案二：基本面穿透工作台	行業頁「通用／專業分區」深化、宏觀因子靜態關聯標籤、宏觀情景手動試算	macroLinkage=true、macroScenario=true
 P3	方案三：模塊化公式引擎 + 技術面插件	公式沙盒、自定義合成因子、批量計算/API、宏觀即時聯算、技術面插件（OHLCV/均線/動量/波動率）與基本面融合	formulaSandbox=true、batchCalculation=true、macroRealtime=true、technicalPlugin=true、technicalFusion=true
 4. 完整檔案架構（Monorepo）
@@ -181,7 +192,7 @@ fin-metric-workbench/
 │   │   │   ├── real-estate/           # contract-liabilities, three-red-lines, sales-cycle
 │   │   │   └── energy-utilities/      # utilization-hours, lcoe, carbon-intensity
 │   │   ├── valuation/                 # pe, pb, ev-ebitda, dividend-yield
-│   │   └── technical-placeholder/     # README.md（後期技術分析預留）
+│   │   └── technical/                 # 12 個技術分析指標（2026-12-28 新增）
 │   └── cases/                         # dupont-analysis.md, sector-benchmark.md, basic-calculation.md
 │
 ├── scripts/
@@ -489,17 +500,17 @@ scripts/validate_content.py、sync_seed.py。
 
 bash
 cd fin-metric-workbench/frontend
-python3 -m http.server 8000
+python3 -m http.server 8001
 打開：
 
-http://localhost:8000/index.html
-http://localhost:8000/indicator.html?id=macro-cpi
-http://localhost:8000/sector.html?sector=banking
-http://localhost:8000/macro.html
-http://localhost:8000/valuation.html?group=pe
-http://localhost:8000/search.html?q=ROE
-http://localhost:8000/cases.html
-http://localhost:8000/feedback.html
+http://localhost:8001/index.html
+http://localhost:8001/indicator.html?id=macro-cpi
+http://localhost:8001/sector.html?sector=banking
+http://localhost:8001/macro.html
+http://localhost:8001/valuation.html?group=pe
+http://localhost:8001/search.html?q=ROE
+http://localhost:8001/cases.html
+http://localhost:8001/feedback.html
 所有 API 請求失敗時自動降級為內置示例。
 
 11.2 執行前端測試
@@ -521,7 +532,7 @@ index.html?ff_technical=1
 12. 常見陷阱與注意事項
 
 不要重新加入積分／付費字段：包括 YAML 的 access、前端徽章 badge--free/credit/pro、card-credit、◈、formatAccess。
-不要引入品牌：頂部導航只有網站標題（「金融指標計算服務」／「Financial Indicator Workbench」）與 7 個功能連結＋語言切換。
+不要引入品牌：頂部導航只有網站標題（「金融指標計算服務」／「Financial Indicator Workbench」）與 5 個功能連結（首頁、技術分析、搜尋、案例庫、意見反饋）＋語言切換。
 標籤去重：任何新卡片渲染都應使用 FM.components.indicatorCard.renderCard 或等效 filterTags，避免「宏觀市場」徽章下再出現「宏觀」標籤。
 不要重複綁定語言切換：若同時載入 header.js 與頁面控制器，請依賴 FM.state 或事件機制，避免同一次點擊切換兩次。
 自動啟動隔離：pages/*.js 有 isXxxPage() 判斷；若新增頁面，需補對應判斷或明確呼叫 FM.pages.xxx.init({ force: true })。

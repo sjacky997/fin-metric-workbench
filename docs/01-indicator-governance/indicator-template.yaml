@@ -63,6 +63,14 @@ accounting_notes:
   adjustment_zh: "說明跨準則比較時需要調整的地方。"
   adjustment_en: "Describe the adjustments needed when comparing across standards."
 
+interpretation:
+  standard_zh: "如何判斷高、低與常見閾值；說明哪些是粗略觀察，不是投資建議。"
+  standard_en: "How to judge high and low levels, including common thresholds and the limits of those rules of thumb."
+  short_term_zh: "這項指標偏高或偏低時，短期通常代表甚麼。"
+  short_term_en: "What a high or low reading usually implies in the short term."
+  long_term_zh: "這項指標變化在長期可能帶來的影響。"
+  long_term_en: "How changes in this metric can matter over the long term."
+
 ui:
   thumbnail_type: bars           # trend | bars | ring | grid | flow | formula
   thumbnail_asset: ""            # optional; leave empty to use inline SVG

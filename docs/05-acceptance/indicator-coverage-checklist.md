@@ -10,7 +10,8 @@
 | 通用財務 | 14 | 完成 |
 | 行業板塊 | 20（6 個行業） | 完成 |
 | 估值與市場 | 4 | 完成 |
-| 合計 | 46 | 完成 |
+| 技術分析 | 12 | 完成 |
+| 合計 | 58 | 完成 |
 
 ## 宏觀市場
 
@@ -49,6 +50,21 @@
 - [x] 房地產：`contract-liabilities`、`three-red-lines`、`sales-cycle`
 - [x] 能源與公用事業：`utilization-hours`、`lcoe`、`carbon-intensity`
 
+## 技術分析
+
+- [x] `technical-sma`
+- [x] `technical-ema`
+- [x] `technical-ma-deviation`
+- [x] `technical-macd`
+- [x] `technical-macd-histogram`
+- [x] `technical-rsi`
+- [x] `technical-stochastic-k`
+- [x] `technical-atr`
+- [x] `technical-bollinger-width`
+- [x] `technical-roc`
+- [x] `technical-volume-ratio`
+- [x] `technical-volatility`
+
 ## 估值與市場
 
 - [x] `valuation-pe`
@@ -67,17 +83,21 @@
 - [x] 首頁：分類膠囊、視圖 tabs、搜尋、卡片
 - [x] 詳情：公式、輸入表單、計算、結果、百科、關聯指標
 - [x] 行業頁：專業／通用分區、行業提示、標籤去重
-- [x] 宏觀頁、估值頁、搜尋頁
+- [x] 宏觀、通用財務、估值、技術分析頁
+- [x] 搜尋頁包含技術分析分類與新類型
+- [x] 頂部導航不再重複宏觀／行業／估值，首頁分類膠囊改為專頁入口
 - [x] 案例頁：類型篩選、詳情面板
 - [x] 反饋頁：驗證、字數、防重複提交、本地降級
 - [x] 中英文切換與語言持久化
-- [x] 技術分析預設關閉
+- [x] 技術分析模組與 12 個技術指標
+- [x] 每個指標都有判斷標準、短期影響與長期影響
 - [x] API 失敗本地降級
 
 ## 約束
 
 - [x] 頂部導航沒有品牌標誌與機構認證
 - [x] 沒有積分、付費或會員等級欄位
+- [x] 專案包含 Apache License 2.0
 - [x] 內容 JSON 合法
 - [x] 指標與案例通過 `scripts/validate_content.py`
 - [x] 前端與後端測試通過

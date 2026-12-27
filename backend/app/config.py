@@ -54,14 +54,14 @@ def get_settings() -> Settings:
         origin.strip()
         for origin in os.getenv(
             "FIN_METRIC_CORS_ORIGINS",
-            "http://localhost:8000,http://127.0.0.1:8000",
+            "http://localhost:8001,http://127.0.0.1:8001",
         ).split(",")
         if origin.strip()
     )
     try:
-        port = int(os.getenv("FIN_METRIC_PORT", "8000"))
+        port = int(os.getenv("FIN_METRIC_PORT", "8001"))
     except ValueError:
-        port = 8000
+        port = 8001
     return Settings(
         env=os.getenv("FIN_METRIC_ENV", "development"),
         api_prefix=api_prefix,
