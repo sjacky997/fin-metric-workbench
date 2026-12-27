@@ -29,11 +29,12 @@ function find(id) {
 console.log('indicator-card');
 
 check('loads the full indicator catalogue', () => {
-  assert.strictEqual(indicators.length, 46);
+  assert.strictEqual(indicators.length, 58);
   assert.ok(find('macro-cpi'));
   assert.ok(find('general-roe'));
   assert.ok(find('sector-banking-nim'));
   assert.ok(find('valuation-pe'));
+  assert.ok(find('technical-rsi'));
 });
 
 check('removes category badge duplicates from tags', () => {
@@ -55,6 +56,14 @@ check('removes current-sector names and aliases on sector cards', () => {
     }
   );
   assert.deepStrictEqual(tags, ['淨息差']);
+});
+
+check('removes technical-category wording from technical cards', () => {
+  const tags = FM.components.indicatorCard.filterTags(
+    ['技術分析', '技術', 'RSI', 'technical', 'RSI'],
+    { item: find('technical-rsi'), category: 'technical' }
+  );
+  assert.deepStrictEqual(tags, ['RSI']);
 });
 
 check('renders a sector badge and a general-industry note on general cards', () => {

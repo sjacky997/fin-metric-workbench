@@ -65,3 +65,11 @@ relations:
   - general-asset-turnover
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 沒有跨行業通用閾值；3 次以下偏低、3–8 次中等、8 次以上較快僅作粗略參考。
+  standard_en: There is no cross-industry threshold; below 3× low, 3×–8× moderate, and above 8× fast is only a rough guide.
+  short_term_zh: 周轉率上升短期改善現金流與存貨效率；下降可能反映需求轉弱或存貨積壓。
+  short_term_en: Faster turnover can quickly improve cash flow and inventory efficiency; a decline may reflect weaker demand
+    or inventory build-up.
+  long_term_zh: 長期周轉率需與毛利率及產品周期一起看；存貨計價方式會影響比較。
+  long_term_en: Long-run turnover should be read with margins and product cycles; inventory valuation methods affect comparison.

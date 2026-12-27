@@ -12,7 +12,8 @@
     "cases": "案例庫",
     "feedback": "意見反饋",
     "menu": "選單",
-    "language": "語言"
+    "language": "語言",
+    "technical": "技術分析"
   },
   "common": {
     "search": "搜尋",
@@ -32,7 +33,11 @@
     "copyFormula": "複製公式",
     "copied": "已複製",
     "copyFailed": "複製失敗",
-    "close": "關閉"
+    "close": "關閉",
+    "judgement": "判斷標準",
+    "shortTerm": "短期影響",
+    "longTerm": "長期影響",
+    "adviceNote": "以下為一般觀察，非投資建議；實際閾值會因經濟體、行業與週期而異。"
   },
   "home": {
     "eyebrow": "金融指標工作台",
@@ -113,5 +118,15 @@
   },
   "footer": {
     "tagline": "金融指標計算服務 · 基本面指標查詢與計算"
+  },
+  "general": {
+    "eyebrow": "通用財務",
+    "title": "通用財務指標",
+    "description": "從盈利能力、成長、償債、營運與現金流理解企業財務表現。"
+  },
+  "technical": {
+    "eyebrow": "技術分析",
+    "title": "技術分析指標",
+    "description": "以價格與成交量序列計算趨勢、動量與波動率；數值由手動輸入，本頁尚未接入即時行情。"
   }
 }

@@ -64,3 +64,13 @@ relations:
   - macro-cpi
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 實際政策利率低於 0% 通常視為寬鬆，0%–1% 近中性，高於 1% 偏緊；這是常見分類，不是機械規則。
+  standard_en: A real policy rate below 0% is generally accommodative, 0%–1% is near neutral, and above 1% is restrictive;
+    these bands are conventions, not mechanical rules.
+  short_term_zh: 實際利率下降短期有利風險資產與融資；上升則提高折現率並壓抑槓桿。
+  short_term_en: Falling real rates can quickly support risk assets and borrowing; rising real rates raise discount rates
+    and weigh on leverage.
+  long_term_zh: 長期負實際利率可能推升通脹預期與資產價格；持續偏緊則可能抑制投資與通脹。
+  long_term_en: A prolonged negative real rate can lift inflation expectations and asset prices; persistently tight policy
+    can restrain investment and inflation.

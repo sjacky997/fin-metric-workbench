@@ -42,9 +42,7 @@
 
   var headerLinks = [
     { id: 'home', href: 'index.html', label_zh: '首頁', label_en: 'Home' },
-    { id: 'macro', href: 'macro.html', label_zh: '宏觀市場', label_en: 'Macro' },
-    { id: 'sector', href: 'sector.html', label_zh: '行業板塊', label_en: 'Sectors' },
-    { id: 'valuation', href: 'valuation.html', label_zh: '估值與市場', label_en: 'Valuation' },
+    { id: 'technical', href: 'technical.html', label_zh: '技術分析', label_en: 'Technical analysis', feature: 'technical' },
     { id: 'search', href: 'search.html', label_zh: '搜尋', label_en: 'Search' },
     { id: 'cases', href: 'cases.html', label_zh: '案例庫', label_en: 'Cases' },
     { id: 'feedback', href: 'feedback.html', label_zh: '意見反饋', label_en: 'Feedback' }
@@ -54,8 +52,10 @@
     home: 'index.html',
     detail: 'indicator.html',
     macro: 'macro.html',
+    general: 'general.html',
     sector: 'sector.html',
     valuation: 'valuation.html',
+    technical: 'technical.html',
     search: 'search.html',
     cases: 'cases.html',
     feedback: 'feedback.html'
@@ -65,8 +65,10 @@
     home: { zh: '指標總覽', en: 'Indicator overview' },
     detail: { zh: '指標詳情', en: 'Indicator detail' },
     macro: { zh: '宏觀市場', en: 'Macro market' },
+    general: { zh: '通用財務', en: 'General finance' },
     sector: { zh: '行業板塊', en: 'Sector' },
     valuation: { zh: '估值與市場', en: 'Valuation & market' },
+    technical: { zh: '技術分析', en: 'Technical analysis' },
     search: { zh: '搜尋與篩選', en: 'Search' },
     cases: { zh: '案例庫', en: 'Cases' },
     feedback: { zh: '意見反饋', en: 'Feedback' }
@@ -135,13 +137,25 @@
     if (id === 'macro') {
       return 'macro.html';
     }
+    if (id === 'general') {
+      return 'general.html';
+    }
     if (id === 'sector') {
       return 'sector.html';
     }
     if (id === 'valuation') {
       return 'valuation.html';
     }
-    return 'index.html?category=' + encodeURIComponent(id);
+    if (id === 'technical') {
+      return 'technical.html';
+    }
+    return 'index.html';
+  }
+
+  function getFundamentalCategories() {
+    return categories.filter(function (item) {
+      return item.id !== 'technical';
+    });
   }
 
   var api = {
@@ -154,6 +168,7 @@
     pageUrls: pageUrls,
     pageTitles: pageTitles,
     getCategories: getCategories,
+    getFundamentalCategories: getFundamentalCategories,
     getCategory: getCategory,
     getView: getView,
     getValuationGroup: getValuationGroup,

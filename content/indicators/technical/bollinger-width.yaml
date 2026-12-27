@@ -1,0 +1,82 @@
+id: technical-bollinger-width
+slug: bollinger-width
+name_zh: 布林帶寬度 · Bollinger band width
+name_en: Bollinger band width · Bollinger band width
+abbr: BB width
+title_zh: 布林帶寬度 · Bollinger band width
+title_en: Bollinger band width · Bollinger band width
+subtitle_zh: 日線 · 波動擴張或收縮
+subtitle_en: Daily · volatility expansion or contraction
+category: technical
+sector_tags: []
+indicator_types:
+- volatility
+frequency: daily
+definition_zh: 布林帶寬度衡量上下軌距離相對中軌的比例，用於觀察波動率擴張或收縮。
+definition_en: Bollinger band width measures the distance between the upper and lower bands relative to the middle band, showing
+  volatility expansion or contraction.
+inputs:
+- key: upper_band
+  label_zh: 上軌
+  label_en: Upper band
+  unit: currency
+  placeholder_zh: 例如 110
+  placeholder_en: e.g. 110
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: lower_band
+  label_zh: 下軌
+  label_en: Lower band
+  unit: currency
+  placeholder_zh: 例如 95
+  placeholder_en: e.g. 95
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: middle_band
+  label_zh: 中軌
+  label_en: Middle band
+  unit: currency
+  placeholder_zh: 例如 102
+  placeholder_en: e.g. 102
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (upper_band - lower_band) / middle_band * 100
+  latex: (upper\_band - lower\_band)  \div  middle\_band  \times  100
+  logic_desc_zh: 以上軌減去下軌，除以中軌，再乘以 100。
+  logic_desc_en: Subtract the lower band from the upper band, divide by the middle band, and multiply by 100.
+  edge_cases_zh: 中軌不可為零；上下軌需與中軌使用同一期間與價格基礎。
+  edge_cases_en: The middle band must not be zero; all bands must use the same period and price basis.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: flow
+  tags:
+  - 日線
+  - 波動率
+  - 布林帶
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-atr
+  - technical-ma-deviation
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一閾值；寬度上升代表波動擴張，下降代表收縮。5% 與 15% 可作粗略參考，但需看資產。
+  standard_en: There is no universal threshold; a rising width means volatility expansion and a falling width means contraction.
+    5% and 15% are only rough references.
+  short_term_zh: 寬度急速擴張短期可能伴隨突破；收縮則可能醞釀突破。
+  short_term_en: A rapid expansion can quickly accompany a breakout; contraction can set up a later breakout.
+  long_term_zh: 長期寬度與波動率周期相關；低位不代表突破必然發生。
+  long_term_en: Long-run width relates to volatility cycles; a low level does not guarantee a breakout.

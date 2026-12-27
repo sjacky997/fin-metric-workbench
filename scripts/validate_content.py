@@ -76,7 +76,7 @@ def validate_indicator(path: Path, seen_ids: dict[str, Path], errors: list[str])
         "id", "slug", "name_zh", "name_en", "abbr", "title_zh", "title_en",
         "subtitle_zh", "subtitle_en", "category", "sector_tags", "indicator_types",
         "frequency", "definition_zh", "definition_en", "inputs", "formula", "output",
-        "accounting_notes", "ui", "relations", "version", "status",
+        "accounting_notes", "interpretation", "ui", "relations", "version", "status",
     ]
     for field in required:
         if field not in item:
@@ -158,6 +158,18 @@ def validate_indicator(path: Path, seen_ids: dict[str, Path], errors: list[str])
     relations = item.get("relations") or {}
     if "related_indicators" not in relations:
         fail(errors, f"{rel}: missing relations.related_indicators")
+
+    interpretation = item.get("interpretation") or {}
+    for key in (
+        "standard_zh",
+        "standard_en",
+        "short_term_zh",
+        "short_term_en",
+        "long_term_zh",
+        "long_term_en",
+    ):
+        if not interpretation.get(key):
+            fail(errors, f"{rel}: missing interpretation.{key}")
 
     text = path.read_text(encoding="utf-8")
     for pattern in FORBIDDEN_PATTERNS:

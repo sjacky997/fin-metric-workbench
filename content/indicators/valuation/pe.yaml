@@ -64,3 +64,13 @@ relations:
   - valuation-ev-ebitda
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 10 倍以下偏低、10–20 倍為中等、20–40 倍偏高、40 倍以上很高；虧損企業不適用。
+  standard_en: A rough guide is below 10× low, 10×–20× moderate, 20×–40× high, and above 40× very high; loss-making companies
+    need a different approach.
+  short_term_zh: 估值倍數上升短期反映市場風險偏好或盈利預期；下降則相反。
+  short_term_en: A rising multiple can quickly reflect risk appetite or earnings expectations; a falling multiple works in
+    reverse.
+  long_term_zh: 長期需看盈利增長與資本回報；週期高點的低倍數可能是陷阱。
+  long_term_en: Long-run valuation needs earnings growth and capital returns; a low multiple at a cycle peak can be a value
+    trap.

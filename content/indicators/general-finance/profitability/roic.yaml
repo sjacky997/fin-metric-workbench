@@ -75,3 +75,13 @@ relations:
   - general-roa
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 8% 以下偏低、8%–15% 中等、15% 以上較高；更嚴謹的做法是與企業的資本報酬要求比較。
+  standard_en: A rough guide is below 8% low, 8%–15% moderate, and above 15% high; a more rigorous test compares the ratio
+    with the required return on capital.
+  short_term_zh: ROIC 上升短期提升企業價值預期；下降則可能反映投入資本回報轉弱。
+  short_term_en: Rising ROIC can quickly improve expectations for business value; falling ROIC may reflect weaker returns
+    on invested capital.
+  long_term_zh: 長期 ROIC 高於資本報酬要求才創造經濟價值；收購與資本開支會改變投入資本。
+  long_term_en: Long-run economic value creation requires ROIC above the required return on capital; acquisitions and capital
+    spending change invested capital.

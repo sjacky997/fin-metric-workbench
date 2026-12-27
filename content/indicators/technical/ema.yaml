@@ -1,0 +1,83 @@
+id: technical-ema
+slug: ema
+name_zh: EMA · 指數移動平均
+name_en: EMA · Exponential moving average
+abbr: EMA
+title_zh: EMA · 指數移動平均
+title_en: EMA · Exponential moving average
+subtitle_zh: 日線 · 近期價格加權的趨勢線
+subtitle_en: Daily · trend line weighted toward recent prices
+category: technical
+sector_tags: []
+indicator_types:
+- trend
+frequency: daily
+definition_zh: 指數移動平均以平滑係數給予近期價格更高權重，比簡單移動平均更貼近最新價格。
+definition_en: An exponential moving average gives more weight to recent prices through a smoothing factor, making it more
+  responsive than a simple moving average.
+inputs:
+- key: current_price
+  label_zh: 當期價格
+  label_en: Current price
+  unit: currency
+  placeholder_zh: 例如 105
+  placeholder_en: e.g. 105
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: previous_ema
+  label_zh: 前期 EMA
+  label_en: Previous EMA
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: period
+  label_zh: 期間數
+  label_en: Period
+  unit: number
+  placeholder_zh: 例如 20
+  placeholder_en: e.g. 20
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: current_price * (2 / (period + 1)) + previous_ema * (1 - 2 / (period + 1))
+  latex: current\_price  \times  (2  \div  (period + 1)) + previous\_ema  \times  (1 - 2  \div  (period + 1))
+  logic_desc_zh: 先計算平滑係數 2 ÷（期間數 + 1），再以當期價格與前期 EMA 加權平均。
+  logic_desc_en: Calculate the smoothing factor 2 ÷ (period + 1), then weight the current price and the previous EMA.
+  edge_cases_zh: 期間數必須大於零；前期 EMA 需與當期價格使用相同復權與時間頻率。
+  edge_cases_en: The period must be greater than zero; the previous EMA must use the same adjustment and time frequency as
+    the current price.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 日線
+  - 均線
+  - 趨勢
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-sma
+  - technical-macd
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 與 SMA 類似，但對近期價格更敏感；價格在上方為偏多，下方為偏空。
+  standard_en: Similar to the SMA but more sensitive to recent prices; price above is read as bullish and below as bearish.
+  short_term_zh: EMA 轉折較快，適合短線，但假訊號亦較多。
+  short_term_en: EMA turns faster and suits short horizons, but false signals are more common.
+  long_term_zh: 長期 EMA 方向可觀察趨勢，但需配合其他指標確認。
+  long_term_en: The long-run EMA direction can indicate trend, but confirmation from other tools is useful.

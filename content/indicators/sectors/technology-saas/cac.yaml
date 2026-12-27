@@ -67,3 +67,11 @@ relations:
   - sector-technology-saas-arr
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 沒有單一高低標準；應與 LTV、回收期及新增 ARR 比較，並區分新客戶與擴張。
+  standard_en: There is no single threshold; compare with LTV, payback period, and new ARR, and separate new customers from
+    expansion.
+  short_term_zh: CAC 上升短期壓抑現金流與獲客回報；下降則提高效率。
+  short_term_en: Rising CAC can quickly pressure cash flow and acquisition returns; lower CAC improves efficiency.
+  long_term_zh: 長期 CAC 需與 LTV 和留存一起看；高成長可能掩蓋高昂獲客開支。
+  long_term_en: Long-run CAC should be read with LTV and retention; high growth can mask expensive acquisition.

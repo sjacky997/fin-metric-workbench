@@ -126,11 +126,20 @@ check('every indicator formula validates and only uses declared inputs', () => {
 check('every indicator formula produces a finite result for sample inputs', () => {
   indicators.forEach((indicator) => {
     const sample = {};
-    (indicator.inputs || []).forEach((input) => {
-      sample[input.key] = 1;
+    (indicator.inputs || []).forEach((input, index) => {
+      sample[input.key] = index + 1;
     });
     const value = formula.evaluateExpression(indicator.formula.expression, sample);
     assert.ok(Number.isFinite(value), indicator.id + ' returned a non-finite result');
+  });
+});
+
+check('every indicator has bilingual judgement guidance', () => {
+  indicators.forEach((indicator) => {
+    const interpretation = indicator.interpretation || {};
+    ['standard_zh', 'standard_en', 'short_term_zh', 'short_term_en', 'long_term_zh', 'long_term_en'].forEach((field) => {
+      assert.ok(interpretation[field], indicator.id + ' missing interpretation.' + field);
+    });
   });
 });
 

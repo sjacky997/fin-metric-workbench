@@ -2,7 +2,7 @@
   'use strict';
   global.FM_FALLBACK_DATA = {
   "meta": {
-    "indicator_count": 46,
+    "indicator_count": 58,
     "case_count": 3
   },
   "indicators": [
@@ -83,7 +83,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "常見觀察：CPI 同比低於 0% 為通縮，0%–2% 為溫和通脹，2%–4% 為偏高，4% 以上為高通脹；實際目標與門檻因經濟體而異。",
+        "standard_en": "Common reading: CPI YoY below 0% is deflation, 0%–2% is moderate inflation, 2%–4% is elevated, and above 4% is high; targets and thresholds vary by economy.",
+        "short_term_zh": "高通脹短期會壓縮實質購買力、推高利率預期並壓抑股債估值；低通脹或通縮則可能削弱企業定價能力。",
+        "short_term_en": "High inflation can quickly erode purchasing power, lift rate expectations, and pressure equity and bond valuations; low inflation or deflation can weaken pricing power.",
+        "long_term_zh": "持續高通脹可能改變工資與長期通脹預期，促使央行收緊政策；長期通縮則可能令需求與投資延後。",
+        "long_term_en": "Persistent high inflation can shift wage and long-run inflation expectations and force tighter policy; prolonged deflation can delay demand and investment."
+      }
     },
     {
       "id": "macro-exchange-rate",
@@ -162,7 +170,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "絕對高低沒有通用標準；應與歷史區間、政策利率差、貿易條件與購買力比較。CNY/USD 數值越大，表示人民幣相對美元貶值。",
+        "standard_en": "There is no universal high or low level; compare with historical ranges, policy-rate differentials, terms of trade, and purchasing power. A higher CNY/USD means a weaker yuan against the dollar.",
+        "short_term_zh": "短期貶值有利出口競爭力但推高進口價格；升值則相反。",
+        "short_term_en": "Near-term depreciation can help export competitiveness but raises import prices; appreciation works in reverse.",
+        "long_term_zh": "長期走勢受增長差、通脹差、利率與資本流動影響，不能由單一短期數據定義。",
+        "long_term_en": "Long-run direction reflects growth, inflation, interest-rate differentials, and capital flows; no single short-term print defines it."
+      }
     },
     {
       "id": "macro-gdp",
@@ -253,7 +269,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有單一通用高低標準。成熟經濟體 0%–2% 常視為低增長，2%–5% 為溫和至正常，5% 以上為高增長，負值為收縮。",
+        "standard_en": "There is no single universal threshold. For mature economies, 0%–2% is often low growth, 2%–5% is moderate to normal, above 5% is high growth, and a negative reading is contraction.",
+        "short_term_zh": "GDP 放緩短期影響就業、收入與企業盈利預期；加速則改善風險偏好。",
+        "short_term_en": "Slower GDP can quickly weigh on employment, income, and earnings expectations; faster growth improves risk appetite.",
+        "long_term_zh": "長期趨勢取決於人口、生產率與投資；單季數據需看基數、季節調整與修訂。",
+        "long_term_en": "Long-run performance depends on demographics, productivity, and investment; quarterly data needs base effects, seasonal adjustment, and revisions."
+      }
     },
     {
       "id": "macro-m1-m2-scissors",
@@ -332,7 +356,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "剪刀差通常以 0 為分界：負值表示 M1 增速低於 M2，正值則相反；差距越大，資金活化或定期化程度越明顯。",
+        "standard_en": "The spread is usually read around zero: a negative value means M1 growth is below M2 growth, while a positive value means the reverse; larger gaps signal more money activation or more term deposits.",
+        "short_term_zh": "剪刀差快速擴大短期反映企業活期資金更活躍；快速轉負則可能預示投資與交易意願轉弱。",
+        "short_term_en": "A rapidly widening positive spread suggests more active corporate demand deposits in the near term; a rapid turn negative may signal weaker investment and transaction activity.",
+        "long_term_zh": "長期持續負值可能反映存款定期化與經濟活化不足；需配合信貸與房地產周期。",
+        "long_term_en": "A persistently negative spread may reflect a shift into term deposits and weaker economic activation; read it with lending and property cycles."
+      }
     },
     {
       "id": "macro-pmi",
@@ -444,7 +476,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "以 50 為榮枯線：低於 50 表示收縮，等於 50 表示持平，高於 50 表示擴張；離 50 越遠，景氣動能越強。",
+        "standard_en": "The 50 line divides contraction from expansion: below 50 means contraction, 50 is neutral, and above 50 is expansion; the further from 50, the stronger the signal.",
+        "short_term_zh": "PMI 下行通常預告訂單、生產與就業短期轉弱；上行則改善周期品與企業盈利預期。",
+        "short_term_en": "A falling PMI often points to weaker orders, output, and hiring in the near term; a rising PMI improves expectations for cyclicals and earnings.",
+        "long_term_zh": "持續高於或低於 50 才代表趨勢；單月波動可能只是調查噪音或季節因素。",
+        "long_term_en": "Only a sustained reading above or below 50 establishes a trend; one-month moves can be survey noise or seasonal effects."
+      }
     },
     {
       "id": "macro-policy-rate",
@@ -523,7 +563,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "實際政策利率低於 0% 通常視為寬鬆，0%–1% 近中性，高於 1% 偏緊；這是常見分類，不是機械規則。",
+        "standard_en": "A real policy rate below 0% is generally accommodative, 0%–1% is near neutral, and above 1% is restrictive; these bands are conventions, not mechanical rules.",
+        "short_term_zh": "實際利率下降短期有利風險資產與融資；上升則提高折現率並壓抑槓桿。",
+        "short_term_en": "Falling real rates can quickly support risk assets and borrowing; rising real rates raise discount rates and weigh on leverage.",
+        "long_term_zh": "長期負實際利率可能推升通脹預期與資產價格；持續偏緊則可能抑制投資與通脹。",
+        "long_term_en": "A prolonged negative real rate can lift inflation expectations and asset prices; persistently tight policy can restrain investment and inflation."
+      }
     },
     {
       "id": "macro-ppi",
@@ -602,7 +650,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "PPI 同比低於 0% 反映上游價格下跌，0%–2% 屬溫和，2% 以上反映上游壓力上升；向 CPI 的傳導時滯與程度不一。",
+        "standard_en": "PPI YoY below 0% shows falling factory-gate prices, 0%–2% is mild, and above 2% signals rising upstream pressure; pass-through to CPI varies in timing and degree.",
+        "short_term_zh": "PPI 上升短期可能改善上游企業收入，卻壓縮下游毛利率；下跌則相反，但可能反映需求疲弱。",
+        "short_term_en": "Rising PPI can quickly help upstream revenue while compressing downstream margins; falling PPI works in reverse but may also signal weak demand.",
+        "long_term_zh": "持續高 PPI 可能逐步傳導至消費價格與工資；長期負增長則常與產能過剩或需求不足有關。",
+        "long_term_en": "Persistent high PPI can feed into consumer prices and wages over time; prolonged negative growth often reflects excess capacity or weak demand."
+      }
     },
     {
       "id": "macro-treasury-yield",
@@ -681,7 +737,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "10Y-1Y 利差低於 0% 為倒掛，0%–0.5% 為平坦，0.5%–1.5% 為正常，1.5% 以上為陡峭。",
+        "standard_en": "A 10Y-1Y spread below 0% is inverted, 0%–0.5% is flat, 0.5%–1.5% is normal, and above 1.5% is steep.",
+        "short_term_zh": "倒掛短期常被視為衰退前兆，但時滯可長達數月；陡峭化可能反映政策寬鬆或增長預期改善。",
+        "short_term_en": "An inversion is often read as a recession warning in the near term, though the lead time can be many months; steepening can reflect easier policy or better growth expectations.",
+        "long_term_zh": "長期倒掛與經濟衰退的關聯較強；曲線形狀也受期限溢價與央行購債影響。",
+        "long_term_en": "A prolonged inversion has a stronger association with recessions; the curve is also shaped by term premia and central-bank bond purchases."
+      }
     },
     {
       "id": "general-asset-turnover",
@@ -762,7 +826,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 0.5 倍以下偏低、0.5–1 倍中等、1 倍以上較高；行業差異很大。",
+        "standard_en": "A rough guide is below 0.5× low, 0.5×–1× moderate, and above 1× high; industry differences are large.",
+        "short_term_zh": "資產周轉上升短期反映收入相對資產加快；下降可能反映資產擴張快於收入。",
+        "short_term_en": "Rising asset turnover can quickly show revenue growing faster than assets; a decline may mean assets are expanding faster than revenue.",
+        "long_term_zh": "長期高周轉需要持續的需求與營運效率；資本密集型企業的比率通常較低。",
+        "long_term_en": "Long-run high turnover needs demand and operating efficiency; capital-intensive businesses usually run lower ratios."
+      }
     },
     {
       "id": "general-current-ratio",
@@ -843,7 +915,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 1 以下偏緊、1–2 為正常、2 以上較寬裕；行業的營運資金需求差異很大。",
+        "standard_en": "A rough guide is below 1 tight, 1–2 normal, and above 2 ample; working-capital needs vary widely by industry.",
+        "short_term_zh": "流動比率下降短期可能增加短期償債壓力；上升則提高緩衝。",
+        "short_term_en": "A falling current ratio can quickly raise short-term repayment pressure; a rising ratio adds a buffer.",
+        "long_term_zh": "長期過高可能代表資金運用效率不足；過低則需看現金流與借貸彈性。",
+        "long_term_en": "A persistently high ratio may signal inefficient use of funds; a low ratio needs cash flow and borrowing flexibility."
+      }
     },
     {
       "id": "general-debt-to-asset",
@@ -924,7 +1004,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 40% 以下偏低、40%–60% 中等、60%–70% 偏高、70% 以上高；金融企業的負債結構不同。",
+        "standard_en": "A rough guide is below 40% low, 40%–60% moderate, 60%–70% elevated, and above 70% high; financial companies have different liability structures.",
+        "short_term_zh": "槓桿上升短期提高股東回報彈性，也提高利息與再融資風險。",
+        "short_term_en": "Higher leverage can quickly amplify equity returns but also raises interest and refinancing risk.",
+        "long_term_zh": "長期高槓桿需靠現金流與資產質量支撐；去槓桿可能壓抑增長。",
+        "long_term_en": "Long-run high leverage needs cash flow and asset quality; deleveraging can restrain growth."
+      }
     },
     {
       "id": "general-free-cashflow",
@@ -1006,7 +1094,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "持續負值可能代表擴張投資或現金流壓力；持續正值且與淨利潤匹配較健康。",
+        "standard_en": "Persistent negative values can reflect expansion investment or cash-flow stress; persistent positive values that track net income are healthier.",
+        "short_term_zh": "自由現金流轉弱短期可能提高融資需求；轉強則支持回購、還債或再投資。",
+        "short_term_en": "Weaker free cash flow can quickly increase financing needs; stronger free cash flow supports buybacks, debt repayment, or reinvestment.",
+        "long_term_zh": "長期自由現金流受資本開支與競爭優勢影響；高資本開支需要驗證回報。",
+        "long_term_en": "Long-run free cash flow depends on capital spending and competitive advantage; high capital spending needs a return test."
+      }
     },
     {
       "id": "general-gross-margin",
@@ -1087,7 +1183,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有跨行業通用閾值；20% 以下偏低、20%–40% 中等、40% 以上較高僅作粗略參考，需與同業比較。",
+        "standard_en": "There is no cross-industry threshold; below 20% low, 20%–40% moderate, and above 40% high is only a rough guide and needs peer comparison.",
+        "short_term_zh": "毛利率上升短期改善毛利與盈利彈性；下降可能來自售價、產品組合或營業成本變化。",
+        "short_term_en": "Rising gross margin can quickly improve gross profit and earnings sensitivity; a decline may come from pricing, product mix, or COGS.",
+        "long_term_zh": "長期毛利率優勢需有定價能力與成本結構支撐；會計分類差異會影響比較。",
+        "long_term_en": "A long-run margin advantage needs pricing power and a supporting expense structure; classification differences affect comparison."
+      }
     },
     {
       "id": "general-interest-coverage",
@@ -1168,7 +1272,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 1.5 倍以下偏弱、1.5–3 倍中等、3 倍以上較寬裕作粗略參考。",
+        "standard_en": "A rough guide is below 1.5× weak, 1.5×–3× moderate, and above 3× comfortable.",
+        "short_term_zh": "覆蓋倍數下降短期增加利息支付壓力；上升則提高抗風險能力。",
+        "short_term_en": "A lower coverage ratio can quickly increase interest-payment pressure; a higher one improves resilience.",
+        "long_term_zh": "長期覆蓋倍數需配合利率與債務到期結構；一次性收益會影響分子。",
+        "long_term_en": "Long-run coverage should be read with rates and debt maturities; one-off gains affect the numerator."
+      }
     },
     {
       "id": "general-inventory-turnover",
@@ -1249,7 +1361,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有跨行業通用閾值；3 次以下偏低、3–8 次中等、8 次以上較快僅作粗略參考。",
+        "standard_en": "There is no cross-industry threshold; below 3× low, 3×–8× moderate, and above 8× fast is only a rough guide.",
+        "short_term_zh": "周轉率上升短期改善現金流與存貨效率；下降可能反映需求轉弱或存貨積壓。",
+        "short_term_en": "Faster turnover can quickly improve cash flow and inventory efficiency; a decline may reflect weaker demand or inventory build-up.",
+        "long_term_zh": "長期周轉率需與毛利率及產品周期一起看；存貨計價方式會影響比較。",
+        "long_term_en": "Long-run turnover should be read with margins and product cycles; inventory valuation methods affect comparison."
+      }
     },
     {
       "id": "general-net-margin",
@@ -1330,7 +1450,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 5% 以下偏低、5%–15% 中等、15% 以上較高作粗略參考；行業與商業模式差異很大。",
+        "standard_en": "A rough guide is below 5% low, 5%–15% moderate, and above 15% high; industries and business models differ widely.",
+        "short_term_zh": "淨利率上升短期推動盈利與估值預期；下降可能來自毛利、費用或稅項變化。",
+        "short_term_en": "Rising net margin can quickly lift earnings and valuation expectations; a decline may reflect gross profit, expenses, or taxes.",
+        "long_term_zh": "長期淨利率需觀察費用控制與一次性項目；高利潤率可能吸引競爭。",
+        "long_term_en": "Long-run net margin requires watching expense discipline and one-off items; high margins can attract competition."
+      }
     },
     {
       "id": "general-net-profit-growth",
@@ -1411,7 +1539,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 0% 以下為衰退、0%–10% 為中等、10% 以上為較高成長；低基期與一次性項目會扭曲比率。",
+        "standard_en": "A rough guide is below 0% decline, 0%–10% moderate growth, and above 10% high growth; a low base and one-off items can distort the rate.",
+        "short_term_zh": "淨利潤增長加速短期推升盈利預期；放緩或轉負可能壓抑估值。",
+        "short_term_en": "Accelerating net profit can quickly lift earnings expectations; a slowdown or negative turn can weigh on valuation.",
+        "long_term_zh": "長期盈利增長需與收入及現金流匹配；會計利潤與現金流的缺口值得留意。",
+        "long_term_en": "Long-run profit growth should be read with revenue and cash flow; gaps between accounting profit and cash generation matter."
+      }
     },
     {
       "id": "general-operating-cashflow",
@@ -1504,7 +1640,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有單一高低標準；負值、長期低於淨利潤或波動過大都需要進一步檢查。",
+        "standard_en": "There is no single threshold; negative values, a persistent gap below net income, or high volatility all deserve a closer look.",
+        "short_term_zh": "經營現金流轉弱短期可能限制投資與股利；轉強則提高現金彈性。",
+        "short_term_en": "Weaker operating cash flow can quickly constrain investment and dividends; stronger cash flow adds flexibility.",
+        "long_term_zh": "長期經營現金流應與淨利潤及營運資金變化匹配；會計利潤不等於現金。",
+        "long_term_en": "Long-run operating cash flow should match net income and working-capital changes; accounting profit is not cash."
+      }
     },
     {
       "id": "general-revenue-growth",
@@ -1585,7 +1729,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 0% 以下為收縮、0%–10% 為中等、10% 以上為較高成長；成熟與成長型企業不可直接比較。",
+        "standard_en": "A rough guide is below 0% contraction, 0%–10% moderate growth, and above 10% high growth; mature and growth companies are not directly comparable.",
+        "short_term_zh": "收入增長加速短期改善訂單與盈利預期；放緩可能壓抑估值。",
+        "short_term_en": "Accelerating revenue growth can quickly improve order and earnings expectations; a slowdown can weigh on valuation.",
+        "long_term_zh": "長期收入增長需看可持續性、併購與匯率影響；單季高增長未必代表長期趨勢。",
+        "long_term_en": "Long-run revenue growth depends on durability, acquisitions, and currency effects; one strong quarter does not define a trend."
+      }
     },
     {
       "id": "general-roa",
@@ -1666,7 +1818,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 2% 以下偏低、2%–8% 中等、8% 以上較高作粗略參考；資本密集型與輕資產行業不宜直接比較。",
+        "standard_en": "A rough guide is below 2% low, 2%–8% moderate, and above 8% high; capital-intensive and asset-light industries are not directly comparable.",
+        "short_term_zh": "ROA 上升短期反映資產效率或盈利改善；下降可能來自利潤率或資產規模變化。",
+        "short_term_en": "Rising ROA can quickly reflect better asset efficiency or earnings; a decline may come from margins or a larger asset base.",
+        "long_term_zh": "長期高 ROA 需要持續的資產運用能力；大量新增資產可能短暫拉低比率。",
+        "long_term_en": "Long-run high ROA requires sustained asset productivity; large additions to assets can temporarily dilute the ratio."
+      }
     },
     {
       "id": "general-roe",
@@ -1747,7 +1907,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 5% 以下偏低、5%–15% 中等、15% 以上較高作粗略參考；行業與資本結構會顯著影響。",
+        "standard_en": "A rough guide is below 5% low, 5%–15% moderate, and above 15% high; industry and capital structure matter significantly.",
+        "short_term_zh": "ROE 上升短期改善盈利預期與估值；下降則可能反映利潤率或槓桿變化。",
+        "short_term_en": "Rising ROE can quickly improve earnings expectations and valuation; falling ROE may reflect margin or leverage changes.",
+        "long_term_zh": "長期高 ROE 需配合再投資機會；高槓桿造成的 ROE 可能增加財務風險。",
+        "long_term_en": "Long-run high ROE needs reinvestment opportunities; ROE driven by high leverage can add financial risk."
+      }
     },
     {
       "id": "general-roic",
@@ -1839,7 +2007,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 8% 以下偏低、8%–15% 中等、15% 以上較高；更嚴謹的做法是與企業的資本報酬要求比較。",
+        "standard_en": "A rough guide is below 8% low, 8%–15% moderate, and above 15% high; a more rigorous test compares the ratio with the required return on capital.",
+        "short_term_zh": "ROIC 上升短期提升企業價值預期；下降則可能反映投入資本回報轉弱。",
+        "short_term_en": "Rising ROIC can quickly improve expectations for business value; falling ROIC may reflect weaker returns on invested capital.",
+        "long_term_zh": "長期 ROIC 高於資本報酬要求才創造經濟價值；收購與資本開支會改變投入資本。",
+        "long_term_en": "Long-run economic value creation requires ROIC above the required return on capital; acquisitions and capital spending change invested capital."
+      }
     },
     {
       "id": "sector-banking-capital-adequacy",
@@ -1920,7 +2096,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 10.5% 以下偏緊、10.5%–13% 為中等、13% 以上較充裕；監管要求與資本層級會影響判斷。",
+        "standard_en": "A rough guide is below 10.5% tight, 10.5%–13% adequate, and above 13% strong; regulatory requirements and the capital measure matter.",
+        "short_term_zh": "資本充足率下降短期可能限制信貸擴張或股利；上升則提高吸收損失的能力。",
+        "short_term_en": "Lower capital adequacy can quickly restrict lending expansion or dividends; higher capital improves loss absorption.",
+        "long_term_zh": "長期資本水平需配合風險加權資產與資本回報；過高資本可能拖累回報。",
+        "long_term_en": "Long-run capital should be read with risk-weighted assets and returns; excess capital can dilute returns."
+      }
     },
     {
       "id": "sector-banking-nim",
@@ -2012,7 +2196,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 1.5% 以下偏低、1.5%–2.5% 為中等、2.5% 以上較高；需與同業與利率周期比較。",
+        "standard_en": "A rough guide is below 1.5% low, 1.5%–2.5% moderate, and above 2.5% high; compare with peers and the rate cycle.",
+        "short_term_zh": "NIM 擴張短期推升銀行利息收入；收窄則壓抑盈利。",
+        "short_term_en": "A widening NIM can quickly lift bank interest income; a narrowing NIM weighs on earnings.",
+        "long_term_zh": "長期 NIM 取決於資產定價、存款結構與風險偏好；高息差可能伴隨更高風險。",
+        "long_term_en": "Long-run NIM depends on asset pricing, deposit mix, and risk appetite; a wide margin may come with higher risk."
+      }
     },
     {
       "id": "sector-banking-npl-ratio",
@@ -2093,7 +2285,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 1% 以下偏低、1%–2% 為中等、2% 以上偏高；分類標準與經濟周期會影響水平。",
+        "standard_en": "A rough guide is below 1% low, 1%–2% moderate, and above 2% high; classification rules and the cycle affect the level.",
+        "short_term_zh": "不良率上升短期增加撥備壓力與盈利波動；下降則改善資產質量預期。",
+        "short_term_en": "A rising NPL ratio can quickly raise provisioning pressure and earnings volatility; a decline improves asset-quality expectations.",
+        "long_term_zh": "長期不良率需與撥備覆蓋和核銷政策一起看；低不良率不一定代表低風險。",
+        "long_term_en": "Long-run NPLs should be read with provision coverage and write-off policy; a low ratio does not always mean low risk."
+      }
     },
     {
       "id": "sector-banking-provision-coverage",
@@ -2174,7 +2374,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 100% 以下偏低、100%–150% 為中等、150% 以上較充裕作粗略參考。",
+        "standard_en": "A rough guide is below 100% low, 100%–150% adequate, and above 150% strong.",
+        "short_term_zh": "撥備覆蓋下降短期提高盈利對壞帳的敏感度；上升則增加風險緩衝。",
+        "short_term_en": "Falling coverage can quickly increase earnings sensitivity to bad loans; rising coverage adds a risk buffer.",
+        "long_term_zh": "長期高覆蓋率需與撥備質量一起看；過高可能壓抑當期利潤。",
+        "long_term_en": "Long-run high coverage should be read with provision quality; very high coverage can weigh on current profit."
+      }
     },
     {
       "id": "sector-consumer-retail-inventory-days",
@@ -2268,7 +2476,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 30 天以下為快、30–90 天為正常、90 天以上為偏慢，實際標準視零售品類而定。",
+        "standard_en": "A rough guide is below 30 days fast, 30–90 days normal, and above 90 days slow; retail categories differ.",
+        "short_term_zh": "存貨天數上升短期佔用現金並增加折價風險；下降則改善去化。",
+        "short_term_en": "Rising inventory days can quickly tie up cash and raise markdown risk; lower days improve clearing.",
+        "long_term_zh": "長期需看存貨結構與季節性；過低可能代表缺貨風險。",
+        "long_term_en": "Long-run inventory days should be read with mix and seasonality; very low days can signal stock-out risk."
+      }
     },
     {
       "id": "sector-consumer-retail-sales-per-area",
@@ -2352,7 +2568,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有通用閾值；應與同業、同店與歷史比較，並留意建築面積與可售面積的差異。",
+        "standard_en": "There is no universal threshold; compare with peers, same-store metrics, and history, and distinguish gross floor area from selling area.",
+        "short_term_zh": "坪效上升短期反映空間效率改善；下降可能來自客流或定價壓力。",
+        "short_term_en": "Higher sales per area can quickly reflect better space productivity; a decline may come from traffic or pricing pressure.",
+        "long_term_zh": "長期坪效需配合租金、毛利與門店密度；過度擴張可能拉低平均水平。",
+        "long_term_en": "Long-run sales per area should be read with rent, margin, and store density; over-expansion can dilute the average."
+      }
     },
     {
       "id": "sector-consumer-retail-sssg",
@@ -2433,7 +2657,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 0% 以下為衰退、0%–3% 為低增長、3%–8% 為健康、8% 以上為強勁；需先確認同店定義。",
+        "standard_en": "A rough guide is below 0% decline, 0%–3% low growth, 3%–8% healthy, and above 8% strong; check the same-store definition first.",
+        "short_term_zh": "同店銷售加速短期提振收入與門店效率預期；放緩則壓抑估值。",
+        "short_term_en": "Faster same-store sales can quickly lift revenue and store-efficiency expectations; a slowdown weighs on valuation.",
+        "long_term_zh": "長期同店增長需看客流、客單價與門店更新；新店擴張不能代替同店質量。",
+        "long_term_en": "Long-run same-store growth needs traffic, basket size, and store refresh; new-store expansion does not replace same-store quality."
+      }
     },
     {
       "id": "sector-energy-utilities-carbon-intensity",
@@ -2516,7 +2748,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 200 以下為低、200–500 為中等、500 以上為高（kg/MWh）；不同電源與排放範圍差異大。",
+        "standard_en": "A rough guide is below 200 low, 200–500 moderate, and above 500 high (kg/MWh); generation types and emissions scopes differ widely.",
+        "short_term_zh": "碳強度上升短期增加轉型與合規壓力；下降則改善風險。",
+        "short_term_en": "Higher carbon intensity can quickly increase transition and compliance pressure; lower intensity improves risk.",
+        "long_term_zh": "長期受燃料結構、電網與政策影響；需確認排放範圍與因子。",
+        "long_term_en": "Long-run intensity depends on fuel mix, the grid, and policy; confirm the emissions scope and factors."
+      }
     },
     {
       "id": "sector-energy-utilities-lcoe",
@@ -2622,7 +2862,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有單一高低標準；應與替代電源、電價、補貼與同業比較。",
+        "standard_en": "There is no single threshold; compare with alternative generation, power prices, subsidies, and peers.",
+        "short_term_zh": "LCOE 上升短期壓縮發電項目回報；下降則提高競爭力。",
+        "short_term_en": "A higher LCOE can quickly compress project returns; a lower LCOE improves competitiveness.",
+        "long_term_zh": "長期 LCOE 受資本開支、燃料、利用小時與折現率影響；需看全生命周期。",
+        "long_term_en": "Long-run LCOE depends on capital spending, fuel, utilisation, and discount rates; assess the full project life."
+      }
     },
     {
       "id": "sector-energy-utilities-utilization-hours",
@@ -2705,7 +2953,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 2,000 小時以下偏低、2,000–4,000 小時為中等、4,000 小時以上較高；不同電源差異大。",
+        "standard_en": "A rough guide is below 2,000 hours low, 2,000–4,000 hours moderate, and above 4,000 hours high; generation types differ widely.",
+        "short_term_zh": "利用小時上升短期提高單位資產收入；下降則壓低回報。",
+        "short_term_en": "Higher utilisation hours can quickly increase revenue per unit of asset; lower hours reduce returns.",
+        "long_term_zh": "長期利用率受需求、電網與檢修影響；高利用率可能加速設備損耗。",
+        "long_term_en": "Long-run utilisation depends on demand, grid connection, and maintenance; high hours can accelerate wear."
+      }
     },
     {
       "id": "sector-manufacturing-capacity-utilization",
@@ -2786,7 +3042,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 70% 以下偏低、70%–85% 為正常、85% 以上偏緊作粗略參考。",
+        "standard_en": "A rough guide is below 70% low, 70%–85% normal, and above 85% tight.",
+        "short_term_zh": "產能利用率上升短期改善固定成本吸收與毛利率；下降則壓抑盈利。",
+        "short_term_en": "Higher capacity use can quickly improve fixed-expense absorption and margins; lower use weighs on earnings.",
+        "long_term_zh": "長期需配合新增產能與需求；長期低利用率可能反映過度投資。",
+        "long_term_en": "Long-run capacity should be read with new capacity and demand; persistently low use may reflect overinvestment."
+      }
     },
     {
       "id": "sector-manufacturing-raw-material-sensitivity",
@@ -2878,7 +3142,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以低於 5% 為低敏感、5%–10% 為中等、10% 以上為高敏感；以收入和價格變動幅度為前提。",
+        "standard_en": "A rough guide is below 5% low sensitivity, 5%–10% moderate, and above 10% high sensitivity; it depends on the revenue base and price move.",
+        "short_term_zh": "原材料價格上升短期壓縮毛利率；若可轉嫁價格，影響會減少。",
+        "short_term_en": "A rise in input prices can quickly compress margins; the effect is smaller if prices can be passed through.",
+        "long_term_zh": "長期敏感度取決於採購集中度、對沖與產品定價能力。",
+        "long_term_en": "Long-run sensitivity depends on procurement concentration, hedging, and pricing power."
+      }
     },
     {
       "id": "sector-real-estate-contract-liabilities",
@@ -2959,7 +3231,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 10% 以下偏低、10%–30% 為中等、30% 以上偏高；需與預售制度和交付安排一起看。",
+        "standard_en": "A rough guide is below 10% low, 10%–30% moderate, and above 30% high; read it with presale rules and delivery schedules.",
+        "short_term_zh": "合同負債比例上升短期改善預售回款；過高則增加交付義務。",
+        "short_term_en": "A higher contract-liability ratio can quickly improve presale cash collection; an excessive level increases delivery obligations.",
+        "long_term_zh": "長期比例受項目周期與融資結構影響；交付延遲會改變負債與現金流。",
+        "long_term_en": "The long-run ratio depends on project cycles and financing structure; delivery delays change liabilities and cash flow."
+      }
     },
     {
       "id": "sector-real-estate-sales-cycle",
@@ -3053,7 +3333,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 90 天以下為快、90–180 天為正常、180 天以上為偏慢；預售模式會改變周期長度。",
+        "standard_en": "A rough guide is below 90 days fast, 90–180 days normal, and above 180 days slow; presale models change the cycle length.",
+        "short_term_zh": "銷售周期拉長短期佔用現金；縮短則改善周轉。",
+        "short_term_en": "A longer sales cycle can quickly tie up cash; a shorter cycle improves turnover.",
+        "long_term_zh": "長期需配合項目開發節奏、預售政策與融資成本；周期長短並非單一好壞。",
+        "long_term_en": "Long-run cycles should be read with development pace, presale policy, and financing expenses; shorter is not automatically better."
+      }
     },
     {
       "id": "sector-real-estate-three-red-lines",
@@ -3147,7 +3435,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "安全墊低於 0 表示平均已越線，0–10 為有限緩衝，10 以上較舒適；但單一紅線觸發仍可能帶來限制。",
+        "standard_en": "A margin below 0 means the average has breached the thresholds, 0–10 is limited buffer, and above 10 is comfortable; a single breached line can still trigger constraints.",
+        "short_term_zh": "越線風險上升短期可能限制融資與拿地；改善則降低再融資壓力。",
+        "short_term_en": "Higher breach risk can quickly restrict financing and land acquisition; improvement reduces refinancing pressure.",
+        "long_term_zh": "長期需看現金流與項目交付；平均安全墊不能替代逐條檢查。",
+        "long_term_en": "Long-run resilience depends on cash flow and project delivery; an average buffer does not replace line-by-line checks."
+      }
     },
     {
       "id": "sector-technology-saas-arr",
@@ -3262,7 +3558,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "絕對值大小取決於公司規模與階段；應與期初 ARR、預算及成長率比較，並觀察流失與擴張。",
+        "standard_en": "The absolute level depends on company scale and stage; compare with opening ARR, budget, and growth rate, and track churn and expansion.",
+        "short_term_zh": "ARR 增長加速短期提升收入可見度；放緩則壓抑估值。",
+        "short_term_en": "Faster ARR growth can quickly improve revenue visibility; a slowdown weighs on valuation.",
+        "long_term_zh": "長期 ARR 質量需看留存率、客戶集中度與合約期限；高增長可能伴隨高流失。",
+        "long_term_en": "Long-run ARR quality depends on retention, customer concentration, and contract duration; high growth can come with high churn."
+      }
     },
     {
       "id": "sector-technology-saas-cac",
@@ -3344,7 +3648,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有單一高低標準；應與 LTV、回收期及新增 ARR 比較，並區分新客戶與擴張。",
+        "standard_en": "There is no single threshold; compare with LTV, payback period, and new ARR, and separate new customers from expansion.",
+        "short_term_zh": "CAC 上升短期壓抑現金流與獲客回報；下降則提高效率。",
+        "short_term_en": "Rising CAC can quickly pressure cash flow and acquisition returns; lower CAC improves efficiency.",
+        "long_term_zh": "長期 CAC 需與 LTV 和留存一起看；高成長可能掩蓋高昂獲客開支。",
+        "long_term_en": "Long-run CAC should be read with LTV and retention; high growth can mask expensive acquisition."
+      }
     },
     {
       "id": "sector-technology-saas-ltv",
@@ -3437,7 +3749,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有單一高低標準；應與 CAC 比較，並留意毛利率與流失率假設。",
+        "standard_en": "There is no single threshold; compare with CAC and watch the gross-margin and churn assumptions.",
+        "short_term_zh": "LTV 上升短期提高客戶價值預期；下降可能反映流失或定價變化。",
+        "short_term_en": "Rising LTV can quickly raise customer-value expectations; a decline may reflect churn or pricing changes.",
+        "long_term_zh": "長期 LTV 假設需定期更新；高流失或低毛利會快速侵蝕價值。",
+        "long_term_en": "Long-run LTV assumptions must be refreshed; high churn or low gross margin can erode value quickly."
+      }
     },
     {
       "id": "sector-technology-saas-ndr",
@@ -3540,7 +3860,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 90% 以下為收縮、90%–100% 為留存、100%–120% 為擴張、120% 以上為強勁擴張。",
+        "standard_en": "A rough guide is below 90% contraction, 90%–100% retention, 100%–120% expansion, and above 120% strong expansion.",
+        "short_term_zh": "NDR 上升短期反映客戶擴張或流失改善；下降可能預示收入壓力。",
+        "short_term_en": "Rising NDR can quickly reflect customer expansion or lower churn; a decline may signal revenue pressure.",
+        "long_term_zh": "長期高 NDR 需有產品黏性與客戶成功能力；新客戶不應混入留存計算。",
+        "long_term_en": "Long-run high NDR needs product stickiness and customer-success execution; new customers should not be included."
+      }
     },
     {
       "id": "sector-technology-saas-rule-of-40",
@@ -3621,7 +3949,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 20% 以下偏弱、20%–40% 為可接受、40% 以上為較強。",
+        "standard_en": "A rough guide is below 20% weak, 20%–40% acceptable, and above 40% strong.",
+        "short_term_zh": "高於 40 短期可能支持估值；低於 20 可能引起盈利或增長疑慮。",
+        "short_term_en": "A reading above 40 can quickly support valuation; below 20 may raise concerns about growth or profitability.",
+        "long_term_zh": "長期需看增長與現金流的可持續性；不同階段的企業標準不同。",
+        "long_term_en": "Long-run sustainability of growth and cash flow matters; companies at different stages need different benchmarks."
+      }
     },
     {
       "id": "valuation-dividend-yield",
@@ -3700,7 +4036,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 1% 以下偏低、1%–3% 為中等、5% 以上偏高；高股息可能反映高派息或高風險。",
+        "standard_en": "A rough guide is below 1% low, 1%–3% moderate, and above 5% high; a high yield can reflect high payouts or high risk.",
+        "short_term_zh": "股息率上升短期可能吸引收益型資金；但下降可能因價格上升或派息減少。",
+        "short_term_en": "A higher yield can quickly attract income-focused capital; a lower yield may come from a price rise or a dividend cut.",
+        "long_term_zh": "長期需看派息可持續性、盈利與現金流；高股息不代表總回報高。",
+        "long_term_en": "Long-run sustainability depends on payout, earnings, and cash flow; a high yield does not guarantee total return."
+      }
     },
     {
       "id": "valuation-ev-ebitda",
@@ -3801,7 +4145,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 5 倍以下偏低、5–10 倍為中等、10–15 倍偏高、15 倍以上很高；資本密集度與增長會影響。",
+        "standard_en": "A rough guide is below 5× low, 5×–10× moderate, 10×–15× high, and above 15× very high; capital intensity and growth matter.",
+        "short_term_zh": "倍數上升短期反映市場對整體企業價值的定價；下降則相反。",
+        "short_term_en": "A rising multiple can quickly reflect how the market values the whole business; a falling multiple works in reverse.",
+        "long_term_zh": "長期需看 EBITDA 質量、資本開支與增長；純粹比較倍數可能忽略資本需求。",
+        "long_term_en": "Long-run analysis needs EBITDA quality, capital spending, and growth; comparing multiples alone can ignore capital needs."
+      }
     },
     {
       "id": "valuation-pb",
@@ -3880,7 +4232,15 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 1 倍以下低於賬面、1–3 倍為中等、3 倍以上偏高；輕資產行業的賬面價值可能失真。",
+        "standard_en": "A rough guide is below 1× under book, 1×–3× moderate, and above 3× high; book value can be misleading for asset-light businesses.",
+        "short_term_zh": "市淨率上升短期反映市場對資產回報或風險的定價；下降則相反。",
+        "short_term_en": "A rising P/B can quickly reflect how the market prices asset returns or risk; a falling P/B works in reverse.",
+        "long_term_zh": "長期需看淨資產回報與資產質量；商譽與減值會影響賬面價值。",
+        "long_term_en": "Long-run valuation needs net asset returns and asset quality; goodwill and impairments affect book value."
+      }
     },
     {
       "id": "valuation-pe",
@@ -3959,7 +4319,1112 @@
         ]
       },
       "version": "1.0",
-      "status": "active"
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 10 倍以下偏低、10–20 倍為中等、20–40 倍偏高、40 倍以上很高；虧損企業不適用。",
+        "standard_en": "A rough guide is below 10× low, 10×–20× moderate, 20×–40× high, and above 40× very high; loss-making companies need a different approach.",
+        "short_term_zh": "估值倍數上升短期反映市場風險偏好或盈利預期；下降則相反。",
+        "short_term_en": "A rising multiple can quickly reflect risk appetite or earnings expectations; a falling multiple works in reverse.",
+        "long_term_zh": "長期需看盈利增長與資本回報；週期高點的低倍數可能是陷阱。",
+        "long_term_en": "Long-run valuation needs earnings growth and capital returns; a low multiple at a cycle peak can be a value trap."
+      }
+    },
+    {
+      "id": "technical-atr",
+      "slug": "atr",
+      "name_zh": "ATR · 平均真實波幅",
+      "name_en": "ATR · Average true range",
+      "abbr": "ATR",
+      "title_zh": "ATR · 平均真實波幅",
+      "title_en": "ATR · Average true range",
+      "subtitle_zh": "日線 · 價格波動幅度",
+      "subtitle_en": "Daily · price volatility range",
+      "category": "technical",
+      "sector_tags": [],
+      "indicator_types": [
+        "volatility"
+      ],
+      "frequency": "daily",
+      "definition_zh": "平均真實波幅以平滑方式追蹤每日真實波幅，衡量價格波動的大小而非方向。",
+      "definition_en": "Average true range smooths daily true ranges and measures the size of price movement rather than its direction.",
+      "inputs": [
+        {
+          "key": "previous_atr",
+          "label_zh": "前期 ATR",
+          "label_en": "Previous ATR",
+          "unit": "currency",
+          "placeholder_zh": "例如 2.5",
+          "placeholder_en": "e.g. 2.5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "true_range",
+          "label_zh": "當期真實波幅",
+          "label_en": "True range",
+          "unit": "currency",
+          "placeholder_zh": "例如 3",
+          "placeholder_en": "e.g. 3",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "period",
+          "label_zh": "期間數",
+          "label_en": "Period",
+          "unit": "number",
+          "placeholder_zh": "例如 14",
+          "placeholder_en": "e.g. 14",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(previous_atr * (period - 1) + true_range) / period",
+        "latex": "(previous\\_atr  \\times  (period - 1) + true\\_range)  \\div  period",
+        "logic_desc_zh": "以平滑公式將前期 ATR 與當期真實波幅加權平均。",
+        "logic_desc_en": "Use the smoothing formula to combine the previous ATR with the current true range.",
+        "edge_cases_zh": "期間數必須大於零；真實波幅需包含跳空與前收盤價因素。",
+        "edge_cases_en": "The period must be greater than zero; true range should account for gaps and the prior close."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 4,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "flow",
+        "tags": [
+          "日線",
+          "波動率",
+          "ATR"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-volatility",
+          "technical-bollinger-width"
+        ]
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有絕對高低：ATR 越高波動越大；可與價格、自身歷史或同類資產比較。",
+        "standard_en": "There is no absolute threshold: a higher ATR means greater volatility; compare with price, its own history, or peers.",
+        "short_term_zh": "ATR 上升短期代表波動擴大，可能需要更寬的風險緩衝；下降代表波動收縮。",
+        "short_term_en": "A rising ATR means wider short-term swings and may require a wider risk buffer; falling ATR means volatility is contracting.",
+        "long_term_zh": "長期 ATR 趨勢可用於調整倉位與風險預算，但不含方向資訊。",
+        "long_term_en": "Long-run ATR trends help size positions and risk budgets, but ATR carries no direction."
+      }
+    },
+    {
+      "id": "technical-bollinger-width",
+      "slug": "bollinger-width",
+      "name_zh": "布林帶寬度 · Bollinger band width",
+      "name_en": "Bollinger band width · Bollinger band width",
+      "abbr": "BB width",
+      "title_zh": "布林帶寬度 · Bollinger band width",
+      "title_en": "Bollinger band width · Bollinger band width",
+      "subtitle_zh": "日線 · 波動擴張或收縮",
+      "subtitle_en": "Daily · volatility expansion or contraction",
+      "category": "technical",
+      "sector_tags": [],
+      "indicator_types": [
+        "volatility"
+      ],
+      "frequency": "daily",
+      "definition_zh": "布林帶寬度衡量上下軌距離相對中軌的比例，用於觀察波動率擴張或收縮。",
+      "definition_en": "Bollinger band width measures the distance between the upper and lower bands relative to the middle band, showing volatility expansion or contraction.",
+      "inputs": [
+        {
+          "key": "upper_band",
+          "label_zh": "上軌",
+          "label_en": "Upper band",
+          "unit": "currency",
+          "placeholder_zh": "例如 110",
+          "placeholder_en": "e.g. 110",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "lower_band",
+          "label_zh": "下軌",
+          "label_en": "Lower band",
+          "unit": "currency",
+          "placeholder_zh": "例如 95",
+          "placeholder_en": "e.g. 95",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "middle_band",
+          "label_zh": "中軌",
+          "label_en": "Middle band",
+          "unit": "currency",
+          "placeholder_zh": "例如 102",
+          "placeholder_en": "e.g. 102",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(upper_band - lower_band) / middle_band * 100",
+        "latex": "(upper\\_band - lower\\_band)  \\div  middle\\_band  \\times  100",
+        "logic_desc_zh": "以上軌減去下軌，除以中軌，再乘以 100。",
+        "logic_desc_en": "Subtract the lower band from the upper band, divide by the middle band, and multiply by 100.",
+        "edge_cases_zh": "中軌不可為零；上下軌需與中軌使用同一期間與價格基礎。",
+        "edge_cases_en": "The middle band must not be zero; all bands must use the same period and price basis."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "flow",
+        "tags": [
+          "日線",
+          "波動率",
+          "布林帶"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-atr",
+          "technical-ma-deviation"
+        ]
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一閾值；寬度上升代表波動擴張，下降代表收縮。5% 與 15% 可作粗略參考，但需看資產。",
+        "standard_en": "There is no universal threshold; a rising width means volatility expansion and a falling width means contraction. 5% and 15% are only rough references.",
+        "short_term_zh": "寬度急速擴張短期可能伴隨突破；收縮則可能醞釀突破。",
+        "short_term_en": "A rapid expansion can quickly accompany a breakout; contraction can set up a later breakout.",
+        "long_term_zh": "長期寬度與波動率周期相關；低位不代表突破必然發生。",
+        "long_term_en": "Long-run width relates to volatility cycles; a low level does not guarantee a breakout."
+      }
+    },
+    {
+      "id": "technical-ema",
+      "slug": "ema",
+      "name_zh": "EMA · 指數移動平均",
+      "name_en": "EMA · Exponential moving average",
+      "abbr": "EMA",
+      "title_zh": "EMA · 指數移動平均",
+      "title_en": "EMA · Exponential moving average",
+      "subtitle_zh": "日線 · 近期價格加權的趨勢線",
+      "subtitle_en": "Daily · trend line weighted toward recent prices",
+      "category": "technical",
+      "sector_tags": [],
+      "indicator_types": [
+        "trend"
+      ],
+      "frequency": "daily",
+      "definition_zh": "指數移動平均以平滑係數給予近期價格更高權重，比簡單移動平均更貼近最新價格。",
+      "definition_en": "An exponential moving average gives more weight to recent prices through a smoothing factor, making it more responsive than a simple moving average.",
+      "inputs": [
+        {
+          "key": "current_price",
+          "label_zh": "當期價格",
+          "label_en": "Current price",
+          "unit": "currency",
+          "placeholder_zh": "例如 105",
+          "placeholder_en": "e.g. 105",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "previous_ema",
+          "label_zh": "前期 EMA",
+          "label_en": "Previous EMA",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "period",
+          "label_zh": "期間數",
+          "label_en": "Period",
+          "unit": "number",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "current_price * (2 / (period + 1)) + previous_ema * (1 - 2 / (period + 1))",
+        "latex": "current\\_price  \\times  (2  \\div  (period + 1)) + previous\\_ema  \\times  (1 - 2  \\div  (period + 1))",
+        "logic_desc_zh": "先計算平滑係數 2 ÷（期間數 + 1），再以當期價格與前期 EMA 加權平均。",
+        "logic_desc_en": "Calculate the smoothing factor 2 ÷ (period + 1), then weight the current price and the previous EMA.",
+        "edge_cases_zh": "期間數必須大於零；前期 EMA 需與當期價格使用相同復權與時間頻率。",
+        "edge_cases_en": "The period must be greater than zero; the previous EMA must use the same adjustment and time frequency as the current price."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "日線",
+          "均線",
+          "趨勢"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-sma",
+          "technical-macd"
+        ]
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "與 SMA 類似，但對近期價格更敏感；價格在上方為偏多，下方為偏空。",
+        "standard_en": "Similar to the SMA but more sensitive to recent prices; price above is read as bullish and below as bearish.",
+        "short_term_zh": "EMA 轉折較快，適合短線，但假訊號亦較多。",
+        "short_term_en": "EMA turns faster and suits short horizons, but false signals are more common.",
+        "long_term_zh": "長期 EMA 方向可觀察趨勢，但需配合其他指標確認。",
+        "long_term_en": "The long-run EMA direction can indicate trend, but confirmation from other tools is useful."
+      }
+    },
+    {
+      "id": "technical-ma-deviation",
+      "slug": "ma-deviation",
+      "name_zh": "均線乖離率 · MA deviation",
+      "name_en": "MA deviation · Deviation from moving average",
+      "abbr": "MA deviation",
+      "title_zh": "均線乖離率 · MA deviation",
+      "title_en": "MA deviation · Deviation from moving average",
+      "subtitle_zh": "日線 · 價格偏離均線的程度",
+      "subtitle_en": "Daily · distance from the moving average",
+      "category": "technical",
+      "sector_tags": [],
+      "indicator_types": [
+        "trend"
+      ],
+      "frequency": "daily",
+      "definition_zh": "價格相對移動平均的百分比差距，正值表示價格高於均線，負值表示低於均線。",
+      "definition_en": "The percentage gap between price and its moving average; positive means above the average and negative means below.",
+      "inputs": [
+        {
+          "key": "price",
+          "label_zh": "價格",
+          "label_en": "Price",
+          "unit": "currency",
+          "placeholder_zh": "例如 105",
+          "placeholder_en": "e.g. 105",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "moving_average",
+          "label_zh": "移動平均",
+          "label_en": "Moving average",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(price - moving_average) / moving_average * 100",
+        "latex": "(price - moving\\_average)  \\div  moving\\_average  \\times  100",
+        "logic_desc_zh": "以價格減去移動平均，除以移動平均，再乘以 100。",
+        "logic_desc_en": "Subtract the moving average from the price, divide by the moving average, and multiply by 100.",
+        "edge_cases_zh": "移動平均不可為零；乖離過大可能代表趨勢強勁，也可能代表短線過度延伸。",
+        "edge_cases_en": "The moving average must not be zero; a large deviation can indicate a strong trend or a short-term extension."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "日線",
+          "乖離率",
+          "均值回歸"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-sma",
+          "technical-bollinger-width"
+        ]
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "以偏離均線的幅度判讀：一般以 ±5% 內為常見，±10% 以上可能過度延伸；不同資產與波動率差異大。",
+        "standard_en": "Read the distance from the average: within ±5% is common, while beyond ±10% may be overextended; differences across assets and volatility are large.",
+        "short_term_zh": "正乖離過大短期容易回調；負乖離過大可能技術反彈，但趨勢仍可延續。",
+        "short_term_en": "A large positive deviation can quickly invite a pullback; a large negative one may produce a technical rebound, but the trend can persist.",
+        "long_term_zh": "長期高乖離可能反映趨勢強勁；均值回歸不是必然。",
+        "long_term_en": "Long-run high deviation can reflect a strong trend; mean reversion is not guaranteed."
+      }
+    },
+    {
+      "id": "technical-macd",
+      "slug": "macd",
+      "name_zh": "MACD · 指數平滑異同移動平均",
+      "name_en": "MACD · Moving average convergence divergence",
+      "abbr": "MACD",
+      "title_zh": "MACD · 指數平滑異同移動平均",
+      "title_en": "MACD · Moving average convergence divergence",
+      "subtitle_zh": "日線 · 快慢均線的差值",
+      "subtitle_en": "Daily · difference between fast and slow averages",
+      "category": "technical",
+      "sector_tags": [],
+      "indicator_types": [
+        "trend"
+      ],
+      "frequency": "daily",
+      "definition_zh": "MACD 線是快線 EMA 減去慢線 EMA，用來觀察短期趨勢相對長期趨勢的變化。",
+      "definition_en": "The MACD line is the fast EMA minus the slow EMA, tracking how the short-term trend changes relative to the long-term trend.",
+      "inputs": [
+        {
+          "key": "fast_ema",
+          "label_zh": "快線 EMA",
+          "label_en": "Fast EMA",
+          "unit": "currency",
+          "placeholder_zh": "例如 102",
+          "placeholder_en": "e.g. 102",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "slow_ema",
+          "label_zh": "慢線 EMA",
+          "label_en": "Slow EMA",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "fast_ema - slow_ema",
+        "latex": "fast\\_ema - slow\\_ema",
+        "logic_desc_zh": "以快線 EMA 減去慢線 EMA，得到 MACD 線。",
+        "logic_desc_en": "Subtract the slow EMA from the fast EMA to obtain the MACD line.",
+        "edge_cases_zh": "快線與慢線需使用相同價格與復權方式；期間通常以 12 與 26 日為例，亦可自行調整。",
+        "edge_cases_en": "Use the same price and adjustment basis for both EMAs; 12 and 26 periods are common defaults, but the periods can be changed."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 4,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "日線",
+          "MACD",
+          "趨勢"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-ema",
+          "technical-macd-histogram"
+        ]
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "MACD 線高於 0 表示快線高於慢線，偏多；低於 0 偏空。差值越遠動能越強，但需看訊號線。",
+        "standard_en": "A MACD line above 0 means the fast EMA is above the slow EMA and is read as bullish; below 0 it is bearish. A larger gap signals stronger momentum, but the signal line matters.",
+        "short_term_zh": "翻正或翻負短期可能預示動能轉折；震盪市假訊號常見。",
+        "short_term_en": "A turn positive or negative can quickly signal a momentum shift; false signals are common in range-bound markets.",
+        "long_term_zh": "長期 MACD 與價格背離可能提示趨勢減弱，需搭配趨勢工具。",
+        "long_term_en": "A long-run divergence between MACD and price can hint at weakening trend; pair it with trend tools."
+      }
+    },
+    {
+      "id": "technical-macd-histogram",
+      "slug": "macd-histogram",
+      "name_zh": "MACD 柱狀圖 · MACD histogram",
+      "name_en": "MACD histogram · MACD histogram",
+      "abbr": "MACD hist.",
+      "title_zh": "MACD 柱狀圖 · MACD histogram",
+      "title_en": "MACD histogram · MACD histogram",
+      "subtitle_zh": "日線 · 快線與訊號線的距離",
+      "subtitle_en": "Daily · distance between MACD and its signal line",
+      "category": "technical",
+      "sector_tags": [],
+      "indicator_types": [
+        "momentum"
+      ],
+      "frequency": "daily",
+      "definition_zh": "MACD 柱狀圖是 MACD 線減去訊號線，正值代表短期動能較強，負值代表動能轉弱。",
+      "definition_en": "The MACD histogram is the MACD line minus its signal line; positive values show stronger short-term momentum and negative values show weakening momentum.",
+      "inputs": [
+        {
+          "key": "macd_line",
+          "label_zh": "MACD 線",
+          "label_en": "MACD line",
+          "unit": "currency",
+          "placeholder_zh": "例如 2",
+          "placeholder_en": "e.g. 2",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "signal_line",
+          "label_zh": "訊號線",
+          "label_en": "Signal line",
+          "unit": "currency",
+          "placeholder_zh": "例如 1.5",
+          "placeholder_en": "e.g. 1.5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "macd_line - signal_line",
+        "latex": "macd\\_line - signal\\_line",
+        "logic_desc_zh": "以 MACD 線減去訊號線，得到柱狀圖數值。",
+        "logic_desc_en": "Subtract the signal line from the MACD line to obtain the histogram.",
+        "edge_cases_zh": "MACD 線與訊號線需使用同一價格與期間設定；柱狀圖的正負變化通常比單一水平更受關注。",
+        "edge_cases_en": "Use the same price and period settings for the MACD and signal lines; the change in sign is often more informative than an absolute level."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 4,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "日線",
+          "MACD",
+          "動量"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-macd",
+          "technical-rsi"
+        ]
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "柱狀圖高於 0 表示 MACD 高於訊號線，短期動能偏強；低於 0 偏弱。",
+        "standard_en": "A histogram above 0 means the MACD line is above its signal line, showing stronger short-term momentum; below 0 it is weaker.",
+        "short_term_zh": "柱狀圖由負轉正短期常視為動能改善；由正轉負則相反。",
+        "short_term_en": "A histogram turning from negative to positive is often read as improving momentum; the reverse applies on a positive-to-negative turn.",
+        "long_term_zh": "長期柱狀圖背離可提示動能變化，但不宜單獨作長期判斷。",
+        "long_term_en": "Long-run histogram divergence can hint at momentum change, but it should not stand alone."
+      }
+    },
+    {
+      "id": "technical-roc",
+      "slug": "roc",
+      "name_zh": "ROC · 價格變化率",
+      "name_en": "ROC · Price rate of change",
+      "abbr": "ROC",
+      "title_zh": "ROC · 價格變化率",
+      "title_en": "ROC · Price rate of change",
+      "subtitle_zh": "日線 · 期間價格變動百分比",
+      "subtitle_en": "Daily · percentage price change over a period",
+      "category": "technical",
+      "sector_tags": [],
+      "indicator_types": [
+        "momentum"
+      ],
+      "frequency": "daily",
+      "definition_zh": "價格變化率計算當期價格相對前期價格的百分比變動，是簡潔的動量指標。",
+      "definition_en": "Price rate of change measures the percentage change from a prior price and is a simple momentum gauge.",
+      "inputs": [
+        {
+          "key": "current_price",
+          "label_zh": "當期價格",
+          "label_en": "Current price",
+          "unit": "currency",
+          "placeholder_zh": "例如 105",
+          "placeholder_en": "e.g. 105",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_price",
+          "label_zh": "前期價格",
+          "label_en": "Prior price",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_price - prior_price) / prior_price * 100",
+        "latex": "(current\\_price - prior\\_price)  \\div  prior\\_price  \\times  100",
+        "logic_desc_zh": "以當期價格減去前期價格，除以前期價格，再乘以 100。",
+        "logic_desc_en": "Subtract the prior price from the current price, divide by the prior price, and multiply by 100.",
+        "edge_cases_zh": "前期價格不可為零；前後價格需使用同一復權方式與期間設定。",
+        "edge_cases_en": "The prior price must not be zero; both prices must use the same adjustment method and period setting."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "動量",
+          "變化率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-rsi",
+          "technical-volume-ratio"
+        ]
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "以 0 為正負分界：正 ROC 表示價格上升，負值表示下跌；幅度需與自身歷史比較。",
+        "standard_en": "The sign matters: positive ROC means price rose and negative ROC means it fell; compare the magnitude with its own history.",
+        "short_term_zh": "正負切換短期可作動量轉折觀察；高 ROC 也可能代表過度延伸。",
+        "short_term_en": "A sign change can quickly flag a momentum shift; a high ROC can also mean the move is overextended.",
+        "long_term_zh": "長期 ROC 可觀察趨勢強度，但需注意基期效應。",
+        "long_term_en": "Long-run ROC can be read for trend strength, but base effects matter."
+      }
+    },
+    {
+      "id": "technical-rsi",
+      "slug": "rsi",
+      "name_zh": "RSI · 相對強弱指數",
+      "name_en": "RSI · Relative strength index",
+      "abbr": "RSI",
+      "title_zh": "RSI · 相對強弱指數",
+      "title_en": "RSI · Relative strength index",
+      "subtitle_zh": "日線 · 漲跌動能相對強度",
+      "subtitle_en": "Daily · relative strength of gains and losses",
+      "category": "technical",
+      "sector_tags": [],
+      "indicator_types": [
+        "momentum"
+      ],
+      "frequency": "daily",
+      "definition_zh": "相對強弱指數把一段期間的平均上漲幅度與平均下跌幅度相比，衡量買賣動能。",
+      "definition_en": "The relative strength index compares average gains with average losses over a period to measure momentum.",
+      "inputs": [
+        {
+          "key": "average_gain",
+          "label_zh": "平均上漲幅度",
+          "label_en": "Average gain",
+          "unit": "currency",
+          "placeholder_zh": "例如 2.5",
+          "placeholder_en": "e.g. 2.5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "average_loss",
+          "label_zh": "平均下跌幅度",
+          "label_en": "Average loss",
+          "unit": "currency",
+          "placeholder_zh": "例如 1.5",
+          "placeholder_en": "e.g. 1.5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "100 * average_gain / (average_gain + average_loss)",
+        "latex": "100  \\times  average\\_gain  \\div  (average\\_gain + average\\_loss)",
+        "logic_desc_zh": "以平均上漲幅度除以平均上漲與平均下跌幅度之和，再乘以 100。",
+        "logic_desc_en": "Divide average gain by the sum of average gain and average loss, then multiply by 100.",
+        "edge_cases_zh": "平均上漲與平均下跌幅度不可同時為零；常用期間為 14 日，需使用同一價格與頻率。",
+        "edge_cases_en": "Average gain and average loss cannot both be zero; 14 periods is a common default, and both inputs must use the same price and frequency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "點",
+        "suffix_en": "pts"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "動量",
+          "超買超賣"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-stochastic-k",
+          "technical-macd-histogram"
+        ]
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "常用 30/70：低於 30 超賣、30–70 中性、高於 70 超買；強趨勢中可長時間停留極端區。",
+        "standard_en": "Common bands are 30/70: below 30 oversold, 30–70 neutral, and above 70 overbought; strong trends can stay at extremes for a long time.",
+        "short_term_zh": "超賣反彈與超買回調可能出現，但不是必然；需看趨勢與成交量。",
+        "short_term_en": "Oversold bounces and overbought pullbacks can occur but are not guaranteed; read them with trend and volume.",
+        "long_term_zh": "長期 RSI 與價格背離可提示趨勢疲勞；50 中線附近的變化也有參考價值。",
+        "long_term_en": "Long-run divergence between RSI and price can hint at trend fatigue; moves around the 50 midline also matter."
+      }
+    },
+    {
+      "id": "technical-sma",
+      "slug": "sma",
+      "name_zh": "SMA · 簡單移動平均",
+      "name_en": "SMA · Simple moving average",
+      "abbr": "SMA",
+      "title_zh": "SMA · 簡單移動平均",
+      "title_en": "SMA · Simple moving average",
+      "subtitle_zh": "日線 · 價格趨勢的平滑基準",
+      "subtitle_en": "Daily · smoothed price trend",
+      "category": "technical",
+      "sector_tags": [],
+      "indicator_types": [
+        "trend"
+      ],
+      "frequency": "daily",
+      "definition_zh": "簡單移動平均把一段期間內的收盤價加總後除以期間數，是最常用的趨勢平滑工具。",
+      "definition_en": "A simple moving average sums closing prices over a period and divides by the number of observations; it is a common trend smoother.",
+      "inputs": [
+        {
+          "key": "sum_of_closes",
+          "label_zh": "期間收盤價總和",
+          "label_en": "Sum of closing prices",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,500,000",
+          "placeholder_en": "e.g. 1,500,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "period",
+          "label_zh": "期間數",
+          "label_en": "Period",
+          "unit": "number",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "sum_of_closes / period",
+        "latex": "sum\\_of\\_closes  \\div  period",
+        "logic_desc_zh": "把期間收盤價加總後除以期間數，得到該期間的簡單移動平均。",
+        "logic_desc_en": "Sum the closing prices in the period and divide by the number of observations.",
+        "edge_cases_zh": "期間數必須大於零；股價除權除息、復權方式與停牌日會影響平均值。",
+        "edge_cases_en": "The period must be greater than zero; splits, dividends, price-adjustment methods, and suspension days affect the average."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "日線",
+          "均線",
+          "趨勢"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-ema",
+          "technical-ma-deviation"
+        ]
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "價格高於 SMA 視為趨勢偏多，低於則偏空；SMA 斜率與價格距離比單一價位更重要。",
+        "standard_en": "Price above the SMA is read as a bullish trend and below it as bearish; the slope and distance from the SMA matter more than a single level.",
+        "short_term_zh": "跌破 SMA 短期可能觸發趨勢跟隨賣壓；站上則相反。",
+        "short_term_en": "A break below the SMA can quickly trigger trend-following selling; a move above works in reverse.",
+        "long_term_zh": "長期 SMA 方向可用來辨識大趨勢；橫盤時訊號容易反覆。",
+        "long_term_en": "The long-run SMA direction helps identify the primary trend; signals whipsaw in sideways markets."
+      }
+    },
+    {
+      "id": "technical-stochastic-k",
+      "slug": "stochastic-k",
+      "name_zh": "隨機指標 %K · Stochastic %K",
+      "name_en": "Stochastic %K · Stochastic %K",
+      "abbr": "%K",
+      "title_zh": "隨機指標 %K · Stochastic %K",
+      "title_en": "Stochastic %K · Stochastic %K",
+      "subtitle_zh": "日線 · 收盤價在期間區間的位置",
+      "subtitle_en": "Daily · position of the close within the period range",
+      "category": "technical",
+      "sector_tags": [],
+      "indicator_types": [
+        "momentum"
+      ],
+      "frequency": "daily",
+      "definition_zh": "隨機指標 %K 衡量收盤價在最近區間中的相對位置，反映短期買賣壓力。",
+      "definition_en": "Stochastic %K measures where the close sits within the recent range, reflecting short-term buying and selling pressure.",
+      "inputs": [
+        {
+          "key": "close",
+          "label_zh": "收盤價",
+          "label_en": "Close",
+          "unit": "currency",
+          "placeholder_zh": "例如 105",
+          "placeholder_en": "e.g. 105",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "lowest_low",
+          "label_zh": "期間最低價",
+          "label_en": "Lowest low",
+          "unit": "currency",
+          "placeholder_zh": "例如 95",
+          "placeholder_en": "e.g. 95",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "highest_high",
+          "label_zh": "期間最高價",
+          "label_en": "Highest high",
+          "unit": "currency",
+          "placeholder_zh": "例如 110",
+          "placeholder_en": "e.g. 110",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(close - lowest_low) / (highest_high - lowest_low) * 100",
+        "latex": "(close - lowest\\_low)  \\div  (highest\\_high - lowest\\_low)  \\times  100",
+        "logic_desc_zh": "以收盤價減去期間最低價，除以期間最高價與最低價之差，再乘以 100。",
+        "logic_desc_en": "Subtract the period low from the close, divide by the high-low range, and multiply by 100.",
+        "edge_cases_zh": "期間最高價與最低價不可相同；需使用同一期間與同一價格序列。",
+        "edge_cases_en": "The period high and low must not be the same; use the same period and price series."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "點",
+        "suffix_en": "pts"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "動量",
+          "隨機指標"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-rsi",
+          "technical-macd"
+        ]
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "常用 20/80：低於 20 超賣、20–80 中性、高於 80 超買。",
+        "standard_en": "Common bands are 20/80: below 20 oversold, 20–80 neutral, and above 80 overbought.",
+        "short_term_zh": "超賣或超買切換可作短線反轉觀察；震盪市較有效。",
+        "short_term_en": "Shifts between oversold and overbought can be watched for short-term reversals; they work better in range-bound markets.",
+        "long_term_zh": "長期區間與背離可提示動能，但強趨勢下容易鈍化。",
+        "long_term_en": "Long-run ranges and divergences can hint at momentum, but the measure can become dull in strong trends."
+      }
+    },
+    {
+      "id": "technical-volatility",
+      "slug": "volatility",
+      "name_zh": "年化波動率 · Annualised volatility",
+      "name_en": "Annualised volatility · Annualised volatility",
+      "abbr": "Volatility",
+      "title_zh": "年化波動率 · Annualised volatility",
+      "title_en": "Annualised volatility · Annualised volatility",
+      "subtitle_zh": "日線 · 日收益率波動年化",
+      "subtitle_en": "Daily · annualised daily-return volatility",
+      "category": "technical",
+      "sector_tags": [],
+      "indicator_types": [
+        "volatility"
+      ],
+      "frequency": "daily",
+      "definition_zh": "以日收益率標準差乘以每年交易日數的平方根，估算年化波動率。",
+      "definition_en": "Annualised volatility estimates the yearly volatility by multiplying daily return standard deviation by the square root of trading days.",
+      "inputs": [
+        {
+          "key": "daily_stddev",
+          "label_zh": "日收益率標準差",
+          "label_en": "Daily return standard deviation",
+          "unit": "percent",
+          "placeholder_zh": "例如 1.2",
+          "placeholder_en": "e.g. 1.2",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "trading_days",
+          "label_zh": "每年交易日數",
+          "label_en": "Trading days per year",
+          "unit": "number",
+          "placeholder_zh": "例如 252",
+          "placeholder_en": "e.g. 252",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "daily_stddev * sqrt(trading_days)",
+        "latex": "daily\\_stddev  \\times  sqrt(trading\\_days)",
+        "logic_desc_zh": "以日收益率標準差乘以交易日數的平方根。日收益率通常以百分點輸入。",
+        "logic_desc_en": "Multiply the daily return standard deviation by the square root of trading days; daily returns are normally entered in percentage points.",
+        "edge_cases_zh": "日收益率標準差與交易日數需為同一標的與期間；不同市場的交易日數可能不同。",
+        "edge_cases_en": "Use the same instrument and period for the standard deviation and trading days; trading-day counts vary by market."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "flow",
+        "tags": [
+          "日線",
+          "波動率",
+          "年化"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-atr",
+          "technical-bollinger-width"
+        ]
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "常見粗略分級：15% 以下為低、15%–30% 為中等、30% 以上為高；不同資產與市場差異大。",
+        "standard_en": "A rough guide is below 15% low, 15%–30% moderate, and above 30% high; assets and markets differ widely.",
+        "short_term_zh": "波動率上升短期常伴隨風險偏好下降或事件衝擊；下降代表市場較平靜。",
+        "short_term_en": "Rising volatility often comes with lower risk appetite or event shocks in the short term; falling volatility means markets are calmer.",
+        "long_term_zh": "長期波動率與風險溢價、估值折現有關；需注意肥尾與波動聚集。",
+        "long_term_en": "Long-run volatility links to risk premia and valuation discounting; watch fat tails and volatility clustering."
+      }
+    },
+    {
+      "id": "technical-volume-ratio",
+      "slug": "volume-ratio",
+      "name_zh": "量比 · Volume ratio",
+      "name_en": "Volume ratio · Volume ratio",
+      "abbr": "Volume ratio",
+      "title_zh": "量比 · Volume ratio",
+      "title_en": "Volume ratio · Volume ratio",
+      "subtitle_zh": "日線 · 成交量相對平均量",
+      "subtitle_en": "Daily · volume relative to its average",
+      "category": "technical",
+      "sector_tags": [],
+      "indicator_types": [
+        "volume"
+      ],
+      "frequency": "daily",
+      "definition_zh": "量比把當期成交量除以平均成交量，衡量交易活躍程度。",
+      "definition_en": "Volume ratio divides current volume by average volume to measure trading activity relative to normal.",
+      "inputs": [
+        {
+          "key": "current_volume",
+          "label_zh": "當期成交量",
+          "label_en": "Current volume",
+          "unit": "number",
+          "placeholder_zh": "例如 2,000,000",
+          "placeholder_en": "e.g. 2,000,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "average_volume",
+          "label_zh": "平均成交量",
+          "label_en": "Average volume",
+          "unit": "number",
+          "placeholder_zh": "例如 1,000,000",
+          "placeholder_en": "e.g. 1,000,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "current_volume / average_volume",
+        "latex": "current\\_volume  \\div  average\\_volume",
+        "logic_desc_zh": "以當期成交量除以平均成交量。",
+        "logic_desc_en": "Divide current volume by average volume.",
+        "edge_cases_zh": "平均成交量不可為零；成交量口徑需區分股數與手數，且需同一交易時段。",
+        "edge_cases_en": "Average volume must not be zero; confirm the unit of volume and use the same trading session."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "成交量",
+          "量比"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-roc",
+          "technical-sma"
+        ]
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "以 1 為平均基準：低於 1 成交較淡，1–1.5 為正常，1.5 以上放大，2 以上常視為顯著放量。",
+        "standard_en": "A ratio near 1 is average: below 1 is quiet, 1–1.5 is normal, above 1.5 is elevated, and above 2 is often considered a significant volume surge.",
+        "short_term_zh": "放量上漲短期可能確認突破；放量下跌可能表示拋售；縮量則代表觀望。",
+        "short_term_en": "A high-volume rise can quickly confirm a breakout; a high-volume fall can signal selling; light volume suggests caution.",
+        "long_term_zh": "長期量能趨勢可輔助判斷資金參與度，但需配合價格結構。",
+        "long_term_en": "Long-run volume trends can help gauge participation, but need price structure for context."
+      }
     }
   ],
   "cases": [

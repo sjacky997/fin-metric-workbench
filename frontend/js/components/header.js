@@ -14,8 +14,10 @@
       'index.html': 'home',
       'indicator.html': 'detail',
       'macro.html': 'macro',
+      'general.html': 'general',
       'sector.html': 'sector',
       'valuation.html': 'valuation',
+      'technical.html': 'technical',
       'search.html': 'search',
       'cases.html': 'cases',
       'feedback.html': 'feedback'
@@ -36,7 +38,10 @@
   function build() {
     var lang = FM.state.get().lang;
     var active = currentPage();
-    var links = FM.config.navigation.headerLinks.map(function (item) {
+    var featureFlags = FM.config.featureFlags;
+    var links = FM.config.navigation.headerLinks.filter(function (item) {
+      return !item.feature || !featureFlags || featureFlags.isEnabled(item.feature);
+    }).map(function (item) {
       var current = item.id === active ? ' aria-current="page"' : '';
       return '<a class="site-nav__link" href="' + esc(item.href) + '"' + current + '>' +
         esc(lang === 'en' ? item.label_en : item.label_zh) + '</a>';
@@ -66,14 +71,18 @@
       return;
     }
     listening = true;
+    function refreshHeader() {
+      var root = global.document.getElementById('site-header');
+      if (root) {
+        root.innerHTML = build();
+      }
+    }
     FM.state.subscribe(function (next, changedKey) {
       if (changedKey === 'lang') {
-        var root = global.document.getElementById('site-header');
-        if (root) {
-          root.innerHTML = build();
-        }
+        refreshHeader();
       }
     });
+    global.document.addEventListener('fm:feature-flags-change', refreshHeader);
   }
 
   function bind(container) {

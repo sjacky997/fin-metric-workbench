@@ -64,3 +64,13 @@ relations:
   - sector-banking-capital-adequacy
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 1% 以下偏低、1%–2% 為中等、2% 以上偏高；分類標準與經濟周期會影響水平。
+  standard_en: A rough guide is below 1% low, 1%–2% moderate, and above 2% high; classification rules and the cycle affect
+    the level.
+  short_term_zh: 不良率上升短期增加撥備壓力與盈利波動；下降則改善資產質量預期。
+  short_term_en: A rising NPL ratio can quickly raise provisioning pressure and earnings volatility; a decline improves asset-quality
+    expectations.
+  long_term_zh: 長期不良率需與撥備覆蓋和核銷政策一起看；低不良率不一定代表低風險。
+  long_term_en: Long-run NPLs should be read with provision coverage and write-off policy; a low ratio does not always mean
+    low risk.

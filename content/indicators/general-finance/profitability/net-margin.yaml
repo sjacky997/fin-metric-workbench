@@ -65,3 +65,11 @@ relations:
   - general-roe
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 5% 以下偏低、5%–15% 中等、15% 以上較高作粗略參考；行業與商業模式差異很大。
+  standard_en: A rough guide is below 5% low, 5%–15% moderate, and above 15% high; industries and business models differ widely.
+  short_term_zh: 淨利率上升短期推動盈利與估值預期；下降可能來自毛利、費用或稅項變化。
+  short_term_en: Rising net margin can quickly lift earnings and valuation expectations; a decline may reflect gross profit,
+    expenses, or taxes.
+  long_term_zh: 長期淨利率需觀察費用控制與一次性項目；高利潤率可能吸引競爭。
+  long_term_en: Long-run net margin requires watching expense discipline and one-off items; high margins can attract competition.

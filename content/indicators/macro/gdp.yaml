@@ -74,3 +74,13 @@ relations:
   - macro-pmi
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 沒有單一通用高低標準。成熟經濟體 0%–2% 常視為低增長，2%–5% 為溫和至正常，5% 以上為高增長，負值為收縮。
+  standard_en: There is no single universal threshold. For mature economies, 0%–2% is often low growth, 2%–5% is moderate
+    to normal, above 5% is high growth, and a negative reading is contraction.
+  short_term_zh: GDP 放緩短期影響就業、收入與企業盈利預期；加速則改善風險偏好。
+  short_term_en: Slower GDP can quickly weigh on employment, income, and earnings expectations; faster growth improves risk
+    appetite.
+  long_term_zh: 長期趨勢取決於人口、生產率與投資；單季數據需看基數、季節調整與修訂。
+  long_term_en: Long-run performance depends on demographics, productivity, and investment; quarterly data needs base effects,
+    seasonal adjustment, and revisions.

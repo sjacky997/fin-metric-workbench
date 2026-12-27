@@ -65,3 +65,13 @@ relations:
   - sector-real-estate-sales-cycle
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 10% 以下偏低、10%–30% 為中等、30% 以上偏高；需與預售制度和交付安排一起看。
+  standard_en: A rough guide is below 10% low, 10%–30% moderate, and above 30% high; read it with presale rules and delivery
+    schedules.
+  short_term_zh: 合同負債比例上升短期改善預售回款；過高則增加交付義務。
+  short_term_en: A higher contract-liability ratio can quickly improve presale cash collection; an excessive level increases
+    delivery obligations.
+  long_term_zh: 長期比例受項目周期與融資結構影響；交付延遲會改變負債與現金流。
+  long_term_en: The long-run ratio depends on project cycles and financing structure; delivery delays change liabilities and
+    cash flow.

@@ -68,3 +68,13 @@ relations:
   - general-roic
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 持續負值可能代表擴張投資或現金流壓力；持續正值且與淨利潤匹配較健康。
+  standard_en: Persistent negative values can reflect expansion investment or cash-flow stress; persistent positive values
+    that track net income are healthier.
+  short_term_zh: 自由現金流轉弱短期可能提高融資需求；轉強則支持回購、還債或再投資。
+  short_term_en: Weaker free cash flow can quickly increase financing needs; stronger free cash flow supports buybacks, debt
+    repayment, or reinvestment.
+  long_term_zh: 長期自由現金流受資本開支與競爭優勢影響；高資本開支需要驗證回報。
+  long_term_en: Long-run free cash flow depends on capital spending and competitive advantage; high capital spending needs
+    a return test.

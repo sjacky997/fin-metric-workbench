@@ -7,7 +7,8 @@
     macro: ['宏觀', '宏觀市場', '宏觀經濟', 'macro'],
     general: ['通用財務', '通用', '財務通用', 'general'],
     sector: ['行業板塊', '行業', '行業專業', '板塊', 'sector', 'industry', 'professional'],
-    valuation: ['估值與市場', '估值', '市場', 'valuation', 'market']
+    valuation: ['估值與市場', '估值', '市場', 'valuation', 'market'],
+    technical: ['技術分析', '技術', 'technical']
   };
 
   function esc(value) {

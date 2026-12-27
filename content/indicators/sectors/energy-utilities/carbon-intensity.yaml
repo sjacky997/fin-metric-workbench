@@ -66,3 +66,12 @@ relations:
   - sector-energy-utilities-utilization-hours
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 200 以下為低、200–500 為中等、500 以上為高（kg/MWh）；不同電源與排放範圍差異大。
+  standard_en: A rough guide is below 200 low, 200–500 moderate, and above 500 high (kg/MWh); generation types and emissions
+    scopes differ widely.
+  short_term_zh: 碳強度上升短期增加轉型與合規壓力；下降則改善風險。
+  short_term_en: Higher carbon intensity can quickly increase transition and compliance pressure; lower intensity improves
+    risk.
+  long_term_zh: 長期受燃料結構、電網與政策影響；需確認排放範圍與因子。
+  long_term_en: Long-run intensity depends on fuel mix, the grid, and policy; confirm the emissions scope and factors.

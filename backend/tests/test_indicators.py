@@ -15,8 +15,8 @@ def test_catalogue_count() -> None:
     response = client().get("/api/v1/indicators")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["total"] == 46
-    assert len(payload["items"]) == 46
+    assert payload["total"] == 58
+    assert len(payload["items"]) == 58
     assert payload["items"][0]["id"] == "macro-cpi"
 
 
@@ -24,6 +24,16 @@ def test_category_filter() -> None:
     response = client().get("/api/v1/indicators", params={"category": "macro"})
     assert response.status_code == 200
     assert response.json()["total"] == 8
+
+
+def test_technical_and_type_filters() -> None:
+    technical = client().get("/api/v1/indicators", params={"category": "technical"})
+    assert technical.status_code == 200
+    assert technical.json()["total"] == 12
+
+    trend = client().get("/api/v1/indicators", params={"type": "trend"})
+    assert trend.status_code == 200
+    assert trend.json()["total"] == 4
 
 
 def test_sector_and_valuation_filters() -> None:
@@ -89,3 +99,18 @@ def test_backend_serves_the_frontend() -> None:
     assert "金融指標計算服務" in response.text
     assert client().get("/css/base.css").status_code == 200
     assert client().get("/js/data/fallback.js").status_code == 200
+
+
+def test_interpretation_is_exposed_for_all_indicators() -> None:
+    items = client().get("/api/v1/indicators").json()["items"]
+    for item in items:
+        interpretation = item.get("interpretation") or {}
+        for field in (
+            "standard_zh",
+            "standard_en",
+            "short_term_zh",
+            "short_term_en",
+            "long_term_zh",
+            "long_term_en",
+        ):
+            assert interpretation.get(field), item["id"] + " missing interpretation." + field

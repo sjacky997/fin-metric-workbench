@@ -76,3 +76,12 @@ relations:
   - general-operating-cashflow
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 90 天以下為快、90–180 天為正常、180 天以上為偏慢；預售模式會改變周期長度。
+  standard_en: A rough guide is below 90 days fast, 90–180 days normal, and above 180 days slow; presale models change the
+    cycle length.
+  short_term_zh: 銷售周期拉長短期佔用現金；縮短則改善周轉。
+  short_term_en: A longer sales cycle can quickly tie up cash; a shorter cycle improves turnover.
+  long_term_zh: 長期需配合項目開發節奏、預售政策與融資成本；周期長短並非單一好壞。
+  long_term_en: Long-run cycles should be read with development pace, presale policy, and financing expenses; shorter is not
+    automatically better.

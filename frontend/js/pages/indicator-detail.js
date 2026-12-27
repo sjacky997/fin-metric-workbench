@@ -219,6 +219,34 @@
     }
   }
 
+  function interpretationHtml(item) {
+    var interpretation = item && item.interpretation;
+    if (!interpretation) {
+      return '';
+    }
+    var language = state.get().lang;
+    var standard = language === 'en' ? interpretation.standard_en : interpretation.standard_zh;
+    var shortTerm = language === 'en' ? interpretation.short_term_en : interpretation.short_term_zh;
+    var longTerm = language === 'en' ? interpretation.long_term_en : interpretation.long_term_zh;
+    if (!standard && !shortTerm && !longTerm) {
+      return '';
+    }
+    return '' +
+      '<section class="panel interpretation-panel">' +
+        '<div class="section-heading">' +
+          '<div>' +
+            '<h2>' + esc(t('判斷標準', 'How to read it')) + '</h2>' +
+            '<p class="section-heading__hint">' + esc(t('以下為一般觀察，非投資建議；實際閾值會因經濟體、行業與週期而異。', 'General guidance only, not investment advice; thresholds vary by economy, industry, and cycle.')) + '</p>' +
+          '</div>' +
+        '</div>' +
+        (standard ? '<p class="interpretation-text">' + esc(standard) + '</p>' : '') +
+        '<div class="impact-grid">' +
+          (shortTerm ? '<div class="impact-card impact-card--short"><h3>' + esc(t('短期影響', 'Short-term impact')) + '</h3><p>' + esc(shortTerm) + '</p></div>' : '') +
+          (longTerm ? '<div class="impact-card impact-card--long"><h3>' + esc(t('長期影響', 'Long-term impact')) + '</h3><p>' + esc(longTerm) + '</p></div>' : '') +
+        '</div>' +
+      '</section>';
+  }
+
   function renderEncyclopedia() {
     var node = byId('detail-encyclopedia');
     if (!node || !indicator) {
@@ -232,6 +260,7 @@
           '<div class="section-heading"><h2>' + esc(t('定義', 'Definition')) + '</h2></div>' +
           '<p class="definition-text">' + esc(definition || '') + '</p>' +
         '</section>' +
+        interpretationHtml(indicator) +
         '<div id="detail-encyclopedia-formula"></div>' +
         infoHtml(indicator) +
         relatedHtml(indicator) +

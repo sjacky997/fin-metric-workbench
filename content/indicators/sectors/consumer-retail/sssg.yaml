@@ -67,3 +67,13 @@ relations:
   - sector-consumer-retail-inventory-days
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 0% 以下為衰退、0%–3% 為低增長、3%–8% 為健康、8% 以上為強勁；需先確認同店定義。
+  standard_en: A rough guide is below 0% decline, 0%–3% low growth, 3%–8% healthy, and above 8% strong; check the same-store
+    definition first.
+  short_term_zh: 同店銷售加速短期提振收入與門店效率預期；放緩則壓抑估值。
+  short_term_en: Faster same-store sales can quickly lift revenue and store-efficiency expectations; a slowdown weighs on
+    valuation.
+  long_term_zh: 長期同店增長需看客流、客單價與門店更新；新店擴張不能代替同店質量。
+  long_term_en: Long-run same-store growth needs traffic, basket size, and store refresh; new-store expansion does not replace
+    same-store quality.

@@ -83,3 +83,19 @@ def test_invalid_numeric_input_is_rejected() -> None:
     )
     assert response.status_code == 422
     assert response.json()["code"] == "invalid_input"
+
+
+def test_technical_indicator_calculation() -> None:
+    response = client().post(
+        "/api/v1/calculate",
+        json={
+            "indicator_id": "technical-rsi",
+            "inputs": {"average_gain": 2.5, "average_loss": 1.5},
+            "language": "zh",
+        },
+    )
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["result"] == 62.5
+    assert payload["unit"] == "number"
+    assert payload["suffix_zh"] == "點"

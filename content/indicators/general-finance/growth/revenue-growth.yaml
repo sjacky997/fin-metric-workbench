@@ -65,3 +65,13 @@ relations:
   - general-roe
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 0% 以下為收縮、0%–10% 為中等、10% 以上為較高成長；成熟與成長型企業不可直接比較。
+  standard_en: A rough guide is below 0% contraction, 0%–10% moderate growth, and above 10% high growth; mature and growth
+    companies are not directly comparable.
+  short_term_zh: 收入增長加速短期改善訂單與盈利預期；放緩可能壓抑估值。
+  short_term_en: Accelerating revenue growth can quickly improve order and earnings expectations; a slowdown can weigh on
+    valuation.
+  long_term_zh: 長期收入增長需看可持續性、併購與匯率影響；單季高增長未必代表長期趨勢。
+  long_term_en: Long-run revenue growth depends on durability, acquisitions, and currency effects; one strong quarter does
+    not define a trend.

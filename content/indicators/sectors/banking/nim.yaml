@@ -75,3 +75,11 @@ relations:
   - sector-banking-capital-adequacy
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 1.5% 以下偏低、1.5%–2.5% 為中等、2.5% 以上較高；需與同業與利率周期比較。
+  standard_en: A rough guide is below 1.5% low, 1.5%–2.5% moderate, and above 2.5% high; compare with peers and the rate cycle.
+  short_term_zh: NIM 擴張短期推升銀行利息收入；收窄則壓抑盈利。
+  short_term_en: A widening NIM can quickly lift bank interest income; a narrowing NIM weighs on earnings.
+  long_term_zh: 長期 NIM 取決於資產定價、存款結構與風險偏好；高息差可能伴隨更高風險。
+  long_term_en: Long-run NIM depends on asset pricing, deposit mix, and risk appetite; a wide margin may come with higher
+    risk.

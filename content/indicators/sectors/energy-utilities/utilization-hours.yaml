@@ -67,3 +67,11 @@ relations:
   - sector-energy-utilities-carbon-intensity
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 2,000 小時以下偏低、2,000–4,000 小時為中等、4,000 小時以上較高；不同電源差異大。
+  standard_en: A rough guide is below 2,000 hours low, 2,000–4,000 hours moderate, and above 4,000 hours high; generation
+    types differ widely.
+  short_term_zh: 利用小時上升短期提高單位資產收入；下降則壓低回報。
+  short_term_en: Higher utilisation hours can quickly increase revenue per unit of asset; lower hours reduce returns.
+  long_term_zh: 長期利用率受需求、電網與檢修影響；高利用率可能加速設備損耗。
+  long_term_en: Long-run utilisation depends on demand, grid connection, and maintenance; high hours can accelerate wear.

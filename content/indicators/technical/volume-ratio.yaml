@@ -1,0 +1,73 @@
+id: technical-volume-ratio
+slug: volume-ratio
+name_zh: 量比 · Volume ratio
+name_en: Volume ratio · Volume ratio
+abbr: Volume ratio
+title_zh: 量比 · Volume ratio
+title_en: Volume ratio · Volume ratio
+subtitle_zh: 日線 · 成交量相對平均量
+subtitle_en: Daily · volume relative to its average
+category: technical
+sector_tags: []
+indicator_types:
+- volume
+frequency: daily
+definition_zh: 量比把當期成交量除以平均成交量，衡量交易活躍程度。
+definition_en: Volume ratio divides current volume by average volume to measure trading activity relative to normal.
+inputs:
+- key: current_volume
+  label_zh: 當期成交量
+  label_en: Current volume
+  unit: number
+  placeholder_zh: 例如 2,000,000
+  placeholder_en: e.g. 2,000,000
+  required: true
+  step: any
+  input_mode: decimal
+- key: average_volume
+  label_zh: 平均成交量
+  label_en: Average volume
+  unit: number
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: current_volume / average_volume
+  latex: current\_volume  \div  average\_volume
+  logic_desc_zh: 以當期成交量除以平均成交量。
+  logic_desc_en: Divide current volume by average volume.
+  edge_cases_zh: 平均成交量不可為零；成交量口徑需區分股數與手數，且需同一交易時段。
+  edge_cases_en: Average volume must not be zero; confirm the unit of volume and use the same trading session.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 成交量
+  - 量比
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-roc
+  - technical-sma
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 以 1 為平均基準：低於 1 成交較淡，1–1.5 為正常，1.5 以上放大，2 以上常視為顯著放量。
+  standard_en: 'A ratio near 1 is average: below 1 is quiet, 1–1.5 is normal, above 1.5 is elevated, and above 2 is often
+    considered a significant volume surge.'
+  short_term_zh: 放量上漲短期可能確認突破；放量下跌可能表示拋售；縮量則代表觀望。
+  short_term_en: A high-volume rise can quickly confirm a breakout; a high-volume fall can signal selling; light volume suggests
+    caution.
+  long_term_zh: 長期量能趨勢可輔助判斷資金參與度，但需配合價格結構。
+  long_term_en: Long-run volume trends can help gauge participation, but need price structure for context.

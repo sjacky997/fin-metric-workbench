@@ -209,7 +209,7 @@ def validate_expression(expression: str) -> dict[str, Any]:
         return {"valid": False, "message": "公式包含未支援的字元"}
     try:
         names = extract_variables(text)
-        sample = {name: 1 for name in names}
+        sample = {name: index + 1 for index, name in enumerate(names)}
         evaluate_expression(text, sample)
     except FormulaError as exc:
         return {"valid": False, "message": str(exc)}

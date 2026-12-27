@@ -1,0 +1,83 @@
+id: technical-atr
+slug: atr
+name_zh: ATR · 平均真實波幅
+name_en: ATR · Average true range
+abbr: ATR
+title_zh: ATR · 平均真實波幅
+title_en: ATR · Average true range
+subtitle_zh: 日線 · 價格波動幅度
+subtitle_en: Daily · price volatility range
+category: technical
+sector_tags: []
+indicator_types:
+- volatility
+frequency: daily
+definition_zh: 平均真實波幅以平滑方式追蹤每日真實波幅，衡量價格波動的大小而非方向。
+definition_en: Average true range smooths daily true ranges and measures the size of price movement rather than its direction.
+inputs:
+- key: previous_atr
+  label_zh: 前期 ATR
+  label_en: Previous ATR
+  unit: currency
+  placeholder_zh: 例如 2.5
+  placeholder_en: e.g. 2.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: true_range
+  label_zh: 當期真實波幅
+  label_en: True range
+  unit: currency
+  placeholder_zh: 例如 3
+  placeholder_en: e.g. 3
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: period
+  label_zh: 期間數
+  label_en: Period
+  unit: number
+  placeholder_zh: 例如 14
+  placeholder_en: e.g. 14
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: (previous_atr * (period - 1) + true_range) / period
+  latex: (previous\_atr  \times  (period - 1) + true\_range)  \div  period
+  logic_desc_zh: 以平滑公式將前期 ATR 與當期真實波幅加權平均。
+  logic_desc_en: Use the smoothing formula to combine the previous ATR with the current true range.
+  edge_cases_zh: 期間數必須大於零；真實波幅需包含跳空與前收盤價因素。
+  edge_cases_en: The period must be greater than zero; true range should account for gaps and the prior close.
+output:
+  unit: currency
+  precision: 4
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: flow
+  tags:
+  - 日線
+  - 波動率
+  - ATR
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-volatility
+  - technical-bollinger-width
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有絕對高低：ATR 越高波動越大；可與價格、自身歷史或同類資產比較。
+  standard_en: 'There is no absolute threshold: a higher ATR means greater volatility; compare with price, its own history,
+    or peers.'
+  short_term_zh: ATR 上升短期代表波動擴大，可能需要更寬的風險緩衝；下降代表波動收縮。
+  short_term_en: A rising ATR means wider short-term swings and may require a wider risk buffer; falling ATR means volatility
+    is contracting.
+  long_term_zh: 長期 ATR 趨勢可用於調整倉位與風險預算，但不含方向資訊。
+  long_term_en: Long-run ATR trends help size positions and risk budgets, but ATR carries no direction.

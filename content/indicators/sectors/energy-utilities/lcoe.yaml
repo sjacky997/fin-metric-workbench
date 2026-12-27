@@ -87,3 +87,11 @@ relations:
   - sector-energy-utilities-carbon-intensity
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 沒有單一高低標準；應與替代電源、電價、補貼與同業比較。
+  standard_en: There is no single threshold; compare with alternative generation, power prices, subsidies, and peers.
+  short_term_zh: LCOE 上升短期壓縮發電項目回報；下降則提高競爭力。
+  short_term_en: A higher LCOE can quickly compress project returns; a lower LCOE improves competitiveness.
+  long_term_zh: 長期 LCOE 受資本開支、燃料、利用小時與折現率影響；需看全生命周期。
+  long_term_en: Long-run LCOE depends on capital spending, fuel, utilisation, and discount rates; assess the full project
+    life.

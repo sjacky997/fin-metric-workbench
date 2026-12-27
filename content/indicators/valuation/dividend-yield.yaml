@@ -63,3 +63,13 @@ relations:
   - general-operating-cashflow
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 1% 以下偏低、1%–3% 為中等、5% 以上偏高；高股息可能反映高派息或高風險。
+  standard_en: A rough guide is below 1% low, 1%–3% moderate, and above 5% high; a high yield can reflect high payouts or
+    high risk.
+  short_term_zh: 股息率上升短期可能吸引收益型資金；但下降可能因價格上升或派息減少。
+  short_term_en: A higher yield can quickly attract income-focused capital; a lower yield may come from a price rise or a
+    dividend cut.
+  long_term_zh: 長期需看派息可持續性、盈利與現金流；高股息不代表總回報高。
+  long_term_en: Long-run sustainability depends on payout, earnings, and cash flow; a high yield does not guarantee total
+    return.

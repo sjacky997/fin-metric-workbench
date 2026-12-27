@@ -5,7 +5,7 @@
   var globalConfig = global.FM_CONFIG = global.FM_CONFIG || {};
 
   var DEFAULTS = {
-    technical: false,
+    technical: true,
     macroLinkage: false,
     macroScenario: false,
     formulaSandbox: false,

@@ -1,0 +1,75 @@
+id: technical-sma
+slug: sma
+name_zh: SMA · 簡單移動平均
+name_en: SMA · Simple moving average
+abbr: SMA
+title_zh: SMA · 簡單移動平均
+title_en: SMA · Simple moving average
+subtitle_zh: 日線 · 價格趨勢的平滑基準
+subtitle_en: Daily · smoothed price trend
+category: technical
+sector_tags: []
+indicator_types:
+- trend
+frequency: daily
+definition_zh: 簡單移動平均把一段期間內的收盤價加總後除以期間數，是最常用的趨勢平滑工具。
+definition_en: A simple moving average sums closing prices over a period and divides by the number of observations; it is
+  a common trend smoother.
+inputs:
+- key: sum_of_closes
+  label_zh: 期間收盤價總和
+  label_en: Sum of closing prices
+  unit: currency
+  placeholder_zh: 例如 1,500,000
+  placeholder_en: e.g. 1,500,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: period
+  label_zh: 期間數
+  label_en: Period
+  unit: number
+  placeholder_zh: 例如 20
+  placeholder_en: e.g. 20
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: sum_of_closes / period
+  latex: sum\_of\_closes  \div  period
+  logic_desc_zh: 把期間收盤價加總後除以期間數，得到該期間的簡單移動平均。
+  logic_desc_en: Sum the closing prices in the period and divide by the number of observations.
+  edge_cases_zh: 期間數必須大於零；股價除權除息、復權方式與停牌日會影響平均值。
+  edge_cases_en: The period must be greater than zero; splits, dividends, price-adjustment methods, and suspension days affect
+    the average.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 日線
+  - 均線
+  - 趨勢
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-ema
+  - technical-ma-deviation
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 價格高於 SMA 視為趨勢偏多，低於則偏空；SMA 斜率與價格距離比單一價位更重要。
+  standard_en: Price above the SMA is read as a bullish trend and below it as bearish; the slope and distance from the SMA
+    matter more than a single level.
+  short_term_zh: 跌破 SMA 短期可能觸發趨勢跟隨賣壓；站上則相反。
+  short_term_en: A break below the SMA can quickly trigger trend-following selling; a move above works in reverse.
+  long_term_zh: 長期 SMA 方向可用來辨識大趨勢；橫盤時訊號容易反覆。
+  long_term_en: The long-run SMA direction helps identify the primary trend; signals whipsaw in sideways markets.

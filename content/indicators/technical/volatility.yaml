@@ -1,0 +1,75 @@
+id: technical-volatility
+slug: volatility
+name_zh: 年化波動率 · Annualised volatility
+name_en: Annualised volatility · Annualised volatility
+abbr: Volatility
+title_zh: 年化波動率 · Annualised volatility
+title_en: Annualised volatility · Annualised volatility
+subtitle_zh: 日線 · 日收益率波動年化
+subtitle_en: Daily · annualised daily-return volatility
+category: technical
+sector_tags: []
+indicator_types:
+- volatility
+frequency: daily
+definition_zh: 以日收益率標準差乘以每年交易日數的平方根，估算年化波動率。
+definition_en: Annualised volatility estimates the yearly volatility by multiplying daily return standard deviation by the
+  square root of trading days.
+inputs:
+- key: daily_stddev
+  label_zh: 日收益率標準差
+  label_en: Daily return standard deviation
+  unit: percent
+  placeholder_zh: 例如 1.2
+  placeholder_en: e.g. 1.2
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: trading_days
+  label_zh: 每年交易日數
+  label_en: Trading days per year
+  unit: number
+  placeholder_zh: 例如 252
+  placeholder_en: e.g. 252
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: daily_stddev * sqrt(trading_days)
+  latex: daily\_stddev  \times  sqrt(trading\_days)
+  logic_desc_zh: 以日收益率標準差乘以交易日數的平方根。日收益率通常以百分點輸入。
+  logic_desc_en: Multiply the daily return standard deviation by the square root of trading days; daily returns are normally
+    entered in percentage points.
+  edge_cases_zh: 日收益率標準差與交易日數需為同一標的與期間；不同市場的交易日數可能不同。
+  edge_cases_en: Use the same instrument and period for the standard deviation and trading days; trading-day counts vary by
+    market.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: flow
+  tags:
+  - 日線
+  - 波動率
+  - 年化
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-atr
+  - technical-bollinger-width
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 常見粗略分級：15% 以下為低、15%–30% 為中等、30% 以上為高；不同資產與市場差異大。
+  standard_en: A rough guide is below 15% low, 15%–30% moderate, and above 30% high; assets and markets differ widely.
+  short_term_zh: 波動率上升短期常伴隨風險偏好下降或事件衝擊；下降代表市場較平靜。
+  short_term_en: Rising volatility often comes with lower risk appetite or event shocks in the short term; falling volatility
+    means markets are calmer.
+  long_term_zh: 長期波動率與風險溢價、估值折現有關；需注意肥尾與波動聚集。
+  long_term_en: Long-run volatility links to risk premia and valuation discounting; watch fat tails and volatility clustering.

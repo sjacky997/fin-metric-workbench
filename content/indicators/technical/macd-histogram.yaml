@@ -1,0 +1,76 @@
+id: technical-macd-histogram
+slug: macd-histogram
+name_zh: MACD 柱狀圖 · MACD histogram
+name_en: MACD histogram · MACD histogram
+abbr: MACD hist.
+title_zh: MACD 柱狀圖 · MACD histogram
+title_en: MACD histogram · MACD histogram
+subtitle_zh: 日線 · 快線與訊號線的距離
+subtitle_en: Daily · distance between MACD and its signal line
+category: technical
+sector_tags: []
+indicator_types:
+- momentum
+frequency: daily
+definition_zh: MACD 柱狀圖是 MACD 線減去訊號線，正值代表短期動能較強，負值代表動能轉弱。
+definition_en: The MACD histogram is the MACD line minus its signal line; positive values show stronger short-term momentum
+  and negative values show weakening momentum.
+inputs:
+- key: macd_line
+  label_zh: MACD 線
+  label_en: MACD line
+  unit: currency
+  placeholder_zh: 例如 2
+  placeholder_en: e.g. 2
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: signal_line
+  label_zh: 訊號線
+  label_en: Signal line
+  unit: currency
+  placeholder_zh: 例如 1.5
+  placeholder_en: e.g. 1.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: macd_line - signal_line
+  latex: macd\_line - signal\_line
+  logic_desc_zh: 以 MACD 線減去訊號線，得到柱狀圖數值。
+  logic_desc_en: Subtract the signal line from the MACD line to obtain the histogram.
+  edge_cases_zh: MACD 線與訊號線需使用同一價格與期間設定；柱狀圖的正負變化通常比單一水平更受關注。
+  edge_cases_en: Use the same price and period settings for the MACD and signal lines; the change in sign is often more informative
+    than an absolute level.
+output:
+  unit: currency
+  precision: 4
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 日線
+  - MACD
+  - 動量
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-macd
+  - technical-rsi
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 柱狀圖高於 0 表示 MACD 高於訊號線，短期動能偏強；低於 0 偏弱。
+  standard_en: A histogram above 0 means the MACD line is above its signal line, showing stronger short-term momentum; below
+    0 it is weaker.
+  short_term_zh: 柱狀圖由負轉正短期常視為動能改善；由正轉負則相反。
+  short_term_en: A histogram turning from negative to positive is often read as improving momentum; the reverse applies on
+    a positive-to-negative turn.
+  long_term_zh: 長期柱狀圖背離可提示動能變化，但不宜單獨作長期判斷。
+  long_term_en: Long-run histogram divergence can hint at momentum change, but it should not stand alone.

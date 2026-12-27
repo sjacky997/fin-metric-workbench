@@ -12,7 +12,8 @@
     "cases": "Cases",
     "feedback": "Feedback",
     "menu": "Menu",
-    "language": "Language"
+    "language": "Language",
+    "technical": "Technical analysis"
   },
   "common": {
     "search": "Search",
@@ -32,7 +33,11 @@
     "copyFormula": "Copy formula",
     "copied": "Copied",
     "copyFailed": "Copy failed",
-    "close": "Close"
+    "close": "Close",
+    "judgement": "How to read it",
+    "shortTerm": "Short-term impact",
+    "longTerm": "Long-term impact",
+    "adviceNote": "General guidance only, not investment advice; thresholds vary by economy, industry, and cycle."
   },
   "home": {
     "eyebrow": "Financial indicator workbench",
@@ -113,5 +118,15 @@
   },
   "footer": {
     "tagline": "Financial Indicator Workbench · fundamental indicator lookup and calculation"
+  },
+  "general": {
+    "eyebrow": "General finance",
+    "title": "General finance indicators",
+    "description": "Understand corporate financial performance through profitability, growth, solvency, operations, and cash flow."
+  },
+  "technical": {
+    "eyebrow": "Technical analysis",
+    "title": "Technical analysis indicators",
+    "description": "Calculate trend, momentum, and volatility from price and volume series with manual inputs; live market data is not connected yet."
   }
 }

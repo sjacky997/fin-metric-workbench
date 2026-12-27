@@ -65,3 +65,13 @@ relations:
   - general-net-margin
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 0% 以下為衰退、0%–10% 為中等、10% 以上為較高成長；低基期與一次性項目會扭曲比率。
+  standard_en: A rough guide is below 0% decline, 0%–10% moderate growth, and above 10% high growth; a low base and one-off
+    items can distort the rate.
+  short_term_zh: 淨利潤增長加速短期推升盈利預期；放緩或轉負可能壓抑估值。
+  short_term_en: Accelerating net profit can quickly lift earnings expectations; a slowdown or negative turn can weigh on
+    valuation.
+  long_term_zh: 長期盈利增長需與收入及現金流匹配；會計利潤與現金流的缺口值得留意。
+  long_term_en: Long-run profit growth should be read with revenue and cash flow; gaps between accounting profit and cash
+    generation matter.

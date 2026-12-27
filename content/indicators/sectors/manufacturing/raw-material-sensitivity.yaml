@@ -75,3 +75,11 @@ relations:
   - general-gross-margin
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以低於 5% 為低敏感、5%–10% 為中等、10% 以上為高敏感；以收入和價格變動幅度為前提。
+  standard_en: A rough guide is below 5% low sensitivity, 5%–10% moderate, and above 10% high sensitivity; it depends on the
+    revenue base and price move.
+  short_term_zh: 原材料價格上升短期壓縮毛利率；若可轉嫁價格，影響會減少。
+  short_term_en: A rise in input prices can quickly compress margins; the effect is smaller if prices can be passed through.
+  long_term_zh: 長期敏感度取決於採購集中度、對沖與產品定價能力。
+  long_term_en: Long-run sensitivity depends on procurement concentration, hedging, and pricing power.

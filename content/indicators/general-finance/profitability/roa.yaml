@@ -65,3 +65,13 @@ relations:
   - general-asset-turnover
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 2% 以下偏低、2%–8% 中等、8% 以上較高作粗略參考；資本密集型與輕資產行業不宜直接比較。
+  standard_en: A rough guide is below 2% low, 2%–8% moderate, and above 8% high; capital-intensive and asset-light industries
+    are not directly comparable.
+  short_term_zh: ROA 上升短期反映資產效率或盈利改善；下降可能來自利潤率或資產規模變化。
+  short_term_en: Rising ROA can quickly reflect better asset efficiency or earnings; a decline may come from margins or a
+    larger asset base.
+  long_term_zh: 長期高 ROA 需要持續的資產運用能力；大量新增資產可能短暫拉低比率。
+  long_term_en: Long-run high ROA requires sustained asset productivity; large additions to assets can temporarily dilute
+    the ratio.

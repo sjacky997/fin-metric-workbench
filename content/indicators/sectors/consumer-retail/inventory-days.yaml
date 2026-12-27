@@ -75,3 +75,10 @@ relations:
   - sector-consumer-retail-sales-per-area
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 30 天以下為快、30–90 天為正常、90 天以上為偏慢，實際標準視零售品類而定。
+  standard_en: A rough guide is below 30 days fast, 30–90 days normal, and above 90 days slow; retail categories differ.
+  short_term_zh: 存貨天數上升短期佔用現金並增加折價風險；下降則改善去化。
+  short_term_en: Rising inventory days can quickly tie up cash and raise markdown risk; lower days improve clearing.
+  long_term_zh: 長期需看存貨結構與季節性；過低可能代表缺貨風險。
+  long_term_en: Long-run inventory days should be read with mix and seasonality; very low days can signal stock-out risk.

@@ -68,3 +68,13 @@ relations:
   - sector-consumer-retail-inventory-days
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 沒有通用閾值；應與同業、同店與歷史比較，並留意建築面積與可售面積的差異。
+  standard_en: There is no universal threshold; compare with peers, same-store metrics, and history, and distinguish gross
+    floor area from selling area.
+  short_term_zh: 坪效上升短期反映空間效率改善；下降可能來自客流或定價壓力。
+  short_term_en: Higher sales per area can quickly reflect better space productivity; a decline may come from traffic or pricing
+    pressure.
+  long_term_zh: 長期坪效需配合租金、毛利與門店密度；過度擴張可能拉低平均水平。
+  long_term_en: Long-run sales per area should be read with rent, margin, and store density; over-expansion can dilute the
+    average.

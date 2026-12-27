@@ -1,0 +1,76 @@
+id: technical-macd
+slug: macd
+name_zh: MACD · 指數平滑異同移動平均
+name_en: MACD · Moving average convergence divergence
+abbr: MACD
+title_zh: MACD · 指數平滑異同移動平均
+title_en: MACD · Moving average convergence divergence
+subtitle_zh: 日線 · 快慢均線的差值
+subtitle_en: Daily · difference between fast and slow averages
+category: technical
+sector_tags: []
+indicator_types:
+- trend
+frequency: daily
+definition_zh: MACD 線是快線 EMA 減去慢線 EMA，用來觀察短期趨勢相對長期趨勢的變化。
+definition_en: The MACD line is the fast EMA minus the slow EMA, tracking how the short-term trend changes relative to the
+  long-term trend.
+inputs:
+- key: fast_ema
+  label_zh: 快線 EMA
+  label_en: Fast EMA
+  unit: currency
+  placeholder_zh: 例如 102
+  placeholder_en: e.g. 102
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: slow_ema
+  label_zh: 慢線 EMA
+  label_en: Slow EMA
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: fast_ema - slow_ema
+  latex: fast\_ema - slow\_ema
+  logic_desc_zh: 以快線 EMA 減去慢線 EMA，得到 MACD 線。
+  logic_desc_en: Subtract the slow EMA from the fast EMA to obtain the MACD line.
+  edge_cases_zh: 快線與慢線需使用相同價格與復權方式；期間通常以 12 與 26 日為例，亦可自行調整。
+  edge_cases_en: Use the same price and adjustment basis for both EMAs; 12 and 26 periods are common defaults, but the periods
+    can be changed.
+output:
+  unit: currency
+  precision: 4
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 日線
+  - MACD
+  - 趨勢
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-ema
+  - technical-macd-histogram
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: MACD 線高於 0 表示快線高於慢線，偏多；低於 0 偏空。差值越遠動能越強，但需看訊號線。
+  standard_en: A MACD line above 0 means the fast EMA is above the slow EMA and is read as bullish; below 0 it is bearish.
+    A larger gap signals stronger momentum, but the signal line matters.
+  short_term_zh: 翻正或翻負短期可能預示動能轉折；震盪市假訊號常見。
+  short_term_en: A turn positive or negative can quickly signal a momentum shift; false signals are common in range-bound
+    markets.
+  long_term_zh: 長期 MACD 與價格背離可能提示趨勢減弱，需搭配趨勢工具。
+  long_term_en: A long-run divergence between MACD and price can hint at weakening trend; pair it with trend tools.

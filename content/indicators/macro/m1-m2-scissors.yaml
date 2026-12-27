@@ -64,3 +64,13 @@ relations:
   - macro-cpi
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 剪刀差通常以 0 為分界：負值表示 M1 增速低於 M2，正值則相反；差距越大，資金活化或定期化程度越明顯。
+  standard_en: 'The spread is usually read around zero: a negative value means M1 growth is below M2 growth, while a positive
+    value means the reverse; larger gaps signal more money activation or more term deposits.'
+  short_term_zh: 剪刀差快速擴大短期反映企業活期資金更活躍；快速轉負則可能預示投資與交易意願轉弱。
+  short_term_en: A rapidly widening positive spread suggests more active corporate demand deposits in the near term; a rapid
+    turn negative may signal weaker investment and transaction activity.
+  long_term_zh: 長期持續負值可能反映存款定期化與經濟活化不足；需配合信貸與房地產周期。
+  long_term_en: A persistently negative spread may reflect a shift into term deposits and weaker economic activation; read
+    it with lending and property cycles.

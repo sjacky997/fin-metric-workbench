@@ -66,3 +66,11 @@ relations:
   - general-interest-coverage
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 40% 以下偏低、40%–60% 中等、60%–70% 偏高、70% 以上高；金融企業的負債結構不同。
+  standard_en: A rough guide is below 40% low, 40%–60% moderate, 60%–70% elevated, and above 70% high; financial companies
+    have different liability structures.
+  short_term_zh: 槓桿上升短期提高股東回報彈性，也提高利息與再融資風險。
+  short_term_en: Higher leverage can quickly amplify equity returns but also raises interest and refinancing risk.
+  long_term_zh: 長期高槓桿需靠現金流與資產質量支撐；去槓桿可能壓抑增長。
+  long_term_en: Long-run high leverage needs cash flow and asset quality; deleveraging can restrain growth.

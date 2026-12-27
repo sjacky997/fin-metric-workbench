@@ -1,0 +1,74 @@
+id: technical-ma-deviation
+slug: ma-deviation
+name_zh: 均線乖離率 · MA deviation
+name_en: MA deviation · Deviation from moving average
+abbr: MA deviation
+title_zh: 均線乖離率 · MA deviation
+title_en: MA deviation · Deviation from moving average
+subtitle_zh: 日線 · 價格偏離均線的程度
+subtitle_en: Daily · distance from the moving average
+category: technical
+sector_tags: []
+indicator_types:
+- trend
+frequency: daily
+definition_zh: 價格相對移動平均的百分比差距，正值表示價格高於均線，負值表示低於均線。
+definition_en: The percentage gap between price and its moving average; positive means above the average and negative means
+  below.
+inputs:
+- key: price
+  label_zh: 價格
+  label_en: Price
+  unit: currency
+  placeholder_zh: 例如 105
+  placeholder_en: e.g. 105
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: moving_average
+  label_zh: 移動平均
+  label_en: Moving average
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (price - moving_average) / moving_average * 100
+  latex: (price - moving\_average)  \div  moving\_average  \times  100
+  logic_desc_zh: 以價格減去移動平均，除以移動平均，再乘以 100。
+  logic_desc_en: Subtract the moving average from the price, divide by the moving average, and multiply by 100.
+  edge_cases_zh: 移動平均不可為零；乖離過大可能代表趨勢強勁，也可能代表短線過度延伸。
+  edge_cases_en: The moving average must not be zero; a large deviation can indicate a strong trend or a short-term extension.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 日線
+  - 乖離率
+  - 均值回歸
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-sma
+  - technical-bollinger-width
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 以偏離均線的幅度判讀：一般以 ±5% 內為常見，±10% 以上可能過度延伸；不同資產與波動率差異大。
+  standard_en: 'Read the distance from the average: within ±5% is common, while beyond ±10% may be overextended; differences
+    across assets and volatility are large.'
+  short_term_zh: 正乖離過大短期容易回調；負乖離過大可能技術反彈，但趨勢仍可延續。
+  short_term_en: A large positive deviation can quickly invite a pullback; a large negative one may produce a technical rebound,
+    but the trend can persist.
+  long_term_zh: 長期高乖離可能反映趨勢強勁；均值回歸不是必然。
+  long_term_en: Long-run high deviation can reflect a strong trend; mean reversion is not guaranteed.

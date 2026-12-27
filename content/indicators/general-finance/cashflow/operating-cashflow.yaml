@@ -77,3 +77,12 @@ relations:
   - general-net-profit-growth
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 沒有單一高低標準；負值、長期低於淨利潤或波動過大都需要進一步檢查。
+  standard_en: There is no single threshold; negative values, a persistent gap below net income, or high volatility all deserve
+    a closer look.
+  short_term_zh: 經營現金流轉弱短期可能限制投資與股利；轉強則提高現金彈性。
+  short_term_en: Weaker operating cash flow can quickly constrain investment and dividends; stronger cash flow adds flexibility.
+  long_term_zh: 長期經營現金流應與淨利潤及營運資金變化匹配；會計利潤不等於現金。
+  long_term_en: Long-run operating cash flow should match net income and working-capital changes; accounting profit is not
+    cash.

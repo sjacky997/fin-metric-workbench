@@ -1,0 +1,84 @@
+id: technical-stochastic-k
+slug: stochastic-k
+name_zh: 隨機指標 %K · Stochastic %K
+name_en: Stochastic %K · Stochastic %K
+abbr: '%K'
+title_zh: 隨機指標 %K · Stochastic %K
+title_en: Stochastic %K · Stochastic %K
+subtitle_zh: 日線 · 收盤價在期間區間的位置
+subtitle_en: Daily · position of the close within the period range
+category: technical
+sector_tags: []
+indicator_types:
+- momentum
+frequency: daily
+definition_zh: 隨機指標 %K 衡量收盤價在最近區間中的相對位置，反映短期買賣壓力。
+definition_en: Stochastic %K measures where the close sits within the recent range, reflecting short-term buying and selling
+  pressure.
+inputs:
+- key: close
+  label_zh: 收盤價
+  label_en: Close
+  unit: currency
+  placeholder_zh: 例如 105
+  placeholder_en: e.g. 105
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: lowest_low
+  label_zh: 期間最低價
+  label_en: Lowest low
+  unit: currency
+  placeholder_zh: 例如 95
+  placeholder_en: e.g. 95
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: highest_high
+  label_zh: 期間最高價
+  label_en: Highest high
+  unit: currency
+  placeholder_zh: 例如 110
+  placeholder_en: e.g. 110
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (close - lowest_low) / (highest_high - lowest_low) * 100
+  latex: (close - lowest\_low)  \div  (highest\_high - lowest\_low)  \times  100
+  logic_desc_zh: 以收盤價減去期間最低價，除以期間最高價與最低價之差，再乘以 100。
+  logic_desc_en: Subtract the period low from the close, divide by the high-low range, and multiply by 100.
+  edge_cases_zh: 期間最高價與最低價不可相同；需使用同一期間與同一價格序列。
+  edge_cases_en: The period high and low must not be the same; use the same period and price series.
+output:
+  unit: number
+  precision: 1
+  suffix_zh: 點
+  suffix_en: pts
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 動量
+  - 隨機指標
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-rsi
+  - technical-macd
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 常用 20/80：低於 20 超賣、20–80 中性、高於 80 超買。
+  standard_en: 'Common bands are 20/80: below 20 oversold, 20–80 neutral, and above 80 overbought.'
+  short_term_zh: 超賣或超買切換可作短線反轉觀察；震盪市較有效。
+  short_term_en: Shifts between oversold and overbought can be watched for short-term reversals; they work better in range-bound
+    markets.
+  long_term_zh: 長期區間與背離可提示動能，但強趨勢下容易鈍化。
+  long_term_en: Long-run ranges and divergences can hint at momentum, but the measure can become dull in strong trends.

@@ -65,3 +65,11 @@ relations:
   - general-roic
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 5% 以下偏低、5%–15% 中等、15% 以上較高作粗略參考；行業與資本結構會顯著影響。
+  standard_en: A rough guide is below 5% low, 5%–15% moderate, and above 15% high; industry and capital structure matter significantly.
+  short_term_zh: ROE 上升短期改善盈利預期與估值；下降則可能反映利潤率或槓桿變化。
+  short_term_en: Rising ROE can quickly improve earnings expectations and valuation; falling ROE may reflect margin or leverage
+    changes.
+  long_term_zh: 長期高 ROE 需配合再投資機會；高槓桿造成的 ROE 可能增加財務風險。
+  long_term_en: Long-run high ROE needs reinvestment opportunities; ROE driven by high leverage can add financial risk.

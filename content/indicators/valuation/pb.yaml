@@ -64,3 +64,11 @@ relations:
   - valuation-ev-ebitda
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 1 倍以下低於賬面、1–3 倍為中等、3 倍以上偏高；輕資產行業的賬面價值可能失真。
+  standard_en: A rough guide is below 1× under book, 1×–3× moderate, and above 3× high; book value can be misleading for asset-light
+    businesses.
+  short_term_zh: 市淨率上升短期反映市場對資產回報或風險的定價；下降則相反。
+  short_term_en: A rising P/B can quickly reflect how the market prices asset returns or risk; a falling P/B works in reverse.
+  long_term_zh: 長期需看淨資產回報與資產質量；商譽與減值會影響賬面價值。
+  long_term_en: Long-run valuation needs net asset returns and asset quality; goodwill and impairments affect book value.

@@ -29,7 +29,6 @@
   function updateUrl() {
     var current = state.get();
     state.replaceQuery({
-      category: current.category !== 'all' ? current.category : null,
       view: current.view,
       q: current.q ? current.q : null
     });
@@ -62,14 +61,14 @@
     if (!container) {
       return;
     }
-    var current = state.get().category;
     var language = state.get().lang;
-    container.innerHTML = FM.config.navigation.getCategories().map(function (category) {
-      var selected = category.id === current;
+    container.innerHTML = FM.config.navigation.getFundamentalCategories().map(function (category) {
+      var isAll = category.id === 'all';
       var label = language === 'en' ? category.label_en : category.label_zh;
-      return '<button type="button" class="pill' + (selected ? ' is-active' : '') + '" data-category="' +
-        FM.utils.format.escapeHtml(category.id) + '" aria-pressed="' + selected + '">' +
-        FM.utils.format.escapeHtml(label) + '</button>';
+      return '<a class="pill' + (isAll ? ' is-active' : '') + '" href="' +
+        FM.utils.format.escapeHtml(FM.config.navigation.categoryHref(category.id)) + '"' +
+        (isAll ? ' aria-current="page"' : '') + '>' +
+        FM.utils.format.escapeHtml(label) + '</a>';
     }).join('');
   }
 
@@ -106,7 +105,6 @@
       node.setAttribute('aria-busy', 'true');
     }
     FM.api.getIndicators({
-      category: current.category,
       q: current.q
     }).then(function (result) {
       if (thisRequest !== requestId) {
@@ -156,21 +154,6 @@
     }
   }
 
-  function onCategoryClick(event) {
-    var button = event.target && event.target.closest ? event.target.closest('[data-category]') : null;
-    if (!button) {
-      return;
-    }
-    var next = button.getAttribute('data-category');
-    if (state.get().category === next) {
-      return;
-    }
-    state.set('category', next);
-    updateUrl();
-    renderCategoryPills();
-    load();
-  }
-
   function onViewChange(next, changedKey) {
     if (changedKey === 'view') {
       updateUrl();
@@ -189,6 +172,14 @@
   function boot() {
     if (!isHomePage()) {
       return;
+    }
+    var query = state.readQuery();
+    if (query.category && query.category !== 'all') {
+      var target = FM.config.navigation.categoryHref(query.category);
+      if (target && target !== 'index.html') {
+        global.location.replace(target);
+        return;
+      }
     }
     updateTitle();
     renderCategoryPills();
@@ -209,10 +200,6 @@
       search.addEventListener('input', function () {
         applySearch(search.value, false);
       });
-    }
-    var pills = byId('category-pills');
-    if (pills) {
-      pills.addEventListener('click', onCategoryClick);
     }
     state.subscribe(function (next, changedKey) {
       if (changedKey === 'lang') {

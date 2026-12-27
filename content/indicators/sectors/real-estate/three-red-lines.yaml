@@ -78,3 +78,12 @@ relations:
   - general-debt-to-asset
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 安全墊低於 0 表示平均已越線，0–10 為有限緩衝，10 以上較舒適；但單一紅線觸發仍可能帶來限制。
+  standard_en: A margin below 0 means the average has breached the thresholds, 0–10 is limited buffer, and above 10 is comfortable;
+    a single breached line can still trigger constraints.
+  short_term_zh: 越線風險上升短期可能限制融資與拿地；改善則降低再融資壓力。
+  short_term_en: Higher breach risk can quickly restrict financing and land acquisition; improvement reduces refinancing pressure.
+  long_term_zh: 長期需看現金流與項目交付；平均安全墊不能替代逐條檢查。
+  long_term_en: Long-run resilience depends on cash flow and project delivery; an average buffer does not replace line-by-line
+    checks.

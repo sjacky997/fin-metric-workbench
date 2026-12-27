@@ -1,0 +1,72 @@
+id: technical-roc
+slug: roc
+name_zh: ROC · 價格變化率
+name_en: ROC · Price rate of change
+abbr: ROC
+title_zh: ROC · 價格變化率
+title_en: ROC · Price rate of change
+subtitle_zh: 日線 · 期間價格變動百分比
+subtitle_en: Daily · percentage price change over a period
+category: technical
+sector_tags: []
+indicator_types:
+- momentum
+frequency: daily
+definition_zh: 價格變化率計算當期價格相對前期價格的百分比變動，是簡潔的動量指標。
+definition_en: Price rate of change measures the percentage change from a prior price and is a simple momentum gauge.
+inputs:
+- key: current_price
+  label_zh: 當期價格
+  label_en: Current price
+  unit: currency
+  placeholder_zh: 例如 105
+  placeholder_en: e.g. 105
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: prior_price
+  label_zh: 前期價格
+  label_en: Prior price
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (current_price - prior_price) / prior_price * 100
+  latex: (current\_price - prior\_price)  \div  prior\_price  \times  100
+  logic_desc_zh: 以當期價格減去前期價格，除以前期價格，再乘以 100。
+  logic_desc_en: Subtract the prior price from the current price, divide by the prior price, and multiply by 100.
+  edge_cases_zh: 前期價格不可為零；前後價格需使用同一復權方式與期間設定。
+  edge_cases_en: The prior price must not be zero; both prices must use the same adjustment method and period setting.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 動量
+  - 變化率
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-rsi
+  - technical-volume-ratio
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 以 0 為正負分界：正 ROC 表示價格上升，負值表示下跌；幅度需與自身歷史比較。
+  standard_en: 'The sign matters: positive ROC means price rose and negative ROC means it fell; compare the magnitude with
+    its own history.'
+  short_term_zh: 正負切換短期可作動量轉折觀察；高 ROC 也可能代表過度延伸。
+  short_term_en: A sign change can quickly flag a momentum shift; a high ROC can also mean the move is overextended.
+  long_term_zh: 長期 ROC 可觀察趨勢強度，但需注意基期效應。
+  long_term_en: Long-run ROC can be read for trend strength, but base effects matter.

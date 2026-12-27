@@ -64,3 +64,13 @@ relations:
   - macro-pmi
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: PPI 同比低於 0% 反映上游價格下跌，0%–2% 屬溫和，2% 以上反映上游壓力上升；向 CPI 的傳導時滯與程度不一。
+  standard_en: PPI YoY below 0% shows falling factory-gate prices, 0%–2% is mild, and above 2% signals rising upstream pressure;
+    pass-through to CPI varies in timing and degree.
+  short_term_zh: PPI 上升短期可能改善上游企業收入，卻壓縮下游毛利率；下跌則相反，但可能反映需求疲弱。
+  short_term_en: Rising PPI can quickly help upstream revenue while compressing downstream margins; falling PPI works in reverse
+    but may also signal weak demand.
+  long_term_zh: 持續高 PPI 可能逐步傳導至消費價格與工資；長期負增長則常與產能過剩或需求不足有關。
+  long_term_en: Persistent high PPI can feed into consumer prices and wages over time; prolonged negative growth often reflects
+    excess capacity or weak demand.

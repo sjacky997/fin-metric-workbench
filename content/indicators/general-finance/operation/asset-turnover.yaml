@@ -65,3 +65,12 @@ relations:
   - general-inventory-turnover
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 0.5 倍以下偏低、0.5–1 倍中等、1 倍以上較高；行業差異很大。
+  standard_en: A rough guide is below 0.5× low, 0.5×–1× moderate, and above 1× high; industry differences are large.
+  short_term_zh: 資產周轉上升短期反映收入相對資產加快；下降可能反映資產擴張快於收入。
+  short_term_en: Rising asset turnover can quickly show revenue growing faster than assets; a decline may mean assets are
+    expanding faster than revenue.
+  long_term_zh: 長期高周轉需要持續的需求與營運效率；資本密集型企業的比率通常較低。
+  long_term_en: Long-run high turnover needs demand and operating efficiency; capital-intensive businesses usually run lower
+    ratios.

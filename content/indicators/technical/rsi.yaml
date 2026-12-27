@@ -1,0 +1,75 @@
+id: technical-rsi
+slug: rsi
+name_zh: RSI · 相對強弱指數
+name_en: RSI · Relative strength index
+abbr: RSI
+title_zh: RSI · 相對強弱指數
+title_en: RSI · Relative strength index
+subtitle_zh: 日線 · 漲跌動能相對強度
+subtitle_en: Daily · relative strength of gains and losses
+category: technical
+sector_tags: []
+indicator_types:
+- momentum
+frequency: daily
+definition_zh: 相對強弱指數把一段期間的平均上漲幅度與平均下跌幅度相比，衡量買賣動能。
+definition_en: The relative strength index compares average gains with average losses over a period to measure momentum.
+inputs:
+- key: average_gain
+  label_zh: 平均上漲幅度
+  label_en: Average gain
+  unit: currency
+  placeholder_zh: 例如 2.5
+  placeholder_en: e.g. 2.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: average_loss
+  label_zh: 平均下跌幅度
+  label_en: Average loss
+  unit: currency
+  placeholder_zh: 例如 1.5
+  placeholder_en: e.g. 1.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: 100 * average_gain / (average_gain + average_loss)
+  latex: 100  \times  average\_gain  \div  (average\_gain + average\_loss)
+  logic_desc_zh: 以平均上漲幅度除以平均上漲與平均下跌幅度之和，再乘以 100。
+  logic_desc_en: Divide average gain by the sum of average gain and average loss, then multiply by 100.
+  edge_cases_zh: 平均上漲與平均下跌幅度不可同時為零；常用期間為 14 日，需使用同一價格與頻率。
+  edge_cases_en: Average gain and average loss cannot both be zero; 14 periods is a common default, and both inputs must use
+    the same price and frequency.
+output:
+  unit: number
+  precision: 1
+  suffix_zh: 點
+  suffix_en: pts
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 動量
+  - 超買超賣
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-stochastic-k
+  - technical-macd-histogram
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 常用 30/70：低於 30 超賣、30–70 中性、高於 70 超買；強趨勢中可長時間停留極端區。
+  standard_en: 'Common bands are 30/70: below 30 oversold, 30–70 neutral, and above 70 overbought; strong trends can stay
+    at extremes for a long time.'
+  short_term_zh: 超賣反彈與超買回調可能出現，但不是必然；需看趨勢與成交量。
+  short_term_en: Oversold bounces and overbought pullbacks can occur but are not guaranteed; read them with trend and volume.
+  long_term_zh: 長期 RSI 與價格背離可提示趨勢疲勞；50 中線附近的變化也有參考價值。
+  long_term_en: Long-run divergence between RSI and price can hint at trend fatigue; moves around the 50 midline also matter.

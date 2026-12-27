@@ -64,3 +64,10 @@ relations:
   - sector-banking-capital-adequacy
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 100% 以下偏低、100%–150% 為中等、150% 以上較充裕作粗略參考。
+  standard_en: A rough guide is below 100% low, 100%–150% adequate, and above 150% strong.
+  short_term_zh: 撥備覆蓋下降短期提高盈利對壞帳的敏感度；上升則增加風險緩衝。
+  short_term_en: Falling coverage can quickly increase earnings sensitivity to bad loans; rising coverage adds a risk buffer.
+  long_term_zh: 長期高覆蓋率需與撥備質量一起看；過高可能壓抑當期利潤。
+  long_term_en: Long-run high coverage should be read with provision quality; very high coverage can weigh on current profit.

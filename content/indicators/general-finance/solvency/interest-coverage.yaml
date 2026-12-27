@@ -65,3 +65,10 @@ relations:
   - general-roic
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 1.5 倍以下偏弱、1.5–3 倍中等、3 倍以上較寬裕作粗略參考。
+  standard_en: A rough guide is below 1.5× weak, 1.5×–3× moderate, and above 3× comfortable.
+  short_term_zh: 覆蓋倍數下降短期增加利息支付壓力；上升則提高抗風險能力。
+  short_term_en: A lower coverage ratio can quickly increase interest-payment pressure; a higher one improves resilience.
+  long_term_zh: 長期覆蓋倍數需配合利率與債務到期結構；一次性收益會影響分子。
+  long_term_en: Long-run coverage should be read with rates and debt maturities; one-off gains affect the numerator.

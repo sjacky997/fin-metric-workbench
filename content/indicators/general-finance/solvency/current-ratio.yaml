@@ -67,3 +67,10 @@ relations:
   - general-inventory-turnover
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 1 以下偏緊、1–2 為正常、2 以上較寬裕；行業的營運資金需求差異很大。
+  standard_en: A rough guide is below 1 tight, 1–2 normal, and above 2 ample; working-capital needs vary widely by industry.
+  short_term_zh: 流動比率下降短期可能增加短期償債壓力；上升則提高緩衝。
+  short_term_en: A falling current ratio can quickly raise short-term repayment pressure; a rising ratio adds a buffer.
+  long_term_zh: 長期過高可能代表資金運用效率不足；過低則需看現金流與借貸彈性。
+  long_term_en: A persistently high ratio may signal inefficient use of funds; a low ratio needs cash flow and borrowing flexibility.

@@ -41,8 +41,8 @@ formula:
   logic_desc_en: Substitute the inputs into the formula, evaluate parentheses first, then multiplication and division, then
     addition and subtraction, and round to the output precision.
   edge_cases_zh: 風險加權資產不可為零；需確認資本層級（核心一級、一級或總資本）與監管口徑。
-  edge_cases_en: Risk-weighted assets must not be zero; confirm the capital measure (CET1, additional core capital, or total capital)
-    and regulatory basis.
+  edge_cases_en: Risk-weighted assets must not be zero; confirm the capital measure (CET1, additional core capital, or total
+    capital) and regulatory basis.
 output:
   unit: percent
   precision: 2
@@ -65,3 +65,11 @@ relations:
   - sector-banking-nim
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 10.5% 以下偏緊、10.5%–13% 為中等、13% 以上較充裕；監管要求與資本層級會影響判斷。
+  standard_en: A rough guide is below 10.5% tight, 10.5%–13% adequate, and above 13% strong; regulatory requirements and the
+    capital measure matter.
+  short_term_zh: 資本充足率下降短期可能限制信貸擴張或股利；上升則提高吸收損失的能力。
+  short_term_en: Lower capital adequacy can quickly restrict lending expansion or dividends; higher capital improves loss absorption.
+  long_term_zh: 長期資本水平需配合風險加權資產與資本回報；過高資本可能拖累回報。
+  long_term_en: Long-run capital should be read with risk-weighted assets and returns; excess capital can dilute returns.

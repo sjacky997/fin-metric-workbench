@@ -59,5 +59,5 @@ def test_every_content_formula_is_valid() -> None:
         declared = {field["key"] for field in indicator.get("inputs", [])}
         variables = set(extract_variables(expression))
         assert variables <= declared, f"{indicator['id']}: undeclared inputs {variables - declared}"
-        sample = {key: 1 for key in declared}
+        sample = {field["key"]: index + 1 for index, field in enumerate(indicator.get("inputs", []))}
         assert math.isfinite(evaluate_expression(expression, sample)), indicator["id"]

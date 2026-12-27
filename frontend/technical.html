@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="技術分析指標：趨勢、動量、波動率與成交量的手動計算。" />
+  <meta name="theme-color" content="#0d243d" />
+  <link rel="icon" href="public/icons/favicon.svg" type="image/svg+xml" />
+  <title>技術分析 · 金融指標計算服務</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+</head>
+<body data-page="technical">
+  <a class="skip-link" href="#main-content" data-zh="跳到主要內容" data-en="Skip to main content">跳到主要內容</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="page-shell">
+    <section class="page-hero">
+      <div class="page-hero__content">
+        <p class="eyebrow" data-zh="技術分析" data-en="Technical analysis">技術分析</p>
+        <h1 data-zh="技術分析指標" data-en="Technical analysis indicators">技術分析指標</h1>
+        <p class="page-hero__description" data-zh="以價格與成交量序列計算趨勢、動量與波動率；數值由手動輸入，本頁尚未接入即時行情。" data-en="Calculate trend, momentum, and volatility from price and volume series with manual inputs; live market data is not connected yet.">以價格與成交量序列計算趨勢、動量與波動率；數值由手動輸入，本頁尚未接入即時行情。</p>
+        <form class="search-form" id="technical-search-form" role="search">
+          <label class="sr-only" for="technical-search-input" data-zh="搜尋技術指標" data-en="Search technical indicators">搜尋技術指標</label>
+          <input class="search-form__input" id="technical-search-input" type="search" autocomplete="off" data-placeholder-zh="搜尋指標名稱、縮寫或公式變量" data-placeholder-en="Search indicator names, abbreviations, or variables" />
+          <button class="search-form__button" type="submit" data-zh="搜尋" data-en="Search">搜尋</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="toolbar__group"></div>
+      <div class="view-tabs" data-view-tabs aria-label="檢視方式"></div>
+    </div>
+
+    <div class="results-head">
+      <h2 class="results-head__title" data-zh="技術指標" data-en="Technical indicators">技術指標</h2>
+      <p class="results-head__count" id="technical-result-count"></p>
+    </div>
+    <p class="data-source" id="technical-data-source" hidden></p>
+    <section id="technical-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p data-zh="金融指標計算服務 · 基本面指標查詢與計算" data-en="Financial Indicator Workbench · fundamental indicator lookup and calculation">金融指標計算服務 · 基本面指標查詢與計算</p>
+      <div class="site-footer__links">
+        <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
+        <a href="sector.html" data-zh="行業板塊" data-en="Sectors">行業板塊</a>
+        <a href="valuation.html" data-zh="估值與市場" data-en="Valuation">估值與市場</a>
+        <a href="feedback.html" data-zh="意見反饋" data-en="Feedback">意見反饋</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config/runtime.js"></script>
+  <script src="js/config/feature-flags.js"></script>
+  <script src="js/config/navigation.js"></script>
+  <script src="js/config/indicator-types.js"></script>
+  <script src="js/config/sectors.js"></script>
+  <script src="js/data/fallback.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils/format.js"></script>
+  <script src="js/utils/formula.js"></script>
+  <script src="js/components/header.js"></script>
+  <script src="js/components/view-tabs.js"></script>
+  <script src="js/components/indicator-card.js"></script>
+  <script src="js/components/formula-view.js"></script>
+  <script src="js/components/variable-form.js"></script>
+  <script src="js/components/result-panel.js"></script>
+  <script src="js/components/filters.js"></script>
+  <script src="js/pages/technical.js"></script>
+</body>
+</html>

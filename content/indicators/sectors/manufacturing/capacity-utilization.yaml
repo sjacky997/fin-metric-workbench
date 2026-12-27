@@ -65,3 +65,10 @@ relations:
   - general-asset-turnover
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 70% 以下偏低、70%–85% 為正常、85% 以上偏緊作粗略參考。
+  standard_en: A rough guide is below 70% low, 70%–85% normal, and above 85% tight.
+  short_term_zh: 產能利用率上升短期改善固定成本吸收與毛利率；下降則壓抑盈利。
+  short_term_en: Higher capacity use can quickly improve fixed-expense absorption and margins; lower use weighs on earnings.
+  long_term_zh: 長期需配合新增產能與需求；長期低利用率可能反映過度投資。
+  long_term_en: Long-run capacity should be read with new capacity and demand; persistently low use may reflect overinvestment.

@@ -76,3 +76,10 @@ relations:
   - sector-technology-saas-ndr
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 沒有單一高低標準；應與 CAC 比較，並留意毛利率與流失率假設。
+  standard_en: There is no single threshold; compare with CAC and watch the gross-margin and churn assumptions.
+  short_term_zh: LTV 上升短期提高客戶價值預期；下降可能反映流失或定價變化。
+  short_term_en: Rising LTV can quickly raise customer-value expectations; a decline may reflect churn or pricing changes.
+  long_term_zh: 長期 LTV 假設需定期更新；高流失或低毛利會快速侵蝕價值。
+  long_term_en: Long-run LTV assumptions must be refreshed; high churn or low gross margin can erode value quickly.

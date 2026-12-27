@@ -64,3 +64,13 @@ relations:
   - macro-policy-rate
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 常見觀察：CPI 同比低於 0% 為通縮，0%–2% 為溫和通脹，2%–4% 為偏高，4% 以上為高通脹；實際目標與門檻因經濟體而異。
+  standard_en: 'Common reading: CPI YoY below 0% is deflation, 0%–2% is moderate inflation, 2%–4% is elevated, and above 4%
+    is high; targets and thresholds vary by economy.'
+  short_term_zh: 高通脹短期會壓縮實質購買力、推高利率預期並壓抑股債估值；低通脹或通縮則可能削弱企業定價能力。
+  short_term_en: High inflation can quickly erode purchasing power, lift rate expectations, and pressure equity and bond valuations;
+    low inflation or deflation can weaken pricing power.
+  long_term_zh: 持續高通脹可能改變工資與長期通脹預期，促使央行收緊政策；長期通縮則可能令需求與投資延後。
+  long_term_en: Persistent high inflation can shift wage and long-run inflation expectations and force tighter policy; prolonged
+    deflation can delay demand and investment.

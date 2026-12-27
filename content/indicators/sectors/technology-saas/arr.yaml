@@ -92,3 +92,12 @@ relations:
   - sector-technology-saas-rule-of-40
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 絕對值大小取決於公司規模與階段；應與期初 ARR、預算及成長率比較，並觀察流失與擴張。
+  standard_en: The absolute level depends on company scale and stage; compare with opening ARR, budget, and growth rate, and
+    track churn and expansion.
+  short_term_zh: ARR 增長加速短期提升收入可見度；放緩則壓抑估值。
+  short_term_en: Faster ARR growth can quickly improve revenue visibility; a slowdown weighs on valuation.
+  long_term_zh: 長期 ARR 質量需看留存率、客戶集中度與合約期限；高增長可能伴隨高流失。
+  long_term_en: Long-run ARR quality depends on retention, customer concentration, and contract duration; high growth can
+    come with high churn.

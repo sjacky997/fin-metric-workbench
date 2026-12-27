@@ -81,3 +81,13 @@ relations:
   - general-roic
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 5 倍以下偏低、5–10 倍為中等、10–15 倍偏高、15 倍以上很高；資本密集度與增長會影響。
+  standard_en: A rough guide is below 5× low, 5×–10× moderate, 10×–15× high, and above 15× very high; capital intensity and
+    growth matter.
+  short_term_zh: 倍數上升短期反映市場對整體企業價值的定價；下降則相反。
+  short_term_en: A rising multiple can quickly reflect how the market values the whole business; a falling multiple works
+    in reverse.
+  long_term_zh: 長期需看 EBITDA 質量、資本開支與增長；純粹比較倍數可能忽略資本需求。
+  long_term_en: Long-run analysis needs EBITDA quality, capital spending, and growth; comparing multiples alone can ignore
+    capital needs.

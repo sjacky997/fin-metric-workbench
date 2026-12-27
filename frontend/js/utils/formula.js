@@ -272,8 +272,8 @@
       }
       var names = extractVariables(text);
       var sample = {};
-      names.forEach(function (name) {
-        sample[name] = 1;
+      names.forEach(function (name, index) {
+        sample[name] = index + 1;
       });
       var parser = new Parser(tokens, sample);
       var result = parser.parseExpression();

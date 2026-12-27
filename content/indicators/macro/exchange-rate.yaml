@@ -63,3 +63,12 @@ relations:
   - macro-treasury-yield
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 絕對高低沒有通用標準；應與歷史區間、政策利率差、貿易條件與購買力比較。CNY/USD 數值越大，表示人民幣相對美元貶值。
+  standard_en: There is no universal high or low level; compare with historical ranges, policy-rate differentials, terms of
+    trade, and purchasing power. A higher CNY/USD means a weaker yuan against the dollar.
+  short_term_zh: 短期貶值有利出口競爭力但推高進口價格；升值則相反。
+  short_term_en: Near-term depreciation can help export competitiveness but raises import prices; appreciation works in reverse.
+  long_term_zh: 長期走勢受增長差、通脹差、利率與資本流動影響，不能由單一短期數據定義。
+  long_term_en: Long-run direction reflects growth, inflation, interest-rate differentials, and capital flows; no single short-term
+    print defines it.

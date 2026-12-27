@@ -69,6 +69,17 @@ class Relations(BaseModel):
     related_indicators: list[str] = Field(default_factory=list)
 
 
+class InterpretationSpec(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    standard_zh: str = ""
+    standard_en: str = ""
+    short_term_zh: str = ""
+    short_term_en: str = ""
+    long_term_zh: str = ""
+    long_term_en: str = ""
+
+
 class Indicator(BaseModel):
     model_config = ConfigDict(extra="allow")
 
@@ -91,6 +102,7 @@ class Indicator(BaseModel):
     formula: FormulaSpec
     output: OutputSpec
     accounting_notes: AccountingNotes
+    interpretation: InterpretationSpec = Field(default_factory=InterpretationSpec)
     ui: UISpec
     relations: Relations
     version: str = "1.0"

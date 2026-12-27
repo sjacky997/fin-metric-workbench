@@ -64,3 +64,10 @@ relations:
   - general-free-cashflow
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 20% 以下偏弱、20%–40% 為可接受、40% 以上為較強。
+  standard_en: A rough guide is below 20% weak, 20%–40% acceptable, and above 40% strong.
+  short_term_zh: 高於 40 短期可能支持估值；低於 20 可能引起盈利或增長疑慮。
+  short_term_en: A reading above 40 can quickly support valuation; below 20 may raise concerns about growth or profitability.
+  long_term_zh: 長期需看增長與現金流的可持續性；不同階段的企業標準不同。
+  long_term_en: Long-run sustainability of growth and cash flow matters; companies at different stages need different benchmarks.

@@ -92,3 +92,13 @@ relations:
   - macro-ppi
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 以 50 為榮枯線：低於 50 表示收縮，等於 50 表示持平，高於 50 表示擴張；離 50 越遠，景氣動能越強。
+  standard_en: 'The 50 line divides contraction from expansion: below 50 means contraction, 50 is neutral, and above 50 is
+    expansion; the further from 50, the stronger the signal.'
+  short_term_zh: PMI 下行通常預告訂單、生產與就業短期轉弱；上行則改善周期品與企業盈利預期。
+  short_term_en: A falling PMI often points to weaker orders, output, and hiring in the near term; a rising PMI improves expectations
+    for cyclicals and earnings.
+  long_term_zh: 持續高於或低於 50 才代表趨勢；單月波動可能只是調查噪音或季節因素。
+  long_term_en: Only a sustained reading above or below 50 establishes a trend; one-month moves can be survey noise or seasonal
+    effects.

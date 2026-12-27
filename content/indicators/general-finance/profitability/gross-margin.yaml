@@ -65,3 +65,13 @@ relations:
   - general-operating-cashflow
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 沒有跨行業通用閾值；20% 以下偏低、20%–40% 中等、40% 以上較高僅作粗略參考，需與同業比較。
+  standard_en: There is no cross-industry threshold; below 20% low, 20%–40% moderate, and above 40% high is only a rough guide
+    and needs peer comparison.
+  short_term_zh: 毛利率上升短期改善毛利與盈利彈性；下降可能來自售價、產品組合或營業成本變化。
+  short_term_en: Rising gross margin can quickly improve gross profit and earnings sensitivity; a decline may come from pricing,
+    product mix, or COGS.
+  long_term_zh: 長期毛利率優勢需有定價能力與成本結構支撐；會計分類差異會影響比較。
+  long_term_en: A long-run margin advantage needs pricing power and a supporting expense structure; classification differences
+    affect comparison.

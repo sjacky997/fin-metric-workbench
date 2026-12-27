@@ -83,3 +83,10 @@ relations:
   - sector-technology-saas-ltv
 version: '1.0'
 status: active
+interpretation:
+  standard_zh: 一般以 90% 以下為收縮、90%–100% 為留存、100%–120% 為擴張、120% 以上為強勁擴張。
+  standard_en: A rough guide is below 90% contraction, 90%–100% retention, 100%–120% expansion, and above 120% strong expansion.
+  short_term_zh: NDR 上升短期反映客戶擴張或流失改善；下降可能預示收入壓力。
+  short_term_en: Rising NDR can quickly reflect customer expansion or lower churn; a decline may signal revenue pressure.
+  long_term_zh: 長期高 NDR 需有產品黏性與客戶成功能力；新客戶不應混入留存計算。
+  long_term_en: Long-run high NDR needs product stickiness and customer-success execution; new customers should not be included.
