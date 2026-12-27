@@ -2,30 +2,23 @@
 
 **金融指標計算服務 / Financial Indicator Workbench**
 
-一個以基本面分析為核心的金融指標查詢與計算工作台：查公式、看定義、輸入數值、即時計算，並透過案例理解指標如何被使用。前端為零依賴的純 HTML、CSS、Vanilla JavaScript（ES5 + IIFE），後端規劃使用 FastAPI。
+一個以基本面分析為核心的金融指標查詢與計算工作台：查公式、看定義、輸入數值、即時計算，並透過案例理解指標如何被使用。前端為零依賴的純 HTML、CSS、Vanilla JavaScript（ES5 + IIFE），後端使用 FastAPI。
 
-目前階段為 **方案一（MVP）**：宏觀市場、通用財務、行業板塊、估值與市場四類指標的字典與輕量計算器。
+目前完成 **方案一（MVP）**：宏觀市場、通用財務、行業板塊、估值與市場四類共 46 個指標，連同 3 個案例、雙語介面、計算器、搜尋、反饋與後端 API。
 
-## 目前狀態
+## 快速開始（完整前後端）
 
-本儲存庫依照 [`docs/00-product/ai-handoff.md`](docs/00-product/ai-handoff.md) 的交接規格重建與延續。交接文件記錄了產品定位、架構、規範、已完成模組與後續工作；實際程式碼會在這個儲存庫中逐步落地，每次變更都會以 Git 提交並推送到 GitHub。
-
-- 前端入口：`frontend/`
-- 共用指標資料：`content/indicators/`
-- 後端服務：`backend/`
-- 文件與交接：`docs/`
-- 維護腳本：`scripts/`
-
-## 快速開始（前端）
-
-前端不需要建置工具，也不需要後端即可開啟：
+後端會同時提供 API 與前端靜態檔案，這是最省事的本地啟動方式：
 
 ```bash
-cd frontend
-python3 -m http.server 8000
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
 ```
 
-開啟 <http://localhost:8000/index.html>。
+開啟 <http://localhost:8000/>。API 文件位於 <http://localhost:8000/docs>。
 
 常用頁面：
 
@@ -38,25 +31,77 @@ python3 -m http.server 8000
 - `cases.html` — 案例庫
 - `feedback.html` — 意見反饋
 
-所有 `/api/v1/*` 請求失敗時，頁面會自動使用內置示例資料，仍可查詢與計算。
+## 只啟動前端
 
-## 快速開始（後端，規劃中）
+前端不需要建置工具，也不需要後端即可開啟：
 
 ```bash
-cd backend
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+cd frontend
+python3 -m http.server 8000
 ```
 
-API 前綴為 `/api/v1`，主要端點：
+打開 <http://localhost:8000/index.html>。所有 `/api/v1/*` 請求失敗時，頁面會自動使用本地示例資料，仍可查詢與計算。
 
-- `GET /api/v1/indicators`
-- `GET /api/v1/indicators/{id}`
-- `POST /api/v1/calculate`
-- `GET /api/v1/cases`
-- `POST /api/v1/feedback`
+> 若要同時使用前端靜態伺服器與後端 API，請把兩者放在不同埠，並在頁面載入前透過 `window.FM_CONFIG.apiBase` 指定後端位址。預設 API 位址是同源的 `/api/v1`。
+
+## 內容與資料
+
+`content/` 是單一數據來源：
+
+```text
+content/
+├── indicators/       46 個指標 YAML
+│   ├── macro/        8 個宏觀指標
+│   ├── general-finance/
+│   ├── sectors/      6 個行業、20 個專業指標
+│   └── valuation/    4 個估值指標
+└── cases/            3 個 Markdown 案例
+```
+
+前端靜態離線資料由內容生成：
+
+```bash
+python3 scripts/build_fallback_data.py
+```
+
+修改任何 YAML 或案例後，請重新執行上述指令，並更新提交。內容驗證：
+
+```bash
+python3 scripts/validate_content.py
+```
+
+市場數據適配器目前只有介面預留。P1 的計算路徑接受手動輸入，不依賴資料庫；指標在後端啟動時直接由 YAML 讀入記憶體。
+
+## API
+
+前綴為 `/api/v1`：
+
+| 方法 | 路徑 | 說明 |
+|---|---|---|
+| GET | `/api/v1/indicators` | 指標列表與篩選 |
+| GET | `/api/v1/indicators/{id}` | 指標詳情 |
+| POST | `/api/v1/calculate` | 統一計算入口 |
+| GET | `/api/v1/cases` | 案例列表 |
+| POST | `/api/v1/feedback` | 提交反饋 |
+
+篩選參數：`category`、`sector`、`type`、`frequency`、`q`、`group`、`standard`、`limit`。
+
+環境變數見 [`.env.example`](.env.example)。回饋記錄寫入 `data/feedback.jsonl`（已加入 `.gitignore`）。
+
+## 測試
+
+```bash
+# 前端（零依賴 runner）
+cd frontend
+npm test
+
+# 後端
+cd backend
+python -m pytest
+
+# 內容
+python3 scripts/validate_content.py
+```
 
 ## 專案原則
 
@@ -68,15 +113,15 @@ API 前綴為 `/api/v1`，主要端點：
 - 所有資料請求失敗都要平順降級到本地示例，不讓頁面停留在空白。
 - 公式求值只允許白名單運算，不使用任意 `eval`。
 
-詳細規範見 [`docs/00-product/ai-handoff.md`](docs/00-product/ai-handoff.md)。
+詳細規格見 [`docs/00-product/ai-handoff.md`](docs/00-product/ai-handoff.md)。
 
-## 目錄
+## 專案結構
 
 ```text
 frontend/          靜態前端（HTML / CSS / ES5 JavaScript）
-backend/           FastAPI 服務
-content/           指標 YAML 與案例 Markdown（前後端共用）
-scripts/           內容驗證、同步與前端示例資料生成
+backend/           FastAPI 服務與測試
+content/           指標 YAML 與案例 Markdown
+scripts/           內容驗證與前端示例資料生成
 docs/              產品、指標治理、計算與驗收文件
 ```
 
