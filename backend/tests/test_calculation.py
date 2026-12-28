@@ -170,26 +170,6 @@ def test_new_screener_and_cashflow_indicators() -> None:
     cases = [
         ("general-sustainable-growth", {"roe": 15, "retention_ratio": 60}, 9.0),
         (
-            "general-piotroski-f-score",
-            {
-                "roa_current": 10,
-                "roa_prior": 8,
-                "cfo_current": 100,
-                "net_income_current": 80,
-                "leverage_current": 40,
-                "leverage_prior": 50,
-                "current_ratio_current": 2,
-                "current_ratio_prior": 1.5,
-                "shares_current": 100,
-                "shares_prior": 100,
-                "gross_margin_current": 35,
-                "gross_margin_prior": 30,
-                "asset_turnover_current": 1.2,
-                "asset_turnover_prior": 1.0,
-            },
-            9.0,
-        ),
-        (
             "general-beneish-m-score",
             {
                 "dsri": 1,

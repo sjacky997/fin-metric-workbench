@@ -430,7 +430,7 @@
 .model-list__head,
 .model-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(150px, 220px) 78px;
+  grid-template-columns: minmax(96px, 130px) minmax(0, 1fr) minmax(150px, 220px) 78px;
   gap: 16px;
   align-items: center;
 }
@@ -451,6 +451,12 @@
 
 .model-row:last-child {
   border-bottom: 0;
+}
+
+.model-row__category {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
 }
 
 .model-row__main {
@@ -526,6 +532,10 @@
   .model-row {
     grid-template-columns: 1fr;
     gap: 7px;
+  }
+
+  .model-row__category {
+    justify-content: flex-start;
   }
 
   .model-row__output {

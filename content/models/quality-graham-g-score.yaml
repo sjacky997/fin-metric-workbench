@@ -41,7 +41,6 @@ limitations_en: Industry, period, and dividend policy matter; 5 points is a floo
 training_label_zh: 所有信號只能用當時已公布的三年歷史；不可用未來盈利或股息。
 training_label_en: All signals must use the three-year history available then; do not use future earnings or dividends.
 related_indicators:
-- general-graham-g-score
 - general-current-ratio
 - general-dividend-per-share
 tags:

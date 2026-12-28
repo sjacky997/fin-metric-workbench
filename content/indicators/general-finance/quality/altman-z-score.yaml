@@ -111,7 +111,6 @@ relations:
   related_indicators:
   - general-debt-to-asset
   - general-interest-coverage
-  - general-piotroski-f-score
 interpretation:
   standard_zh: 一般以高於 2.99 為安全區、1.81–2.99 為灰色區、低於 1.81 為困境區；這是原始的上市製造業版本。
   standard_en: A common reading is above 2.99 safe, 1.81–2.99 grey, and below 1.81 distress; this is the original listed-manufacturer

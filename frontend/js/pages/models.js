@@ -118,8 +118,8 @@
   function renderModelRow(item) {
     var href = modelHref(item);
     return '<article class="model-row">' +
+      '<div class="model-row__category"><span class="badge badge--model">' + esc(field(item, 'category')) + '</span></div>' +
       '<div class="model-row__main">' +
-        '<span class="badge badge--model">' + esc(field(item, 'category')) + '</span>' +
         '<div class="model-row__text">' +
           '<h3 class="model-row__name"><a href="' + esc(href) + '">' + esc(field(item, 'name')) + '</a></h3>' +
           '<p class="model-row__summary">' + esc(field(item, 'summary')) + '</p>' +
@@ -144,7 +144,7 @@
     }
     if (state.get().layout === 'list') {
       node.innerHTML = '<div class="model-list">' +
-        '<div class="model-list__head"><span>' + esc(t('模型', 'Model')) + '</span><span>' + esc(t('輸出', 'Output')) + '</span><span></span></div>' +
+        '<div class="model-list__head"><span>' + esc(t('類別', 'Category')) + '</span><span>' + esc(t('模型', 'Model')) + '</span><span>' + esc(t('輸出', 'Output')) + '</span><span>' + esc(t('操作', 'Action')) + '</span></div>' +
         models.map(renderModelRow).join('') + '</div>';
     } else {
       node.innerHTML = models.map(renderModel).join('');

@@ -34,8 +34,8 @@ def main() -> int:
             indicator_ids.add(item["id"])
     seen: set[str] = set()
     paths = sorted(MODELS.glob("*.yaml"))
-    if len(paths) != 24:
-        errors.append(f"expected 24 models, found {len(paths)}")
+    if len(paths) != 23:
+        errors.append(f"expected 23 models, found {len(paths)}")
     for path in paths:
         rel = path.relative_to(ROOT)
         try:

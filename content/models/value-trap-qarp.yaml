@@ -47,7 +47,6 @@ limitations_en: Quality and value factors can fail together; avoid overfitting a
 training_label_zh: 所有質量信號只能用當時已公布資料；不可用未來股價或未來財務。
 training_label_en: All quality signals must use information available then; do not use future prices or financials.
 related_indicators:
-- general-piotroski-f-score
 - general-accruals-ratio
 - general-roic
 tags:

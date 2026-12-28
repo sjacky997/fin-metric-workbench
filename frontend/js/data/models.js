@@ -421,8 +421,7 @@
     "related_indicators": [
       "general-roic",
       "valuation-wacc",
-      "general-operating-cashflow",
-      "general-piotroski-f-score"
+      "general-operating-cashflow"
     ],
     "tags": [
       "護城河",
@@ -980,7 +979,6 @@
     "training_label_zh": "每個信號只能用當時已公布的財報；不可用未來財報或重述數據。",
     "training_label_en": "Each signal must use only financial reports available at the time; do not use future reports or restatements.",
     "related_indicators": [
-      "general-piotroski-f-score",
       "general-accruals-ratio",
       "valuation-pb"
     ],
@@ -988,85 +986,6 @@
       "質量",
       "F-Score",
       "價值陷阱"
-    ],
-    "references": [
-      {
-        "label_zh": "GitHub · Microsoft Qlib（AI 量化投資平台）",
-        "label_en": "GitHub · Microsoft Qlib (AI quantitative platform)",
-        "url": "https://github.com/microsoft/qlib"
-      },
-      {
-        "label_zh": "GitHub · Alphalens-reloaded（因子績效分析）",
-        "label_en": "GitHub · Alphalens-reloaded (factor performance analysis)",
-        "url": "https://github.com/stefan-jansen/alphalens-reloaded"
-      },
-      {
-        "label_zh": "GitHub · OpenBB（開源金融資料與研究平台）",
-        "label_en": "GitHub · OpenBB (open financial data and research platform)",
-        "url": "https://github.com/OpenBB-finance/OpenBB"
-      },
-      {
-        "label_zh": "GitHub · analysis_v2（因子、訊號與回測框架）",
-        "label_en": "GitHub · analysis_v2 (factor, signal, and backtest framework)",
-        "url": "https://github.com/yuping322/analysis_v2"
-      }
-    ]
-  },
-  {
-    "id": "model-quality-accruals-ratio",
-    "slug": "quality-accruals-ratio",
-    "order": 13,
-    "name_zh": "應計利潤比率（Accruals）",
-    "name_en": "Accruals Ratio",
-    "provider_zh": "Sloan／Piotroski",
-    "provider_en": "Sloan / Piotroski",
-    "category_zh": "財務質量與排雷",
-    "category_en": "Financial quality & risk screening",
-    "output_zh": "應計比率",
-    "output_en": "Accruals ratio",
-    "summary_zh": "（淨利潤−經營現金流）/總資產；應計部分越高，利潤越依賴會計估計而非現金實現。",
-    "summary_en": "(Net income − operating cash flow) / total assets; higher accruals mean profit depends more on estimates than cash.",
-    "methodology_zh": "以淨利潤減經營現金流，再除以總資產；Piotroski F-Score 中「低應計」即為一分。可與 F-Score、現金流轉換與盈利品質一起看。",
-    "methodology_en": "Subtract operating cash flow from net income and divide by total assets; the low-accrual signal is one point in Piotroski F-Score. Use with cash conversion and earnings quality.",
-    "algorithm_zh": "accruals_ratio = (net_income - operating_cash_flow) / total_assets",
-    "algorithm_en": "accruals_ratio = (net_income - operating_cash_flow) / total_assets",
-    "dimensions": [
-      {
-        "name_zh": "應計項目",
-        "name_en": "Accruals",
-        "detail_zh": "非現金利潤項目，越高代表越依賴估計。",
-        "detail_en": "Non-cash profit items; higher means more reliance on estimates."
-      },
-      {
-        "name_zh": "現金流",
-        "name_en": "Cash flow",
-        "detail_zh": "經營現金流是現金實現的對照。",
-        "detail_en": "Operating cash flow is the cash-realisation check."
-      },
-      {
-        "name_zh": "總資產",
-        "name_en": "Total assets",
-        "detail_zh": "用總資產標準化，便於跨公司比較。",
-        "detail_en": "Scale by total assets for cross-company comparison."
-      }
-    ],
-    "rating_zh": "高應計不必然是造假；成長型公司應計也可能高。",
-    "rating_en": "High accruals are not necessarily fraud; fast-growing companies can also have high accruals.",
-    "usage_zh": "用於盈餘品質、價值陷阱與 F-Score 交叉檢查。",
-    "usage_en": "Use for earnings quality, value-trap screening, and F-Score cross-checks.",
-    "limitations_zh": "會計準則、併購與營運資本變化會扭曲；不同行業應計水準不同。",
-    "limitations_en": "Accounting rules, M&A, and working-capital changes distort; accrual levels differ by industry.",
-    "training_label_zh": "使用當時淨利潤、經營現金流與總資產；不可用未來現金流回填。",
-    "training_label_en": "Use net income, operating cash flow, and total assets available then; do not backfill future cash flow.",
-    "related_indicators": [
-      "general-accruals-ratio",
-      "general-piotroski-f-score",
-      "general-ocf-to-net-income"
-    ],
-    "tags": [
-      "質量",
-      "應計",
-      "盈餘品質"
     ],
     "references": [
       {
@@ -1138,7 +1057,6 @@
     "training_label_zh": "所有信號只能用當時已公布的三年歷史；不可用未來盈利或股息。",
     "training_label_en": "All signals must use the three-year history available then; do not use future earnings or dividends.",
     "related_indicators": [
-      "general-graham-g-score",
       "general-current-ratio",
       "general-dividend-per-share"
     ],
@@ -1297,8 +1215,7 @@
     "training_label_en": "Use revenue, COGS, and assets available then; do not use future restatements.",
     "related_indicators": [
       "general-gross-margin",
-      "general-asset-turnover",
-      "general-piotroski-f-score"
+      "general-asset-turnover"
     ],
     "tags": [
       "質量",
@@ -1375,7 +1292,6 @@
     "training_label_zh": "所有質量信號只能用當時已公布資料；不可用未來股價或未來財務。",
     "training_label_en": "All quality signals must use information available then; do not use future prices or financials.",
     "related_indicators": [
-      "general-piotroski-f-score",
       "general-accruals-ratio",
       "general-roic"
     ],

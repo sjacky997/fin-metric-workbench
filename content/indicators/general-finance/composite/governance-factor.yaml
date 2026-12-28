@@ -89,7 +89,6 @@ ui:
 relations:
   macro_factors: []
   related_indicators:
-  - general-piotroski-f-score
   - general-beneish-m-score
 interpretation:
   standard_zh: 分數越高代表治理品質越好；沒有統一門檻，適合與財務質量交叉比較。

@@ -121,7 +121,6 @@ relations:
   related_indicators:
   - general-operating-cashflow
   - general-net-profit-growth
-  - general-piotroski-f-score
 interpretation:
   standard_zh: 一般以 -1.78 為參考門檻：高於 -1.78 表示操縱風險較高，低於 -2.22 表示風險較低，中間為灰色區。
   standard_en: 'A common threshold is -1.78: above -1.78 suggests higher manipulation risk, below -2.22 lower risk, and the

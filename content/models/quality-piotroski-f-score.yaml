@@ -41,7 +41,6 @@ limitations_en: Binary signals lose information; accounting policy and M&A disto
 training_label_zh: 每個信號只能用當時已公布的財報；不可用未來財報或重述數據。
 training_label_en: Each signal must use only financial reports available at the time; do not use future reports or restatements.
 related_indicators:
-- general-piotroski-f-score
 - general-accruals-ratio
 - valuation-pb
 tags:

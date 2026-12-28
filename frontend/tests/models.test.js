@@ -12,8 +12,8 @@ const models = global.FM_MODELS;
 
 console.log('models');
 
-check('loads the 24 quantitative models in order', () => {
-  assert.strictEqual(models.length, 24);
+check('loads the 23 quantitative models in order', () => {
+  assert.strictEqual(models.length, 23);
   assert.deepStrictEqual(models.slice(0, 5).map((item) => item.id), [
     'model-morningstar-quantitative-economic-moat',
     'model-sp-economic-moat-index',
@@ -22,7 +22,8 @@ check('loads the 24 quantitative models in order', () => {
     'model-moat-long-term-quality-label'
   ]);
   assert.strictEqual(models[5].id, 'model-valuation-pb-roe-residual');
-  assert.strictEqual(models[23].id, 'model-abnormal-earnings-growth-model');
+  assert.strictEqual(models[22].id, 'model-abnormal-earnings-growth-model');
+  assert.ok(!models.some((item) => item.id === 'model-quality-accruals-ratio'));
 });
 
 check('uses Chinese names in the Chinese model library', () => {
