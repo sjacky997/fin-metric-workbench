@@ -6,7 +6,7 @@
 
 > **2026-12-28 更新（優先於下方舊敘述）**
 >
-> - 指標總數更新為 347：宏觀 75、通用財務 58、行業 130、估值 26、技術分析 58。
+> - 指標總數更新為 345：宏觀 75、通用財務 56、行業 130、估值 26、技術分析 58。
 > - 技術分析已成為獨立頂部導航模組，內含 58 個指標與五個技術子類；宏觀頁另有八個宏觀子類；`featureFlags.technical` 目前預設 `true`，可用 `?ff_technical=0` 或 `?ff=!technical` 隱藏入口。
 > - 所有技術指標詳情頁加入概念圖解；公式顯示包含左側輸出符號與等號；14 個行業敏感指標有行業閾值表。
 > - 英文標題已移除重複英文片段；GDP 中文名稱統一為「國內生產總值」。
@@ -400,7 +400,7 @@ frontend/js/api.js	✅ 完成	fetch 封裝、超時、錯誤結構化、端點�
 frontend/js/utils/format.js	✅ 完成	數字/百分比/倍數/金額/日期/文字格式化
 frontend/js/utils/formula.js	✅ 完成	公式驗證、提取、美化、LaTeX、代入、安全求值、步驟
 frontend/js/components/header.js	✅ 完成	頂部導航、語言切換、aria-current、動態 mount
-frontend/models.html	✅ 完成	量化投資模型庫（24 個可點擊模型卡與列表模式）
+frontend/models.html	✅ 完成	量化投資模型庫（23 個可點擊模型卡與列表模式）
 frontend/model.html	✅ 完成	模型詳情頁
 frontend/js/data/models.js	✅ 完成	由 content/models 產生
 frontend/js/pages/model-detail.js	✅ 完成	模型詳情渲染

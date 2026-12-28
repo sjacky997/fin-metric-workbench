@@ -12,7 +12,6 @@
 | `general-roic` | EBIT=100, 稅率=25%, 投入資本=400 | EBIT(1−稅率)/資本×100 | 18.75% |
 | `general-current-ratio` | 流動資產=200, 流動負債=100 | 相除 | 2.00× |
 | `general-sustainable-growth` | ROE=15%, 留存=60% | ROE×留存 | 9.00% |
-| `general-piotroski-f-score` | 九項訊號皆成立 | 九項 0/1 相加 | 9 分 |
 | `general-beneish-m-score` | 八個指數皆為 1 | 原始八變數模型 | 2.20 |
 | `general-altman-z-score` | 營運資金 100、留存 200、EBIT 80、總資產 800、市值 600、負債 300、銷售 700 | 五比率加權 | 2.91 |
 | `general-days-inventory` | 平均存貨=100, COGS=300, 天數=90 | 存貨/COGS×天數 | 30.0 天 |
@@ -62,7 +61,7 @@
 
 ## 自動化覆蓋
 
-- `frontend/tests/calculator.test.js`：檢查所有 347 個公式皆可驗證、變量已聲明、以樣本值求值得到有限結果。
+- `frontend/tests/calculator.test.js`：檢查所有 345 個公式皆可驗證、變量已聲明、以樣本值求值得到有限結果。
 - `backend/tests/test_formulas.py`：同一組檢查的 Python 版本。
 - `backend/tests/test_calculation.py`：API 成功、缺輸入、除零、未知指標與英文步驟標籤。
 - `scripts/validate_content.py`：檢查公式字元白名單、變量與輸入宣告的一致性。

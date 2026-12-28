@@ -7,11 +7,11 @@
 | 類別 | 數量 | 狀態 |
 |---|---:|---|
 | 宏觀市場 | 75（8 個子類） | 完成 |
-| 通用財務 | 58 | 完成 |
+| 通用財務 | 56 | 完成 |
 | 行業板塊 | 130（21 個行業） | 完成 |
 | 估值與市場 | 26 | 完成 |
 | 技術分析 | 58 | 完成 |
-| 合計 | 347 | 完成 |
+| 合計 | 345 | 完成 |
 
 ## 宏觀市場
 
@@ -51,7 +51,6 @@
 - [x] `general-operating-cashflow`
 - [x] `general-free-cashflow`
 - [x] `general-sustainable-growth`
-- [x] `general-piotroski-f-score`
 - [x] `general-beneish-m-score`
 - [x] `general-altman-z-score`
 - [x] `general-days-inventory`
