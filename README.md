@@ -6,12 +6,13 @@
 
 目前完成方案一（MVP）的擴充版本：
 
-- 124 個指標：宏觀市場 8、通用財務 19、行業板塊 20、估值與市場 21、技術分析 56。
+- 168 個指標：宏觀市場 8、通用財務 58、行業板塊 20、估值與市場 26、技術分析 56。
 - 3 個案例、雙語介面、計算器、判斷標準、關鍵詞說明、References、搜尋、反饋與後端 API。
 - WACC、安全邊際、企業價值、格雷厄姆數、Beta、DCF、NNWC、NCAV 等估值工具；ROIC 沿用既有的 `general-roic`，並與 WACC 建立關聯。
 - 永續增長率、Piotroski F-Score、Beneish M-Score、Altman Z-Score、Greenblatt Earnings Yield、Yacktman Forward Rate of Return、Greenblatt ROC、Peter Lynch Fair Value、Median PS Value、FCFF、FCFE 等進階篩選工具。
 - DCF 明確標示為企業價值（FCFF）計算，另設 DCF 股權價值與 DCF 每股價值作為橋接；Interest Coverage 沿用既有的 `general-interest-coverage`，Days Inventory 新增一般財務版 `general-days-inventory`。
 - 技術分析擴充至 56 個，分為趨勢與均線、動量與震盪、波動率與通道、成交量與資金流、綜合與其他五組。
+- 新增 44 個基本面因子：EP／BP／SP／OCFP／NCFP、速動／現金／現金流償債比率、應收與固定資產周轉、現金流質量、成長、每股指標、Ohlson O-Score、Graham G-Score、治理因子與股利保障倍數。DP 與 EV/EBITDA 沿用既有指標。
 - 指標列表可在卡片與精簡列表之間切換；設定頁可調整語言、預設顯示方式與功能開關。
 - 26 個涵蓋中國、美國、歐盟、日本、英國與國際機構的資料來源。
 - 56 個技術指標均附圖解（原 12 個為專屬圖解，其餘為分類示意）；公式顯示包含輸出符號與等號（例如 `SGR = roe × retention_ratio ÷ 100`）。
@@ -69,7 +70,7 @@ python3 -m http.server 8001
 - **頂部導航**：站點級功能：首頁、技術分析、搜尋、案例庫、意見反饋。
 - **第二行分類導航**：基本面分類專頁入口：全部、宏觀市場、通用財務、行業板塊、估值與市場；所有頁面都會保留這一行，切換到任何分類後仍可繼續前往其他分類。
 - **技術分析**：獨立頂部模組，入口為 `technical.html`。
-- **首頁「全部」**：列出全部 124 個指標，包括技術分析指標；搜尋頁可篩選五個分類。
+- **首頁「全部」**：列出全部 168 個指標，包括技術分析指標；搜尋頁可篩選五個分類。
 - 舊的 `index.html?category=macro` 等連結會自動轉到對應分類頁。
 
 技術分析入口目前預設顯示；可用 `?ff_technical=0` 或 `?ff=!technical` 隱藏，`featureFlags.technical` 的預設值為 `true`。
@@ -105,11 +106,11 @@ interpretation:
 
 ```text
 content/
-├── indicators/       124 個指標 YAML
+├── indicators/       168 個指標 YAML
 │   ├── macro/        8 個宏觀指標
-│   ├── general-finance/  19 個通用財務指標
+│   ├── general-finance/  58 個通用財務指標
 │   ├── sectors/      6 個行業、20 個專業指標
-│   ├── valuation/    21 個估值指標
+│   ├── valuation/    26 個估值指標
 │   └── technical/    56 個技術分析指標
 ├── data-sources.yaml 26 個多國資料來源
 └── cases/            3 個 Markdown 案例
@@ -141,7 +142,7 @@ python3 scripts/validate_content.py
 | GET | `/api/v1/cases` | 案例列表 |
 | POST | `/api/v1/feedback` | 提交反饋 |
 
-篩選參數：`category`、`sector`、`type`、`frequency`、`q`、`group`、`standard`、`limit`。技術分析分類為 `technical`；技術類型包含 `trend`、`momentum`、`volatility`、`volume`。
+篩選參數：`category`、`sector`、`type`、`frequency`、`q`、`group`、`standard`、`limit`。技術分析分類為 `technical`；技術子類為 `trend`、`momentum`、`volatility`、`volume`、`composite`；基本面另有 `per_share`（每股）與 `governance`（治理）類型。
 
 環境變數見 [`.env.example`](.env.example)。回饋記錄寫入 `data/feedback.jsonl`（已加入 `.gitignore`）。
 
@@ -159,7 +160,9 @@ python3 scripts/validate_content.py
 - 頂部導航「意見反饋」右側新增齒輪圖示，前往 `settings.html`。
 - 設定頁可調整介面語言、預設顯示方式（卡片／列表）、技術分析與行業提示開關；所有偏好只儲存在目前瀏覽器。
 - 技術分析頁新增五個子類膠囊，與使用者列出的趨勢、動量、波動率、成交量、綜合分類一致。
-- Policy rate 已更名為「實際政策利率 / Real policy rate」，公式顯示為 `實際政策利率 = policy_rate - inflation_rate`。
+- Policy rate 已更名為「實際政策利率 / Real policy rate」，公式顯示為 `Real policy rate = policy_rate - inflation_rate`。
+- 匯率公式統一顯示為 `Exchange_rate = currency1 / currency2`；輸入欄位使用 currency1／currency2。
+- 精簡列表模式會隱藏過長的縮寫，避免縮寫與標題在視覺上混在一起。
 
 ## References 連結核驗
 
@@ -202,7 +205,7 @@ python -m pytest
 python3 scripts/validate_content.py
 ```
 
-目前覆蓋：前端 30 項測試、後端 29 項測試、124 個指標、3 個案例與 26 個資料來源的內容驗證，以及瀏覽器中的 API 整合測試。
+目前覆蓋：前端 30 項測試、後端 29 項測試、168 個指標、3 個案例與 26 個資料來源的內容驗證，以及瀏覽器中的 API 整合測試。
 
 ## 專案原則
 
@@ -234,7 +237,7 @@ LICENSE            Apache License 2.0
 
 ## 開發與版本控制
 
-靜態 CSS／JavaScript 使用 `?v=20261228-6` 版本參數，避免瀏覽器沿用舊快取；更新前端資源時請同步遞增版本參數。
+靜態 CSS／JavaScript 使用 `?v=20261228-7` 版本參數，避免瀏覽器沿用舊快取；更新前端資源時請同步遞增版本參數。
 
 每次完成一個可驗證的小變更，就提交並推送：
 

@@ -7,11 +7,11 @@
 | 類別 | 數量 | 狀態 |
 |---|---:|---|
 | 宏觀市場 | 8 | 完成 |
-| 通用財務 | 19 | 完成 |
+| 通用財務 | 58 | 完成 |
 | 行業板塊 | 20（6 個行業） | 完成 |
-| 估值與市場 | 21 | 完成 |
+| 估值與市場 | 26 | 完成 |
 | 技術分析 | 56 | 完成 |
-| 合計 | 124 | 完成 |
+| 合計 | 168 | 完成 |
 
 ## 宏觀市場
 
@@ -45,6 +45,15 @@
 - [x] `general-beneish-m-score`
 - [x] `general-altman-z-score`
 - [x] `general-days-inventory`
+
+新增基本面因子（2026-12-28）：
+- [x] 估值因子：`valuation-ep`、`valuation-bp`、`valuation-sp`、`valuation-ocfp`、`valuation-ncfp`
+- [x] 償債與流動性：`quick-ratio`、`cash-ratio`、`cash-flow-current-liabilities`、`debt-to-equity`、`total-debt-ebitda`、`cash-flow-total-debt`、`interest-bearing-debt-ratio`
+- [x] 營運效率：`receivables-turnover`、`days-sales-outstanding`、`current-assets-turnover`、`fixed-assets-turnover`、`asset-turnover-change`、`inventory-turnover-change`、`receivables-turnover-change`、`operating-cycle`、`net-operating-cycle`
+- [x] 現金流質量：`ocf-to-net-income`、`ocf-to-revenue`、`fcf-to-net-income`、`capex-to-depreciation`、`cash-flow-volatility`、`accruals-ratio`
+- [x] 成長：`operating-profit-growth`、`roe-growth`、`total-assets-growth`、`growth-acceleration`、`single-quarter-revenue-growth`
+- [x] 每股：`basic-eps`、`diluted-eps`、`adjusted-eps`、`book-value-per-share`、`ocf-per-share`、`revenue-per-share`、`dividend-per-share`、`dividend-payout-ratio`
+- [x] 綜合／治理：`ohlson-o-score`、`graham-g-score`、`governance-factor`、`dividend-coverage`
 
 ## 行業板塊
 

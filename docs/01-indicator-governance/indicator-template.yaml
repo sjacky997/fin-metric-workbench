@@ -15,7 +15,7 @@ subtitle_en: "Quarterly · one-line explanation"
 
 category: general                # macro | general | sector | valuation | technical
 sector_tags: []                  # sector ids for sector indicators; otherwise []
-indicator_types: [profitability] # profitability | growth | solvency | operation | cashflow | valuation | risk | macro
+indicator_types: [profitability] # profitability | growth | solvency | operation | cashflow | valuation | risk | macro | quality | per_share | governance | trend | momentum | volatility | volume | composite
 frequency: quarterly             # daily | monthly | quarterly | yearly
 
 definition_zh: |

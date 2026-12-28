@@ -6,7 +6,7 @@
 
 > **2026-12-28 更新（優先於下方舊敘述）**
 >
-> - 指標總數更新為 124：宏觀 8、通用財務 19、行業 20、估值 21、技術分析 56。
+> - 指標總數更新為 168：宏觀 8、通用財務 58、行業 20、估值 26、技術分析 56。
 > - 技術分析已成為獨立頂部導航模組，內含 56 個指標與五個技術子類；`featureFlags.technical` 目前預設 `true`，可用 `?ff_technical=0` 或 `?ff=!technical` 隱藏入口。
 > - 所有技術指標詳情頁加入概念圖解；公式顯示包含左側輸出符號與等號；14 個行業敏感指標有行業閾值表。
 > - 英文標題已移除重複英文片段；GDP 中文名稱統一為「國內生產總值」。
@@ -181,12 +181,14 @@ fin-metric-workbench/
 ├── content/                           # 前後端共用單一數據源
 │   ├── indicators/
 │   │   ├── macro/                     # cpi.yaml（已完成）, ppi, pmi, gdp, m1-m2-scissors, policy-rate, treasury-yield, exchange-rate
-│   │   ├── general-finance/
-│   │   │   ├── profitability/         # roe, roa, roic, gross-margin, net-margin
-│   │   │   ├── growth/                # revenue-growth, net-profit-growth
-│   │   │   ├── solvency/              # debt-to-asset, current-ratio, interest-coverage
-│   │   │   ├── operation/             # inventory-turnover, asset-turnover
-│   │   │   └── cashflow/              # operating-cashflow, free-cashflow
+│   │   ├── general-finance/            # 58 個通用財務指標
+│   │   │   ├── profitability/          # 盈利能力
+│   │   │   ├── growth/                 # 成長
+│   │   │   ├── solvency/               # 償債與流動性
+│   │   │   ├── operation/              # 營運效率
+│   │   │   ├── cashflow/               # 現金流質量
+│   │   │   ├── per-share/              # 每股指標
+│   │   │   └── composite/              # 綜合、評分與治理
 │   │   ├── sectors/
 │   │   │   ├── banking/               # nim, npl-ratio, provision-coverage, capital-adequacy
 │   │   │   ├── technology-saas/       # arr, ndr, cac, ltv, rule-of-40
@@ -194,7 +196,7 @@ fin-metric-workbench/
 │   │   │   ├── consumer-retail/       # sssg, sales-per-area, inventory-days
 │   │   │   ├── real-estate/           # contract-liabilities, three-red-lines, sales-cycle
 │   │   │   └── energy-utilities/      # utilization-hours, lcoe, carbon-intensity
-│   │   ├── valuation/                 # pe, pb, ev-ebitda, dividend-yield
+│   │   ├── valuation/                 # 26 個估值指標
 │   │   └── technical/                 # 56 個技術分析指標
 │   └── cases/                         # dupont-analysis.md, sector-benchmark.md, basic-calculation.md
 │
@@ -306,7 +308,7 @@ subtitle_en: "YoY / MoM · measures inflation"
 
 category: macro                   # macro | general | sector | valuation（technical 預留）
 sector_tags: []                   # 通用指標為空；行業指標填 ["banking"] 等
-indicator_types: [macro]          # profitability | growth | solvency | operation | cashflow | valuation | risk | macro
+indicator_types: [macro]          # profitability | growth | solvency | operation | cashflow | valuation | risk | macro | quality | per_share | governance | trend | momentum | volatility | volume | composite
 frequency: monthly                # daily | monthly | quarterly | yearly
 
 definition_zh: |
