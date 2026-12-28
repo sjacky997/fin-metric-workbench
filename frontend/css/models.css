@@ -460,7 +460,7 @@
 }
 
 .model-row__category .badge {
-  width: 100%;
+  width: auto;
   max-width: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
