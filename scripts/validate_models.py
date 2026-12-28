@@ -15,7 +15,7 @@ INDICATORS = ROOT / "content" / "indicators"
 REQUIRED = [
     "id", "slug", "order", "name_zh", "name_en", "provider_zh", "provider_en",
     "category_zh", "category_en", "output_zh", "output_en", "summary_zh", "summary_en",
-    "methodology_zh", "methodology_en", "dimensions", "rating_zh", "rating_en",
+    "methodology_zh", "methodology_en", "algorithm_zh", "algorithm_en", "dimensions", "rating_zh", "rating_en",
     "usage_zh", "usage_en", "limitations_zh", "limitations_en",
     "training_label_zh", "training_label_en", "related_indicators", "tags", "references",
 ]

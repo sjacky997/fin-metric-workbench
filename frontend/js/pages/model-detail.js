@@ -103,6 +103,54 @@
       t(FM.config.navigation.pageTitles.modelDetail.zh, FM.config.navigation.pageTitles.modelDetail.en);
   }
 
+  function algorithmSection(item) {
+    var text = field(item, 'algorithm');
+    if (!text) {
+      return '';
+    }
+    return '<section class="panel model-detail-section model-detail-section--code">' +
+      '<div class="model-section-head">' +
+        '<h2>' + esc(t('演算法（偽代碼）', 'Algorithm (pseudocode)')) + '</h2>' +
+        '<button type="button" class="model-copy-button" data-copy-algorithm>' + esc(t('複製', 'Copy')) + '</button>' +
+      '</div>' +
+      '<pre class="model-algorithm">' + esc(text) + '</pre>' +
+      '</section>';
+  }
+
+  function bindCopy(root) {
+    var button = root.querySelector('[data-copy-algorithm]');
+    var code = root.querySelector('.model-algorithm');
+    if (!button || !code) {
+      return;
+    }
+    button.addEventListener('click', function () {
+      var text = code.textContent || '';
+      function success() {
+        button.textContent = t('已複製', 'Copied');
+        global.setTimeout(function () {
+          button.textContent = t('複製', 'Copy');
+        }, 1600);
+      }
+      if (global.navigator && global.navigator.clipboard && global.navigator.clipboard.writeText) {
+        global.navigator.clipboard.writeText(text).then(success, function () { /* fall through to selection */ });
+      }
+      var area = global.document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      global.document.body.appendChild(area);
+      area.select();
+      try {
+        global.document.execCommand('copy');
+        success();
+      } catch (error) {
+        /* selection remains available for manual copy */
+      }
+      global.document.body.removeChild(area);
+    });
+  }
+
   function renderModel(item) {
     var root = global.document.getElementById('model-detail-root');
     if (!root) {
@@ -133,6 +181,7 @@
       '<div class="model-detail-layout">' +
         '<div class="model-detail-main">' +
           section('方法論', 'Methodology', '<p>' + esc(field(item, 'methodology')) + '</p>') +
+          algorithmSection(item) +
           section('關鍵維度', 'Key dimensions', '<div class="model-dimensions">' + dimensionsHtml(item) + '</div>') +
           section('評分／輸出邏輯', 'Rating / output logic', '<p>' + esc(field(item, 'rating')) + '</p>') +
           section('使用場景', 'Use cases', '<p>' + esc(field(item, 'usage')) + '</p>') +
@@ -145,6 +194,7 @@
           '<p><a class="card-link" href="models.html">' + esc(t('← 返回模型庫', '← Back to models')) + '</a></p>' +
         '</aside>' +
       '</div>';
+    bindCopy(root);
     global.document.title = t(FM.config.navigation.site.title_zh, FM.config.navigation.site.title_en) + ' · ' +
       field(item, 'name');
   }

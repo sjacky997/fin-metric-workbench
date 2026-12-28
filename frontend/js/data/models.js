@@ -7,7 +7,7 @@
     "id": "model-morningstar-quantitative-economic-moat",
     "slug": "morningstar-quantitative-economic-moat",
     "order": 1,
-    "name_zh": "Morningstar Quantitative Economic Moat Rating",
+    "name_zh": "Morningstar 量化經濟護城河評級",
     "name_en": "Morningstar Quantitative Economic Moat Rating",
     "provider_zh": "Morningstar",
     "provider_en": "Morningstar",
@@ -68,14 +68,36 @@
         "label_zh": "Morningstar Quantitative Economic Moat 文件",
         "label_en": "Morningstar Quantitative Economic Moat document",
         "url": "https://www.bolsasymercados.es/dam/descargas/analisis/morningstar/472-es0105066007.pdf"
+      },
+      {
+        "label_zh": "GitHub · Microsoft Qlib（AI 量化投資平台）",
+        "label_en": "GitHub · Microsoft Qlib (AI quantitative platform)",
+        "url": "https://github.com/microsoft/qlib"
+      },
+      {
+        "label_zh": "GitHub · Alphalens-reloaded（因子績效分析）",
+        "label_en": "GitHub · Alphalens-reloaded (factor performance analysis)",
+        "url": "https://github.com/stefan-jansen/alphalens-reloaded"
+      },
+      {
+        "label_zh": "GitHub · OpenBB（開源金融資料與研究平台）",
+        "label_en": "GitHub · OpenBB (open financial data and research platform)",
+        "url": "https://github.com/OpenBB-finance/OpenBB"
+      },
+      {
+        "label_zh": "GitHub · analysis_v2（因子、訊號與回測框架）",
+        "label_en": "GitHub · analysis_v2 (factor, signal, and backtest framework)",
+        "url": "https://github.com/yuping322/analysis_v2"
       }
-    ]
+    ],
+    "algorithm_zh": "# 示意性演算法；實際特徵、係數與門檻以 Morningstar 最新方法論為準\nfeatures = [profitability, capital_return, scale, market_share, ...]\nscore = b0\nfor f in features:\n    score += beta[f] * zscore(f)\np_wide = sigmoid(score)\nif p_wide >= 0.99:\n    rating = \"Wide\"\nelif p_wide >= 0.70:\n    rating = \"Narrow\"\nelse:\n    rating = \"None\"",
+    "algorithm_en": "# Illustrative algorithm; use Morningstar's latest methodology for exact features, weights, and cut-offs\nfeatures = [profitability, capital_return, scale, market_share, ...]\nscore = b0\nfor f in features:\n    score += beta[f] * zscore(f)\np_wide = sigmoid(score)\nif p_wide >= 0.99:\n    rating = \"Wide\"\nelif p_wide >= 0.70:\n    rating = \"Narrow\"\nelse:\n    rating = \"None\""
   },
   {
     "id": "model-sp-economic-moat-index",
     "slug": "sp-economic-moat-index",
     "order": 2,
-    "name_zh": "S&P Economic Moat Index",
+    "name_zh": "S&P 經濟護城河指數",
     "name_en": "S&P Economic Moat Index",
     "provider_zh": "S&P Dow Jones Indices",
     "provider_en": "S&P Dow Jones Indices",
@@ -141,8 +163,30 @@
         "label_zh": "S&P DJI 經濟護城河量化研究",
         "label_en": "S&P DJI research on identifying economic moats",
         "url": "https://www.spglobal.com/spdji/en/documents/research/research-a-systematic-approach-for-identifying-companies-with-economic-moats.pdf"
+      },
+      {
+        "label_zh": "GitHub · Microsoft Qlib（AI 量化投資平台）",
+        "label_en": "GitHub · Microsoft Qlib (AI quantitative platform)",
+        "url": "https://github.com/microsoft/qlib"
+      },
+      {
+        "label_zh": "GitHub · Alphalens-reloaded（因子績效分析）",
+        "label_en": "GitHub · Alphalens-reloaded (factor performance analysis)",
+        "url": "https://github.com/stefan-jansen/alphalens-reloaded"
+      },
+      {
+        "label_zh": "GitHub · OpenBB（開源金融資料與研究平台）",
+        "label_en": "GitHub · OpenBB (open financial data and research platform)",
+        "url": "https://github.com/OpenBB-finance/OpenBB"
+      },
+      {
+        "label_zh": "GitHub · analysis_v2（因子、訊號與回測框架）",
+        "label_en": "GitHub · analysis_v2 (factor, signal, and backtest framework)",
+        "url": "https://github.com/yuping322/analysis_v2"
       }
-    ]
+    ],
+    "algorithm_zh": "# 示意性選股流程；實際指標與權重以 S&P 方法論為準\nuniverse = SP500 - RealEstate\nfor stock in universe:\n    gm_score = persistent_score(gross_margin, years)\n    roic_score = persistent_score(ROIC, years)\n    share_score = market_share_score(stock)\n    moat_score = weighted_avg(gm_score, roic_score, share_score)\nselected = top_n(universe, 50, key=moat_score)\nweights = equal_weight(selected)",
+    "algorithm_en": "# Illustrative selection flow; use the S&P methodology for exact metrics and weights\nuniverse = SP500 - RealEstate\nfor stock in universe:\n    gm_score = persistent_score(gross_margin, years)\n    roic_score = persistent_score(ROIC, years)\n    share_score = market_share_score(stock)\n    moat_score = weighted_avg(gm_score, roic_score, share_score)\nselected = top_n(universe, 50, key=moat_score)\nweights = equal_weight(selected)"
   },
   {
     "id": "model-guolian-competitive-barrier-framework",
@@ -209,8 +253,30 @@
         "label_zh": "國聯民生金工競爭壁壘框架報導",
         "label_en": "Guolian Minsheng financial-engineering framework article",
         "url": "https://www.sohu.com/a/999307579_122014422"
+      },
+      {
+        "label_zh": "GitHub · Microsoft Qlib（AI 量化投資平台）",
+        "label_en": "GitHub · Microsoft Qlib (AI quantitative platform)",
+        "url": "https://github.com/microsoft/qlib"
+      },
+      {
+        "label_zh": "GitHub · Alphalens-reloaded（因子績效分析）",
+        "label_en": "GitHub · Alphalens-reloaded (factor performance analysis)",
+        "url": "https://github.com/stefan-jansen/alphalens-reloaded"
+      },
+      {
+        "label_zh": "GitHub · OpenBB（開源金融資料與研究平台）",
+        "label_en": "GitHub · OpenBB (open financial data and research platform)",
+        "url": "https://github.com/OpenBB-finance/OpenBB"
+      },
+      {
+        "label_zh": "GitHub · analysis_v2（因子、訊號與回測框架）",
+        "label_en": "GitHub · analysis_v2 (factor, signal, and backtest framework)",
+        "url": "https://github.com/yuping322/analysis_v2"
       }
-    ]
+    ],
+    "algorithm_zh": "# 示意性框架；原始研究的行業分類與權重可能未公開\nfor industry in industries:\n    regime = classify_industry(industry)   # barrier_shield / non_shield\n    if regime == \"barrier_shield\":\n        candidates = firms_with_persistent_leadership(industry)\n        score = leadership_score(firm)\n    else:\n        candidates = firms_with_better_efficiency(industry)\n        score = weighted_avg(management_score, expense_control_score, operating_score)\nselected = select_top(candidates, score)",
+    "algorithm_en": "# Illustrative framework; the original study may not publish all industry rules and weights\nfor industry in industries:\n    regime = classify_industry(industry)   # barrier_shield / non_shield\n    if regime == \"barrier_shield\":\n        candidates = firms_with_persistent_leadership(industry)\n        score = leadership_score(firm)\n    else:\n        candidates = firms_with_better_efficiency(industry)\n        score = weighted_avg(management_score, expense_control_score, operating_score)\nselected = select_top(candidates, score)"
   },
   {
     "id": "model-porter-five-forces-quantitative",
@@ -283,8 +349,30 @@
         "label_zh": "Overall Competitiveness Efficiency: A Quantitative Approach to the Five Forces Model",
         "label_en": "Overall Competitiveness Efficiency: A Quantitative Approach to the Five Forces Model",
         "url": "https://scholar.google.nl/citations?view_op=view_citation&hl=en&user=gGSTeCUAAAAJ&citation_for_view=gGSTeCUAAAAJ:fPk4N6BV_jEC"
+      },
+      {
+        "label_zh": "GitHub · Microsoft Qlib（AI 量化投資平台）",
+        "label_en": "GitHub · Microsoft Qlib (AI quantitative platform)",
+        "url": "https://github.com/microsoft/qlib"
+      },
+      {
+        "label_zh": "GitHub · Alphalens-reloaded（因子績效分析）",
+        "label_en": "GitHub · Alphalens-reloaded (factor performance analysis)",
+        "url": "https://github.com/stefan-jansen/alphalens-reloaded"
+      },
+      {
+        "label_zh": "GitHub · OpenBB（開源金融資料與研究平台）",
+        "label_en": "GitHub · OpenBB (open financial data and research platform)",
+        "url": "https://github.com/OpenBB-finance/OpenBB"
+      },
+      {
+        "label_zh": "GitHub · analysis_v2（因子、訊號與回測框架）",
+        "label_en": "GitHub · analysis_v2 (factor, signal, and backtest framework)",
+        "url": "https://github.com/yuping322/analysis_v2"
       }
-    ]
+    ],
+    "algorithm_zh": "# 五力分數；指標與權重需由研究者事先固定\nforces = [supplier_power, buyer_power, new_entrants, substitutes, rivalry]\nfor force in forces:\n    features = select_features(force)\n    force_score[force] = weighted_avg(normalize(features), weights[force])\ncompetitiveness = weighted_avg(force_score, force_weights)",
+    "algorithm_en": "# Five-force scores; indicators and weights must be fixed in advance\nforces = [supplier_power, buyer_power, new_entrants, substitutes, rivalry]\nfor force in forces:\n    features = select_features(force)\n    force_score[force] = weighted_avg(normalize(features), weights[force])\ncompetitiveness = weighted_avg(force_score, force_weights)"
   },
   {
     "id": "model-moat-long-term-quality-label",
@@ -346,8 +434,30 @@
         "label_zh": "ROIC 與 WACC 指標",
         "label_en": "ROIC and WACC indicators",
         "url": "indicator.html?id=general-roic"
+      },
+      {
+        "label_zh": "GitHub · Microsoft Qlib（AI 量化投資平台）",
+        "label_en": "GitHub · Microsoft Qlib (AI quantitative platform)",
+        "url": "https://github.com/microsoft/qlib"
+      },
+      {
+        "label_zh": "GitHub · Alphalens-reloaded（因子績效分析）",
+        "label_en": "GitHub · Alphalens-reloaded (factor performance analysis)",
+        "url": "https://github.com/stefan-jansen/alphalens-reloaded"
+      },
+      {
+        "label_zh": "GitHub · OpenBB（開源金融資料與研究平台）",
+        "label_en": "GitHub · OpenBB (open financial data and research platform)",
+        "url": "https://github.com/OpenBB-finance/OpenBB"
+      },
+      {
+        "label_zh": "GitHub · analysis_v2（因子、訊號與回測框架）",
+        "label_en": "GitHub · analysis_v2 (factor, signal, and backtest framework)",
+        "url": "https://github.com/yuping322/analysis_v2"
       }
-    ]
+    ],
+    "algorithm_zh": "# 標籤必須在訓練時可得；避免使用未來股價、未來評級或事後結果\nlabel = build_label(\n    roic > wacc,\n    persistent(gross_margin),\n    stable(market_share),\n    cash_conversion,\n    balance_sheet,\n    earnings_persistence\n)\ntrain = observations where label is available at training time\nfeatures = only information available at training time\nmodel = fit(train, features)\nvalidate(model, out_of_sample)",
+    "algorithm_en": "# Labels must be available at training time; do not use future prices, future ratings, or retrospective outcomes\nlabel = build_label(\n    roic > wacc,\n    persistent(gross_margin),\n    stable(market_share),\n    cash_conversion,\n    balance_sheet,\n    earnings_persistence\n)\ntrain = observations where label is available at training time\nfeatures = only information available at training time\nmodel = fit(train, features)\nvalidate(model, out_of_sample)"
   }
 ];
 

@@ -10,43 +10,71 @@ category_en: Competitive barriers
 output_zh: 壁壘護盾型／高效運營型分類與選股組合
 output_en: Barrier-shield / efficient-operator classification and portfolio
 summary_zh: 將企業競爭環境與戰略因素納入選股：先區分「壁壘護盾型」與非護盾行業，再找能長期維持領導地位的「唯一主導」企業，或靠管理與成本控制取勝的「高效運營」企業。
-summary_en: "A framework that incorporates competitive environment and strategy: separate barrier-shield industries from the rest, then find sole-dominant leaders or efficient operators that win through management and expense control."
+summary_en: 'A framework that incorporates competitive environment and strategy: separate barrier-shield industries from the
+  rest, then find sole-dominant leaders or efficient operators that win through management and expense control.'
 methodology_zh: 在「壁壘護盾型」行業，聚焦能長期維持市場領導地位的唯一主導企業；在非護盾行業，聚焦管理效率、費用控制與運營表現優異的高效運營企業。框架把競爭環境與戰略因素納入價值量化選股。
-methodology_en: In barrier-shield industries it focuses on sole-dominant firms that can sustain leadership; elsewhere it focuses on efficient operators with strong management, expense control, and operating performance. The framework brings competitive environment and strategy into value-oriented stock selection.
+methodology_en: In barrier-shield industries it focuses on sole-dominant firms that can sustain leadership; elsewhere it focuses
+  on efficient operators with strong management, expense control, and operating performance. The framework brings competitive
+  environment and strategy into value-oriented stock selection.
 dimensions:
-  - name_zh: 競爭環境
-    name_en: Competitive environment
-    detail_zh: 先判斷行業是否由進入壁壘、政策或牌照形成護盾。
-    detail_en: First assess whether entry barriers, regulation, or licences shield the industry.
-  - name_zh: 管理優勢
-    name_en: Management advantage
-    detail_zh: 管理層能否把競爭優勢轉成持續回報。
-    detail_en: Whether management can turn competitive advantage into persistent returns.
-  - name_zh: 成本控制
-    name_en: Expense control
-    detail_zh: 費用率、供應鏈與成本曲線是否優於同業。
-    detail_en: Whether expense ratios, supply chain, and expense curves are better than peers.
-  - name_zh: 運營效率
-    name_en: Operating efficiency
-    detail_zh: 周轉、產能利用與資本效率是否支持長期回報。
-    detail_en: Whether turnover, utilisation, and capital efficiency support long-term returns.
+- name_zh: 競爭環境
+  name_en: Competitive environment
+  detail_zh: 先判斷行業是否由進入壁壘、政策或牌照形成護盾。
+  detail_en: First assess whether entry barriers, regulation, or licences shield the industry.
+- name_zh: 管理優勢
+  name_en: Management advantage
+  detail_zh: 管理層能否把競爭優勢轉成持續回報。
+  detail_en: Whether management can turn competitive advantage into persistent returns.
+- name_zh: 成本控制
+  name_en: Expense control
+  detail_zh: 費用率、供應鏈與成本曲線是否優於同業。
+  detail_en: Whether expense ratios, supply chain, and expense curves are better than peers.
+- name_zh: 運營效率
+  name_en: Operating efficiency
+  detail_zh: 周轉、產能利用與資本效率是否支持長期回報。
+  detail_en: Whether turnover, utilisation, and capital efficiency support long-term returns.
 rating_zh: 券商框架通常不是單一公開分數；本頁整理其分類邏輯，不提供官方評分或回測績效。
-rating_en: Brokerage frameworks usually do not publish a single score; this page summarises the classification logic rather than an official score or backtest.
+rating_en: Brokerage frameworks usually do not publish a single score; this page summarises the classification logic rather
+  than an official score or backtest.
 usage_zh: 用於建立行業壁壘分類、候選池與管理效率因子；可與 ROIC、費用率、市佔率與周轉指標交叉使用。
-usage_en: Use it to build industry-barrier classifications, candidate pools, and management-efficiency factors, cross-checked with ROIC, expense ratios, market share, and turnover.
+usage_en: Use it to build industry-barrier classifications, candidate pools, and management-efficiency factors, cross-checked
+  with ROIC, expense ratios, market share, and turnover.
 limitations_zh: 這是研究框架摘要，原生研究可能有未公開的產業分類、權重與調整規則；成本與管理優勢可能隨周期反轉。
-limitations_en: This is a summary of a research framework; the original may use undisclosed industry classifications, weights, and adjustments; expense and management advantages can reverse with the cycle.
+limitations_en: This is a summary of a research framework; the original may use undisclosed industry classifications, weights,
+  and adjustments; expense and management advantages can reverse with the cycle.
 training_label_zh: 若用來訓練，先固定行業分類、壁壘標籤與管理效率標籤，避免用未來的選股結果反推。
-training_label_en: If used for training, fix industry classification, barrier labels, and management-efficiency labels first; do not back-fill from future selection outcomes.
+training_label_en: If used for training, fix industry classification, barrier labels, and management-efficiency labels first;
+  do not back-fill from future selection outcomes.
 related_indicators:
-  - general-roic
-  - general-asset-turnover
-  - general-gross-margin
+- general-roic
+- general-asset-turnover
+- general-gross-margin
 tags:
-  - 競爭壁壘
-  - 國聯民生
-  - 選股框架
+- 競爭壁壘
+- 國聯民生
+- 選股框架
 references:
-  - label_zh: 國聯民生金工競爭壁壘框架報導
-    label_en: Guolian Minsheng financial-engineering framework article
-    url: https://www.sohu.com/a/999307579_122014422
+- label_zh: 國聯民生金工競爭壁壘框架報導
+  label_en: Guolian Minsheng financial-engineering framework article
+  url: https://www.sohu.com/a/999307579_122014422
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2
+algorithm_zh: "# 示意性框架；原始研究的行業分類與權重可能未公開\nfor industry in industries:\n    regime = classify_industry(industry)   # barrier_shield\
+  \ / non_shield\n    if regime == \"barrier_shield\":\n        candidates = firms_with_persistent_leadership(industry)\n\
+  \        score = leadership_score(firm)\n    else:\n        candidates = firms_with_better_efficiency(industry)\n      \
+  \  score = weighted_avg(management_score, expense_control_score, operating_score)\nselected = select_top(candidates, score)"
+algorithm_en: "# Illustrative framework; the original study may not publish all industry rules and weights\nfor industry in\
+  \ industries:\n    regime = classify_industry(industry)   # barrier_shield / non_shield\n    if regime == \"barrier_shield\"\
+  :\n        candidates = firms_with_persistent_leadership(industry)\n        score = leadership_score(firm)\n    else:\n\
+  \        candidates = firms_with_better_efficiency(industry)\n        score = weighted_avg(management_score, expense_control_score,\
+  \ operating_score)\nselected = select_top(candidates, score)"

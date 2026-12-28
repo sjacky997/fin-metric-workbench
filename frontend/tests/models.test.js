@@ -23,9 +23,21 @@ check('loads the five quantitative models in order', () => {
   ]);
 });
 
+check('uses Chinese names in the Chinese model library', () => {
+  assert.match(models[0].name_zh, /Morningstar 量化/);
+  assert.match(models[1].name_zh, /S&P 經濟/);
+});
+
+check('every model includes pseudocode and GitHub references', () => {
+  models.forEach((item) => {
+    assert.ok(item.algorithm_zh && item.algorithm_en, item.id + ' missing pseudocode');
+    assert.ok((item.references || []).some((ref) => /github\.com/.test(ref.url)), item.id + ' missing GitHub reference');
+  });
+});
+
 check('every model has bilingual summaries and references', () => {
   models.forEach((item) => {
-    ['name_zh', 'name_en', 'provider_zh', 'provider_en', 'output_zh', 'output_en', 'summary_zh', 'summary_en', 'methodology_zh', 'methodology_en', 'training_label_zh', 'training_label_en'].forEach((field) => {
+    ['name_zh', 'name_en', 'provider_zh', 'provider_en', 'output_zh', 'output_en', 'summary_zh', 'summary_en', 'methodology_zh', 'methodology_en', 'algorithm_zh', 'algorithm_en', 'training_label_zh', 'training_label_en'].forEach((field) => {
       assert.ok(item[field], item.id + ' missing ' + field);
     });
     assert.ok(Array.isArray(item.dimensions) && item.dimensions.length >= 3, item.id + ' needs dimensions');

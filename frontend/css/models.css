@@ -355,3 +355,67 @@
     padding: 18px;
   }
 }
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  color: var(--muted, #6f8079);
+  font-size: 0.82rem;
+}
+
+.breadcrumb a {
+  color: var(--muted, #6f8079);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--accent-strong, #0f766e);
+}
+
+.breadcrumb__sep {
+  color: #aeb9c9;
+}
+
+.model-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.model-section-head h2 {
+  margin: 0;
+}
+
+.model-copy-button {
+  padding: 4px 10px;
+  border: 1px solid #cfe4dd;
+  border-radius: 999px;
+  background: #f4fbf8;
+  color: var(--accent-strong, #0f766e);
+  cursor: pointer;
+  font-size: 0.70rem;
+  font-weight: 700;
+}
+
+.model-copy-button:hover {
+  background: #e7f7f1;
+}
+
+.model-algorithm {
+  margin: 0;
+  overflow-x: auto;
+  padding: 14px 16px;
+  border: 1px solid #dce9e4;
+  border-radius: 9px;
+  background: #f6faf8;
+  color: #20352f;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.76rem;
+  line-height: 1.65;
+  white-space: pre;
+}

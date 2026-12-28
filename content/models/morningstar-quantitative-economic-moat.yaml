@@ -1,7 +1,7 @@
 id: model-morningstar-quantitative-economic-moat
 slug: morningstar-quantitative-economic-moat
 order: 1
-name_zh: Morningstar Quantitative Economic Moat Rating
+name_zh: Morningstar 量化經濟護城河評級
 name_en: Morningstar Quantitative Economic Moat Rating
 provider_zh: Morningstar
 provider_en: Morningstar
@@ -10,43 +10,69 @@ category_en: Economic moat
 output_zh: Wide／Narrow／None
 output_en: Wide / Narrow / None
 summary_zh: 以量化演算法估計 Morningstar 分析師會給予的經濟護城河評級，輸出 Wide、Narrow 或 None，用於把護城河概念轉成可排序的分類。
-summary_en: A quantitative algorithm estimates the economic moat rating a Morningstar analyst would assign and outputs Wide, Narrow, or None.
+summary_en: A quantitative algorithm estimates the economic moat rating a Morningstar analyst would assign and outputs Wide,
+  Narrow, or None.
 methodology_zh: 以可觀察的財務與市場特徵估計企業被分析師評為 Wide Moat 的機率。官方文件把 Narrow 定義為 Wide 機率大於 70% 且小於 99%；Wide 為高於 99%；None 為低於 70%。實際門檻以最新方法論文件為準。
-methodology_en: Observables are used to estimate the probability that an analyst would assign a Wide Moat rating. The published summary defines Narrow as a Wide probability above 70% and below 99%, Wide above 99%, and None below 70%; use the latest methodology for exact cut-offs.
+methodology_en: Observables are used to estimate the probability that an analyst would assign a Wide Moat rating. The published
+  summary defines Narrow as a Wide probability above 70% and below 99%, Wide above 99%, and None below 70%; use the latest
+  methodology for exact cut-offs.
 dimensions:
-  - name_zh: 競爭優勢持續性
-    name_en: Durability of competitive advantage
-    detail_zh: 觀察盈利能力、資本回報與市場地位能否跨周期維持。
-    detail_en: Whether profitability, capital returns, and market position persist across cycles.
-  - name_zh: 資本回報
-    name_en: Capital returns
-    detail_zh: 以 ROIC、ROE 與現金流轉換等指標衡量超額回報。
-    detail_en: ROIC, ROE, and cash conversion gauge excess returns.
-  - name_zh: 市場份額
-    name_en: Market share
-    detail_zh: 市場份額的規模與穩定度，以及定價能力。
-    detail_en: The level and stability of market share, plus pricing power.
-  - name_zh: 規模與網絡效應
-    name_en: Scale and network effects
-    detail_zh: 規模、品牌、分銷與網絡效應是否形成持續優勢。
-    detail_en: Whether scale, brand, distribution, or network effects create persistent advantage.
+- name_zh: 競爭優勢持續性
+  name_en: Durability of competitive advantage
+  detail_zh: 觀察盈利能力、資本回報與市場地位能否跨周期維持。
+  detail_en: Whether profitability, capital returns, and market position persist across cycles.
+- name_zh: 資本回報
+  name_en: Capital returns
+  detail_zh: 以 ROIC、ROE 與現金流轉換等指標衡量超額回報。
+  detail_en: ROIC, ROE, and cash conversion gauge excess returns.
+- name_zh: 市場份額
+  name_en: Market share
+  detail_zh: 市場份額的規模與穩定度，以及定價能力。
+  detail_en: The level and stability of market share, plus pricing power.
+- name_zh: 規模與網絡效應
+  name_en: Scale and network effects
+  detail_zh: 規模、品牌、分銷與網絡效應是否形成持續優勢。
+  detail_en: Whether scale, brand, distribution, or network effects create persistent advantage.
 rating_zh: 這是量化預測，不是分析師本人評級；Wide、Narrow、None 的分類會隨模型、資料與產業調整。
-rating_en: This is a quantitative prediction, not the analyst rating itself; Wide, Narrow, and None can change with the model, data, and industry.
+rating_en: This is a quantitative prediction, not the analyst rating itself; Wide, Narrow, and None can change with the model,
+  data, and industry.
 usage_zh: 適合做同業比較、護城河因子、長期持有候選池，以及與 ROIC、毛利率與市佔率交叉檢查。
-usage_en: Useful for peer comparison, moat factors, long-term candidate pools, and cross-checks with ROIC, gross margin, and market share.
+usage_en: Useful for peer comparison, moat factors, long-term candidate pools, and cross-checks with ROIC, gross margin, and
+  market share.
 limitations_zh: 演算法細節與特徵權重不透明；產業與會計口徑差異大；分類不是未來回報保證，也不等於完整基本面研究。
-limitations_en: Algorithm details and feature weights are not transparent; industry and accounting differences are large; the rating is not a guarantee of future returns or a substitute for fundamental research.
+limitations_en: Algorithm details and feature weights are not transparent; industry and accounting differences are large;
+  the rating is not a guarantee of future returns or a substitute for fundamental research.
 training_label_zh: 若用於自建模型，需先固定 Wide／Narrow／None 標籤與資料時點，避免使用未來分析師評級或未來股價。
-training_label_en: If used to build a model, fix Wide/Narrow/None labels and data timing first; do not use future analyst ratings or future prices.
+training_label_en: If used to build a model, fix Wide/Narrow/None labels and data timing first; do not use future analyst
+  ratings or future prices.
 related_indicators:
-  - general-roic
-  - general-gross-margin
-  - general-asset-turnover
+- general-roic
+- general-gross-margin
+- general-asset-turnover
 tags:
-  - 護城河
-  - Morningstar
-  - 量化評級
+- 護城河
+- Morningstar
+- 量化評級
 references:
-  - label_zh: Morningstar Quantitative Economic Moat 文件
-    label_en: Morningstar Quantitative Economic Moat document
-    url: https://www.bolsasymercados.es/dam/descargas/analisis/morningstar/472-es0105066007.pdf
+- label_zh: Morningstar Quantitative Economic Moat 文件
+  label_en: Morningstar Quantitative Economic Moat document
+  url: https://www.bolsasymercados.es/dam/descargas/analisis/morningstar/472-es0105066007.pdf
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2
+algorithm_zh: "# 示意性演算法；實際特徵、係數與門檻以 Morningstar 最新方法論為準\nfeatures = [profitability, capital_return, scale, market_share, ...]\n\
+  score = b0\nfor f in features:\n    score += beta[f] * zscore(f)\np_wide = sigmoid(score)\nif p_wide >= 0.99:\n    rating\
+  \ = \"Wide\"\nelif p_wide >= 0.70:\n    rating = \"Narrow\"\nelse:\n    rating = \"None\""
+algorithm_en: "# Illustrative algorithm; use Morningstar's latest methodology for exact features, weights, and cut-offs\n\
+  features = [profitability, capital_return, scale, market_share, ...]\nscore = b0\nfor f in features:\n    score += beta[f]\
+  \ * zscore(f)\np_wide = sigmoid(score)\nif p_wide >= 0.99:\n    rating = \"Wide\"\nelif p_wide >= 0.70:\n    rating = \"\
+  Narrow\"\nelse:\n    rating = \"None\""
