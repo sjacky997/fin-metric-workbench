@@ -31,6 +31,11 @@ def test_functions_and_unary_minus() -> None:
     assert evaluate_expression("min(4, 2, 8)", {}) == 2
 
 
+def test_comparison_functions_return_binary_signals() -> None:
+    assert evaluate_expression("gt(2, 1) + gte(2, 2) + lt(1, 2) + lte(2, 2) + eq(2, 2) + neq(2, 3)", {}) == 6
+    assert evaluate_expression("gt(1, 2) + lt(2, 1)", {}) == 0
+
+
 def test_rejects_division_by_zero_and_unknown_functions() -> None:
     with pytest.raises(FormulaError):
         evaluate_expression("a / 0", {"a": 1})

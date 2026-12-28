@@ -23,7 +23,7 @@ CASES = CONTENT / "cases"
 CATEGORIES = {"macro", "general", "sector", "valuation", "technical"}
 UNITS = {"number", "currency", "percent", "times", "ratio"}
 FREQUENCIES = {"daily", "monthly", "quarterly", "yearly"}
-FUNCTIONS = {"sqrt", "abs", "min", "max", "pow", "round", "floor", "ceil"}
+FUNCTIONS = {"sqrt", "abs", "min", "max", "pow", "round", "floor", "ceil", "gt", "gte", "lt", "lte", "eq", "neq"}
 IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 ALLOWED_FORMULA = re.compile(r"^[0-9A-Za-z_+\-*/().,\s]+$")
 FORBIDDEN_PATTERNS = [
@@ -167,6 +167,16 @@ def validate_indicator(path: Path, seen_ids: dict[str, Path], errors: list[str])
         for field in ("term", "label_zh", "label_en", "definition_zh", "definition_en"):
             if not key_term.get(field):
                 fail(errors, f"{rel}: key term missing {field}")
+
+    for rule in item.get("validation") or []:
+        if not isinstance(rule, dict):
+            fail(errors, f"{rel}: each validation entry must be a mapping")
+            continue
+        if rule.get("type") != "greater_than":
+            fail(errors, f"{rel}: unsupported validation type {rule.get('type')!r}")
+        for field in ("left", "right", "message_zh", "message_en"):
+            if rule.get(field) in (None, ""):
+                fail(errors, f"{rel}: validation rule missing {field}")
 
     interpretation = item.get("interpretation") or {}
     for key in (

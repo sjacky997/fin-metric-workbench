@@ -1,0 +1,99 @@
+id: valuation-dcf-equity
+slug: dcf-equity
+name_zh: DCF · 股權價值
+name_en: DCF · Equity value
+abbr: DCF equity
+title_zh: DCF · 股權價值
+title_en: DCF · Equity value
+subtitle_zh: 季度 · 企業價值加現金減債務
+subtitle_en: Quarterly · enterprise value plus cash less debt
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: DCF 股權價值是企業價值加上現金、減去總債務的橋接結果；亦可理解為企業價值減去淨債務。
+definition_en: DCF equity value bridges enterprise value to equity value by adding cash and subtracting total debt, or by
+  subtracting net debt.
+inputs:
+- key: dcf_enterprise_value
+  label_zh: DCF 企業價值
+  label_en: DCF enterprise value
+  unit: currency
+  placeholder_zh: 例如 1,200,000,000
+  placeholder_en: e.g. 1,200,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: cash
+  label_zh: 現金及等價物
+  label_en: Cash and equivalents
+  unit: currency
+  placeholder_zh: 例如 100,000,000
+  placeholder_en: e.g. 100,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_debt
+  label_zh: 總債務
+  label_en: Total debt
+  unit: currency
+  placeholder_zh: 例如 300,000,000
+  placeholder_en: e.g. 300,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: dcf_enterprise_value + cash - total_debt
+  latex: dcf\_enterprise\_value + cash - total\_debt
+  logic_desc_zh: 以 DCF 企業價值加上現金，再減去總債務。
+  logic_desc_en: Add cash to DCF enterprise value, then subtract total debt.
+  edge_cases_zh: 現金與債務需與企業價值使用同一時點；需確認債務是否包含租賃負債與少數股東權益。
+  edge_cases_en: Cash and debt must use the same date as enterprise value; check whether debt includes lease liabilities and
+    minority interests.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - DCF
+  - 股權價值
+  - 橋接
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-dcf
+  - valuation-dcf-per-share
+  - valuation-enterprise-value
+  - valuation-fcff
+interpretation:
+  standard_zh: 若企業價值已扣除現金，DCF 股權價值可直接相加減；若未扣除，須避免重複計算。結果可為負值，代表債務超過企業價值。
+  standard_en: If enterprise value already nets cash, avoid double-counting when adding it back; the result can be negative
+    when debt exceeds enterprise value.
+  short_term_zh: 股權價值上升短期支持每股價值；下降則相反。
+  short_term_en: Higher equity value can quickly support per-share value; lower equity value works in reverse.
+  long_term_zh: 長期需看現金與債務的可持續性；高債務會放大股權價值波動。
+  long_term_en: Long-run analysis needs cash and debt sustainability; high debt amplifies equity-value volatility.
+version: '1.0'
+status: active
+key_terms:
+- term: EV
+  label_zh: 企業價值
+  label_en: Enterprise value
+  definition_zh: 市值加債務再減現金。
+  definition_en: Market capitalisation plus debt less cash.
+- term: Net debt
+  label_zh: 淨債務
+  label_en: Net debt
+  definition_zh: 總債務減去現金及等價物。
+  definition_en: Total debt less cash and equivalents.

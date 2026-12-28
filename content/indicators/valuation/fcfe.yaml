@@ -1,0 +1,106 @@
+id: valuation-fcfe
+slug: fcfe
+name_zh: FCFE · 股權自由現金流
+name_en: FCFE · Free cash flow to equity
+abbr: FCFE
+title_zh: FCFE · 股權自由現金流
+title_en: FCFE · Free cash flow to equity
+subtitle_zh: 季度 · 股東可支配現金流
+subtitle_en: Quarterly · cash flow available to shareholders
+category: valuation
+sector_tags: []
+indicator_types:
+- cashflow
+frequency: quarterly
+definition_zh: FCFE 是股東在考慮債務利息與淨借款後可獲得的自由現金流，常與股權要求回報率搭配使用。
+definition_en: FCFE is free cash flow available to shareholders after debt interest and net borrowing; it is paired with the
+  required return on equity.
+inputs:
+- key: fcff
+  label_zh: 企業自由現金流
+  label_en: Free cash flow to firm
+  unit: currency
+  placeholder_zh: 例如 70,000,000
+  placeholder_en: e.g. 70,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: interest_expense
+  label_zh: 利息費用
+  label_en: Interest expense
+  unit: currency
+  placeholder_zh: 例如 15,000,000
+  placeholder_en: e.g. 15,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: tax_rate
+  label_zh: 企業稅率
+  label_en: Corporate tax rate
+  unit: percent
+  placeholder_zh: 例如 25
+  placeholder_en: e.g. 25
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: net_borrowing
+  label_zh: 淨借款
+  label_en: Net borrowing
+  unit: currency
+  placeholder_zh: 例如 5,000,000
+  placeholder_en: e.g. 5,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: fcff - interest_expense * (1 - tax_rate / 100) + net_borrowing
+  latex: fcff - interest\_expense  \times  (1 - tax\_rate  \div  100) + net\_borrowing
+  logic_desc_zh: 以 FCFF 減去稅後利息費用，再加上淨借款。
+  logic_desc_en: Subtract after-tax interest expense from FCFF, then add net borrowing.
+  edge_cases_zh: 淨借款可為負值（淨還債）；FCFF 與利息資料需同一期間與同一債務口徑。
+  edge_cases_en: Net borrowing can be negative; FCFF and interest data must use the same period and debt basis.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - FCFE
+  - 股權現金流
+  - 股東
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-fcff
+  - valuation-dcf-equity
+  - general-free-cashflow
+interpretation:
+  standard_zh: FCFE 越高且越穩定，股東可分配現金越多；但高槓桿下的 FCFE 波動更大。
+  standard_en: Higher and steadier FCFE means more distributable cash to shareholders; FCFE is more volatile under high leverage.
+  short_term_zh: FCFE 上升短期可能支持股利與回購；下降則相反。
+  short_term_en: Higher FCFE can quickly support dividends and buybacks; lower FCFE works in reverse.
+  long_term_zh: 長期需看資本結構、債務到期與再投資；高負債可能壓縮股東現金流。
+  long_term_en: Long-run analysis needs capital structure, debt maturities, and reinvestment; high debt can squeeze shareholder
+    cash flow.
+version: '1.0'
+status: active
+key_terms:
+- term: FCFE
+  label_zh: 股權自由現金流
+  label_en: Free cash flow to equity
+  definition_zh: 股東在債務利息與淨借款後可獲得的現金流。
+  definition_en: Cash flow available to shareholders after interest and net borrowing.
+- term: FCFF
+  label_zh: 企業自由現金流
+  label_en: Free cash flow to firm
+  definition_zh: 企業整體可用的自由現金流，尚未支付債務。
+  definition_en: Free cash flow available to the whole firm before debt payments.

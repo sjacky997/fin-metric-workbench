@@ -1,0 +1,141 @@
+id: general-beneish-m-score
+slug: beneish-m-score
+name_zh: Beneish M-Score · 盈利操縱風險
+name_en: Beneish M-Score · Earnings manipulation risk
+abbr: M-Score
+title_zh: Beneish M-Score · 盈利操縱風險
+title_en: Beneish M-Score · Earnings manipulation risk
+subtitle_zh: 季度 · 八項財務指數
+subtitle_en: Quarterly · eight financial indices
+category: general
+sector_tags: []
+indicator_types:
+- quality
+frequency: quarterly
+definition_zh: Beneish M-Score 以八個財務指數估算企業盈利被操縱的可能性，常用於欺詐風險篩查。
+definition_en: The Beneish M-Score uses eight financial indices to estimate the likelihood of earnings manipulation and is
+  commonly used as a fraud-risk screen.
+inputs:
+- key: dsri
+  label_zh: 應收帳款天數指數（DSRI）
+  label_en: Days sales receivables index (DSRI)
+  unit: number
+  placeholder_zh: 例如 1.1
+  placeholder_en: e.g. 1.1
+  required: true
+  step: any
+  input_mode: decimal
+- key: gmi
+  label_zh: 毛利率指數（GMI）
+  label_en: Gross margin index (GMI)
+  unit: number
+  placeholder_zh: 例如 1.05
+  placeholder_en: e.g. 1.05
+  required: true
+  step: any
+  input_mode: decimal
+- key: aqi
+  label_zh: 資產質量指數（AQI）
+  label_en: Asset quality index (AQI)
+  unit: number
+  placeholder_zh: 例如 1.0
+  placeholder_en: e.g. 1.0
+  required: true
+  step: any
+  input_mode: decimal
+- key: sgi
+  label_zh: 銷售增長指數（SGI）
+  label_en: Sales growth index (SGI)
+  unit: number
+  placeholder_zh: 例如 1.2
+  placeholder_en: e.g. 1.2
+  required: true
+  step: any
+  input_mode: decimal
+- key: depi
+  label_zh: 折舊指數（DEPI）
+  label_en: Depreciation index (DEPI)
+  unit: number
+  placeholder_zh: 例如 1.0
+  placeholder_en: e.g. 1.0
+  required: true
+  step: any
+  input_mode: decimal
+- key: sgai
+  label_zh: 銷售及行政費用指數（SGAI）
+  label_en: SG&A expense index (SGAI)
+  unit: number
+  placeholder_zh: 例如 1.0
+  placeholder_en: e.g. 1.0
+  required: true
+  step: any
+  input_mode: decimal
+- key: tata
+  label_zh: 總應計項目佔總資產比率（TATA）
+  label_en: Total accruals to total assets (TATA)
+  unit: number
+  placeholder_zh: 例如 0.02
+  placeholder_en: e.g. 0.02
+  required: true
+  step: any
+  input_mode: decimal
+- key: lvgi
+  label_zh: 槓桿指數（LVGI）
+  label_en: Leverage index (LVGI)
+  unit: number
+  placeholder_zh: 例如 1.0
+  placeholder_en: e.g. 1.0
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: -4.84 + 0.92 * dsri + 0.528 * gmi + 0.404 * aqi + 0.892 * sgi + 0.115 * depi - 0.172 * sgai + 4.679 * tata -
+    0.327 * lvgi
+  latex: -4.84 + 0.92  \times  dsri + 0.528  \times  gmi + 0.404  \times  aqi + 0.892  \times  sgi + 0.115  \times  depi -
+    0.172  \times  sgai + 4.679  \times  tata - 0.327  \times  lvgi
+  logic_desc_zh: 將八個指數代入原始模型係數；M 值越高，操縱風險越高。
+  logic_desc_en: Plug the eight indices into the original model coefficients; a higher M-Score indicates higher manipulation
+    risk.
+  edge_cases_zh: 指數需使用相同公司、相同會計期間與相近口徑；模型不是操縱的證明，且不適用於所有行業。
+  edge_cases_en: All indices need the same company, period, and comparable basis; the model is not proof of manipulation and
+    does not fit every industry.
+output:
+  unit: number
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 季度
+  - 盈利質量
+  - 操縱風險
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-operating-cashflow
+  - general-net-profit-growth
+  - general-piotroski-f-score
+interpretation:
+  standard_zh: 一般以 -1.78 為參考門檻：高於 -1.78 表示操縱風險較高，低於 -2.22 表示風險較低，中間為灰色區。
+  standard_en: 'A common threshold is -1.78: above -1.78 suggests higher manipulation risk, below -2.22 lower risk, and the
+    middle is a grey zone.'
+  short_term_zh: M 值快速上升短期可能引發會計質量疑慮；下降則改善。
+  short_term_en: A rapid rise in M-Score can quickly raise accounting-quality concerns; a decline improves the picture.
+  long_term_zh: 長期需配合現金流、應計項目與審計意見；模型不能單獨判定造假。
+  long_term_en: Long-run analysis should combine cash flow, accruals, and audit opinions; the model alone cannot establish
+    fraud.
+version: '1.0'
+status: active
+key_terms:
+- term: M-Score
+  label_zh: Beneish M-Score
+  label_en: Beneish M-Score
+  definition_zh: 八變數盈利操縱風險分數，越高越需留意。
+  definition_en: An eight-variable earnings-manipulation risk score; higher needs more attention.

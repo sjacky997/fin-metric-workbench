@@ -1,0 +1,87 @@
+id: general-sustainable-growth
+slug: sustainable-growth
+name_zh: 永續增長率 · Sustainable growth rate
+name_en: Sustainable growth rate · Sustainable growth rate
+abbr: SGR
+title_zh: 永續增長率 · Sustainable growth rate
+title_en: Sustainable growth rate · Sustainable growth rate
+subtitle_zh: 季度 · 不靠外部股權的內生增長
+subtitle_en: Quarterly · internally funded growth
+category: general
+sector_tags: []
+indicator_types:
+- growth
+frequency: quarterly
+definition_zh: 永續增長率假設 ROE 與留存比率不變，估算企業不發行新股時可支持的內生增長速度。
+definition_en: The sustainable growth rate assumes constant ROE and retention to estimate how fast a company can grow without
+  issuing new equity.
+inputs:
+- key: roe
+  label_zh: 股東權益回報率
+  label_en: Return on equity
+  unit: percent
+  placeholder_zh: 例如 15
+  placeholder_en: e.g. 15
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: retention_ratio
+  label_zh: 利潤留存比率
+  label_en: Retention ratio
+  unit: percent
+  placeholder_zh: 例如 60
+  placeholder_en: e.g. 60
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: roe * retention_ratio / 100
+  latex: roe  \times  retention\_ratio  \div  100
+  logic_desc_zh: 以 ROE 乘以留存比率；留存比率以百分點輸入時需除以 100。
+  logic_desc_en: Multiply ROE by the retention ratio; divide the percentage input by 100.
+  edge_cases_zh: ROE 與留存比率需使用同一期間；留存比率為負或高於 100% 時需另行解讀。
+  edge_cases_en: Use the same period for ROE and retention; a negative retention ratio or one above 100% needs separate interpretation.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 季度
+  - 增長
+  - 留存
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-roe
+  - general-free-cashflow
+interpretation:
+  standard_zh: 永續增長率高於收入增長通常代表內部資金充足；低於收入增長則可能需要外部融資。
+  standard_en: Sustainable growth above revenue growth suggests internal funding is sufficient; below revenue growth may imply
+    external financing needs.
+  short_term_zh: 增長假設上調短期可能支撐估值；下調則壓抑增長預期。
+  short_term_en: A higher growth assumption can quickly support valuation; a lower one weighs on growth expectations.
+  long_term_zh: 長期需看 ROE 的可持续性與再投資回報；高留存但低 ROE 不一定創造價值。
+  long_term_en: Long-run analysis needs ROE durability and reinvestment returns; high retention with low ROE does not necessarily
+    create value.
+version: '1.0'
+status: active
+key_terms:
+- term: SGR
+  label_zh: 永續增長率
+  label_en: Sustainable growth rate
+  definition_zh: 在不發行新股、維持 ROE 與留存比率下可支持的增長率。
+  definition_en: Growth supported without new equity, holding ROE and retention constant.
+- term: Retention ratio
+  label_zh: 利潤留存比率
+  label_en: Retention ratio
+  definition_zh: 淨利潤中保留在企業內的比例。
+  definition_en: The share of net income retained in the business.

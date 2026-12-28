@@ -29,7 +29,7 @@ function find(id) {
 console.log('indicator-card');
 
 check('loads the full indicator catalogue', () => {
-  assert.strictEqual(indicators.length, 66);
+  assert.strictEqual(indicators.length, 80);
   assert.ok(find('macro-cpi'));
   assert.ok(find('general-roe'));
   assert.ok(find('sector-banking-nim'));
@@ -37,6 +37,9 @@ check('loads the full indicator catalogue', () => {
   assert.ok(find('technical-rsi'));
   assert.ok(find('valuation-wacc'));
   assert.ok(find('valuation-dcf'));
+  assert.ok(find('general-piotroski-f-score'));
+  assert.ok(find('valuation-fcff'));
+  assert.ok(find('valuation-dcf-per-share'));
 });
 
 check('removes category badge duplicates from tags', () => {

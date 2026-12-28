@@ -39,6 +39,8 @@ check('supports the whitelisted functions and unary minus', () => {
   assert.strictEqual(formula.evaluateExpression('max(0, sqrt(9) + pow(2, 2) - -1)'), 8);
   assert.strictEqual(formula.evaluateExpression('round(1.2345, 2)'), 1.23);
   assert.strictEqual(formula.evaluateExpression('min(4, 2, 8)'), 2);
+  assert.strictEqual(formula.evaluateExpression('gt(2, 1) + lt(1, 2)'), 2);
+  assert.strictEqual(formula.evaluateExpression('gte(3, 2) + lte(3, 2)'), 1);
 });
 
 check('rejects division by zero and unknown names', () => {

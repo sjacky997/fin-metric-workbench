@@ -851,3 +851,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+.reference-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.55;
+}

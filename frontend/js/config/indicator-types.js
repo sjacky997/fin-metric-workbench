@@ -11,6 +11,7 @@
     { id: 'operation', label_zh: '營運效率', label_en: 'Operating efficiency' },
     { id: 'cashflow', label_zh: '現金流', label_en: 'Cash flow' },
     { id: 'valuation', label_zh: '估值', label_en: 'Valuation' },
+    { id: 'quality', label_zh: '品質', label_en: 'Quality' },
     { id: 'risk', label_zh: '風險', label_en: 'Risk' },
     { id: 'trend', label_zh: '趨勢', label_en: 'Trend' },
     { id: 'momentum', label_zh: '動量', label_en: 'Momentum' },

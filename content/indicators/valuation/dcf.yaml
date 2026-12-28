@@ -1,23 +1,24 @@
 id: valuation-dcf
 slug: dcf
-name_zh: DCF · 現金流折現估值
-name_en: DCF · Discounted cash flow valuation
+name_zh: DCF · 企業價值（FCFF）
+name_en: DCF · Enterprise value (FCFF)
 abbr: DCF
-title_zh: DCF · 現金流折現估值
-title_en: DCF · Discounted cash flow valuation
-subtitle_zh: 季度 · 企業價值折現
-subtitle_en: Quarterly · discounted enterprise value
+title_zh: DCF · 企業價值（FCFF）
+title_en: DCF · Enterprise value (FCFF)
+subtitle_zh: 季度 · FCFF 與 WACC 的企業價值
+subtitle_en: Quarterly · enterprise value from FCFF and WACC
 category: valuation
 sector_tags: []
 indicator_types:
 - valuation
 frequency: quarterly
-definition_zh: DCF 將未來五年的自由現金流與永續價值折算為現值，估算企業的內在價值。
-definition_en: DCF discounts five years of free cash flow and a terminal value to estimate the intrinsic enterprise value.
+definition_zh: 此 DCF 以企業自由現金流（FCFF）與加權平均資本成本（WACC）折現，估算企業價值；企業價值需再加現金、減債務，才得到股權價值。
+definition_en: This DCF discounts free cash flow to firm (FCFF) at the weighted average required return on capital (WACC)
+  to estimate enterprise value; add cash and subtract debt to bridge to equity value.
 inputs:
 - key: fcf_year1
-  label_zh: 第 1 年自由現金流
-  label_en: Year 1 free cash flow
+  label_zh: 第 1 年企業自由現金流（FCFF）
+  label_en: Year 1 free cash flow to firm (FCFF)
   unit: currency
   placeholder_zh: 例如 100,000,000
   placeholder_en: e.g. 100,000,000
@@ -25,8 +26,8 @@ inputs:
   step: '0.01'
   input_mode: decimal
 - key: fcf_year2
-  label_zh: 第 2 年自由現金流
-  label_en: Year 2 free cash flow
+  label_zh: 第 2 年企業自由現金流（FCFF）
+  label_en: Year 2 free cash flow to firm (FCFF)
   unit: currency
   placeholder_zh: 例如 110,000,000
   placeholder_en: e.g. 110,000,000
@@ -34,8 +35,8 @@ inputs:
   step: '0.01'
   input_mode: decimal
 - key: fcf_year3
-  label_zh: 第 3 年自由現金流
-  label_en: Year 3 free cash flow
+  label_zh: 第 3 年企業自由現金流（FCFF）
+  label_en: Year 3 free cash flow to firm (FCFF)
   unit: currency
   placeholder_zh: 例如 121,000,000
   placeholder_en: e.g. 121,000,000
@@ -43,8 +44,8 @@ inputs:
   step: '0.01'
   input_mode: decimal
 - key: fcf_year4
-  label_zh: 第 4 年自由現金流
-  label_en: Year 4 free cash flow
+  label_zh: 第 4 年企業自由現金流（FCFF）
+  label_en: Year 4 free cash flow to firm (FCFF)
   unit: currency
   placeholder_zh: 例如 133,100,000
   placeholder_en: e.g. 133,100,000
@@ -52,8 +53,8 @@ inputs:
   step: '0.01'
   input_mode: decimal
 - key: fcf_year5
-  label_zh: 第 5 年自由現金流
-  label_en: Year 5 free cash flow
+  label_zh: 第 5 年企業自由現金流（FCFF）
+  label_en: Year 5 free cash flow to firm (FCFF)
   unit: currency
   placeholder_zh: 例如 146,410,000
   placeholder_en: e.g. 146,410,000
@@ -87,12 +88,13 @@ formula:
     + fcf\_year3  \div  pow(1 + discount\_rate  \div  100, 3) + fcf\_year4  \div  pow(1 + discount\_rate  \div  100, 4) +
     fcf\_year5  \div  pow(1 + discount\_rate  \div  100, 5) + (fcf\_year5  \times  (1 + terminal\_growth  \div  100)  \div  ((discount\_rate
     - terminal\_growth)  \div  100))  \div  pow(1 + discount\_rate  \div  100, 5)
-  logic_desc_zh: 先逐年以 WACC 折現自由現金流，再加入以永續增長率計算的終值折現值。
-  logic_desc_en: Discount each year of free cash flow at WACC, then add the discounted terminal value based on the perpetual
-    growth rate.
-  edge_cases_zh: 折現率必須高於永續增長率，且折現率不可為負；終值假設會高度影響結果。
-  edge_cases_en: The discount rate must be above terminal growth and non-negative; the terminal-value assumption heavily affects
-    the result.
+  logic_desc_zh: 先以 WACC 逐年折現 FCFF，再加入永續終值；此結果是企業價值，尚未加現金或減債務。股權價值與每股價值請使用 DCF 股權價值與 DCF 每股價值指標。
+  logic_desc_en: Discount FCFF at WACC each year and add the discounted terminal value. The result is enterprise value, before
+    adding cash or subtracting debt. Use the DCF equity and DCF per-share indicators for the bridge.
+  edge_cases_zh: 折現率必須高於永續增長率（r > g）；計算器會檢查此條件。FCFF 必須與 WACC 口徑一致，終值假設會高度影響結果。此結果是企業價值，不宜直接與股價比較。
+  edge_cases_en: The discount rate must be above terminal growth (r > g); the calculator enforces this condition. FCFF must
+    be consistent with WACC, and terminal-value assumptions heavily affect the result. This is enterprise value, not a share
+    price.
 output:
   unit: currency
   precision: 2
@@ -107,18 +109,22 @@ ui:
   thumbnail_type: flow
   tags:
   - DCF
-  - 現金流
+  - FCFF
+  - 企業價值
   - 內在價值
 relations:
   macro_factors: []
   related_indicators:
+  - valuation-fcff
   - valuation-wacc
-  - valuation-enterprise-value
+  - valuation-dcf-equity
+  - valuation-dcf-per-share
   - valuation-safety-margin
 interpretation:
-  standard_zh: DCF 本身沒有高低標準；應與企業價值或股價比較。折現率上升 1 個百分點或永續增長下降，都可能大幅降低估值。
-  standard_en: DCF has no absolute high or low; compare with enterprise value or share price. A one-point rise in the discount
-    rate or a lower terminal growth can sharply reduce value.
+  standard_zh: DCF 本身沒有高低標準；應先與企業價值比較，再透過加現金、減債務橋接到股權價值，除以流通股數後才與股價比較。折現率上升 1 個百分點或永續增長下降，都可能大幅降低估值。
+  standard_en: DCF has no absolute high or low. First compare with enterprise value, then add cash, subtract debt, and divide
+    by shares before comparing with the share price. A one-point rise in the discount rate or a lower terminal growth can
+    sharply reduce value.
   short_term_zh: DCF 假設變動短期可能迅速改變估值；市場對利率與增長預期敏感。
   short_term_en: Changes in DCF assumptions can quickly move valuation; markets are sensitive to rates and growth expectations.
   long_term_zh: 長期 DCF 價值取決於現金流持續性、再投資與折現率；模型輸出不是精確價格。
@@ -137,8 +143,14 @@ key_terms:
   label_en: Weighted average required return on capital
   definition_zh: 股權與債務要求回報的市值加權平均。
   definition_en: Market-value weighted average of required equity and debt returns.
-- term: FCF
-  label_zh: 自由現金流
-  label_en: Free cash flow
-  definition_zh: 經營現金流扣除資本開支後的餘額。
-  definition_en: Cash flow from operations less capital expenditure.
+- term: FCFF
+  label_zh: 企業自由現金流
+  label_en: Free cash flow to firm
+  definition_zh: 企業整體可用的自由現金流，尚未支付債務。
+  definition_en: Free cash flow available to the whole firm before debt payments.
+validation:
+- type: greater_than
+  left: discount_rate
+  right: terminal_growth
+  message_zh: 折現率（r）必須高於永續增長率（g）。
+  message_en: The discount rate (r) must be above terminal growth (g).

@@ -1,0 +1,94 @@
+id: valuation-forward-rate-of-return
+slug: forward-rate-of-return
+name_zh: Forward Rate of Return (Yacktman) %
+name_en: Forward Rate of Return (Yacktman) %
+abbr: Forward rate
+title_zh: Forward Rate of Return (Yacktman) %
+title_en: Forward Rate of Return (Yacktman) %
+subtitle_zh: 每日 · 正常化現金流回報
+subtitle_en: Daily · normalised cash-flow return
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: daily
+definition_zh: Yacktman 的 Forward Rate of Return 以正常化自由現金流除以企業價值，估算投資者可能獲得的現金流回報。
+definition_en: The Yacktman forward rate of return divides normalised free cash flow by enterprise value to estimate the cash-flow
+  return available to investors.
+inputs:
+- key: normalized_fcf
+  label_zh: 正常化自由現金流
+  label_en: Normalised free cash flow
+  unit: currency
+  placeholder_zh: 例如 80,000,000
+  placeholder_en: e.g. 80,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: enterprise_value
+  label_zh: 企業價值
+  label_en: Enterprise value
+  unit: currency
+  placeholder_zh: 例如 1,000,000,000
+  placeholder_en: e.g. 1,000,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: normalized_fcf / enterprise_value * 100
+  latex: normalized\_fcf  \div  enterprise\_value  \times  100
+  logic_desc_zh: 以正常化自由現金流除以企業價值，再乘以 100。
+  logic_desc_en: Divide normalised free cash flow by enterprise value and multiply by 100.
+  edge_cases_zh: 企業價值需為正數；正常化現金流需使用同一期間與同一資本開支口徑。
+  edge_cases_en: Enterprise value must be positive; normalised cash flow must use the same period and capital-expenditure
+    basis.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 收益率
+  - 現金流
+  - 篩選
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-fcff
+  - valuation-enterprise-value
+  - valuation-earnings-yield
+interpretation:
+  standard_zh: 回報率越高，潛在現金流收益越高；應與利率、通脹與同業比較，而非設定統一門檻。
+  standard_en: A higher return implies a higher potential cash-flow yield; compare it with rates, inflation, and peers rather
+    than one fixed threshold.
+  short_term_zh: 回報率上升短期可能吸引收益型資金；下降則相反。
+  short_term_en: A rising return can quickly attract income-focused capital; a falling one works in reverse.
+  long_term_zh: 長期需看現金流的可持續性與再投資；正常化假設可能過度樂觀。
+  long_term_en: Long-run analysis needs cash-flow durability and reinvestment; normalisation assumptions can be too optimistic.
+version: '1.0'
+status: active
+valuation_group: yield
+key_terms:
+- term: Forward rate of return
+  label_zh: 前瞻現金流回報率
+  label_en: Forward rate of return
+  definition_zh: 正常化自由現金流相對企業價值的比率。
+  definition_en: Normalised free cash flow relative to enterprise value.
+- term: Normalized FCF
+  label_zh: 正常化自由現金流
+  label_en: Normalised free cash flow
+  definition_zh: 經調整一次性項目後、代表常態經營的自由現金流。
+  definition_en: Free cash flow adjusted for one-off items to represent normal operations.
+- term: EV
+  label_zh: 企業價值
+  label_en: Enterprise value
+  definition_zh: 市值加債務再減現金。
+  definition_en: Market capitalisation plus debt less cash.

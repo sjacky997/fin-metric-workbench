@@ -1,0 +1,92 @@
+id: valuation-earnings-yield
+slug: earnings-yield
+name_zh: Earnings Yield (Joel Greenblatt) % · 盈利收益率
+name_en: Earnings Yield (Joel Greenblatt) %
+abbr: Earnings yield
+title_zh: Earnings Yield (Joel Greenblatt) % · 盈利收益率
+title_en: Earnings Yield (Joel Greenblatt) %
+subtitle_zh: 每日 · EBIT 相對企業價值
+subtitle_en: Daily · EBIT relative to enterprise value
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: daily
+definition_zh: Greenblatt 盈利收益率以 EBIT 除以企業價值，衡量市場為每一元企業價值支付的經營盈利。
+definition_en: Greenblatt earnings yield divides EBIT by enterprise value to measure operating earnings per unit of enterprise
+  value.
+inputs:
+- key: ebit
+  label_zh: 息稅前利潤
+  label_en: EBIT
+  unit: currency
+  placeholder_zh: 例如 100,000,000
+  placeholder_en: e.g. 100,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: enterprise_value
+  label_zh: 企業價值
+  label_en: Enterprise value
+  unit: currency
+  placeholder_zh: 例如 1,000,000,000
+  placeholder_en: e.g. 1,000,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: ebit / enterprise_value * 100
+  latex: ebit  \div  enterprise\_value  \times  100
+  logic_desc_zh: 以 EBIT 除以企業價值，再乘以 100。
+  logic_desc_en: Divide EBIT by enterprise value and multiply by 100.
+  edge_cases_zh: 企業價值需為正數；EBIT 與企業價值需使用同一時點與同一口徑。
+  edge_cases_en: Enterprise value must be positive; EBIT and enterprise value must use the same date and basis.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 收益率
+  - 企業價值
+  - 篩選
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-ev-ebitda
+  - valuation-enterprise-value
+  - valuation-greenblatt-roc
+interpretation:
+  standard_zh: 收益率越高，代表相對於企業價值而言盈利越便宜；可與同業、歷史與無風險利率比較，但行業差異大。
+  standard_en: A higher yield means earnings are cheaper relative to enterprise value; compare with peers, history, and the
+    risk-free rate, but industries differ.
+  short_term_zh: 收益率上升短期可能吸引價值篩選資金；下降則相反。
+  short_term_en: A rising yield can quickly attract value-screen capital; a falling yield works in reverse.
+  long_term_zh: 長期需要看 EBIT 的可持續性與資本開支需求；高收益率可能反映周期性高點。
+  long_term_en: Long-run analysis needs EBIT durability and capital-spending needs; a high yield can reflect a cyclical peak.
+version: '1.0'
+status: active
+key_terms:
+- term: Earnings yield
+  label_zh: 盈利收益率
+  label_en: Earnings yield
+  definition_zh: EBIT 相對企業價值的比率。
+  definition_en: EBIT relative to enterprise value.
+- term: EBIT
+  label_zh: 息稅前利潤
+  label_en: Earnings before interest and taxes
+  definition_zh: 扣除利息與稅項前的經營利潤。
+  definition_en: Operating profit before interest and taxes.
+- term: EV
+  label_zh: 企業價值
+  label_en: Enterprise value
+  definition_zh: 市值加債務再減現金。
+  definition_en: Market capitalisation plus debt less cash.

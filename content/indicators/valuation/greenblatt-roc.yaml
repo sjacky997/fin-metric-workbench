@@ -1,0 +1,100 @@
+id: valuation-greenblatt-roc
+slug: greenblatt-roc
+name_zh: ROC (Joel Greenblatt) % · 資本回報率
+name_en: ROC (Joel Greenblatt) %
+abbr: ROC
+title_zh: ROC (Joel Greenblatt) % · 資本回報率
+title_en: ROC (Joel Greenblatt) %
+subtitle_zh: 季度 · EBIT 相對投入資本
+subtitle_en: Quarterly · EBIT relative to capital employed
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: Greenblatt 的 ROC 以 EBIT 除以淨營運資金與淨固定資產之和，衡量企業使用投入資本創造經營利潤的效率。
+definition_en: Greenblatt return on capital divides EBIT by net working capital plus net fixed assets to measure operating
+  profit generated from capital employed.
+inputs:
+- key: ebit
+  label_zh: 息稅前利潤
+  label_en: EBIT
+  unit: currency
+  placeholder_zh: 例如 100,000,000
+  placeholder_en: e.g. 100,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: net_working_capital
+  label_zh: 淨營運資金
+  label_en: Net working capital
+  unit: currency
+  placeholder_zh: 例如 150,000,000
+  placeholder_en: e.g. 150,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: net_fixed_assets
+  label_zh: 淨固定資產
+  label_en: Net fixed assets
+  unit: currency
+  placeholder_zh: 例如 350,000,000
+  placeholder_en: e.g. 350,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: ebit / (net_working_capital + net_fixed_assets) * 100
+  latex: ebit  \div  (net\_working\_capital + net\_fixed\_assets)  \times  100
+  logic_desc_zh: 先把淨營運資金與淨固定資產相加，再以 EBIT 除以該總額並乘以 100。
+  logic_desc_en: Add net working capital and net fixed assets, divide EBIT by the total, and multiply by 100.
+  edge_cases_zh: 投入資本總額不可為零；淨營運資金可為負值，需檢查其商業含義。
+  edge_cases_en: The capital base must not be zero; net working capital can be negative, so check its business meaning.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 資本回報
+  - 企業價值
+  - 篩選
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-roic
+  - valuation-wacc
+  - valuation-earnings-yield
+interpretation:
+  standard_zh: 一般以 15% 以上為較好、10%–15% 為中等、10% 以下為較弱作粗略參考；不同行業與資本結構差異大。
+  standard_en: A rough guide is above 15% good, 10%–15% moderate, and below 10% weak; industries and capital structures differ.
+  short_term_zh: ROC 上升短期支持盈利與估值預期；下降則相反。
+  short_term_en: A rising ROC can quickly support earnings and valuation expectations; a falling one works in reverse.
+  long_term_zh: 長期需看再投資機會與資本紀律；高 ROC 可能吸引競爭。
+  long_term_en: Long-run analysis needs reinvestment opportunities and capital discipline; high ROC can attract competition.
+version: '1.0'
+status: active
+key_terms:
+- term: ROC
+  label_zh: 投入資本回報率
+  label_en: Return on capital
+  definition_zh: EBIT 相對淨營運資金與淨固定資產的比率。
+  definition_en: EBIT relative to net working capital plus net fixed assets.
+- term: EBIT
+  label_zh: 息稅前利潤
+  label_en: Earnings before interest and taxes
+  definition_zh: 扣除利息與稅項前的經營利潤。
+  definition_en: Operating profit before interest and taxes.
+- term: Net working capital
+  label_zh: 淨營運資金
+  label_en: Net working capital
+  definition_zh: 流動資產減去流動負債。
+  definition_en: Current assets less current liabilities.

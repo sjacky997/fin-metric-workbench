@@ -1,0 +1,92 @@
+id: general-days-inventory
+slug: days-inventory
+name_zh: Days Inventory · 存貨周轉天數
+name_en: Days Inventory · Days inventory
+abbr: Days inventory
+title_zh: Days Inventory · 存貨周轉天數
+title_en: Days Inventory · Days inventory
+subtitle_zh: 季度 · 存貨去化速度
+subtitle_en: Quarterly · inventory clearing speed
+category: general
+sector_tags: []
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 平均存貨除以營業成本，再乘以期間天數，估算存貨周轉一次所需的天數。
+definition_en: Average inventory divided by COGS and multiplied by period days estimates how long it takes to turn inventory.
+inputs:
+- key: average_inventory
+  label_zh: 平均存貨
+  label_en: Average inventory
+  unit: currency
+  placeholder_zh: 例如 100,000,000
+  placeholder_en: e.g. 100,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: cogs
+  label_zh: 營業成本（COGS）
+  label_en: COGS
+  unit: currency
+  placeholder_zh: 例如 300,000,000
+  placeholder_en: e.g. 300,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: period_days
+  label_zh: 期間天數
+  label_en: Period days
+  unit: number
+  placeholder_zh: 例如 90
+  placeholder_en: e.g. 90
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: average_inventory / cogs * period_days
+  latex: average\_inventory  \div  cogs  \times  period\_days
+  logic_desc_zh: 平均存貨 ÷ 營業成本 × 期間天數。
+  logic_desc_en: Average inventory ÷ COGS × period days.
+  edge_cases_zh: 營業成本不可為零；期間天數需與財務數據覆蓋期間一致。
+  edge_cases_en: COGS must not be zero; period days must match the period covered by the financial data.
+output:
+  unit: number
+  precision: 1
+  suffix_zh: 天
+  suffix_en: days
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 季度
+  - 存貨
+  - 周轉
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-inventory-turnover
+  - sector-consumer-retail-inventory-days
+interpretation:
+  standard_zh: 沒有跨行業通用閾值；一般以 30 天以下為快、30–90 天為正常、90 天以上為慢，需按行業調整。
+  standard_en: No cross-industry threshold; below 30 days is generally fast, 30–90 days normal, and above 90 days slow, adjusted
+    by industry.
+  short_term_zh: 存貨天數上升短期佔用現金並提高折價風險；下降則改善現金流。
+  short_term_en: Higher inventory days can quickly tie up cash and raise markdown risk; lower days improve cash flow.
+  long_term_zh: 長期需看存貨結構、季節性與需求；過低可能代表缺貨風險。
+  long_term_en: Long-run analysis should consider inventory mix, seasonality, and demand; very low days can signal stock-out
+    risk.
+version: '1.0'
+status: active
+key_terms:
+- term: COGS
+  label_zh: 銷貨成本
+  label_en: COGS
+  definition_zh: 直接與產品銷售相關的營業支出。
+  definition_en: Direct operating expense tied to goods sold.

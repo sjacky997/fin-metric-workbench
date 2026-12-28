@@ -55,6 +55,36 @@
       min: 1,
       max: 1,
       fn: Math.ceil
+    },
+    gt: {
+      min: 2,
+      max: 2,
+      fn: function (left, right) { return left > right ? 1 : 0; }
+    },
+    gte: {
+      min: 2,
+      max: 2,
+      fn: function (left, right) { return left >= right ? 1 : 0; }
+    },
+    lt: {
+      min: 2,
+      max: 2,
+      fn: function (left, right) { return left < right ? 1 : 0; }
+    },
+    lte: {
+      min: 2,
+      max: 2,
+      fn: function (left, right) { return left <= right ? 1 : 0; }
+    },
+    eq: {
+      min: 2,
+      max: 2,
+      fn: function (left, right) { return left === right ? 1 : 0; }
+    },
+    neq: {
+      min: 2,
+      max: 2,
+      fn: function (left, right) { return left !== right ? 1 : 0; }
     }
   };
 

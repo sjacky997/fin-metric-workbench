@@ -1,0 +1,118 @@
+id: valuation-fcff
+slug: fcff
+name_zh: FCFF · 企業自由現金流
+name_en: FCFF · Free cash flow to firm
+abbr: FCFF
+title_zh: FCFF · 企業自由現金流
+title_en: FCFF · Free cash flow to firm
+subtitle_zh: 季度 · 企業整體現金流
+subtitle_en: Quarterly · cash flow to the whole firm
+category: valuation
+sector_tags: []
+indicator_types:
+- cashflow
+frequency: quarterly
+definition_zh: FCFF 是企業在滿足營運與資本開支後、尚未支付債務利息前的自由現金流，是 DCF 使用 WACC 折現的常見現金流口徑。
+definition_en: FCFF is free cash flow available to the whole firm before debt payments, after operating needs and capital
+  spending; it is the cash-flow basis normally discounted at WACC in DCF.
+inputs:
+- key: ebit
+  label_zh: 息稅前利潤
+  label_en: EBIT
+  unit: currency
+  placeholder_zh: 例如 100,000,000
+  placeholder_en: e.g. 100,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: tax_rate
+  label_zh: 企業稅率
+  label_en: Corporate tax rate
+  unit: percent
+  placeholder_zh: 例如 25
+  placeholder_en: e.g. 25
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: depreciation_amortization
+  label_zh: 折舊與攤銷
+  label_en: Depreciation and amortisation
+  unit: currency
+  placeholder_zh: 例如 20,000,000
+  placeholder_en: e.g. 20,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: capital_expenditure
+  label_zh: 資本開支
+  label_en: Capital expenditure
+  unit: currency
+  placeholder_zh: 例如 40,000,000
+  placeholder_en: e.g. 40,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: increase_working_capital
+  label_zh: 營運資金增加額
+  label_en: Increase in working capital
+  unit: currency
+  placeholder_zh: 例如 10,000,000
+  placeholder_en: e.g. 10,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: ebit * (1 - tax_rate / 100) + depreciation_amortization - capital_expenditure - increase_working_capital
+  latex: ebit  \times  (1 - tax\_rate  \div  100) + depreciation\_amortization - capital\_expenditure - increase\_working\_capital
+  logic_desc_zh: 以 EBIT 乘以（1 − 稅率），加回折舊與攤銷，再減去資本開支與營運資金增加額。
+  logic_desc_en: Multiply EBIT by (1 - tax rate), add back depreciation and amortisation, then subtract capital expenditure
+    and the increase in working capital.
+  edge_cases_zh: 營運資金增加額可為負值；FCFF 可為負，需與資本開支與投資周期一起看。
+  edge_cases_en: The increase in working capital can be negative; FCFF can be negative and should be read with capital spending
+    and the investment cycle.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - FCFF
+  - 現金流
+  - 企業價值
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-dcf
+  - valuation-wacc
+  - general-operating-cashflow
+interpretation:
+  standard_zh: FCFF 越高且越穩定，越能支持企業價值；與 EBITDA 不同，FCFF 已扣除資本開支與營運資金變化。
+  standard_en: A higher and more stable FCFF supports enterprise value; unlike EBITDA, FCFF deducts capital spending and working-capital
+    changes.
+  short_term_zh: FCFF 上升短期可能改善估值與償債能力；下降則增加融資壓力。
+  short_term_en: Higher FCFF can quickly improve valuation and debt capacity; lower FCFF increases financing pressure.
+  long_term_zh: 長期需看現金流可持續性、資本開支回報與再投資；高增長也可能消耗現金。
+  long_term_en: Long-run analysis needs cash-flow durability, capital-spending returns, and reinvestment; high growth can
+    consume cash.
+version: '1.0'
+status: active
+key_terms:
+- term: FCFF
+  label_zh: 企業自由現金流
+  label_en: Free cash flow to firm
+  definition_zh: 企業整體可用的自由現金流，尚未支付債務。
+  definition_en: Free cash flow available to the whole firm before debt payments.
+- term: EBIT
+  label_zh: 息稅前利潤
+  label_en: Earnings before interest and taxes
+  definition_zh: 扣除利息與稅項前的經營利潤。
+  definition_en: Operating profit before interest and taxes.

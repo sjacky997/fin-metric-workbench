@@ -308,6 +308,17 @@
         throw createError('輸入不是有效數值：' + (input.label_zh || input.key), 'invalid_input', 422);
       }
     });
+    (indicator.validation || []).forEach(function (rule) {
+      if (!rule || rule.type !== 'greater_than') {
+        return;
+      }
+      var left = Number(inputs[rule.left]);
+      var right = typeof rule.right === 'number' ? rule.right : Number(inputs[rule.right]);
+      if (isFinite(left) && isFinite(right) && !(left > right)) {
+        var message = (payload && payload.language === 'en') ? rule.message_en : rule.message_zh;
+        throw createError(message || '輸入不符合指標條件', 'validation_error', 422);
+      }
+    });
     var raw;
     try {
       raw = FM.utils.formula.evaluateExpression(expression, inputs);

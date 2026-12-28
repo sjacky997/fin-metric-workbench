@@ -69,6 +69,16 @@ class Relations(BaseModel):
     related_indicators: list[str] = Field(default_factory=list)
 
 
+class ValidationRule(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    type: str = ""
+    left: str = ""
+    right: str | int | float = ""
+    message_zh: str = ""
+    message_en: str = ""
+
+
 class KeyTerm(BaseModel):
     model_config = ConfigDict(extra="allow")
 
@@ -113,6 +123,7 @@ class Indicator(BaseModel):
     output: OutputSpec
     accounting_notes: AccountingNotes
     key_terms: list[KeyTerm] = Field(default_factory=list)
+    validation: list[ValidationRule] = Field(default_factory=list)
     interpretation: InterpretationSpec = Field(default_factory=InterpretationSpec)
     ui: UISpec
     relations: Relations

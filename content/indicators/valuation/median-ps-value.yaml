@@ -1,0 +1,93 @@
+id: valuation-median-ps-value
+slug: median-ps-value
+name_zh: Median PS Value · 中位市銷率估值
+name_en: Median PS Value · Median price-to-sales value
+abbr: Median PS
+title_zh: Median PS Value · 中位市銷率估值
+title_en: Median PS Value · Median price-to-sales value
+subtitle_zh: 季度 · 歷史中位 P/S
+subtitle_en: Quarterly · historical median P/S
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: Median PS Value 以歷史中位市銷率乘以每股收入，估算股票回到自身中位市銷率時的每股價值。
+definition_en: Median PS Value multiplies the historical median price-to-sales ratio by revenue per share to estimate per-share
+  value at the company own median multiple.
+inputs:
+- key: median_ps_ratio
+  label_zh: 歷史中位市銷率
+  label_en: Median price-to-sales ratio
+  unit: times
+  placeholder_zh: 例如 2.5
+  placeholder_en: e.g. 2.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: revenue_per_share
+  label_zh: 每股收入
+  label_en: Revenue per share
+  unit: currency
+  placeholder_zh: 例如 30
+  placeholder_en: e.g. 30
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: median_ps_ratio * revenue_per_share
+  latex: median\_ps\_ratio  \times  revenue\_per\_share
+  logic_desc_zh: 以歷史中位市銷率乘以每股收入。
+  logic_desc_en: Multiply the historical median price-to-sales ratio by revenue per share.
+  edge_cases_zh: 每股收入需為正；中位市銷率需使用足夠長的歷史期間與一致的收入口徑。
+  edge_cases_en: Revenue per share should be positive; use a long enough history and a consistent revenue basis for the median
+    multiple.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 市銷率
+  - 合理價
+  - 歷史中位
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-pe
+  - valuation-peter-lynch-fair-value
+interpretation:
+  standard_zh: 價格低於中位市銷率估值代表相對自身歷史折價；高於則為溢價。低利潤率或高增長公司可能需要不同框架。
+  standard_en: A price below the median PS value indicates a discount to its own history; above it, a premium. Low-margin
+    or high-growth companies may need a different framework.
+  short_term_zh: 估值低於歷史中位短期可能吸引均值回歸資金；高於則相反。
+  short_term_en: A valuation below the historical median can quickly attract mean-reversion capital; above it works in reverse.
+  long_term_zh: 長期需看收入質量與利潤率；歷史中位不一定代表合理水平。
+  long_term_en: Long-run analysis needs revenue quality and margins; the historical median is not necessarily fair value.
+version: '1.0'
+status: active
+key_terms:
+- term: Median PS value
+  label_zh: 中位市銷率估值
+  label_en: Median PS value
+  definition_zh: 歷史中位市銷率乘以每股收入。
+  definition_en: Historical median price-to-sales ratio multiplied by revenue per share.
+- term: P/S
+  label_zh: 市銷率
+  label_en: Price-to-sales
+  definition_zh: 股價相對每股收入的倍數。
+  definition_en: Share price relative to revenue per share.
+- term: Revenue per share
+  label_zh: 每股收入
+  label_en: Revenue per share
+  definition_zh: 營業收入除以流通股數。
+  definition_en: Revenue divided by shares outstanding.

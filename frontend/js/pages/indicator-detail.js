@@ -217,6 +217,7 @@
           '<span class="reference-card__note">' + esc(note) + '</span>' +
           '</a>';
       }).join('') + '</div>' +
+      '<p class="reference-note">' + esc(t('資料來源連結已於 2026-12-28 檢查；部分官方網站會限制自動存取。', 'Source links were checked on 2026-12-28; some official sites limit automated requests.')) + '</p>' +
       '</section>';
   }
 

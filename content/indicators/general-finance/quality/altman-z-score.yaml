@@ -1,0 +1,131 @@
+id: general-altman-z-score
+slug: altman-z-score
+name_zh: Altman Z-Score · 財務困境風險
+name_en: Altman Z-Score · Financial distress risk
+abbr: Z-Score
+title_zh: Altman Z-Score · 財務困境風險
+title_en: Altman Z-Score · Financial distress risk
+subtitle_zh: 季度 · 五項財務比率
+subtitle_en: Quarterly · five financial ratios
+category: general
+sector_tags: []
+indicator_types:
+- risk
+frequency: quarterly
+definition_zh: Altman Z-Score 以營運資金、留存收益、EBIT、市值與銷售相對資產負債的組合，估算上市製造業企業的財務困境風險。
+definition_en: The Altman Z-Score combines working capital, retained earnings, EBIT, market value, and sales relative to assets
+  and liabilities to estimate financial distress risk for listed manufacturers.
+inputs:
+- key: working_capital
+  label_zh: 營運資金
+  label_en: Working capital
+  unit: currency
+  placeholder_zh: 例如 100,000,000
+  placeholder_en: e.g. 100,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: retained_earnings
+  label_zh: 留存收益
+  label_en: Retained earnings
+  unit: currency
+  placeholder_zh: 例如 200,000,000
+  placeholder_en: e.g. 200,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: ebit
+  label_zh: 息稅前利潤
+  label_en: EBIT
+  unit: currency
+  placeholder_zh: 例如 80,000,000
+  placeholder_en: e.g. 80,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_assets
+  label_zh: 總資產
+  label_en: Total assets
+  unit: currency
+  placeholder_zh: 例如 800,000,000
+  placeholder_en: e.g. 800,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: market_cap
+  label_zh: 股權市值
+  label_en: Market value of equity
+  unit: currency
+  placeholder_zh: 例如 600,000,000
+  placeholder_en: e.g. 600,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_liabilities
+  label_zh: 總負債
+  label_en: Total liabilities
+  unit: currency
+  placeholder_zh: 例如 300,000,000
+  placeholder_en: e.g. 300,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: sales
+  label_zh: 營業收入
+  label_en: Sales
+  unit: currency
+  placeholder_zh: 例如 700,000,000
+  placeholder_en: e.g. 700,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: 1.2 * working_capital / total_assets + 1.4 * retained_earnings / total_assets + 3.3 * ebit / total_assets +
+    0.6 * market_cap / total_liabilities + 1.0 * sales / total_assets
+  latex: 1.2  \times  working\_capital  \div  total\_assets + 1.4  \times  retained\_earnings  \div  total\_assets + 3.3  \times  ebit  \div  total\_assets
+    + 0.6  \times  market\_cap  \div  total\_liabilities + 1.0  \times  sales  \div  total\_assets
+  logic_desc_zh: 先分別計算五個比率，再以 1.2、1.4、3.3、0.6 與 1.0 的權重加總。
+  logic_desc_en: Calculate the five ratios, then weight them by 1.2, 1.4, 3.3, 0.6, and 1.0.
+  edge_cases_zh: 總資產與總負債不可為零；金融企業與非製造業的模型適用性不同，另有私營企業與新興市場版本。
+  edge_cases_en: Total assets and total liabilities must not be zero; the model fits financial firms and non-manufacturers
+    differently, and private or emerging-market variants exist.
+output:
+  unit: number
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 季度
+  - 財務風險
+  - 困境
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-debt-to-asset
+  - general-interest-coverage
+  - general-piotroski-f-score
+interpretation:
+  standard_zh: 一般以高於 2.99 為安全區、1.81–2.99 為灰色區、低於 1.81 為困境區；這是原始的上市製造業版本。
+  standard_en: A common reading is above 2.99 safe, 1.81–2.99 grey, and below 1.81 distress; this is the original listed-manufacturer
+    version.
+  short_term_zh: Z 值下降短期可能提高融資與股價風險；上升則改善。
+  short_term_en: A falling Z-Score can quickly raise financing and equity risk; a rising one improves the picture.
+  long_term_zh: 長期需配合現金流、債務到期與行業周期；模型不是違約預測的定論。
+  long_term_en: Long-run analysis should include cash flow, debt maturities, and the industry cycle; the model is not a definitive
+    default forecast.
+version: '1.0'
+status: active
+key_terms:
+- term: Z-Score
+  label_zh: Altman Z-Score
+  label_en: Altman Z-Score
+  definition_zh: 五比率財務困境分數，越高越安全。
+  definition_en: A five-ratio financial-distress score; higher is safer.

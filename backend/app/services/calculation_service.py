@@ -19,6 +19,23 @@ class CalculationService:
     def __init__(self, indicator_service: IndicatorService):
         self.indicator_service = indicator_service
 
+
+    @staticmethod
+    def _validate_rules(indicator: dict[str, Any], prepared: dict[str, Any], language: str) -> None:
+        for rule in indicator.get("validation") or []:
+            if not isinstance(rule, dict) or rule.get("type") != "greater_than":
+                continue
+            left_key = rule.get("left")
+            right = rule.get("right")
+            left = prepared.get(left_key)
+            if isinstance(right, str):
+                right = prepared.get(right)
+            if left is None or right is None:
+                continue
+            if not left > right:
+                message = rule.get("message_en") if language == "en" else rule.get("message_zh")
+                raise CalculationError(message or "輸入不符合指標條件")
+
     def calculate(
         self,
         indicator_id: str,
@@ -36,6 +53,7 @@ class CalculationService:
             raise CalculationError(validation["message"])
 
         prepared = prepare_inputs(indicator, inputs, language)
+        self._validate_rules(indicator, prepared, language)
         try:
             raw_result = evaluate_expression(expression, prepared)
         except FormulaError as exc:

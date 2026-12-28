@@ -1,0 +1,88 @@
+id: valuation-peter-lynch-fair-value
+slug: peter-lynch-fair-value
+name_zh: Peter Lynch Fair Value · 彼得林奇合理價
+name_en: Peter Lynch Fair Value · Peter Lynch fair value
+abbr: Lynch value
+title_zh: Peter Lynch Fair Value · 彼得林奇合理價
+title_en: Peter Lynch Fair Value · Peter Lynch fair value
+subtitle_zh: 季度 · EPS 與增長率
+subtitle_en: Quarterly · EPS and growth
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: 彼得林奇合理價以每股盈利乘以盈利增長率，並以 20% 為增長率上限，隱含 PEG 等於 1。
+definition_en: Peter Lynch fair value multiplies earnings per share by the earnings growth rate, capped at 20%, implying a
+  PEG of 1.
+inputs:
+- key: eps
+  label_zh: 每股盈利
+  label_en: Earnings per share
+  unit: currency
+  placeholder_zh: 例如 2
+  placeholder_en: e.g. 2
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: earnings_growth_rate
+  label_zh: 5 年盈利增長率
+  label_en: Five-year earnings growth rate
+  unit: percent
+  placeholder_zh: 例如 15
+  placeholder_en: e.g. 15
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: eps * min(earnings_growth_rate, 20)
+  latex: eps  \times  min(earnings\_growth\_rate, 20)
+  logic_desc_zh: 以每股盈利乘以盈利增長率；增長率以百分點輸入，超過 20% 時以 20% 計。
+  logic_desc_en: Multiply earnings per share by the growth rate; enter the rate in percentage points and cap it at 20%.
+  edge_cases_zh: 每股盈利需為正；增長率為負時合理價可能為負，應避免直接使用。
+  edge_cases_en: Earnings per share should be positive; a negative growth rate can produce a negative fair value and needs
+    care.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 彼得林奇
+  - 合理價
+  - PEG
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-pe
+  - valuation-median-ps-value
+interpretation:
+  standard_zh: 價格低於彼得林奇合理價通常被視為 PEG 低於 1；高於則為溢價。它是簡化規則，對高增長企業可能過於寬鬆。
+  standard_en: A price below the Peter Lynch fair value is often read as a PEG below 1; above it as a premium. It is a simplified
+    rule and can be too generous for high-growth companies.
+  short_term_zh: 合理價上升短期可能支持估值；下降則相反。
+  short_term_en: A higher fair value can quickly support valuation; a lower one works in reverse.
+  long_term_zh: 長期需看增長的可持續性與盈利質量；高增長假設會放大合理價。
+  long_term_en: Long-run analysis needs growth durability and earnings quality; high growth assumptions amplify fair value.
+version: '1.0'
+status: active
+key_terms:
+- term: Peter Lynch fair value
+  label_zh: 彼得林奇合理價
+  label_en: Peter Lynch fair value
+  definition_zh: 以 EPS 與盈利增長率估算的合理價，隱含 PEG = 1。
+  definition_en: A fair value estimated from EPS and earnings growth, implying PEG = 1.
+- term: PEG
+  label_zh: 市盈率相對增長率
+  label_en: Price-to-earnings growth
+  definition_zh: 市盈率除以盈利增長率。
+  definition_en: Price-to-earnings ratio divided by earnings growth.

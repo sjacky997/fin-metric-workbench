@@ -1,0 +1,83 @@
+id: valuation-dcf-per-share
+slug: dcf-per-share
+name_zh: DCF · 每股價值
+name_en: DCF · Value per share
+abbr: DCF/share
+title_zh: DCF · 每股價值
+title_en: DCF · Value per share
+subtitle_zh: 季度 · 股權價值除以股數
+subtitle_en: Quarterly · equity value per share
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: DCF 每股價值是股權價值除以流通股數，便於與市場價格比較。
+definition_en: DCF value per share divides equity value by shares outstanding for comparison with the market price.
+inputs:
+- key: dcf_equity_value
+  label_zh: DCF 股權價值
+  label_en: DCF equity value
+  unit: currency
+  placeholder_zh: 例如 1,000,000,000
+  placeholder_en: e.g. 1,000,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: shares_outstanding
+  label_zh: 流通股數
+  label_en: Shares outstanding
+  unit: number
+  placeholder_zh: 例如 100,000,000
+  placeholder_en: e.g. 100,000,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: dcf_equity_value / shares_outstanding
+  latex: dcf\_equity\_value  \div  shares\_outstanding
+  logic_desc_zh: 以 DCF 股權價值除以流通股數。
+  logic_desc_en: Divide DCF equity value by shares outstanding.
+  edge_cases_zh: 流通股數必須大於零；股權價值可為負值，此時每股價值失去一般比較意義。
+  edge_cases_en: Shares outstanding must be greater than zero; a negative equity value makes the per-share figure hard to
+    compare.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - DCF
+  - 每股價值
+  - 內在價值
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-dcf
+  - valuation-dcf-equity
+  - valuation-safety-margin
+interpretation:
+  standard_zh: 每股價值高於市場價格代表潛在折價；低於則為溢價。DCF 是模型估計，需對折現率與終值假設做敏感度分析。
+  standard_en: A value per share above the market price implies a potential discount; below it, a premium. DCF is a model
+    estimate and needs sensitivity analysis for discount-rate and terminal-value assumptions.
+  short_term_zh: 每股價值上升短期可能支持估值；下降則相反。
+  short_term_en: A higher value per share can quickly support valuation; a lower one works in reverse.
+  long_term_zh: 長期需看假設的可持續性；DCF 對終值與折現率高度敏感。
+  long_term_en: Long-run analysis needs durable assumptions; DCF is highly sensitive to terminal value and discount rate.
+version: '1.0'
+status: active
+key_terms:
+- term: DCF
+  label_zh: 現金流折現
+  label_en: Discounted cash flow
+  definition_zh: 將未來現金流折算為現值的估值方法。
+  definition_en: A valuation method that discounts future cash flows to present value.

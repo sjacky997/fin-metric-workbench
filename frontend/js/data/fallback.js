@@ -2,7 +2,7 @@
   'use strict';
   global.FM_FALLBACK_DATA = {
   "meta": {
-    "indicator_count": 66,
+    "indicator_count": 80,
     "case_count": 3
   },
   "indicators": [
@@ -834,6 +834,160 @@
       ]
     },
     {
+      "id": "general-altman-z-score",
+      "slug": "altman-z-score",
+      "name_zh": "Altman Z-Score · 財務困境風險",
+      "name_en": "Altman Z-Score · Financial distress risk",
+      "abbr": "Z-Score",
+      "title_zh": "Altman Z-Score · 財務困境風險",
+      "title_en": "Altman Z-Score · Financial distress risk",
+      "subtitle_zh": "季度 · 五項財務比率",
+      "subtitle_en": "Quarterly · five financial ratios",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "risk"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "Altman Z-Score 以營運資金、留存收益、EBIT、市值與銷售相對資產負債的組合，估算上市製造業企業的財務困境風險。",
+      "definition_en": "The Altman Z-Score combines working capital, retained earnings, EBIT, market value, and sales relative to assets and liabilities to estimate financial distress risk for listed manufacturers.",
+      "inputs": [
+        {
+          "key": "working_capital",
+          "label_zh": "營運資金",
+          "label_en": "Working capital",
+          "unit": "currency",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "retained_earnings",
+          "label_zh": "留存收益",
+          "label_en": "Retained earnings",
+          "unit": "currency",
+          "placeholder_zh": "例如 200,000,000",
+          "placeholder_en": "e.g. 200,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "ebit",
+          "label_zh": "息稅前利潤",
+          "label_en": "EBIT",
+          "unit": "currency",
+          "placeholder_zh": "例如 80,000,000",
+          "placeholder_en": "e.g. 80,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_assets",
+          "label_zh": "總資產",
+          "label_en": "Total assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 800,000,000",
+          "placeholder_en": "e.g. 800,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "market_cap",
+          "label_zh": "股權市值",
+          "label_en": "Market value of equity",
+          "unit": "currency",
+          "placeholder_zh": "例如 600,000,000",
+          "placeholder_en": "e.g. 600,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_liabilities",
+          "label_zh": "總負債",
+          "label_en": "Total liabilities",
+          "unit": "currency",
+          "placeholder_zh": "例如 300,000,000",
+          "placeholder_en": "e.g. 300,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "sales",
+          "label_zh": "營業收入",
+          "label_en": "Sales",
+          "unit": "currency",
+          "placeholder_zh": "例如 700,000,000",
+          "placeholder_en": "e.g. 700,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "1.2 * working_capital / total_assets + 1.4 * retained_earnings / total_assets + 3.3 * ebit / total_assets + 0.6 * market_cap / total_liabilities + 1.0 * sales / total_assets",
+        "latex": "1.2  \\times  working\\_capital  \\div  total\\_assets + 1.4  \\times  retained\\_earnings  \\div  total\\_assets + 3.3  \\times  ebit  \\div  total\\_assets + 0.6  \\times  market\\_cap  \\div  total\\_liabilities + 1.0  \\times  sales  \\div  total\\_assets",
+        "logic_desc_zh": "先分別計算五個比率，再以 1.2、1.4、3.3、0.6 與 1.0 的權重加總。",
+        "logic_desc_en": "Calculate the five ratios, then weight them by 1.2, 1.4, 3.3, 0.6, and 1.0.",
+        "edge_cases_zh": "總資產與總負債不可為零；金融企業與非製造業的模型適用性不同，另有私營企業與新興市場版本。",
+        "edge_cases_en": "Total assets and total liabilities must not be zero; the model fits financial firms and non-manufacturers differently, and private or emerging-market variants exist."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "季度",
+          "財務風險",
+          "困境"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-debt-to-asset",
+          "general-interest-coverage",
+          "general-piotroski-f-score"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以高於 2.99 為安全區、1.81–2.99 為灰色區、低於 1.81 為困境區；這是原始的上市製造業版本。",
+        "standard_en": "A common reading is above 2.99 safe, 1.81–2.99 grey, and below 1.81 distress; this is the original listed-manufacturer version.",
+        "short_term_zh": "Z 值下降短期可能提高融資與股價風險；上升則改善。",
+        "short_term_en": "A falling Z-Score can quickly raise financing and equity risk; a rising one improves the picture.",
+        "long_term_zh": "長期需配合現金流、債務到期與行業周期；模型不是違約預測的定論。",
+        "long_term_en": "Long-run analysis should include cash flow, debt maturities, and the industry cycle; the model is not a definitive default forecast."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Z-Score",
+          "label_zh": "Altman Z-Score",
+          "label_en": "Altman Z-Score",
+          "definition_zh": "五比率財務困境分數，越高越安全。",
+          "definition_en": "A five-ratio financial-distress score; higher is safer."
+        }
+      ]
+    },
+    {
       "id": "general-asset-turnover",
       "slug": "asset-turnover",
       "name_zh": "總資產周轉率 · Asset turnover",
@@ -923,6 +1077,171 @@
       }
     },
     {
+      "id": "general-beneish-m-score",
+      "slug": "beneish-m-score",
+      "name_zh": "Beneish M-Score · 盈利操縱風險",
+      "name_en": "Beneish M-Score · Earnings manipulation risk",
+      "abbr": "M-Score",
+      "title_zh": "Beneish M-Score · 盈利操縱風險",
+      "title_en": "Beneish M-Score · Earnings manipulation risk",
+      "subtitle_zh": "季度 · 八項財務指數",
+      "subtitle_en": "Quarterly · eight financial indices",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "quality"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "Beneish M-Score 以八個財務指數估算企業盈利被操縱的可能性，常用於欺詐風險篩查。",
+      "definition_en": "The Beneish M-Score uses eight financial indices to estimate the likelihood of earnings manipulation and is commonly used as a fraud-risk screen.",
+      "inputs": [
+        {
+          "key": "dsri",
+          "label_zh": "應收帳款天數指數（DSRI）",
+          "label_en": "Days sales receivables index (DSRI)",
+          "unit": "number",
+          "placeholder_zh": "例如 1.1",
+          "placeholder_en": "e.g. 1.1",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "gmi",
+          "label_zh": "毛利率指數（GMI）",
+          "label_en": "Gross margin index (GMI)",
+          "unit": "number",
+          "placeholder_zh": "例如 1.05",
+          "placeholder_en": "e.g. 1.05",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "aqi",
+          "label_zh": "資產質量指數（AQI）",
+          "label_en": "Asset quality index (AQI)",
+          "unit": "number",
+          "placeholder_zh": "例如 1.0",
+          "placeholder_en": "e.g. 1.0",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "sgi",
+          "label_zh": "銷售增長指數（SGI）",
+          "label_en": "Sales growth index (SGI)",
+          "unit": "number",
+          "placeholder_zh": "例如 1.2",
+          "placeholder_en": "e.g. 1.2",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "depi",
+          "label_zh": "折舊指數（DEPI）",
+          "label_en": "Depreciation index (DEPI)",
+          "unit": "number",
+          "placeholder_zh": "例如 1.0",
+          "placeholder_en": "e.g. 1.0",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "sgai",
+          "label_zh": "銷售及行政費用指數（SGAI）",
+          "label_en": "SG&A expense index (SGAI)",
+          "unit": "number",
+          "placeholder_zh": "例如 1.0",
+          "placeholder_en": "e.g. 1.0",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "tata",
+          "label_zh": "總應計項目佔總資產比率（TATA）",
+          "label_en": "Total accruals to total assets (TATA)",
+          "unit": "number",
+          "placeholder_zh": "例如 0.02",
+          "placeholder_en": "e.g. 0.02",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "lvgi",
+          "label_zh": "槓桿指數（LVGI）",
+          "label_en": "Leverage index (LVGI)",
+          "unit": "number",
+          "placeholder_zh": "例如 1.0",
+          "placeholder_en": "e.g. 1.0",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "-4.84 + 0.92 * dsri + 0.528 * gmi + 0.404 * aqi + 0.892 * sgi + 0.115 * depi - 0.172 * sgai + 4.679 * tata - 0.327 * lvgi",
+        "latex": "-4.84 + 0.92  \\times  dsri + 0.528  \\times  gmi + 0.404  \\times  aqi + 0.892  \\times  sgi + 0.115  \\times  depi - 0.172  \\times  sgai + 4.679  \\times  tata - 0.327  \\times  lvgi",
+        "logic_desc_zh": "將八個指數代入原始模型係數；M 值越高，操縱風險越高。",
+        "logic_desc_en": "Plug the eight indices into the original model coefficients; a higher M-Score indicates higher manipulation risk.",
+        "edge_cases_zh": "指數需使用相同公司、相同會計期間與相近口徑；模型不是操縱的證明，且不適用於所有行業。",
+        "edge_cases_en": "All indices need the same company, period, and comparable basis; the model is not proof of manipulation and does not fit every industry."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "季度",
+          "盈利質量",
+          "操縱風險"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-operating-cashflow",
+          "general-net-profit-growth",
+          "general-piotroski-f-score"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以 -1.78 為參考門檻：高於 -1.78 表示操縱風險較高，低於 -2.22 表示風險較低，中間為灰色區。",
+        "standard_en": "A common threshold is -1.78: above -1.78 suggests higher manipulation risk, below -2.22 lower risk, and the middle is a grey zone.",
+        "short_term_zh": "M 值快速上升短期可能引發會計質量疑慮；下降則改善。",
+        "short_term_en": "A rapid rise in M-Score can quickly raise accounting-quality concerns; a decline improves the picture.",
+        "long_term_zh": "長期需配合現金流、應計項目與審計意見；模型不能單獨判定造假。",
+        "long_term_en": "Long-run analysis should combine cash flow, accruals, and audit opinions; the model alone cannot establish fraud."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "M-Score",
+          "label_zh": "Beneish M-Score",
+          "label_en": "Beneish M-Score",
+          "definition_zh": "八變數盈利操縱風險分數，越高越需留意。",
+          "definition_en": "An eight-variable earnings-manipulation risk score; higher needs more attention."
+        }
+      ]
+    },
+    {
       "id": "general-current-ratio",
       "slug": "current-ratio",
       "name_zh": "流動比率 · Current ratio",
@@ -1010,6 +1329,117 @@
         "long_term_zh": "長期過高可能代表資金運用效率不足；過低則需看現金流與借貸彈性。",
         "long_term_en": "A persistently high ratio may signal inefficient use of funds; a low ratio needs cash flow and borrowing flexibility."
       }
+    },
+    {
+      "id": "general-days-inventory",
+      "slug": "days-inventory",
+      "name_zh": "Days Inventory · 存貨周轉天數",
+      "name_en": "Days Inventory · Days inventory",
+      "abbr": "Days inventory",
+      "title_zh": "Days Inventory · 存貨周轉天數",
+      "title_en": "Days Inventory · Days inventory",
+      "subtitle_zh": "季度 · 存貨去化速度",
+      "subtitle_en": "Quarterly · inventory clearing speed",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "平均存貨除以營業成本，再乘以期間天數，估算存貨周轉一次所需的天數。",
+      "definition_en": "Average inventory divided by COGS and multiplied by period days estimates how long it takes to turn inventory.",
+      "inputs": [
+        {
+          "key": "average_inventory",
+          "label_zh": "平均存貨",
+          "label_en": "Average inventory",
+          "unit": "currency",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "cogs",
+          "label_zh": "營業成本（COGS）",
+          "label_en": "COGS",
+          "unit": "currency",
+          "placeholder_zh": "例如 300,000,000",
+          "placeholder_en": "e.g. 300,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "period_days",
+          "label_zh": "期間天數",
+          "label_en": "Period days",
+          "unit": "number",
+          "placeholder_zh": "例如 90",
+          "placeholder_en": "e.g. 90",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "average_inventory / cogs * period_days",
+        "latex": "average\\_inventory  \\div  cogs  \\times  period\\_days",
+        "logic_desc_zh": "平均存貨 ÷ 營業成本 × 期間天數。",
+        "logic_desc_en": "Average inventory ÷ COGS × period days.",
+        "edge_cases_zh": "營業成本不可為零；期間天數需與財務數據覆蓋期間一致。",
+        "edge_cases_en": "COGS must not be zero; period days must match the period covered by the financial data."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "天",
+        "suffix_en": "days"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "季度",
+          "存貨",
+          "周轉"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-inventory-turnover",
+          "sector-consumer-retail-inventory-days"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有跨行業通用閾值；一般以 30 天以下為快、30–90 天為正常、90 天以上為慢，需按行業調整。",
+        "standard_en": "No cross-industry threshold; below 30 days is generally fast, 30–90 days normal, and above 90 days slow, adjusted by industry.",
+        "short_term_zh": "存貨天數上升短期佔用現金並提高折價風險；下降則改善現金流。",
+        "short_term_en": "Higher inventory days can quickly tie up cash and raise markdown risk; lower days improve cash flow.",
+        "long_term_zh": "長期需看存貨結構、季節性與需求；過低可能代表缺貨風險。",
+        "long_term_en": "Long-run analysis should consider inventory mix, seasonality, and demand; very low days can signal stock-out risk."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "COGS",
+          "label_zh": "銷貨成本",
+          "label_en": "COGS",
+          "definition_zh": "直接與產品銷售相關的營業支出。",
+          "definition_en": "Direct operating expense tied to goods sold."
+        }
+      ]
     },
     {
       "id": "general-debt-to-asset",
@@ -1782,6 +2212,239 @@
       ]
     },
     {
+      "id": "general-piotroski-f-score",
+      "slug": "piotroski-f-score",
+      "name_zh": "Piotroski F-Score · 財務品質評分",
+      "name_en": "Piotroski F-Score · Financial quality score",
+      "abbr": "F-Score",
+      "title_zh": "Piotroski F-Score · 財務品質評分",
+      "title_en": "Piotroski F-Score · Financial quality score",
+      "subtitle_zh": "季度 · 九項基本面訊號",
+      "subtitle_en": "Quarterly · nine fundamental signals",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "quality"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "Piotroski F-Score 以盈利、槓桿、流動性與營運效率的九項二元訊號加總，將財務品質壓縮為 0 到 9 分。",
+      "definition_en": "The Piotroski F-Score sums nine binary signals across profitability, leverage, liquidity, and operating efficiency into a score from 0 to 9.",
+      "inputs": [
+        {
+          "key": "roa_current",
+          "label_zh": "本期 ROA",
+          "label_en": "Current ROA",
+          "unit": "percent",
+          "placeholder_zh": "例如 5",
+          "placeholder_en": "e.g. 5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "roa_prior",
+          "label_zh": "上期 ROA",
+          "label_en": "Prior ROA",
+          "unit": "percent",
+          "placeholder_zh": "例如 4",
+          "placeholder_en": "e.g. 4",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "cfo_current",
+          "label_zh": "本期經營現金流",
+          "label_en": "Current operating cash flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 120,000,000",
+          "placeholder_en": "e.g. 120,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "net_income_current",
+          "label_zh": "本期淨利潤",
+          "label_en": "Current net income",
+          "unit": "currency",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "leverage_current",
+          "label_zh": "本期資產負債率",
+          "label_en": "Current debt-to-assets ratio",
+          "unit": "percent",
+          "placeholder_zh": "例如 45",
+          "placeholder_en": "e.g. 45",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "leverage_prior",
+          "label_zh": "上期資產負債率",
+          "label_en": "Prior debt-to-assets ratio",
+          "unit": "percent",
+          "placeholder_zh": "例如 50",
+          "placeholder_en": "e.g. 50",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "current_ratio_current",
+          "label_zh": "本期流動比率",
+          "label_en": "Current current ratio",
+          "unit": "times",
+          "placeholder_zh": "例如 1.5",
+          "placeholder_en": "e.g. 1.5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "current_ratio_prior",
+          "label_zh": "上期流動比率",
+          "label_en": "Prior current ratio",
+          "unit": "times",
+          "placeholder_zh": "例如 1.3",
+          "placeholder_en": "e.g. 1.3",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "shares_current",
+          "label_zh": "本期流通股數",
+          "label_en": "Current shares outstanding",
+          "unit": "number",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "shares_prior",
+          "label_zh": "上期流通股數",
+          "label_en": "Prior shares outstanding",
+          "unit": "number",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "gross_margin_current",
+          "label_zh": "本期毛利率",
+          "label_en": "Current gross margin",
+          "unit": "percent",
+          "placeholder_zh": "例如 30",
+          "placeholder_en": "e.g. 30",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "gross_margin_prior",
+          "label_zh": "上期毛利率",
+          "label_en": "Prior gross margin",
+          "unit": "percent",
+          "placeholder_zh": "例如 28",
+          "placeholder_en": "e.g. 28",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "asset_turnover_current",
+          "label_zh": "本期總資產周轉率",
+          "label_en": "Current asset turnover",
+          "unit": "times",
+          "placeholder_zh": "例如 0.8",
+          "placeholder_en": "e.g. 0.8",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "asset_turnover_prior",
+          "label_zh": "上期總資產周轉率",
+          "label_en": "Prior asset turnover",
+          "unit": "times",
+          "placeholder_zh": "例如 0.75",
+          "placeholder_en": "e.g. 0.75",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "gt(roa_current, 0) + gt(cfo_current, 0) + gt(roa_current, roa_prior) + gt(cfo_current, net_income_current) + lt(leverage_current, leverage_prior) + gt(current_ratio_current, current_ratio_prior) + lte(shares_current, shares_prior) + gt(gross_margin_current, gross_margin_prior) + gt(asset_turnover_current, asset_turnover_prior)",
+        "latex": "gt(roa\\_current, 0) + gt(cfo\\_current, 0) + gt(roa\\_current, roa\\_prior) + gt(cfo\\_current, net\\_income\\_current) + lt(leverage\\_current, leverage\\_prior) + gt(current\\_ratio\\_current, current\\_ratio\\_prior) + lte(shares\\_current, shares\\_prior) + gt(gross\\_margin\\_current, gross\\_margin\\_prior) + gt(asset\\_turnover\\_current, asset\\_turnover\\_prior)",
+        "logic_desc_zh": "逐項判斷九個條件是否成立並相加：ROA 為正、CFO 為正、ROA 上升、CFO 高於淨利、槓桿下降、流動比率上升、股數未增加、毛利率上升、資產周轉上升。",
+        "logic_desc_en": "Check nine conditions and sum them: positive ROA, positive CFO, higher ROA, CFO above net income, lower leverage, higher current ratio, no share increase, higher gross margin, and higher asset turnover.",
+        "edge_cases_zh": "需使用同一會計期間與合併範圍；金融業的資產負債結構不同，分數不宜與一般企業直接比較。",
+        "edge_cases_en": "Use the same period and consolidation boundary; financial companies have different balance-sheet structures and scores are not directly comparable."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0,
+        "suffix_zh": "分",
+        "suffix_en": "pts"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "季度",
+          "品質",
+          "財務評分"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-roa",
+          "general-current-ratio",
+          "general-debt-to-asset"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以 8–9 分為財務訊號較強、4–7 分為中性、0–3 分為較弱；分數是歷史財務品質的粗略指標，不是未來回報保證。",
+        "standard_en": "A score of 8–9 is often read as strong, 4–7 as mixed, and 0–3 as weak; it is a rough indicator of historical quality, not a guarantee of future returns.",
+        "short_term_zh": "低分短期可能引發風險疑慮；高分則可能支持資金關注。",
+        "short_term_en": "A low score can quickly raise risk concerns; a high score may attract attention from capital.",
+        "long_term_zh": "長期高分組常與較穩定的盈利與資產負債表相關，但需留意會計政策與一次性項目。",
+        "long_term_en": "High-score companies are often associated with steadier earnings and balance sheets over time, but accounting policy and one-off items matter."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "F-Score",
+          "label_zh": "Piotroski F-Score",
+          "label_en": "Piotroski F-Score",
+          "definition_zh": "九項財務訊號的 0 到 9 分品質評分。",
+          "definition_en": "A 0-to-9 quality score built from nine financial signals."
+        }
+      ]
+    },
+    {
       "id": "general-revenue-growth",
       "slug": "revenue-growth",
       "name_zh": "營業收入增長率 · Revenue growth",
@@ -2172,6 +2835,111 @@
           "label_en": "Return on invested capital",
           "definition_zh": "稅後經營利潤相對投入資本的比率。",
           "definition_en": "After-tax operating profit divided by invested capital."
+        }
+      ]
+    },
+    {
+      "id": "general-sustainable-growth",
+      "slug": "sustainable-growth",
+      "name_zh": "永續增長率 · Sustainable growth rate",
+      "name_en": "Sustainable growth rate · Sustainable growth rate",
+      "abbr": "SGR",
+      "title_zh": "永續增長率 · Sustainable growth rate",
+      "title_en": "Sustainable growth rate · Sustainable growth rate",
+      "subtitle_zh": "季度 · 不靠外部股權的內生增長",
+      "subtitle_en": "Quarterly · internally funded growth",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "永續增長率假設 ROE 與留存比率不變，估算企業不發行新股時可支持的內生增長速度。",
+      "definition_en": "The sustainable growth rate assumes constant ROE and retention to estimate how fast a company can grow without issuing new equity.",
+      "inputs": [
+        {
+          "key": "roe",
+          "label_zh": "股東權益回報率",
+          "label_en": "Return on equity",
+          "unit": "percent",
+          "placeholder_zh": "例如 15",
+          "placeholder_en": "e.g. 15",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "retention_ratio",
+          "label_zh": "利潤留存比率",
+          "label_en": "Retention ratio",
+          "unit": "percent",
+          "placeholder_zh": "例如 60",
+          "placeholder_en": "e.g. 60",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "roe * retention_ratio / 100",
+        "latex": "roe  \\times  retention\\_ratio  \\div  100",
+        "logic_desc_zh": "以 ROE 乘以留存比率；留存比率以百分點輸入時需除以 100。",
+        "logic_desc_en": "Multiply ROE by the retention ratio; divide the percentage input by 100.",
+        "edge_cases_zh": "ROE 與留存比率需使用同一期間；留存比率為負或高於 100% 時需另行解讀。",
+        "edge_cases_en": "Use the same period for ROE and retention; a negative retention ratio or one above 100% needs separate interpretation."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "季度",
+          "增長",
+          "留存"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-roe",
+          "general-free-cashflow"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "永續增長率高於收入增長通常代表內部資金充足；低於收入增長則可能需要外部融資。",
+        "standard_en": "Sustainable growth above revenue growth suggests internal funding is sufficient; below revenue growth may imply external financing needs.",
+        "short_term_zh": "增長假設上調短期可能支撐估值；下調則壓抑增長預期。",
+        "short_term_en": "A higher growth assumption can quickly support valuation; a lower one weighs on growth expectations.",
+        "long_term_zh": "長期需看 ROE 的可持续性與再投資回報；高留存但低 ROE 不一定創造價值。",
+        "long_term_en": "Long-run analysis needs ROE durability and reinvestment returns; high retention with low ROE does not necessarily create value."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "SGR",
+          "label_zh": "永續增長率",
+          "label_en": "Sustainable growth rate",
+          "definition_zh": "在不發行新股、維持 ROE 與留存比率下可支持的增長率。",
+          "definition_en": "Growth supported without new equity, holding ROE and retention constant."
+        },
+        {
+          "term": "Retention ratio",
+          "label_zh": "利潤留存比率",
+          "label_en": "Retention ratio",
+          "definition_zh": "淨利潤中保留在企業內的比例。",
+          "definition_en": "The share of net income retained in the business."
         }
       ]
     },
@@ -4306,26 +5074,26 @@
     {
       "id": "valuation-dcf",
       "slug": "dcf",
-      "name_zh": "DCF · 現金流折現估值",
-      "name_en": "DCF · Discounted cash flow valuation",
+      "name_zh": "DCF · 企業價值（FCFF）",
+      "name_en": "DCF · Enterprise value (FCFF)",
       "abbr": "DCF",
-      "title_zh": "DCF · 現金流折現估值",
-      "title_en": "DCF · Discounted cash flow valuation",
-      "subtitle_zh": "季度 · 企業價值折現",
-      "subtitle_en": "Quarterly · discounted enterprise value",
+      "title_zh": "DCF · 企業價值（FCFF）",
+      "title_en": "DCF · Enterprise value (FCFF)",
+      "subtitle_zh": "季度 · FCFF 與 WACC 的企業價值",
+      "subtitle_en": "Quarterly · enterprise value from FCFF and WACC",
       "category": "valuation",
       "sector_tags": [],
       "indicator_types": [
         "valuation"
       ],
       "frequency": "quarterly",
-      "definition_zh": "DCF 將未來五年的自由現金流與永續價值折算為現值，估算企業的內在價值。",
-      "definition_en": "DCF discounts five years of free cash flow and a terminal value to estimate the intrinsic enterprise value.",
+      "definition_zh": "此 DCF 以企業自由現金流（FCFF）與加權平均資本成本（WACC）折現，估算企業價值；企業價值需再加現金、減債務，才得到股權價值。",
+      "definition_en": "This DCF discounts free cash flow to firm (FCFF) at the weighted average required return on capital (WACC) to estimate enterprise value; add cash and subtract debt to bridge to equity value.",
       "inputs": [
         {
           "key": "fcf_year1",
-          "label_zh": "第 1 年自由現金流",
-          "label_en": "Year 1 free cash flow",
+          "label_zh": "第 1 年企業自由現金流（FCFF）",
+          "label_en": "Year 1 free cash flow to firm (FCFF)",
           "unit": "currency",
           "placeholder_zh": "例如 100,000,000",
           "placeholder_en": "e.g. 100,000,000",
@@ -4335,8 +5103,8 @@
         },
         {
           "key": "fcf_year2",
-          "label_zh": "第 2 年自由現金流",
-          "label_en": "Year 2 free cash flow",
+          "label_zh": "第 2 年企業自由現金流（FCFF）",
+          "label_en": "Year 2 free cash flow to firm (FCFF)",
           "unit": "currency",
           "placeholder_zh": "例如 110,000,000",
           "placeholder_en": "e.g. 110,000,000",
@@ -4346,8 +5114,8 @@
         },
         {
           "key": "fcf_year3",
-          "label_zh": "第 3 年自由現金流",
-          "label_en": "Year 3 free cash flow",
+          "label_zh": "第 3 年企業自由現金流（FCFF）",
+          "label_en": "Year 3 free cash flow to firm (FCFF)",
           "unit": "currency",
           "placeholder_zh": "例如 121,000,000",
           "placeholder_en": "e.g. 121,000,000",
@@ -4357,8 +5125,8 @@
         },
         {
           "key": "fcf_year4",
-          "label_zh": "第 4 年自由現金流",
-          "label_en": "Year 4 free cash flow",
+          "label_zh": "第 4 年企業自由現金流（FCFF）",
+          "label_en": "Year 4 free cash flow to firm (FCFF)",
           "unit": "currency",
           "placeholder_zh": "例如 133,100,000",
           "placeholder_en": "e.g. 133,100,000",
@@ -4368,8 +5136,8 @@
         },
         {
           "key": "fcf_year5",
-          "label_zh": "第 5 年自由現金流",
-          "label_en": "Year 5 free cash flow",
+          "label_zh": "第 5 年企業自由現金流（FCFF）",
+          "label_en": "Year 5 free cash flow to firm (FCFF)",
           "unit": "currency",
           "placeholder_zh": "例如 146,410,000",
           "placeholder_en": "e.g. 146,410,000",
@@ -4403,10 +5171,10 @@
       "formula": {
         "expression": "fcf_year1 / pow(1 + discount_rate / 100, 1) + fcf_year2 / pow(1 + discount_rate / 100, 2) + fcf_year3 / pow(1 + discount_rate / 100, 3) + fcf_year4 / pow(1 + discount_rate / 100, 4) + fcf_year5 / pow(1 + discount_rate / 100, 5) + (fcf_year5 * (1 + terminal_growth / 100) / ((discount_rate - terminal_growth) / 100)) / pow(1 + discount_rate / 100, 5)",
         "latex": "fcf\\_year1  \\div  pow(1 + discount\\_rate  \\div  100, 1) + fcf\\_year2  \\div  pow(1 + discount\\_rate  \\div  100, 2) + fcf\\_year3  \\div  pow(1 + discount\\_rate  \\div  100, 3) + fcf\\_year4  \\div  pow(1 + discount\\_rate  \\div  100, 4) + fcf\\_year5  \\div  pow(1 + discount\\_rate  \\div  100, 5) + (fcf\\_year5  \\times  (1 + terminal\\_growth  \\div  100)  \\div  ((discount\\_rate - terminal\\_growth)  \\div  100))  \\div  pow(1 + discount\\_rate  \\div  100, 5)",
-        "logic_desc_zh": "先逐年以 WACC 折現自由現金流，再加入以永續增長率計算的終值折現值。",
-        "logic_desc_en": "Discount each year of free cash flow at WACC, then add the discounted terminal value based on the perpetual growth rate.",
-        "edge_cases_zh": "折現率必須高於永續增長率，且折現率不可為負；終值假設會高度影響結果。",
-        "edge_cases_en": "The discount rate must be above terminal growth and non-negative; the terminal-value assumption heavily affects the result."
+        "logic_desc_zh": "先以 WACC 逐年折現 FCFF，再加入永續終值；此結果是企業價值，尚未加現金或減債務。股權價值與每股價值請使用 DCF 股權價值與 DCF 每股價值指標。",
+        "logic_desc_en": "Discount FCFF at WACC each year and add the discounted terminal value. The result is enterprise value, before adding cash or subtracting debt. Use the DCF equity and DCF per-share indicators for the bridge.",
+        "edge_cases_zh": "折現率必須高於永續增長率（r > g）；計算器會檢查此條件。FCFF 必須與 WACC 口徑一致，終值假設會高度影響結果。此結果是企業價值，不宜直接與股價比較。",
+        "edge_cases_en": "The discount rate must be above terminal growth (r > g); the calculator enforces this condition. FCFF must be consistent with WACC, and terminal-value assumptions heavily affect the result. This is enterprise value, not a share price."
       },
       "output": {
         "unit": "currency",
@@ -4424,21 +5192,24 @@
         "thumbnail_type": "flow",
         "tags": [
           "DCF",
-          "現金流",
+          "FCFF",
+          "企業價值",
           "內在價值"
         ]
       },
       "relations": {
         "macro_factors": [],
         "related_indicators": [
+          "valuation-fcff",
           "valuation-wacc",
-          "valuation-enterprise-value",
+          "valuation-dcf-equity",
+          "valuation-dcf-per-share",
           "valuation-safety-margin"
         ]
       },
       "interpretation": {
-        "standard_zh": "DCF 本身沒有高低標準；應與企業價值或股價比較。折現率上升 1 個百分點或永續增長下降，都可能大幅降低估值。",
-        "standard_en": "DCF has no absolute high or low; compare with enterprise value or share price. A one-point rise in the discount rate or a lower terminal growth can sharply reduce value.",
+        "standard_zh": "DCF 本身沒有高低標準；應先與企業價值比較，再透過加現金、減債務橋接到股權價值，除以流通股數後才與股價比較。折現率上升 1 個百分點或永續增長下降，都可能大幅降低估值。",
+        "standard_en": "DCF has no absolute high or low. First compare with enterprise value, then add cash, subtract debt, and divide by shares before comparing with the share price. A one-point rise in the discount rate or a lower terminal growth can sharply reduce value.",
         "short_term_zh": "DCF 假設變動短期可能迅速改變估值；市場對利率與增長預期敏感。",
         "short_term_en": "Changes in DCF assumptions can quickly move valuation; markets are sensitive to rates and growth expectations.",
         "long_term_zh": "長期 DCF 價值取決於現金流持續性、再投資與折現率；模型輸出不是精確價格。",
@@ -4462,11 +5233,239 @@
           "definition_en": "Market-value weighted average of required equity and debt returns."
         },
         {
-          "term": "FCF",
-          "label_zh": "自由現金流",
-          "label_en": "Free cash flow",
-          "definition_zh": "經營現金流扣除資本開支後的餘額。",
-          "definition_en": "Cash flow from operations less capital expenditure."
+          "term": "FCFF",
+          "label_zh": "企業自由現金流",
+          "label_en": "Free cash flow to firm",
+          "definition_zh": "企業整體可用的自由現金流，尚未支付債務。",
+          "definition_en": "Free cash flow available to the whole firm before debt payments."
+        }
+      ],
+      "validation": [
+        {
+          "type": "greater_than",
+          "left": "discount_rate",
+          "right": "terminal_growth",
+          "message_zh": "折現率（r）必須高於永續增長率（g）。",
+          "message_en": "The discount rate (r) must be above terminal growth (g)."
+        }
+      ]
+    },
+    {
+      "id": "valuation-dcf-equity",
+      "slug": "dcf-equity",
+      "name_zh": "DCF · 股權價值",
+      "name_en": "DCF · Equity value",
+      "abbr": "DCF equity",
+      "title_zh": "DCF · 股權價值",
+      "title_en": "DCF · Equity value",
+      "subtitle_zh": "季度 · 企業價值加現金減債務",
+      "subtitle_en": "Quarterly · enterprise value plus cash less debt",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "DCF 股權價值是企業價值加上現金、減去總債務的橋接結果；亦可理解為企業價值減去淨債務。",
+      "definition_en": "DCF equity value bridges enterprise value to equity value by adding cash and subtracting total debt, or by subtracting net debt.",
+      "inputs": [
+        {
+          "key": "dcf_enterprise_value",
+          "label_zh": "DCF 企業價值",
+          "label_en": "DCF enterprise value",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,200,000,000",
+          "placeholder_en": "e.g. 1,200,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "cash",
+          "label_zh": "現金及等價物",
+          "label_en": "Cash and equivalents",
+          "unit": "currency",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_debt",
+          "label_zh": "總債務",
+          "label_en": "Total debt",
+          "unit": "currency",
+          "placeholder_zh": "例如 300,000,000",
+          "placeholder_en": "e.g. 300,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "dcf_enterprise_value + cash - total_debt",
+        "latex": "dcf\\_enterprise\\_value + cash - total\\_debt",
+        "logic_desc_zh": "以 DCF 企業價值加上現金，再減去總債務。",
+        "logic_desc_en": "Add cash to DCF enterprise value, then subtract total debt.",
+        "edge_cases_zh": "現金與債務需與企業價值使用同一時點；需確認債務是否包含租賃負債與少數股東權益。",
+        "edge_cases_en": "Cash and debt must use the same date as enterprise value; check whether debt includes lease liabilities and minority interests."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "DCF",
+          "股權價值",
+          "橋接"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-dcf",
+          "valuation-dcf-per-share",
+          "valuation-enterprise-value",
+          "valuation-fcff"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "若企業價值已扣除現金，DCF 股權價值可直接相加減；若未扣除，須避免重複計算。結果可為負值，代表債務超過企業價值。",
+        "standard_en": "If enterprise value already nets cash, avoid double-counting when adding it back; the result can be negative when debt exceeds enterprise value.",
+        "short_term_zh": "股權價值上升短期支持每股價值；下降則相反。",
+        "short_term_en": "Higher equity value can quickly support per-share value; lower equity value works in reverse.",
+        "long_term_zh": "長期需看現金與債務的可持續性；高債務會放大股權價值波動。",
+        "long_term_en": "Long-run analysis needs cash and debt sustainability; high debt amplifies equity-value volatility."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "EV",
+          "label_zh": "企業價值",
+          "label_en": "Enterprise value",
+          "definition_zh": "市值加債務再減現金。",
+          "definition_en": "Market capitalisation plus debt less cash."
+        },
+        {
+          "term": "Net debt",
+          "label_zh": "淨債務",
+          "label_en": "Net debt",
+          "definition_zh": "總債務減去現金及等價物。",
+          "definition_en": "Total debt less cash and equivalents."
+        }
+      ]
+    },
+    {
+      "id": "valuation-dcf-per-share",
+      "slug": "dcf-per-share",
+      "name_zh": "DCF · 每股價值",
+      "name_en": "DCF · Value per share",
+      "abbr": "DCF/share",
+      "title_zh": "DCF · 每股價值",
+      "title_en": "DCF · Value per share",
+      "subtitle_zh": "季度 · 股權價值除以股數",
+      "subtitle_en": "Quarterly · equity value per share",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "DCF 每股價值是股權價值除以流通股數，便於與市場價格比較。",
+      "definition_en": "DCF value per share divides equity value by shares outstanding for comparison with the market price.",
+      "inputs": [
+        {
+          "key": "dcf_equity_value",
+          "label_zh": "DCF 股權價值",
+          "label_en": "DCF equity value",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000,000,000",
+          "placeholder_en": "e.g. 1,000,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "shares_outstanding",
+          "label_zh": "流通股數",
+          "label_en": "Shares outstanding",
+          "unit": "number",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "dcf_equity_value / shares_outstanding",
+        "latex": "dcf\\_equity\\_value  \\div  shares\\_outstanding",
+        "logic_desc_zh": "以 DCF 股權價值除以流通股數。",
+        "logic_desc_en": "Divide DCF equity value by shares outstanding.",
+        "edge_cases_zh": "流通股數必須大於零；股權價值可為負值，此時每股價值失去一般比較意義。",
+        "edge_cases_en": "Shares outstanding must be greater than zero; a negative equity value makes the per-share figure hard to compare."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "DCF",
+          "每股價值",
+          "內在價值"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-dcf",
+          "valuation-dcf-equity",
+          "valuation-safety-margin"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "每股價值高於市場價格代表潛在折價；低於則為溢價。DCF 是模型估計，需對折現率與終值假設做敏感度分析。",
+        "standard_en": "A value per share above the market price implies a potential discount; below it, a premium. DCF is a model estimate and needs sensitivity analysis for discount-rate and terminal-value assumptions.",
+        "short_term_zh": "每股價值上升短期可能支持估值；下降則相反。",
+        "short_term_en": "A higher value per share can quickly support valuation; a lower one works in reverse.",
+        "long_term_zh": "長期需看假設的可持續性；DCF 對終值與折現率高度敏感。",
+        "long_term_en": "Long-run analysis needs durable assumptions; DCF is highly sensitive to terminal value and discount rate."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "DCF",
+          "label_zh": "現金流折現",
+          "label_en": "Discounted cash flow",
+          "definition_zh": "將未來現金流折算為現值的估值方法。",
+          "definition_en": "A valuation method that discounts future cash flows to present value."
         }
       ]
     },
@@ -4556,6 +5555,119 @@
         "long_term_zh": "長期需看派息可持續性、盈利與現金流；高股息不代表總回報高。",
         "long_term_en": "Long-run sustainability depends on payout, earnings, and cash flow; a high yield does not guarantee total return."
       }
+    },
+    {
+      "id": "valuation-earnings-yield",
+      "slug": "earnings-yield",
+      "name_zh": "Earnings Yield (Joel Greenblatt) % · 盈利收益率",
+      "name_en": "Earnings Yield (Joel Greenblatt) %",
+      "abbr": "Earnings yield",
+      "title_zh": "Earnings Yield (Joel Greenblatt) % · 盈利收益率",
+      "title_en": "Earnings Yield (Joel Greenblatt) %",
+      "subtitle_zh": "每日 · EBIT 相對企業價值",
+      "subtitle_en": "Daily · EBIT relative to enterprise value",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "daily",
+      "definition_zh": "Greenblatt 盈利收益率以 EBIT 除以企業價值，衡量市場為每一元企業價值支付的經營盈利。",
+      "definition_en": "Greenblatt earnings yield divides EBIT by enterprise value to measure operating earnings per unit of enterprise value.",
+      "inputs": [
+        {
+          "key": "ebit",
+          "label_zh": "息稅前利潤",
+          "label_en": "EBIT",
+          "unit": "currency",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "enterprise_value",
+          "label_zh": "企業價值",
+          "label_en": "Enterprise value",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000,000,000",
+          "placeholder_en": "e.g. 1,000,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "ebit / enterprise_value * 100",
+        "latex": "ebit  \\div  enterprise\\_value  \\times  100",
+        "logic_desc_zh": "以 EBIT 除以企業價值，再乘以 100。",
+        "logic_desc_en": "Divide EBIT by enterprise value and multiply by 100.",
+        "edge_cases_zh": "企業價值需為正數；EBIT 與企業價值需使用同一時點與同一口徑。",
+        "edge_cases_en": "Enterprise value must be positive; EBIT and enterprise value must use the same date and basis."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "收益率",
+          "企業價值",
+          "篩選"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-ev-ebitda",
+          "valuation-enterprise-value",
+          "valuation-greenblatt-roc"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "收益率越高，代表相對於企業價值而言盈利越便宜；可與同業、歷史與無風險利率比較，但行業差異大。",
+        "standard_en": "A higher yield means earnings are cheaper relative to enterprise value; compare with peers, history, and the risk-free rate, but industries differ.",
+        "short_term_zh": "收益率上升短期可能吸引價值篩選資金；下降則相反。",
+        "short_term_en": "A rising yield can quickly attract value-screen capital; a falling yield works in reverse.",
+        "long_term_zh": "長期需要看 EBIT 的可持續性與資本開支需求；高收益率可能反映周期性高點。",
+        "long_term_en": "Long-run analysis needs EBIT durability and capital-spending needs; a high yield can reflect a cyclical peak."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Earnings yield",
+          "label_zh": "盈利收益率",
+          "label_en": "Earnings yield",
+          "definition_zh": "EBIT 相對企業價值的比率。",
+          "definition_en": "EBIT relative to enterprise value."
+        },
+        {
+          "term": "EBIT",
+          "label_zh": "息稅前利潤",
+          "label_en": "Earnings before interest and taxes",
+          "definition_zh": "扣除利息與稅項前的經營利潤。",
+          "definition_en": "Operating profit before interest and taxes."
+        },
+        {
+          "term": "EV",
+          "label_zh": "企業價值",
+          "label_en": "Enterprise value",
+          "definition_zh": "市值加債務再減現金。",
+          "definition_en": "Market capitalisation plus debt less cash."
+        }
+      ]
     },
     {
       "id": "valuation-enterprise-value",
@@ -4792,6 +5904,389 @@
       ]
     },
     {
+      "id": "valuation-fcfe",
+      "slug": "fcfe",
+      "name_zh": "FCFE · 股權自由現金流",
+      "name_en": "FCFE · Free cash flow to equity",
+      "abbr": "FCFE",
+      "title_zh": "FCFE · 股權自由現金流",
+      "title_en": "FCFE · Free cash flow to equity",
+      "subtitle_zh": "季度 · 股東可支配現金流",
+      "subtitle_en": "Quarterly · cash flow available to shareholders",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "cashflow"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "FCFE 是股東在考慮債務利息與淨借款後可獲得的自由現金流，常與股權要求回報率搭配使用。",
+      "definition_en": "FCFE is free cash flow available to shareholders after debt interest and net borrowing; it is paired with the required return on equity.",
+      "inputs": [
+        {
+          "key": "fcff",
+          "label_zh": "企業自由現金流",
+          "label_en": "Free cash flow to firm",
+          "unit": "currency",
+          "placeholder_zh": "例如 70,000,000",
+          "placeholder_en": "e.g. 70,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "interest_expense",
+          "label_zh": "利息費用",
+          "label_en": "Interest expense",
+          "unit": "currency",
+          "placeholder_zh": "例如 15,000,000",
+          "placeholder_en": "e.g. 15,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "tax_rate",
+          "label_zh": "企業稅率",
+          "label_en": "Corporate tax rate",
+          "unit": "percent",
+          "placeholder_zh": "例如 25",
+          "placeholder_en": "e.g. 25",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "net_borrowing",
+          "label_zh": "淨借款",
+          "label_en": "Net borrowing",
+          "unit": "currency",
+          "placeholder_zh": "例如 5,000,000",
+          "placeholder_en": "e.g. 5,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "fcff - interest_expense * (1 - tax_rate / 100) + net_borrowing",
+        "latex": "fcff - interest\\_expense  \\times  (1 - tax\\_rate  \\div  100) + net\\_borrowing",
+        "logic_desc_zh": "以 FCFF 減去稅後利息費用，再加上淨借款。",
+        "logic_desc_en": "Subtract after-tax interest expense from FCFF, then add net borrowing.",
+        "edge_cases_zh": "淨借款可為負值（淨還債）；FCFF 與利息資料需同一期間與同一債務口徑。",
+        "edge_cases_en": "Net borrowing can be negative; FCFF and interest data must use the same period and debt basis."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "FCFE",
+          "股權現金流",
+          "股東"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-fcff",
+          "valuation-dcf-equity",
+          "general-free-cashflow"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "FCFE 越高且越穩定，股東可分配現金越多；但高槓桿下的 FCFE 波動更大。",
+        "standard_en": "Higher and steadier FCFE means more distributable cash to shareholders; FCFE is more volatile under high leverage.",
+        "short_term_zh": "FCFE 上升短期可能支持股利與回購；下降則相反。",
+        "short_term_en": "Higher FCFE can quickly support dividends and buybacks; lower FCFE works in reverse.",
+        "long_term_zh": "長期需看資本結構、債務到期與再投資；高負債可能壓縮股東現金流。",
+        "long_term_en": "Long-run analysis needs capital structure, debt maturities, and reinvestment; high debt can squeeze shareholder cash flow."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "FCFE",
+          "label_zh": "股權自由現金流",
+          "label_en": "Free cash flow to equity",
+          "definition_zh": "股東在債務利息與淨借款後可獲得的現金流。",
+          "definition_en": "Cash flow available to shareholders after interest and net borrowing."
+        },
+        {
+          "term": "FCFF",
+          "label_zh": "企業自由現金流",
+          "label_en": "Free cash flow to firm",
+          "definition_zh": "企業整體可用的自由現金流，尚未支付債務。",
+          "definition_en": "Free cash flow available to the whole firm before debt payments."
+        }
+      ]
+    },
+    {
+      "id": "valuation-fcff",
+      "slug": "fcff",
+      "name_zh": "FCFF · 企業自由現金流",
+      "name_en": "FCFF · Free cash flow to firm",
+      "abbr": "FCFF",
+      "title_zh": "FCFF · 企業自由現金流",
+      "title_en": "FCFF · Free cash flow to firm",
+      "subtitle_zh": "季度 · 企業整體現金流",
+      "subtitle_en": "Quarterly · cash flow to the whole firm",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "cashflow"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "FCFF 是企業在滿足營運與資本開支後、尚未支付債務利息前的自由現金流，是 DCF 使用 WACC 折現的常見現金流口徑。",
+      "definition_en": "FCFF is free cash flow available to the whole firm before debt payments, after operating needs and capital spending; it is the cash-flow basis normally discounted at WACC in DCF.",
+      "inputs": [
+        {
+          "key": "ebit",
+          "label_zh": "息稅前利潤",
+          "label_en": "EBIT",
+          "unit": "currency",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "tax_rate",
+          "label_zh": "企業稅率",
+          "label_en": "Corporate tax rate",
+          "unit": "percent",
+          "placeholder_zh": "例如 25",
+          "placeholder_en": "e.g. 25",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "depreciation_amortization",
+          "label_zh": "折舊與攤銷",
+          "label_en": "Depreciation and amortisation",
+          "unit": "currency",
+          "placeholder_zh": "例如 20,000,000",
+          "placeholder_en": "e.g. 20,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "capital_expenditure",
+          "label_zh": "資本開支",
+          "label_en": "Capital expenditure",
+          "unit": "currency",
+          "placeholder_zh": "例如 40,000,000",
+          "placeholder_en": "e.g. 40,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "increase_working_capital",
+          "label_zh": "營運資金增加額",
+          "label_en": "Increase in working capital",
+          "unit": "currency",
+          "placeholder_zh": "例如 10,000,000",
+          "placeholder_en": "e.g. 10,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "ebit * (1 - tax_rate / 100) + depreciation_amortization - capital_expenditure - increase_working_capital",
+        "latex": "ebit  \\times  (1 - tax\\_rate  \\div  100) + depreciation\\_amortization - capital\\_expenditure - increase\\_working\\_capital",
+        "logic_desc_zh": "以 EBIT 乘以（1 − 稅率），加回折舊與攤銷，再減去資本開支與營運資金增加額。",
+        "logic_desc_en": "Multiply EBIT by (1 - tax rate), add back depreciation and amortisation, then subtract capital expenditure and the increase in working capital.",
+        "edge_cases_zh": "營運資金增加額可為負值；FCFF 可為負，需與資本開支與投資周期一起看。",
+        "edge_cases_en": "The increase in working capital can be negative; FCFF can be negative and should be read with capital spending and the investment cycle."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "FCFF",
+          "現金流",
+          "企業價值"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-dcf",
+          "valuation-wacc",
+          "general-operating-cashflow"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "FCFF 越高且越穩定，越能支持企業價值；與 EBITDA 不同，FCFF 已扣除資本開支與營運資金變化。",
+        "standard_en": "A higher and more stable FCFF supports enterprise value; unlike EBITDA, FCFF deducts capital spending and working-capital changes.",
+        "short_term_zh": "FCFF 上升短期可能改善估值與償債能力；下降則增加融資壓力。",
+        "short_term_en": "Higher FCFF can quickly improve valuation and debt capacity; lower FCFF increases financing pressure.",
+        "long_term_zh": "長期需看現金流可持續性、資本開支回報與再投資；高增長也可能消耗現金。",
+        "long_term_en": "Long-run analysis needs cash-flow durability, capital-spending returns, and reinvestment; high growth can consume cash."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "FCFF",
+          "label_zh": "企業自由現金流",
+          "label_en": "Free cash flow to firm",
+          "definition_zh": "企業整體可用的自由現金流，尚未支付債務。",
+          "definition_en": "Free cash flow available to the whole firm before debt payments."
+        },
+        {
+          "term": "EBIT",
+          "label_zh": "息稅前利潤",
+          "label_en": "Earnings before interest and taxes",
+          "definition_zh": "扣除利息與稅項前的經營利潤。",
+          "definition_en": "Operating profit before interest and taxes."
+        }
+      ]
+    },
+    {
+      "id": "valuation-forward-rate-of-return",
+      "slug": "forward-rate-of-return",
+      "name_zh": "Forward Rate of Return (Yacktman) %",
+      "name_en": "Forward Rate of Return (Yacktman) %",
+      "abbr": "Forward rate",
+      "title_zh": "Forward Rate of Return (Yacktman) %",
+      "title_en": "Forward Rate of Return (Yacktman) %",
+      "subtitle_zh": "每日 · 正常化現金流回報",
+      "subtitle_en": "Daily · normalised cash-flow return",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "daily",
+      "definition_zh": "Yacktman 的 Forward Rate of Return 以正常化自由現金流除以企業價值，估算投資者可能獲得的現金流回報。",
+      "definition_en": "The Yacktman forward rate of return divides normalised free cash flow by enterprise value to estimate the cash-flow return available to investors.",
+      "inputs": [
+        {
+          "key": "normalized_fcf",
+          "label_zh": "正常化自由現金流",
+          "label_en": "Normalised free cash flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 80,000,000",
+          "placeholder_en": "e.g. 80,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "enterprise_value",
+          "label_zh": "企業價值",
+          "label_en": "Enterprise value",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000,000,000",
+          "placeholder_en": "e.g. 1,000,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "normalized_fcf / enterprise_value * 100",
+        "latex": "normalized\\_fcf  \\div  enterprise\\_value  \\times  100",
+        "logic_desc_zh": "以正常化自由現金流除以企業價值，再乘以 100。",
+        "logic_desc_en": "Divide normalised free cash flow by enterprise value and multiply by 100.",
+        "edge_cases_zh": "企業價值需為正數；正常化現金流需使用同一期間與同一資本開支口徑。",
+        "edge_cases_en": "Enterprise value must be positive; normalised cash flow must use the same period and capital-expenditure basis."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "收益率",
+          "現金流",
+          "篩選"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-fcff",
+          "valuation-enterprise-value",
+          "valuation-earnings-yield"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "回報率越高，潛在現金流收益越高；應與利率、通脹與同業比較，而非設定統一門檻。",
+        "standard_en": "A higher return implies a higher potential cash-flow yield; compare it with rates, inflation, and peers rather than one fixed threshold.",
+        "short_term_zh": "回報率上升短期可能吸引收益型資金；下降則相反。",
+        "short_term_en": "A rising return can quickly attract income-focused capital; a falling one works in reverse.",
+        "long_term_zh": "長期需看現金流的可持續性與再投資；正常化假設可能過度樂觀。",
+        "long_term_en": "Long-run analysis needs cash-flow durability and reinvestment; normalisation assumptions can be too optimistic."
+      },
+      "version": "1.0",
+      "status": "active",
+      "valuation_group": "yield",
+      "key_terms": [
+        {
+          "term": "Forward rate of return",
+          "label_zh": "前瞻現金流回報率",
+          "label_en": "Forward rate of return",
+          "definition_zh": "正常化自由現金流相對企業價值的比率。",
+          "definition_en": "Normalised free cash flow relative to enterprise value."
+        },
+        {
+          "term": "Normalized FCF",
+          "label_zh": "正常化自由現金流",
+          "label_en": "Normalised free cash flow",
+          "definition_zh": "經調整一次性項目後、代表常態經營的自由現金流。",
+          "definition_en": "Free cash flow adjusted for one-off items to represent normal operations."
+        },
+        {
+          "term": "EV",
+          "label_zh": "企業價值",
+          "label_en": "Enterprise value",
+          "definition_zh": "市值加債務再減現金。",
+          "definition_en": "Market capitalisation plus debt less cash."
+        }
+      ]
+    },
+    {
       "id": "valuation-graham-value",
       "slug": "graham-value",
       "name_zh": "格雷厄姆估值 · Graham number",
@@ -4900,6 +6395,243 @@
           "label_en": "Graham number",
           "definition_zh": "以每股盈利與每股淨資產估算的保守價值上限。",
           "definition_en": "A conservative value ceiling estimated from EPS and book value per share."
+        }
+      ]
+    },
+    {
+      "id": "valuation-greenblatt-roc",
+      "slug": "greenblatt-roc",
+      "name_zh": "ROC (Joel Greenblatt) % · 資本回報率",
+      "name_en": "ROC (Joel Greenblatt) %",
+      "abbr": "ROC",
+      "title_zh": "ROC (Joel Greenblatt) % · 資本回報率",
+      "title_en": "ROC (Joel Greenblatt) %",
+      "subtitle_zh": "季度 · EBIT 相對投入資本",
+      "subtitle_en": "Quarterly · EBIT relative to capital employed",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "Greenblatt 的 ROC 以 EBIT 除以淨營運資金與淨固定資產之和，衡量企業使用投入資本創造經營利潤的效率。",
+      "definition_en": "Greenblatt return on capital divides EBIT by net working capital plus net fixed assets to measure operating profit generated from capital employed.",
+      "inputs": [
+        {
+          "key": "ebit",
+          "label_zh": "息稅前利潤",
+          "label_en": "EBIT",
+          "unit": "currency",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "net_working_capital",
+          "label_zh": "淨營運資金",
+          "label_en": "Net working capital",
+          "unit": "currency",
+          "placeholder_zh": "例如 150,000,000",
+          "placeholder_en": "e.g. 150,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "net_fixed_assets",
+          "label_zh": "淨固定資產",
+          "label_en": "Net fixed assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 350,000,000",
+          "placeholder_en": "e.g. 350,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "ebit / (net_working_capital + net_fixed_assets) * 100",
+        "latex": "ebit  \\div  (net\\_working\\_capital + net\\_fixed\\_assets)  \\times  100",
+        "logic_desc_zh": "先把淨營運資金與淨固定資產相加，再以 EBIT 除以該總額並乘以 100。",
+        "logic_desc_en": "Add net working capital and net fixed assets, divide EBIT by the total, and multiply by 100.",
+        "edge_cases_zh": "投入資本總額不可為零；淨營運資金可為負值，需檢查其商業含義。",
+        "edge_cases_en": "The capital base must not be zero; net working capital can be negative, so check its business meaning."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "資本回報",
+          "企業價值",
+          "篩選"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-roic",
+          "valuation-wacc",
+          "valuation-earnings-yield"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以 15% 以上為較好、10%–15% 為中等、10% 以下為較弱作粗略參考；不同行業與資本結構差異大。",
+        "standard_en": "A rough guide is above 15% good, 10%–15% moderate, and below 10% weak; industries and capital structures differ.",
+        "short_term_zh": "ROC 上升短期支持盈利與估值預期；下降則相反。",
+        "short_term_en": "A rising ROC can quickly support earnings and valuation expectations; a falling one works in reverse.",
+        "long_term_zh": "長期需看再投資機會與資本紀律；高 ROC 可能吸引競爭。",
+        "long_term_en": "Long-run analysis needs reinvestment opportunities and capital discipline; high ROC can attract competition."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "ROC",
+          "label_zh": "投入資本回報率",
+          "label_en": "Return on capital",
+          "definition_zh": "EBIT 相對淨營運資金與淨固定資產的比率。",
+          "definition_en": "EBIT relative to net working capital plus net fixed assets."
+        },
+        {
+          "term": "EBIT",
+          "label_zh": "息稅前利潤",
+          "label_en": "Earnings before interest and taxes",
+          "definition_zh": "扣除利息與稅項前的經營利潤。",
+          "definition_en": "Operating profit before interest and taxes."
+        },
+        {
+          "term": "Net working capital",
+          "label_zh": "淨營運資金",
+          "label_en": "Net working capital",
+          "definition_zh": "流動資產減去流動負債。",
+          "definition_en": "Current assets less current liabilities."
+        }
+      ]
+    },
+    {
+      "id": "valuation-median-ps-value",
+      "slug": "median-ps-value",
+      "name_zh": "Median PS Value · 中位市銷率估值",
+      "name_en": "Median PS Value · Median price-to-sales value",
+      "abbr": "Median PS",
+      "title_zh": "Median PS Value · 中位市銷率估值",
+      "title_en": "Median PS Value · Median price-to-sales value",
+      "subtitle_zh": "季度 · 歷史中位 P/S",
+      "subtitle_en": "Quarterly · historical median P/S",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "Median PS Value 以歷史中位市銷率乘以每股收入，估算股票回到自身中位市銷率時的每股價值。",
+      "definition_en": "Median PS Value multiplies the historical median price-to-sales ratio by revenue per share to estimate per-share value at the company own median multiple.",
+      "inputs": [
+        {
+          "key": "median_ps_ratio",
+          "label_zh": "歷史中位市銷率",
+          "label_en": "Median price-to-sales ratio",
+          "unit": "times",
+          "placeholder_zh": "例如 2.5",
+          "placeholder_en": "e.g. 2.5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "revenue_per_share",
+          "label_zh": "每股收入",
+          "label_en": "Revenue per share",
+          "unit": "currency",
+          "placeholder_zh": "例如 30",
+          "placeholder_en": "e.g. 30",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "median_ps_ratio * revenue_per_share",
+        "latex": "median\\_ps\\_ratio  \\times  revenue\\_per\\_share",
+        "logic_desc_zh": "以歷史中位市銷率乘以每股收入。",
+        "logic_desc_en": "Multiply the historical median price-to-sales ratio by revenue per share.",
+        "edge_cases_zh": "每股收入需為正；中位市銷率需使用足夠長的歷史期間與一致的收入口徑。",
+        "edge_cases_en": "Revenue per share should be positive; use a long enough history and a consistent revenue basis for the median multiple."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "市銷率",
+          "合理價",
+          "歷史中位"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-pe",
+          "valuation-peter-lynch-fair-value"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "價格低於中位市銷率估值代表相對自身歷史折價；高於則為溢價。低利潤率或高增長公司可能需要不同框架。",
+        "standard_en": "A price below the median PS value indicates a discount to its own history; above it, a premium. Low-margin or high-growth companies may need a different framework.",
+        "short_term_zh": "估值低於歷史中位短期可能吸引均值回歸資金；高於則相反。",
+        "short_term_en": "A valuation below the historical median can quickly attract mean-reversion capital; above it works in reverse.",
+        "long_term_zh": "長期需看收入質量與利潤率；歷史中位不一定代表合理水平。",
+        "long_term_en": "Long-run analysis needs revenue quality and margins; the historical median is not necessarily fair value."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Median PS value",
+          "label_zh": "中位市銷率估值",
+          "label_en": "Median PS value",
+          "definition_zh": "歷史中位市銷率乘以每股收入。",
+          "definition_en": "Historical median price-to-sales ratio multiplied by revenue per share."
+        },
+        {
+          "term": "P/S",
+          "label_zh": "市銷率",
+          "label_en": "Price-to-sales",
+          "definition_zh": "股價相對每股收入的倍數。",
+          "definition_en": "Share price relative to revenue per share."
+        },
+        {
+          "term": "Revenue per share",
+          "label_zh": "每股收入",
+          "label_en": "Revenue per share",
+          "definition_zh": "營業收入除以流通股數。",
+          "definition_en": "Revenue divided by shares outstanding."
         }
       ]
     },
@@ -5342,6 +7074,112 @@
           "label_en": "Price-to-earnings",
           "definition_zh": "股價相對每股盈利的倍數。",
           "definition_en": "Price per share relative to earnings per share."
+        }
+      ]
+    },
+    {
+      "id": "valuation-peter-lynch-fair-value",
+      "slug": "peter-lynch-fair-value",
+      "name_zh": "Peter Lynch Fair Value · 彼得林奇合理價",
+      "name_en": "Peter Lynch Fair Value · Peter Lynch fair value",
+      "abbr": "Lynch value",
+      "title_zh": "Peter Lynch Fair Value · 彼得林奇合理價",
+      "title_en": "Peter Lynch Fair Value · Peter Lynch fair value",
+      "subtitle_zh": "季度 · EPS 與增長率",
+      "subtitle_en": "Quarterly · EPS and growth",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "彼得林奇合理價以每股盈利乘以盈利增長率，並以 20% 為增長率上限，隱含 PEG 等於 1。",
+      "definition_en": "Peter Lynch fair value multiplies earnings per share by the earnings growth rate, capped at 20%, implying a PEG of 1.",
+      "inputs": [
+        {
+          "key": "eps",
+          "label_zh": "每股盈利",
+          "label_en": "Earnings per share",
+          "unit": "currency",
+          "placeholder_zh": "例如 2",
+          "placeholder_en": "e.g. 2",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "earnings_growth_rate",
+          "label_zh": "5 年盈利增長率",
+          "label_en": "Five-year earnings growth rate",
+          "unit": "percent",
+          "placeholder_zh": "例如 15",
+          "placeholder_en": "e.g. 15",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "eps * min(earnings_growth_rate, 20)",
+        "latex": "eps  \\times  min(earnings\\_growth\\_rate, 20)",
+        "logic_desc_zh": "以每股盈利乘以盈利增長率；增長率以百分點輸入，超過 20% 時以 20% 計。",
+        "logic_desc_en": "Multiply earnings per share by the growth rate; enter the rate in percentage points and cap it at 20%.",
+        "edge_cases_zh": "每股盈利需為正；增長率為負時合理價可能為負，應避免直接使用。",
+        "edge_cases_en": "Earnings per share should be positive; a negative growth rate can produce a negative fair value and needs care."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用與資產負債分類可能不同；比較不同公司前需統一會計口徑。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "彼得林奇",
+          "合理價",
+          "PEG"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-pe",
+          "valuation-median-ps-value"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "價格低於彼得林奇合理價通常被視為 PEG 低於 1；高於則為溢價。它是簡化規則，對高增長企業可能過於寬鬆。",
+        "standard_en": "A price below the Peter Lynch fair value is often read as a PEG below 1; above it as a premium. It is a simplified rule and can be too generous for high-growth companies.",
+        "short_term_zh": "合理價上升短期可能支持估值；下降則相反。",
+        "short_term_en": "A higher fair value can quickly support valuation; a lower one works in reverse.",
+        "long_term_zh": "長期需看增長的可持續性與盈利質量；高增長假設會放大合理價。",
+        "long_term_en": "Long-run analysis needs growth durability and earnings quality; high growth assumptions amplify fair value."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Peter Lynch fair value",
+          "label_zh": "彼得林奇合理價",
+          "label_en": "Peter Lynch fair value",
+          "definition_zh": "以 EPS 與盈利增長率估算的合理價，隱含 PEG = 1。",
+          "definition_en": "A fair value estimated from EPS and earnings growth, implying PEG = 1."
+        },
+        {
+          "term": "PEG",
+          "label_zh": "市盈率相對增長率",
+          "label_en": "Price-to-earnings growth",
+          "definition_zh": "市盈率除以盈利增長率。",
+          "definition_en": "Price-to-earnings ratio divided by earnings growth."
         }
       ]
     },
@@ -7006,11 +8844,11 @@
       "id": "us-fed",
       "region_zh": "美國",
       "region_en": "United States",
-      "name_zh": "美國聯邦儲備局／FRED",
-      "name_en": "U.S. Federal Reserve / FRED",
-      "url": "https://fred.stlouisfed.org/",
-      "note_zh": "M1、M2、利率、收益率曲線與金融帳戶",
-      "note_en": "M1, M2, rates, yield curves, and financial accounts",
+      "name_zh": "美國聯邦儲備局資料",
+      "name_en": "Federal Reserve Board data",
+      "url": "https://www.federalreserve.gov/data.htm",
+      "note_zh": "M1、M2、利率、收益率曲線與金融帳戶；FRED 亦提供相同系列",
+      "note_en": "M1, M2, rates, yield curves, and financial accounts; FRED also carries the same series",
       "categories": [
         "macro",
         "sector",
