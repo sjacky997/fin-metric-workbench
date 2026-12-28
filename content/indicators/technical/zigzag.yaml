@@ -88,3 +88,4 @@ signal_guide:
     point_en: ZigZag confirms major turns and trend structure while filtering noise; too low a threshold adds false turns.
   - point_zh: 價格創新高但量能或寬度未確認時，需留意假突破與結構轉弱。
     point_en: A new high without volume or breadth confirmation needs watching for false breakouts and weakening structure.
+  visual: trend

@@ -1,0 +1,88 @@
+id: sector-insurance-comprehensive-investment-yield
+slug: comprehensive-investment-yield
+name_zh: 綜合投資收益率 · Comprehensive investment yield
+name_en: Comprehensive investment yield
+abbr: Comprehensive investment yield
+title_zh: 綜合投資收益率 · Comprehensive investment yield
+title_en: Comprehensive investment yield
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- insurance
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: 淨投資收益加上浮盈浮虧，再除以平均投資資產，衡量含市值變動的綜合投資回報。
+definition_en: Net investment income plus unrealized gains and losses divided by average invested assets measures total investment
+  return.
+inputs:
+- key: net_investment_income
+  label_zh: 淨投資收益
+  label_en: Net investment income
+  unit: currency
+  placeholder_zh: 例如 30
+  placeholder_en: e.g. 30
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: unrealized_gains_losses
+  label_zh: 浮盈浮虧
+  label_en: Unrealized gains and losses
+  unit: currency
+  placeholder_zh: 例如 10
+  placeholder_en: e.g. 10
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: average_invested_assets
+  label_zh: 平均投資資產
+  label_en: Average invested assets
+  unit: currency
+  placeholder_zh: 例如 1000
+  placeholder_en: e.g. 1000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (net_investment_income + unrealized_gains_losses) / average_invested_assets * 100
+  latex: (net\_investment\_income + unrealized\_gains\_losses)  \div  average\_invested\_assets  \times  100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 保險
+  - 綜合投資收益率
+  - 投資
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；對權益倉位與利率環境較敏感，波動通常大於淨投資收益率。
+  standard_en: No universal threshold; it is more sensitive to equity exposure and rates and usually more volatile.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Comprehensive investment yield
+  label_zh: 綜合投資收益率
+  label_en: Comprehensive investment yield
+  definition_zh: 淨投資收益加上浮盈浮虧，再除以平均投資資產，衡量含市值變動的綜合投資回報。
+  definition_en: Net investment income plus unrealized gains and losses divided by average invested assets measures total
+    investment return.

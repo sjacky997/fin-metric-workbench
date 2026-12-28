@@ -104,3 +104,4 @@ signal_guide:
   points:
   - point_zh: CHOP > 61.8 偏區間震盪，適合均值回歸；< 38.2 偏趨勢行情，適合順勢。
     point_en: CHOP above 61.8 is choppy and suits mean reversion; below 38.2 is trending and suits trend-following.
+  visual: range

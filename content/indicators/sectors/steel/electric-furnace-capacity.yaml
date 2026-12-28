@@ -1,0 +1,77 @@
+id: sector-steel-electric-furnace-capacity
+slug: electric-furnace-capacity
+name_zh: 電爐產能利用率 · Electric furnace utilisation
+name_en: Electric furnace capacity utilisation
+abbr: Electric furnace utilisation
+title_zh: 電爐產能利用率 · Electric furnace utilisation
+title_en: Electric furnace capacity utilisation
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- steel
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 電爐產量除以電爐產能，衡量電爐流程的產能利用；可降至 50% 附近。
+definition_en: Electric-furnace output divided by capacity measures utilisation, which can fall to around 50%.
+inputs:
+- key: electric_output
+  label_zh: 電爐產量
+  label_en: Electric furnace output
+  unit: number
+  placeholder_zh: 例如 5000
+  placeholder_en: e.g. 5000
+  required: true
+  step: any
+  input_mode: decimal
+- key: electric_capacity
+  label_zh: 電爐產能
+  label_en: Electric furnace capacity
+  unit: number
+  placeholder_zh: 例如 10000
+  placeholder_en: e.g. 10000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: electric_output / electric_capacity * 100
+  latex: electric\_output  \div  electric\_capacity  \times  100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 鋼鐵
+  - 電爐
+  - 產能利用率
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；需與開工率和噸鋼毛利一起看。
+  standard_en: No universal threshold; read with operating rate and margin.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Electric furnace utilisation
+  label_zh: 電爐產能利用率
+  label_en: Electric furnace capacity utilisation
+  definition_zh: 電爐產量除以電爐產能，衡量電爐流程的產能利用；可降至 50% 附近。
+  definition_en: Electric-furnace output divided by capacity measures utilisation, which can fall to around 50%.

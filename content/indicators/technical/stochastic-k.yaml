@@ -98,8 +98,10 @@ signal_guide:
   - point_zh: '%K 上穿 %D 可視為短期轉強，下穿為轉弱；需配合趨勢。'
     point_en: '%K crossing above %D can be read as short-term strengthening and a downside cross as weakening; confirm with
       trend.'
+  visual: overbought
 - title_zh: 背離
   title_en: Divergence
   points:
   - point_zh: 價格創新高但 %K 未創新高，或價格創新低但 %K 未創新低，代表動能背離。
     point_en: A new price high without a new %K high, or a new price low without a new %K low, is a momentum divergence.
+  visual: divergence

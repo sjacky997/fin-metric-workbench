@@ -1,0 +1,89 @@
+id: sector-new-energy-vehicle-tco
+slug: tco
+name_zh: TCO（全生命周期成本） · Total ownership expense
+name_en: Total ownership expense
+abbr: TCO
+title_zh: TCO（全生命周期成本） · Total ownership expense
+title_en: Total ownership expense
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- new-energy-vehicle
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: TCO 以購置價格加使用期支出減殘值，衡量全生命周期成本；電動車相對燃油車的 TCO 優勢是滲透的底層驅動。
+definition_en: TCO adds purchase price and lifetime operating expense and subtracts residual value; the EV-versus-ICE TCO
+  gap underpins adoption.
+inputs:
+- key: purchase_price
+  label_zh: 購置價格
+  label_en: Purchase price
+  unit: currency
+  placeholder_zh: 例如 200000
+  placeholder_en: e.g. 200000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: operating_expense
+  label_zh: 使用期支出
+  label_en: Operating expense over life
+  unit: currency
+  placeholder_zh: 例如 50000
+  placeholder_en: e.g. 50000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: residual_value
+  label_zh: 殘值
+  label_en: Residual value
+  unit: currency
+  placeholder_zh: 例如 40000
+  placeholder_en: e.g. 40000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: purchase_price + operating_expense - residual_value
+  latex: purchase\_price + operating\_expense - residual\_value
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: currency
+  precision: 0
+  currency: CNY
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 新能源車
+  - TCO
+  - 需求
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；需與同級燃油車比較，TCO 平價通常領先銷量滲透。
+  standard_en: No universal threshold; compare with equivalent ICE vehicles; TCO parity often leads sales penetration.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: TCO
+  label_zh: TCO
+  label_en: Total ownership expense
+  definition_zh: TCO 以購置價格加使用期支出減殘值，衡量全生命周期成本；電動車相對燃油車的 TCO 優勢是滲透的底層驅動。
+  definition_en: TCO adds purchase price and lifetime operating expense and subtracts residual value; the EV-versus-ICE TCO
+    gap underpins adoption.

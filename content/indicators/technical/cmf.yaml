@@ -84,3 +84,4 @@ signal_guide:
   points:
   - point_zh: CMF > 0 偏買壓、< 0 偏賣壓；由負轉正或由正轉負為資金流向轉折。
     point_en: CMF above 0 indicates buying pressure and below 0 selling pressure; crossing zero marks a money-flow turn.
+  visual: volume

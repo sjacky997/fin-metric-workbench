@@ -85,8 +85,10 @@ signal_guide:
   - point_zh: MFI > 80 為超買，< 20 為超賣；價量結合，比單一價格指標更嚴格。
     point_en: MFI above 80 is overbought and below 20 oversold; combining price and volume makes it stricter than a price-only
       oscillator.
+  visual: overbought
 - title_zh: 背離
   title_en: Divergence
   points:
   - point_zh: MFI 與價格背離代表資金動能衰竭；高位回落尤其值得留意。
     point_en: MFI divergence from price signals fading money-flow momentum; a pullback from high levels deserves attention.
+  visual: divergence

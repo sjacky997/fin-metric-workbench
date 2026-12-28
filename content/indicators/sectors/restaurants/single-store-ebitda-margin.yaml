@@ -1,0 +1,77 @@
+id: sector-restaurants-single-store-ebitda-margin
+slug: single-store-ebitda-margin
+name_zh: 單店 EBITDA 利潤率 · Store EBITDA margin
+name_en: Store EBITDA margin
+abbr: Store EBITDA margin
+title_zh: 單店 EBITDA 利潤率 · Store EBITDA margin
+title_en: Store EBITDA margin
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- restaurants
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: 單店 EBITDA 除以單店營收，衡量單店經濟性；是連鎖餐飲擴張可持續性的底層約束。
+definition_en: Store EBITDA divided by store revenue measures unit economics and constrains sustainable chain expansion.
+inputs:
+- key: store_ebitda
+  label_zh: 單店 EBITDA
+  label_en: Store EBITDA
+  unit: currency
+  placeholder_zh: 例如 200
+  placeholder_en: e.g. 200
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: store_revenue
+  label_zh: 單店營收
+  label_en: Store revenue
+  unit: currency
+  placeholder_zh: 例如 1000
+  placeholder_en: e.g. 1000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: store_ebitda / store_revenue * 100
+  latex: store\_ebitda  \div  store\_revenue  \times  100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 餐飲
+  - 單店模型
+  - EBITDA
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；需看品牌、租金、人工與規模。
+  standard_en: No universal threshold; consider brand, rent, labour, and scale.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Store EBITDA margin
+  label_zh: 單店 EBITDA 利潤率
+  label_en: Store EBITDA margin
+  definition_zh: 單店 EBITDA 除以單店營收，衡量單店經濟性；是連鎖餐飲擴張可持續性的底層約束。
+  definition_en: Store EBITDA divided by store revenue measures unit economics and constrains sustainable chain expansion.

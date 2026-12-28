@@ -90,14 +90,17 @@ signal_guide:
   points:
   - point_zh: K、D > 80 為超買，< 20 為超賣；J > 100 或 < 0 為極端區。
     point_en: K or D above 80 is overbought and below 20 oversold; J above 100 or below 0 is an extreme.
+  visual: overbought
 - title_zh: 交叉
   title_en: Crossover
   points:
   - point_zh: K 上穿 D 為金叉，下穿為死叉；J 線更敏感，但假訊號也更多。
     point_en: K crossing above D is a golden cross and below D a death cross; J is more sensitive but produces more false
       signals.
+  visual: crossover
 - title_zh: 背離
   title_en: Divergence
   points:
   - point_zh: 價格創新高／低而 KDJ 未確認，代表動能背離。
     point_en: A new price high or low not confirmed by KDJ is a momentum divergence.
+  visual: divergence

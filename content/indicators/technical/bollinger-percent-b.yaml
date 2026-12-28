@@ -94,3 +94,4 @@ signal_guide:
       0.5 is near the middle.'
   - point_zh: 價格由軌外回到帶內，常為均值回歸訊號；持續在軌外代表趨勢強。
     point_en: Re-entry from outside the band is often mean reversion; remaining outside signals trend strength.
+  visual: channel

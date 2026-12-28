@@ -1,0 +1,70 @@
+id: sector-telecom-mobile-net-adds
+slug: mobile-net-adds
+name_zh: 移動用戶淨增 · Mobile net adds
+name_en: Mobile net adds
+abbr: Mobile net adds
+title_zh: 移動用戶淨增 · Mobile net adds
+title_en: Mobile net adds
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- telecom
+indicator_types:
+- growth
+frequency: quarterly
+definition_zh: 移動用戶淨增；用戶規模增長放緩後，ARPU 與用戶結構成為主要增長來源。
+definition_en: Mobile net additions; as subscriber growth slows, ARPU and user mix become the main growth drivers.
+inputs:
+- key: mobile_net_adds
+  label_zh: 移動用戶淨增
+  label_en: Mobile net additions
+  unit: number
+  placeholder_zh: 例如 1000
+  placeholder_en: e.g. 1000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: mobile_net_adds
+  latex: mobile\_net\_adds
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: number
+  precision: 0
+  suffix_zh: 萬戶
+  suffix_en: 10k
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 電信
+  - 用戶淨增
+  - 移動
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；需看市場飽和、競爭與物聯網卡口徑。
+  standard_en: No universal threshold; consider saturation, competition, and IoT-card treatment.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Mobile net adds
+  label_zh: 移動用戶淨增
+  label_en: Mobile net adds
+  definition_zh: 移動用戶淨增；用戶規模增長放緩後，ARPU 與用戶結構成為主要增長來源。
+  definition_en: Mobile net additions; as subscriber growth slows, ARPU and user mix become the main growth drivers.

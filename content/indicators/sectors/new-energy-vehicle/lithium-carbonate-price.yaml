@@ -1,0 +1,71 @@
+id: sector-new-energy-vehicle-lithium-carbonate-price
+slug: lithium-carbonate-price
+name_zh: 碳酸鋰價格 · Lithium carbonate price
+name_en: Lithium carbonate price
+abbr: Lithium price
+title_zh: 碳酸鋰價格 · Lithium carbonate price
+title_en: Lithium carbonate price
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- new-energy-vehicle
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: 碳酸鋰價格直接影響電池成本與產業鏈利潤分配；2026 年常見區間約 15–20 萬元／噸。
+definition_en: Lithium carbonate prices directly affect battery expense and supply-chain profit allocation; a common 2026
+  range is RMB 150,000–200,000 per tonne.
+inputs:
+- key: lithium_price
+  label_zh: 碳酸鋰價格
+  label_en: Lithium carbonate price
+  unit: currency
+  placeholder_zh: 例如 180000
+  placeholder_en: e.g. 180000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: lithium_price
+  latex: lithium\_price
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: currency
+  precision: 0
+  currency: CNY
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 新能源車
+  - 鋰價
+  - 成本
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；價格上行時需看電池單價能否傳導。
+  standard_en: No universal threshold; when prices rise, check whether battery prices can pass the increase through.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Lithium price
+  label_zh: 碳酸鋰價格
+  label_en: Lithium carbonate price
+  definition_zh: 碳酸鋰價格直接影響電池成本與產業鏈利潤分配；2026 年常見區間約 15–20 萬元／噸。
+  definition_en: Lithium carbonate prices directly affect battery expense and supply-chain profit allocation; a common 2026
+    range is RMB 150,000–200,000 per tonne.

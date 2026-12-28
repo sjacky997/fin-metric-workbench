@@ -95,3 +95,4 @@ signal_guide:
   points:
   - point_zh: '> 70 為超買，< 30 為超賣；多週期加權降低單一週期誤判。'
     point_en: Above 70 is overbought and below 30 oversold; multi-period weighting reduces single-period false signals.
+  visual: overbought

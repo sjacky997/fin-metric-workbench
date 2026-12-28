@@ -1,0 +1,79 @@
+id: sector-pharma-biotech-patent-cliff
+slug: patent-cliff
+name_zh: 專利懸崖風險 · Patent cliff exposure
+name_en: Patent cliff exposure
+abbr: Patent cliff
+title_zh: 專利懸崖風險 · Patent cliff exposure
+title_en: Patent cliff exposure
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- pharma-biotech
+indicator_types:
+- risk
+frequency: quarterly
+definition_zh: 專利到期收入占總收入比重；比重越高，專利懸崖與生物類似藥／仿製藥競爭的現金流風險越大。
+definition_en: Revenue exposed to patent expiry as a share of total revenue; a higher share means greater cliff and generic
+  or biosimilar exposure.
+inputs:
+- key: patent_expiring_revenue
+  label_zh: 專利到期收入
+  label_en: Revenue exposed to patent expiry
+  unit: currency
+  placeholder_zh: 例如 300
+  placeholder_en: e.g. 300
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_revenue
+  label_zh: 總收入
+  label_en: Total revenue
+  unit: currency
+  placeholder_zh: 例如 1000
+  placeholder_en: e.g. 1000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: patent_expiring_revenue / total_revenue * 100
+  latex: patent\_expiring\_revenue  \div  total\_revenue  \times  100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 醫藥
+  - 專利懸崖
+  - 風險
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；高於 30% 需密切追蹤到期時間表與替代產品。
+  standard_en: No universal threshold; above 30% warrants close attention to expiry timing and replacement products.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Patent cliff
+  label_zh: 專利到期收入佔比
+  label_en: Patent-expiring revenue share
+  definition_zh: 專利到期收入占總收入比重；比重越高，專利懸崖與生物類似藥／仿製藥競爭的現金流風險越大。
+  definition_en: Revenue exposed to patent expiry as a share of total revenue; a higher share means greater cliff and generic
+    or biosimilar exposure.

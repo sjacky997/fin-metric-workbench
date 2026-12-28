@@ -1,0 +1,77 @@
+id: sector-insurance-persistency
+slug: persistency
+name_zh: 續期保費率 · Persistency
+name_en: Persistency
+abbr: Persistency
+title_zh: 續期保費率 · Persistency
+title_en: Persistency
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- insurance
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 實際續期保費除以應收續期保費，衡量保單留存與渠道質量。
+definition_en: Renewal premium received divided by renewal premium due measures policy retention and channel quality.
+inputs:
+- key: renewal_premium
+  label_zh: 續期保費
+  label_en: Renewal premium
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: renewal_due_premium
+  label_zh: 應收續期保費
+  label_en: Renewal premium due
+  unit: currency
+  placeholder_zh: 例如 120
+  placeholder_en: e.g. 120
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: renewal_premium / renewal_due_premium * 100
+  latex: renewal\_premium  \div  renewal\_due\_premium  \times  100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 保險
+  - 續期
+  - 留存
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 一般以 90% 以上為較好、85%–90% 為中等、低於 85% 為偏低；險種與渠道差異大。
+  standard_en: Above 90% is generally good, 85%–90% moderate, and below 85% low; product and channel differences are large.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Persistency
+  label_zh: 續期保費率
+  label_en: Persistency
+  definition_zh: 實際續期保費除以應收續期保費，衡量保單留存與渠道質量。
+  definition_en: Renewal premium received divided by renewal premium due measures policy retention and channel quality.

@@ -88,6 +88,7 @@ signal_guide:
     point_en: RSI above 70 is overbought and above 80 severely overbought; below 30 is oversold and below 20 severely oversold.
   - point_zh: RSI = 50 為多空分界；50 上方偏多，下方偏空。
     point_en: RSI 50 is the long-short divide; above 50 is more bullish and below 50 more bearish.
+  visual: overbought
 - title_zh: 背離
   title_en: Divergence
   points:
@@ -96,3 +97,4 @@ signal_guide:
       to do so is bullish divergence.
   - point_zh: 上升趨勢中價格回調低點抬高、RSI 低點降低，為隱藏背離，屬趨勢延續觀察。
     point_en: In an uptrend, higher price lows with lower RSI lows form hidden divergence, a trend-continuation observation.
+  visual: divergence

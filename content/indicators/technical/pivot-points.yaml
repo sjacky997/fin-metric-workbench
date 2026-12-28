@@ -96,6 +96,7 @@ signal_guide:
   points:
   - point_zh: 價格在樞軸線上方偏多、下方偏空；觸及 R1／S1、R2／S2 為支撐阻力反應點。
     point_en: Price above pivot is bullish and below it bearish; R1/S1 and R2/S2 are support/resistance reaction levels.
+  visual: support
 - title_zh: 突破與缺口
   title_en: Breakout and gaps
   points:
@@ -104,3 +105,4 @@ signal_guide:
   - point_zh: 跳空突破且不回補偏強；缺口快速回補常為動能不足；假突破後迅速收回區間常成反向訊號。
     point_en: A gap breakout that holds is strong; a quick gap fill suggests weak momentum; a false breakout that returns
       into the range can be a reversal signal.
+  visual: breakout

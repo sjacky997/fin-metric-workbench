@@ -1,0 +1,80 @@
+id: sector-chemicals-spread
+slug: spread
+name_zh: 價差 · Product spread
+name_en: Product spread
+abbr: Spread
+title_zh: 價差 · Product spread
+title_en: Product spread
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- chemicals
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: 產品價格減原料價格，衡量化工企業毛利率的直接驅動；比絕對價格更重要。
+definition_en: Product price less feedstock price is the direct driver of chemical margins and matters more than absolute
+  prices.
+inputs:
+- key: product_price
+  label_zh: 產品價格
+  label_en: Product price
+  unit: currency
+  placeholder_zh: 例如 8000
+  placeholder_en: e.g. 8000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: feedstock_price
+  label_zh: 原料價格
+  label_en: Feedstock price
+  unit: currency
+  placeholder_zh: 例如 6000
+  placeholder_en: e.g. 6000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: product_price - feedstock_price
+  latex: product\_price - feedstock\_price
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: currency
+  precision: 2
+  currency: CNY
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 化工
+  - 價差
+  - 盈利
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；價差擴張時即使開工率不變，利潤也可改善。
+  standard_en: No universal threshold; widening spreads can improve profit even when operating rates are unchanged.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Spread
+  label_zh: 價差
+  label_en: Product spread
+  definition_zh: 產品價格減原料價格，衡量化工企業毛利率的直接驅動；比絕對價格更重要。
+  definition_en: Product price less feedstock price is the direct driver of chemical margins and matters more than absolute
+    prices.

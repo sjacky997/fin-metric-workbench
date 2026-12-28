@@ -1,0 +1,77 @@
+id: sector-insurance-nbv-margin
+slug: nbv-margin
+name_zh: NBV Margin · 新業務價值利潤率
+name_en: NBV margin
+abbr: NBV margin
+title_zh: NBV Margin · 新業務價值利潤率
+title_en: NBV margin
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- insurance
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: NBV 除以首年保費，衡量新單的盈利效率。
+definition_en: New business value divided by first-year premiums measures the profitability of new policies.
+inputs:
+- key: new_business_value
+  label_zh: 新業務價值
+  label_en: New business value
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: first_year_premium
+  label_zh: 首年保費
+  label_en: First-year premium
+  unit: currency
+  placeholder_zh: 例如 200
+  placeholder_en: e.g. 200
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: new_business_value / first_year_premium * 100
+  latex: new\_business\_value  \div  first\_year\_premium  \times  100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 保險
+  - NBV Margin
+  - 新單
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 一般以 20% 以下偏低、20%–35% 為中等、35% 以上為較高；產品結構與渠道會影響。
+  standard_en: Below 20% is low, 20%–35% moderate, and above 35% high; product mix and channel matter.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: NBV margin
+  label_zh: NBV Margin
+  label_en: New business value margin
+  definition_zh: NBV 除以首年保費，衡量新單的盈利效率。
+  definition_en: New business value divided by first-year premiums measures the profitability of new policies.

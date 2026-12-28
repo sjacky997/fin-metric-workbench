@@ -105,3 +105,4 @@ signal_guide:
   points:
   - point_zh: KST 上穿零軸偏多、下穿偏空；與自身訊號線交叉可作確認。
     point_en: KST crossing above zero is bullish and below zero bearish; crosses of its signal line add confirmation.
+  visual: trend

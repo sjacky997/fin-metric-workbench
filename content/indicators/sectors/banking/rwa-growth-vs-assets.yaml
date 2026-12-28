@@ -1,0 +1,98 @@
+id: sector-banking-rwa-growth-vs-assets
+slug: rwa-growth-vs-assets
+name_zh: RWA 增速／總資產增速 · RWA-to-asset growth
+name_en: RWA-to-asset growth
+abbr: RWA/assets growth
+title_zh: RWA 增速／總資產增速 · RWA-to-asset growth
+title_en: RWA-to-asset growth
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- banking
+indicator_types:
+- risk
+frequency: quarterly
+definition_zh: 風險加權資產增速相對總資產增速的比值；大於 1 代表資本消耗快於規模擴張。
+definition_en: RWA growth relative to asset growth; above 1 means capital consumption is increasing faster than the balance
+  sheet.
+inputs:
+- key: rwa_current
+  label_zh: 本期風險加權資產
+  label_en: Current risk-weighted assets
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: rwa_prior
+  label_zh: 上期風險加權資產
+  label_en: Prior risk-weighted assets
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: assets_current
+  label_zh: 本期總資產
+  label_en: Current total assets
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: assets_prior
+  label_zh: 上期總資產
+  label_en: Prior total assets
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (rwa_current / rwa_prior - 1) / (assets_current / assets_prior - 1)
+  latex: (rwa\_current  \div  rwa\_prior - 1)  \div  (assets\_current  \div  assets\_prior - 1)
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 銀行
+  - RWA
+  - 資本充足
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 大於 1 代表資本充足率承壓；小於 1 代表資本消耗放緩；需注意分母為零或負值。
+  standard_en: Above 1 means capital ratios face pressure; below 1 means slower capital consumption; watch zero or negative
+    denominators.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: RWA/assets growth
+  label_zh: RWA 增速／資產增速
+  label_en: RWA-to-asset growth
+  definition_zh: 風險加權資產增速相對總資產增速的比值；大於 1 代表資本消耗快於規模擴張。
+  definition_en: RWA growth relative to asset growth; above 1 means capital consumption is increasing faster than the balance
+    sheet.

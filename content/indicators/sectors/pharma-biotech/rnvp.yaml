@@ -1,0 +1,117 @@
+id: sector-pharma-biotech-rnvp
+slug: rnvp
+name_zh: 風險調整後 NPV · rNPV
+name_en: Risk-adjusted NPV
+abbr: rNPV
+title_zh: 風險調整後 NPV · rNPV
+title_en: Risk-adjusted NPV
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- pharma-biotech
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: 以獲批成功率（LOA）加權後折現，衡量風險調整後的管線價值。
+definition_en: Weights peak sales and margin by the likelihood of approval and discounts to present value for risk-adjusted
+  pipeline value.
+inputs:
+- key: peak_sales
+  label_zh: 峰值銷售
+  label_en: Peak sales
+  unit: currency
+  placeholder_zh: 例如 1000
+  placeholder_en: e.g. 1000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: probability
+  label_zh: 獲批成功率
+  label_en: Probability of approval
+  unit: percent
+  placeholder_zh: 例如 40
+  placeholder_en: e.g. 40
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: margin
+  label_zh: 利潤率
+  label_en: Margin
+  unit: percent
+  placeholder_zh: 例如 30
+  placeholder_en: e.g. 30
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: discount_rate
+  label_zh: 折現率
+  label_en: Discount rate
+  unit: percent
+  placeholder_zh: 例如 10
+  placeholder_en: e.g. 10
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: years
+  label_zh: 上市年數
+  label_en: Years to launch
+  unit: number
+  placeholder_zh: 例如 5
+  placeholder_en: e.g. 5
+  required: true
+  step: any
+  input_mode: decimal
+- key: rd_expense
+  label_zh: 該管線研發投入
+  label_en: R&D expense for the pipeline
+  unit: currency
+  placeholder_zh: 例如 200
+  placeholder_en: e.g. 200
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: peak_sales * probability / 100 * margin / 100 / pow(1 + discount_rate / 100, years) - rd_expense
+  latex: peak\_sales  \times  probability  \div  100  \times  margin  \div  100  \div  pow(1 + discount\_rate  \div  100,
+    years) - rd\_expense
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: currency
+  precision: 0
+  currency: CNY
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 醫藥
+  - rNPV
+  - 創新藥
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；成功率、折現率與峰值銷售假設會大幅影響結果。
+  standard_en: No universal threshold; approval probability, discount rate, and peak-sales assumptions drive the result.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: rNPV
+  label_zh: 風險調整後 NPV
+  label_en: Risk-adjusted NPV
+  definition_zh: 以獲批成功率（LOA）加權後折現，衡量風險調整後的管線價值。
+  definition_en: Weights peak sales and margin by the likelihood of approval and discounts to present value for risk-adjusted
+    pipeline value.

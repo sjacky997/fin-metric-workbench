@@ -1,0 +1,81 @@
+id: sector-chemicals-finished-inventory-days
+slug: finished-inventory-days
+name_zh: 產成品存貨週轉天數 · Finished goods inventory days
+name_en: Finished goods inventory days
+abbr: Inventory days
+title_zh: 產成品存貨週轉天數 · Finished goods inventory days
+title_en: Finished goods inventory days
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- chemicals
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 平均存貨除以營業成本再乘 360；2024 年曾升至 21 天以上，回落至 18 天以下常代表補庫周期的起點。
+definition_en: Average inventory divided by operating expense times 360; it rose above 21 days in 2024, and falling below
+  18 days often marks the start of restocking.
+inputs:
+- key: average_inventory
+  label_zh: 平均存貨
+  label_en: Average inventory
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: operating_expense
+  label_zh: 營業成本
+  label_en: Operating expense
+  unit: currency
+  placeholder_zh: 例如 360
+  placeholder_en: e.g. 360
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: average_inventory / operating_expense * 360
+  latex: average\_inventory  \div  operating\_expense  \times  360
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: number
+  precision: 1
+  suffix_zh: 天
+  suffix_en: days
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 化工
+  - 存貨
+  - 週轉
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；18 天以下偏低、18–21 天為中性、21 天以上偏高。
+  standard_en: No universal threshold; below 18 days is low, 18–21 neutral, and above 21 high.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Inventory days
+  label_zh: 產成品存貨週轉天數
+  label_en: Finished goods inventory days
+  definition_zh: 平均存貨除以營業成本再乘 360；2024 年曾升至 21 天以上，回落至 18 天以下常代表補庫周期的起點。
+  definition_en: Average inventory divided by operating expense times 360; it rose above 21 days in 2024, and falling below
+    18 days often marks the start of restocking.

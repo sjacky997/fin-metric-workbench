@@ -83,3 +83,4 @@ signal_guide:
   - point_zh: 量比 > 1.5～2 為放量，< 0.5～0.8 為縮量；放量突破偏有效，放量滯漲偏警訊。
     point_en: A volume ratio above 1.5–2 is expansion and below 0.5–0.8 contraction; expansion on a breakout is constructive,
       expansion with stalling price is a warning.
+  visual: volume

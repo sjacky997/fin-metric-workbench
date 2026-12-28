@@ -1,0 +1,81 @@
+id: sector-restaurants-payback-period
+slug: payback-period
+name_zh: 單店投資回收期 · Store payback period
+name_en: Store payback period
+abbr: Payback
+title_zh: 單店投資回收期 · Store payback period
+title_en: Store payback period
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- restaurants
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: 單店初始投資除以年 EBITDA，衡量投資回收期；越短代表擴張越具吸引力。
+definition_en: Initial store investment divided by annual EBITDA gives the payback period; shorter means more attractive expansion.
+inputs:
+- key: initial_investment
+  label_zh: 單店初始投資
+  label_en: Initial store investment
+  unit: currency
+  placeholder_zh: 例如 1000
+  placeholder_en: e.g. 1000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: annual_store_ebitda
+  label_zh: 單店年 EBITDA
+  label_en: Annual store EBITDA
+  unit: currency
+  placeholder_zh: 例如 200
+  placeholder_en: e.g. 200
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: initial_investment / annual_store_ebitda
+  latex: initial\_investment  \div  annual\_store\_ebitda
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: number
+  precision: 1
+  suffix_zh: 年
+  suffix_en: years
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 餐飲
+  - 投資回收期
+  - 單店
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；一般 2–3 年較好、3–5 年為中等、5 年以上需謹慎；需看租金與品牌周期。
+  standard_en: No universal threshold; 2–3 years is generally good, 3–5 years moderate, and above 5 years needs caution; consider
+    rent and brand cycles.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Payback
+  label_zh: 單店投資回收期
+  label_en: Store payback period
+  definition_zh: 單店初始投資除以年 EBITDA，衡量投資回收期；越短代表擴張越具吸引力。
+  definition_en: Initial store investment divided by annual EBITDA gives the payback period; shorter means more attractive
+    expansion.

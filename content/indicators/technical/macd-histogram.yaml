@@ -89,3 +89,4 @@ signal_guide:
     point_en: The histogram turning positive signals strengthening short-term momentum; turning negative signals weakening.
   - point_zh: 柱狀圖與價格背離時，提示動能可能衰竭。
     point_en: Divergence between histogram and price can signal fading momentum.
+  visual: momentum

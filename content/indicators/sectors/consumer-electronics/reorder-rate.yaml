@@ -1,0 +1,77 @@
+id: sector-consumer-electronics-reorder-rate
+slug: reorder-rate
+name_zh: 重複下單率 · Re-order rate
+name_en: Re-order rate
+abbr: Re-order rate
+title_zh: 重複下單率 · Re-order rate
+title_en: Re-order rate
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- consumer-electronics
+indicator_types:
+- growth
+frequency: quarterly
+definition_zh: 重複下單數占總訂單數比重；持續性決定收入是真實需求還是渠道囤貨。
+definition_en: Reorders as a share of total orders; persistence distinguishes real demand from channel stuffing.
+inputs:
+- key: reorders
+  label_zh: 重複下單數
+  label_en: Reorders
+  unit: number
+  placeholder_zh: 例如 40
+  placeholder_en: e.g. 40
+  required: true
+  step: any
+  input_mode: decimal
+- key: total_orders
+  label_zh: 總訂單數
+  label_en: Total orders
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: reorders / total_orders * 100
+  latex: reorders  \div  total\_orders  \times  100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 消費電子
+  - 重複下單
+  - 需求
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；需看新機周期、庫存與終端銷售。
+  standard_en: No universal threshold; consider launch cycles, inventory, and sell-through.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Re-order rate
+  label_zh: 重複下單率
+  label_en: Re-order rate
+  definition_zh: 重複下單數占總訂單數比重；持續性決定收入是真實需求還是渠道囤貨。
+  definition_en: Reorders as a share of total orders; persistence distinguishes real demand from channel stuffing.

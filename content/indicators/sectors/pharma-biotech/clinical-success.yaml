@@ -1,0 +1,117 @@
+id: sector-pharma-biotech-clinical-success
+slug: clinical-success
+name_zh: 臨床階段成功率 · Stage-weighted success rate
+name_en: Stage-weighted success rate
+abbr: Stage success
+title_zh: 臨床階段成功率 · Stage-weighted success rate
+title_en: Stage-weighted success rate
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- pharma-biotech
+indicator_types:
+- risk
+frequency: quarterly
+definition_zh: 以各臨床階段管線數乘對應成功率再加權平均，衡量整體臨床階段的風險調整成功率。
+definition_en: Counts each clinical-stage asset weighted by its stage success rate to show the portfolio risk-adjusted success
+  rate.
+inputs:
+- key: phase1_count
+  label_zh: I 期管線數
+  label_en: Phase I assets
+  unit: number
+  placeholder_zh: 例如 20
+  placeholder_en: e.g. 20
+  required: true
+  step: any
+  input_mode: decimal
+- key: phase1_success
+  label_zh: I 期成功率
+  label_en: Phase I success rate
+  unit: percent
+  placeholder_zh: 例如 60
+  placeholder_en: e.g. 60
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: phase2_count
+  label_zh: II 期管線數
+  label_en: Phase II assets
+  unit: number
+  placeholder_zh: 例如 15
+  placeholder_en: e.g. 15
+  required: true
+  step: any
+  input_mode: decimal
+- key: phase2_success
+  label_zh: II 期成功率
+  label_en: Phase II success rate
+  unit: percent
+  placeholder_zh: 例如 35
+  placeholder_en: e.g. 35
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: phase3_count
+  label_zh: III 期管線數
+  label_en: Phase III assets
+  unit: number
+  placeholder_zh: 例如 8
+  placeholder_en: e.g. 8
+  required: true
+  step: any
+  input_mode: decimal
+- key: phase3_success
+  label_zh: III 期成功率
+  label_en: Phase III success rate
+  unit: percent
+  placeholder_zh: 例如 60
+  placeholder_en: e.g. 60
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (phase1_count * phase1_success + phase2_count * phase2_success + phase3_count * phase3_success) / (phase1_count
+    + phase2_count + phase3_count)
+  latex: (phase1\_count  \times  phase1\_success + phase2\_count  \times  phase2\_success + phase3\_count  \times  phase3\_success)  \div  (phase1\_count
+    + phase2\_count + phase3\_count)
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 醫藥
+  - 臨床
+  - 成功率
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；需看疾病領域、階段分佈與同業基準。
+  standard_en: No universal threshold; consider disease area, stage mix, and peer benchmarks.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Stage success
+  label_zh: 臨床階段成功率
+  label_en: Stage-weighted success rate
+  definition_zh: 以各臨床階段管線數乘對應成功率再加權平均，衡量整體臨床階段的風險調整成功率。
+  definition_en: Counts each clinical-stage asset weighted by its stage success rate to show the portfolio risk-adjusted success
+    rate.

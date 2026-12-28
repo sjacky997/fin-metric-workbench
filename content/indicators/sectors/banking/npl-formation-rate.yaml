@@ -1,0 +1,96 @@
+id: sector-banking-npl-formation-rate
+slug: npl-formation-rate
+name_zh: 不良生成率 · NPL formation rate
+name_en: NPL formation rate
+abbr: NPL formation
+title_zh: 不良生成率 · NPL formation rate
+title_en: NPL formation rate
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- banking
+indicator_types:
+- risk
+frequency: quarterly
+definition_zh: 以不良餘額變化加回核銷與處置，再除以平均貸款，衡量剔除核銷後的「真實」不良生成。
+definition_en: Change in NPLs plus write-offs and disposals divided by average loans measures underlying NPL formation.
+inputs:
+- key: npl_current
+  label_zh: 本期不良餘額
+  label_en: Current NPL balance
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: npl_prior
+  label_zh: 上期不良餘額
+  label_en: Prior NPL balance
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: write_offs
+  label_zh: 本期核銷與處置
+  label_en: Current write-offs and disposals
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: average_loans
+  label_zh: 平均貸款
+  label_en: Average loans
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (npl_current - npl_prior + write_offs) / average_loans * 100
+  latex: (npl\_current - npl\_prior + write\_offs)  \div  average\_loans  \times  100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 銀行
+  - 不良生成
+  - 核銷
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；持續低於不良率代表資產質量穩定，接近或高於不良率代表新增壓力較大。
+  standard_en: No universal threshold; persistently below the NPL ratio suggests stable asset quality, while approaching or
+    exceeding it signals more new pressure.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: NPL formation
+  label_zh: 不良生成率
+  label_en: NPL formation rate
+  definition_zh: 以不良餘額變化加回核銷與處置，再除以平均貸款，衡量剔除核銷後的「真實」不良生成。
+  definition_en: Change in NPLs plus write-offs and disposals divided by average loans measures underlying NPL formation.

@@ -98,3 +98,4 @@ signal_guide:
   points:
   - point_zh: 價格由下向上穿越 SAR 點為翻多；由上向下穿越為翻空；SAR 亦作追蹤止損。
     point_en: Price crossing above SAR flips bullish and crossing below flips bearish; SAR also serves as a trailing stop.
+  visual: reversal

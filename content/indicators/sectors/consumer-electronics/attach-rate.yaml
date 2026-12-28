@@ -1,0 +1,79 @@
+id: sector-consumer-electronics-attach-rate
+slug: attach-rate
+name_zh: 搭載率 · Feature attach rate
+name_en: Feature attach rate
+abbr: Attach rate
+title_zh: 搭載率 · Feature attach rate
+title_en: Feature attach rate
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- consumer-electronics
+indicator_types:
+- growth
+frequency: quarterly
+definition_zh: 搭載新功能（如折疊屏、AI 硬件）的銷量占比，衡量滲透率與零部件價值量。
+definition_en: Units with a new feature (e.g., foldable, AI hardware) as a share of total units measures adoption and component
+  value.
+inputs:
+- key: units_with_feature
+  label_zh: 搭載該功能銷量
+  label_en: Units with feature
+  unit: number
+  placeholder_zh: 例如 30
+  placeholder_en: e.g. 30
+  required: true
+  step: any
+  input_mode: decimal
+- key: total_units
+  label_zh: 總銷量
+  label_en: Total units
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: units_with_feature / total_units * 100
+  latex: units\_with\_feature  \div  total\_units  \times  100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 消費電子
+  - 搭載率
+  - 新功能
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；需看功能成熟度、滲透曲線與價格。
+  standard_en: No universal threshold; consider feature maturity, adoption curve, and pricing.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Attach rate
+  label_zh: 搭載率
+  label_en: Feature attach rate
+  definition_zh: 搭載新功能（如折疊屏、AI 硬件）的銷量占比，衡量滲透率與零部件價值量。
+  definition_en: Units with a new feature (e.g., foldable, AI hardware) as a share of total units measures adoption and component
+    value.

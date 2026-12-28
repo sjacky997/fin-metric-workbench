@@ -1,0 +1,79 @@
+id: sector-new-energy-vehicle-expense-pass-through
+slug: expense-pass-through
+name_zh: 成本傳導率 · Input-expense pass-through
+name_en: Input-expense pass-through
+abbr: Expense pass-through
+title_zh: 成本傳導率 · Input-expense pass-through
+title_en: Input-expense pass-through
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- new-energy-vehicle
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: 電池單價變動除以碳酸鋰價格變動，衡量原料成本向電池售價的傳導程度。
+definition_en: Battery price change divided by lithium price change measures pass-through from raw-material expense to battery
+  prices.
+inputs:
+- key: battery_price_change
+  label_zh: 電池單價變動
+  label_en: Battery price change
+  unit: percent
+  placeholder_zh: 例如 5
+  placeholder_en: e.g. 5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: lithium_price_change
+  label_zh: 碳酸鋰價格變動
+  label_en: Lithium price change
+  unit: percent
+  placeholder_zh: 例如 10
+  placeholder_en: e.g. 10
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: battery_price_change / lithium_price_change
+  latex: battery\_price\_change  \div  lithium\_price\_change
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 新能源車
+  - 鋰價
+  - 傳導
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 接近或大於 1 代表傳導充分；小於 1 代表毛利率受壓。
+  standard_en: At or above 1 means full pass-through; below 1 means margin pressure.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Expense pass-through
+  label_zh: 成本傳導率
+  label_en: Input-expense pass-through
+  definition_zh: 電池單價變動除以碳酸鋰價格變動，衡量原料成本向電池售價的傳導程度。
+  definition_en: Battery price change divided by lithium price change measures pass-through from raw-material expense to battery
+    prices.

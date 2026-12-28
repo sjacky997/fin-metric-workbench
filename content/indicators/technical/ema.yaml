@@ -97,3 +97,4 @@ signal_guide:
       responsive.
   - point_zh: 短期壓在長期之上為多頭排列，反之為空頭排列。
     point_en: Short EMAs above long EMAs form a bullish alignment; the reverse is bearish.
+  visual: crossover

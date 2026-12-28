@@ -1,0 +1,79 @@
+id: sector-automotive-dealer-inventory
+slug: dealer-inventory
+name_zh: 經銷商庫存係數 · Dealer inventory coefficient
+name_en: Dealer inventory coefficient
+abbr: Dealer inventory
+title_zh: 經銷商庫存係數 · Dealer inventory coefficient
+title_en: Dealer inventory coefficient
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- automotive
+indicator_types:
+- risk
+frequency: quarterly
+definition_zh: 經銷商庫存除以月銷量；高於 1.5 進入警戒區，2026H1 曾運行於 1.48–1.95。
+definition_en: Dealer inventory divided by monthly sales; above 1.5 is a warning zone, and the range was 1.48–1.95 in H1 2026.
+inputs:
+- key: dealer_inventory
+  label_zh: 經銷商庫存
+  label_en: Dealer inventory
+  unit: number
+  placeholder_zh: 例如 150
+  placeholder_en: e.g. 150
+  required: true
+  step: any
+  input_mode: decimal
+- key: monthly_sales
+  label_zh: 月銷量
+  label_en: Monthly sales
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: dealer_inventory / monthly_sales
+  latex: dealer\_inventory  \div  monthly\_sales
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 汽車
+  - 庫存
+  - 經銷商
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 低於 1.2 為較健康、1.2–1.5 為需觀察、高於 1.5 為警戒；需看車型與季節性。
+  standard_en: Below 1.2 is generally healthy, 1.2–1.5 warrants watching, and above 1.5 is a warning; consider models and
+    seasonality.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Dealer inventory
+  label_zh: 經銷商庫存係數
+  label_en: Dealer inventory coefficient
+  definition_zh: 經銷商庫存除以月銷量；高於 1.5 進入警戒區，2026H1 曾運行於 1.48–1.95。
+  definition_en: Dealer inventory divided by monthly sales; above 1.5 is a warning zone, and the range was 1.48–1.95 in H1
+    2026.

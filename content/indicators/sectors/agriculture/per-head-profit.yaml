@@ -1,0 +1,89 @@
+id: sector-agriculture-per-head-profit
+slug: per-head-profit
+name_zh: 自繁自養頭均盈利 · Profit per head
+name_en: Profit per head
+abbr: Profit/head
+title_zh: 自繁自養頭均盈利 · Profit per head
+title_en: Profit per head
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- agriculture
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: 以出欄均價減每公斤完全成本，再乘出欄體重，衡量自繁自養頭均盈利。
+definition_en: Slaughter price per kilogram less full expense per kilogram, multiplied by slaughter weight, measures profit
+  per head.
+inputs:
+- key: hog_price
+  label_zh: 出欄均價
+  label_en: Slaughter price
+  unit: currency
+  placeholder_zh: 例如 16
+  placeholder_en: e.g. 16
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: full_expense_per_kg
+  label_zh: 完全成本
+  label_en: Full expense per kilogram
+  unit: currency
+  placeholder_zh: 例如 13
+  placeholder_en: e.g. 13
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: slaughter_weight
+  label_zh: 出欄體重
+  label_en: Slaughter weight
+  unit: number
+  placeholder_zh: 例如 120
+  placeholder_en: e.g. 120
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: (hog_price - full_expense_per_kg) * slaughter_weight
+  latex: (hog\_price - full\_expense\_per\_kg)  \times  slaughter\_weight
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: currency
+  precision: 0
+  currency: CNY
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 農業
+  - 頭均盈利
+  - 周期
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 正值代表盈利、負值代表虧損；需看能繁母豬與豬糧比價。
+  standard_en: Positive is profit and negative is loss; read with sow inventory and the hog-corn ratio.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Profit/head
+  label_zh: 頭均盈利
+  label_en: Profit per head
+  definition_zh: 以出欄均價減每公斤完全成本，再乘出欄體重，衡量自繁自養頭均盈利。
+  definition_en: Slaughter price per kilogram less full expense per kilogram, multiplied by slaughter weight, measures profit
+    per head.

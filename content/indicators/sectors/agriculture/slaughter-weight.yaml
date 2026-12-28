@@ -1,0 +1,70 @@
+id: sector-agriculture-slaughter-weight
+slug: slaughter-weight
+name_zh: 出欄體重 · Slaughter weight
+name_en: Slaughter weight
+abbr: Slaughter weight
+title_zh: 出欄體重 · Slaughter weight
+title_en: Slaughter weight
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- agriculture
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 出欄體重影響單頭收入；體重與價格的剪刀差決定利潤方向。
+definition_en: Slaughter weight affects revenue per head; its interaction with prices drives profit.
+inputs:
+- key: slaughter_weight
+  label_zh: 出欄體重
+  label_en: Slaughter weight
+  unit: number
+  placeholder_zh: 例如 120
+  placeholder_en: e.g. 120
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: slaughter_weight
+  latex: slaughter\_weight
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: number
+  precision: 1
+  suffix_zh: 公斤/頭
+  suffix_en: kg/head
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 農業
+  - 出欄體重
+  - 供給
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；需看品種、飼料與收購政策。
+  standard_en: No universal threshold; consider breed, feed, and procurement policy.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Slaughter weight
+  label_zh: 出欄體重
+  label_en: Slaughter weight
+  definition_zh: 出欄體重影響單頭收入；體重與價格的剪刀差決定利潤方向。
+  definition_en: Slaughter weight affects revenue per head; its interaction with prices drives profit.

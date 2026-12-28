@@ -1,0 +1,68 @@
+id: sector-brokers-ipo-pipeline
+slug: ipo-pipeline
+name_zh: 投行儲備 · IPO pipeline
+name_en: IPO pipeline
+abbr: IPO pipeline
+title_zh: 投行儲備 · IPO pipeline
+title_en: IPO pipeline
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- brokers
+indicator_types:
+- growth
+frequency: quarterly
+definition_zh: IPO、再融資與在審項目數量，是投行收入的領先指標。
+definition_en: The number of IPO, refinancing, and pending projects is a leading indicator of investment-banking revenue.
+inputs:
+- key: ipo_pipeline
+  label_zh: IPO／再融資在審項目數
+  label_en: Number of IPO and refinancing projects in the pipeline
+  unit: number
+  placeholder_zh: 例如 20
+  placeholder_en: e.g. 20
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: ipo_pipeline
+  latex: ipo\_pipeline
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: number
+  precision: 0
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 券商
+  - 投行
+  - 項目儲備
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；需看項目規模、註冊制進度與市場窗口。
+  standard_en: No universal threshold; consider project size, approval progress, and market windows.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: IPO pipeline
+  label_zh: 投行項目儲備
+  label_en: IPO pipeline
+  definition_zh: IPO、再融資與在審項目數量，是投行收入的領先指標。
+  definition_en: The number of IPO, refinancing, and pending projects is a leading indicator of investment-banking revenue.

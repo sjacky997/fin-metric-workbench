@@ -96,8 +96,10 @@ signal_guide:
   - point_zh: 價格突破上軌偏強勢但易過熱；跌破下軌偏弱勢但易超賣；由軌外回到帶內常為均值回歸。
     point_en: A break above the upper band is strong but can be overbought; below the lower band is weak but can be oversold;
       re-entry can mean mean reversion.
+  visual: volatility
 - title_zh: TTM Squeeze
   title_en: TTM Squeeze
   points:
   - point_zh: 布林帶收口並落入肯特納通道內，後續突破方向常伴隨波動擴張。
     point_en: When Bollinger bands contract inside Keltner channels, a subsequent breakout often brings volatility expansion.
+  visual: volatility

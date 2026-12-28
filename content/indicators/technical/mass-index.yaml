@@ -87,3 +87,4 @@ signal_guide:
   points:
   - point_zh: Mass Index > 27 後回落常作為趨勢反轉警訊；需配合價格確認。
     point_en: Mass Index above 27 followed by a drop is often a reversal warning; confirm with price.
+  visual: reversal

@@ -93,3 +93,4 @@ signal_guide:
   points:
   - point_zh: VPT 與價格同向確認量價趨勢；與價格背離時提示內部動能轉弱。
     point_en: VPT moving with price confirms volume-price trend; divergence from price signals weakening internal momentum.
+  visual: volume

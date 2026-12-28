@@ -81,6 +81,7 @@ class SignalSection(BaseModel):
 
     title_zh: str = ""
     title_en: str = ""
+    visual: str = "trend"
     points: list[SignalPoint] = Field(default_factory=list)
 
 

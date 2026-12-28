@@ -1,0 +1,79 @@
+id: sector-pharma-biotech-rd-roi
+slug: rd-roi
+name_zh: 研發投入回報率 · R&D ROI
+name_en: R&D return on investment
+abbr: R&D ROI
+title_zh: 研發投入回報率 · R&D ROI
+title_en: R&D return on investment
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- pharma-biotech
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: 以商業化峰值銷售減累計研發投入，再除以累計研發投入，衡量新藥研發的經濟回報；Deloitte 2025 年單一新藥平均研發支出約 26.7 億美元。
+definition_en: Commercial peak sales less cumulative R&D expense divided by cumulative R&D expense measures economic return;
+  Deloitte estimated about USD 2.67 billion average R&D spending per new drug in 2025.
+inputs:
+- key: commercial_peak_sales
+  label_zh: 商業化峰值銷售
+  label_en: Commercial peak sales
+  unit: currency
+  placeholder_zh: 例如 1000
+  placeholder_en: e.g. 1000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: cumulative_rd_expense
+  label_zh: 累計研發投入
+  label_en: Cumulative R&D expense
+  unit: currency
+  placeholder_zh: 例如 500
+  placeholder_en: e.g. 500
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (commercial_peak_sales - cumulative_rd_expense) / cumulative_rd_expense * 100
+  latex: (commercial\_peak\_sales - cumulative\_rd\_expense)  \div  cumulative\_rd\_expense  \times  100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 醫藥
+  - 研發
+  - ROI
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；研發效率與失敗率是長期回報的核心約束。
+  standard_en: No universal threshold; R&D efficiency and failure rates constrain long-run returns.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: R&D ROI
+  label_zh: 研發投入回報率
+  label_en: R&D return on investment
+  definition_zh: 以商業化峰值銷售減累計研發投入，再除以累計研發投入，衡量新藥研發的經濟回報；Deloitte 2025 年單一新藥平均研發支出約 26.7 億美元。
+  definition_en: Commercial peak sales less cumulative R&D expense divided by cumulative R&D expense measures economic return;
+    Deloitte estimated about USD 2.67 billion average R&D spending per new drug in 2025.

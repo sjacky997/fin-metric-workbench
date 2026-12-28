@@ -90,3 +90,4 @@ signal_guide:
     point_en: A break through the cloud, a Tenkan/Kijun cross, and a Chikou cross of price are trend-confirmation signals.
   - point_zh: 價格在雲帶上方偏多，下方偏空；雲帶厚度可作支撐阻力。
     point_en: Price above the cloud is bullish and below it bearish; cloud thickness offers support and resistance.
+  visual: trend

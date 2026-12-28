@@ -97,3 +97,4 @@ signal_guide:
   points:
   - point_zh: 價格突破 SuperTrend 線的方向翻轉，同時給出多空與移動止損。
     point_en: A break of the SuperTrend line flips direction and provides both a long/short signal and a trailing stop.
+  visual: reversal

@@ -97,8 +97,10 @@ signal_guide:
   - point_zh: 38.2%、50%、61.8% 為常見回撤支撐／阻力；跌破 61.8% 常削弱原趨勢。
     point_en: 38.2%, 50%, and 61.8% are common retracement support/resistance levels; a break below 61.8% often weakens the
       trend.
+  visual: support
 - title_zh: 支撐／阻力回測
   title_en: Support/resistance retest
   points:
   - point_zh: 回撤位附近出現反彈可作支撐確認；跌破後反彈不過該位可作壓力確認。
     point_en: A bounce near a retracement level confirms support; a failed rebound after a break confirms resistance.
+  visual: support

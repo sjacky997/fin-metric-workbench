@@ -109,8 +109,10 @@ signal_guide:
   points:
   - point_zh: ADX > 25 表示趨勢明確；> 40～50 為強趨勢；ADX 自高位回落代表趨勢減弱。
     point_en: ADX above 25 means a clear trend; above 40–50 a strong trend; falling from high levels means weakening trend.
+  visual: trend
 - title_zh: 方向交叉
   title_en: Directional crossover
   points:
   - point_zh: +DI 上穿 -DI 偏多；-DI 上穿 +DI 偏空。
     point_en: +DI crossing above -DI is bullish; -DI crossing above +DI is bearish.
+  visual: trend

@@ -1,0 +1,71 @@
+id: sector-telecom-capex
+slug: capex
+name_zh: 資本開支 · Capex
+name_en: Capital expenditure
+abbr: Capex
+title_zh: 資本開支 · Capex
+title_en: Capital expenditure
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- telecom
+indicator_types:
+- growth
+frequency: quarterly
+definition_zh: 電信運營商資本開支；強度決定折舊壓力與自由現金流，三大運營商 Capex 持續下調是利潤率改善的結構性來源。
+definition_en: Telecom capital expenditure drives depreciation and free cash flow; sustained cuts by the three major operators
+  supported margins.
+inputs:
+- key: capital_expenditure
+  label_zh: 資本開支
+  label_en: Capital expenditure
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: capital_expenditure
+  latex: capital\_expenditure
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: currency
+  precision: 0
+  currency: CNY
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 電信
+  - 資本開支
+  - 折舊
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；需看 Capex/收入、5G 周期與折舊。
+  standard_en: No universal threshold; consider capex/revenue, 5G cycles, and depreciation.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Capex
+  label_zh: 資本開支
+  label_en: Capital expenditure
+  definition_zh: 電信運營商資本開支；強度決定折舊壓力與自由現金流，三大運營商 Capex 持續下調是利潤率改善的結構性來源。
+  definition_en: Telecom capital expenditure drives depreciation and free cash flow; sustained cuts by the three major operators
+    supported margins.

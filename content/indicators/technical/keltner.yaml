@@ -88,3 +88,4 @@ signal_guide:
   points:
   - point_zh: 價格突破上軌／下軌為趨勢突破訊號；回踩中軌為趨勢延續觀察點。
     point_en: A break above or below the channel is a trend breakout; a pullback to the midline is a trend-continuation observation.
+  visual: channel

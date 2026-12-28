@@ -87,3 +87,4 @@ signal_guide:
   - point_zh: 價格偏離均線過大即為超買／超賣；短線常見 +8%～+10% 超買、-8%～-10% 超賣，需依波動與週期調整。
     point_en: A large deviation from the moving average can be overbought or oversold; +8% to +10% and -8% to -10% are common
       short-term references, adjusted for volatility and period.
+  visual: overbought

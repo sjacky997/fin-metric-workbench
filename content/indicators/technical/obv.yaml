@@ -95,3 +95,4 @@ signal_guide:
     point_en: OBV making new highs with price confirms volume; failure to confirm is divergence.
   - point_zh: 價格上漲但 OBV 未同步放大或走低，代表上漲缺乏資金確認。
     point_en: Price rising while OBV fails to rise or falls means the advance lacks money-flow confirmation.
+  visual: volume

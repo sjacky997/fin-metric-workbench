@@ -1,0 +1,80 @@
+id: sector-chemicals-inventory-cycle
+slug: inventory-cycle
+name_zh: 庫存周期位置 · Inventory cycle position
+name_en: Inventory cycle position
+abbr: Inventory cycle
+title_zh: 庫存周期位置 · Inventory cycle position
+title_en: Inventory cycle position
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- chemicals
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 以存貨與價格變動方向組成 0–3 分數：0 主動去庫、1 被動補庫、2 被動去庫、3 主動補庫。
+definition_en: 'A 0–3 score from inventory and price direction: 0 active destocking, 1 passive restocking, 2 passive destocking,
+  3 active restocking.'
+inputs:
+- key: inventory_change
+  label_zh: 存貨變動
+  label_en: Inventory change
+  unit: percent
+  placeholder_zh: 例如 5
+  placeholder_en: e.g. 5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: price_change
+  label_zh: 產品價格變動
+  label_en: Product price change
+  unit: percent
+  placeholder_zh: 例如 3
+  placeholder_en: e.g. 3
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: gt(inventory_change, 0) * 2 + gt(price_change, 0)
+  latex: gt(inventory\_change, 0)  \times  2 + gt(price\_change, 0)
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: number
+  precision: 0
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 化工
+  - 庫存周期
+  - 階段
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 0 為主動去庫、1 為被動補庫、2 為被動去庫、3 為主動補庫；需與開工率和價差交叉驗證。
+  standard_en: 0 active destocking, 1 passive restocking, 2 passive destocking, 3 active restocking; cross-check with operating
+    rate and spread.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Inventory cycle
+  label_zh: 庫存周期位置
+  label_en: Inventory cycle position
+  definition_zh: 以存貨與價格變動方向組成 0–3 分數：0 主動去庫、1 被動補庫、2 被動去庫、3 主動補庫。
+  definition_en: 'A 0–3 score from inventory and price direction: 0 active destocking, 1 passive restocking, 2 passive destocking,
+    3 active restocking.'

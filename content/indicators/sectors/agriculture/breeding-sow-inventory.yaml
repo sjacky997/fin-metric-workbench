@@ -1,0 +1,72 @@
+id: sector-agriculture-breeding-sow-inventory
+slug: breeding-sow-inventory
+name_zh: 能繁母豬存欄量 · Breeding sow inventory
+name_en: Breeding sow inventory
+abbr: Breeding sows
+title_zh: 能繁母豬存欄量 · Breeding sow inventory
+title_en: Breeding sow inventory
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- agriculture
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 能繁母豬存欄量是生豬產能的領先指標；正常保有量 3750 萬頭，92%–103% 為綠色區域，領先生豬出欄約 10 個月。
+definition_en: Breeding sow inventory leads hog supply; the normal level is 37.5 million head, 92%–103% is the green zone,
+  and it leads slaughter by about 10 months.
+inputs:
+- key: sow_inventory
+  label_zh: 能繁母豬存欄量
+  label_en: Breeding sow inventory
+  unit: number
+  placeholder_zh: 例如 3750
+  placeholder_en: e.g. 3750
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: sow_inventory
+  latex: sow\_inventory
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: number
+  precision: 0
+  suffix_zh: 萬頭
+  suffix_en: 10k head
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 農業
+  - 母豬
+  - 供給
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 低於 92% 為供給偏緊、92%–103% 為綠色、高於 103% 為供給偏鬆。
+  standard_en: Below 92% is tight supply, 92%–103% is the green zone, and above 103% loose supply.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Breeding sows
+  label_zh: 能繁母豬存欄量
+  label_en: Breeding sow inventory
+  definition_zh: 能繁母豬存欄量是生豬產能的領先指標；正常保有量 3750 萬頭，92%–103% 為綠色區域，領先生豬出欄約 10 個月。
+  definition_en: Breeding sow inventory leads hog supply; the normal level is 37.5 million head, 92%–103% is the green zone,
+    and it leads slaughter by about 10 months.

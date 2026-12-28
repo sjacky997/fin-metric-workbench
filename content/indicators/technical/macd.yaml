@@ -95,9 +95,11 @@ signal_guide:
       below zero more bearish.
   - point_zh: MACD 柱狀圖由綠翻紅或由紅翻綠，代表短線動能轉折。
     point_en: The histogram flipping from green to red or red to green signals a short-term momentum turn.
+  visual: crossover
 - title_zh: 背離
   title_en: Divergence
   points:
   - point_zh: 價格創新高但 MACD 未創新高為頂背離；價格創新低但 MACD 未創新低為底背離。
     point_en: A new price high without a new MACD high is bearish divergence; a new price low without a new MACD low is bullish
       divergence.
+  visual: divergence

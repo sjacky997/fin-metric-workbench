@@ -1,0 +1,79 @@
+id: sector-insurance-combined-ratio
+slug: combined-ratio
+name_zh: 綜合成本率 · Combined ratio
+name_en: Combined ratio
+abbr: Combined ratio
+title_zh: 綜合成本率 · Combined ratio
+title_en: Combined ratio
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- insurance
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: 財險綜合成本率等於賠付率加費用率；低於 100% 為承保盈利，高於 100% 為承保虧損。
+definition_en: The property combined ratio adds loss and expense ratios; below 100% is underwriting profit and above 100%
+  underwriting loss.
+inputs:
+- key: loss_ratio
+  label_zh: 賠付率
+  label_en: Loss ratio
+  unit: percent
+  placeholder_zh: 例如 60
+  placeholder_en: e.g. 60
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: expense_ratio
+  label_zh: 費用率
+  label_en: Expense ratio
+  unit: percent
+  placeholder_zh: 例如 35
+  placeholder_en: e.g. 35
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: loss_ratio + expense_ratio
+  latex: loss\_ratio + expense\_ratio
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 保險
+  - 綜合成本率
+  - 財險
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 低於 95% 為較好、95%–100% 為接近盈虧平衡、高於 100% 為承保虧損。
+  standard_en: Below 95% is strong, 95%–100% near break-even, and above 100% an underwriting loss.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Combined ratio
+  label_zh: 綜合成本率
+  label_en: Combined ratio
+  definition_zh: 財險綜合成本率等於賠付率加費用率；低於 100% 為承保盈利，高於 100% 為承保虧損。
+  definition_en: The property combined ratio adds loss and expense ratios; below 100% is underwriting profit and above 100%
+    underwriting loss.

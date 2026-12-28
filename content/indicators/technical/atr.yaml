@@ -94,3 +94,4 @@ signal_guide:
   points:
   - point_zh: ATR 跳升代表波動放大、止損需放寬；ATR 持續萎縮代表觀望或醞釀突破。
     point_en: A jump in ATR means larger volatility and wider stops; persistently falling ATR means caution or a coiled move.
+  visual: trend

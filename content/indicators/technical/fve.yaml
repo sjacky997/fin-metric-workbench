@@ -113,3 +113,4 @@ signal_guide:
   points:
   - point_zh: FVE 正值代表買方主導，負值代表賣方主導；由負轉正或由正轉負為壓力轉折。
     point_en: Positive FVE indicates buyer dominance and negative seller dominance; a zero cross marks a pressure turn.
+  visual: volume

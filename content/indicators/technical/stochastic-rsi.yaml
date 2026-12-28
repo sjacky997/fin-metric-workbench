@@ -90,3 +90,4 @@ signal_guide:
   points:
   - point_zh: 取值 0～1；> 0.8 為超買，< 0.2 為超賣；對短期轉折更敏感。
     point_en: Range 0–1; above 0.8 is overbought and below 0.2 oversold; it is more sensitive to short-term turns.
+  visual: overbought

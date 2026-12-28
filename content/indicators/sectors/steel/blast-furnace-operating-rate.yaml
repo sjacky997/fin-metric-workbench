@@ -1,0 +1,77 @@
+id: sector-steel-blast-furnace-operating-rate
+slug: blast-furnace-operating-rate
+name_zh: 高爐開工率 · Blast furnace operating rate
+name_en: Blast furnace operating rate
+abbr: Blast furnace operating
+title_zh: 高爐開工率 · Blast furnace operating rate
+title_en: Blast furnace operating rate
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- steel
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 247 家鋼廠中開工高爐占比，是供給端的核心高頻數據。
+definition_en: Operating blast furnaces as a share of 247 mills is a core high-frequency supply indicator.
+inputs:
+- key: operating_furnaces
+  label_zh: 開工高爐數
+  label_en: Operating blast furnaces
+  unit: number
+  placeholder_zh: 例如 200
+  placeholder_en: e.g. 200
+  required: true
+  step: any
+  input_mode: decimal
+- key: total_furnaces
+  label_zh: 高爐總數
+  label_en: Total blast furnaces
+  unit: number
+  placeholder_zh: 例如 247
+  placeholder_en: e.g. 247
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: operating_furnaces / total_furnaces * 100
+  latex: operating\_furnaces  \div  total\_furnaces  \times  100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 鋼鐵
+  - 高爐
+  - 開工率
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；需與高爐產能利用率、鐵水產量一起看。
+  standard_en: No universal threshold; read with capacity utilisation and hot metal output.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Blast furnace operating
+  label_zh: 高爐開工率
+  label_en: Blast furnace operating rate
+  definition_zh: 247 家鋼廠中開工高爐占比，是供給端的核心高頻數據。
+  definition_en: Operating blast furnaces as a share of 247 mills is a core high-frequency supply indicator.

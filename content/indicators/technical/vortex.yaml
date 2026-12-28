@@ -95,3 +95,4 @@ signal_guide:
   points:
   - point_zh: Vortex 兩線交叉確認趨勢方向與反轉；差值由負轉正偏多。
     point_en: A Vortex line crossover confirms trend direction and reversal; a spread turning positive is bullish.
+  visual: crossover

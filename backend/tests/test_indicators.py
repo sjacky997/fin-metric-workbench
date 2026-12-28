@@ -15,8 +15,8 @@ def test_catalogue_count() -> None:
     response = client().get("/api/v1/indicators")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["total"] == 237
-    assert len(payload["items"]) == 237
+    assert payload["total"] == 347
+    assert len(payload["items"]) == 347
     assert any(item["id"] == "macro-cpi" for item in payload["items"])
 
 
@@ -76,7 +76,19 @@ def test_sector_and_valuation_filters() -> None:
         params={"category": "sector", "sector": "banking"},
     )
     assert sector_response.status_code == 200
-    assert sector_response.json()["total"] == 4
+    assert sector_response.json()["total"] == 13
+
+    insurance = client().get("/api/v1/indicators", params={"category": "sector", "sector": "insurance"})
+    assert insurance.status_code == 200
+    assert insurance.json()["total"] == 13
+
+    semiconductor = client().get("/api/v1/indicators", params={"category": "sector", "sector": "semiconductor"})
+    assert semiconductor.status_code == 200
+    assert semiconductor.json()["total"] == 8
+
+    sector_total = client().get("/api/v1/indicators", params={"category": "sector"})
+    assert sector_total.status_code == 200
+    assert sector_total.json()["total"] == 130
 
     group_response = client().get(
         "/api/v1/indicators",
@@ -93,7 +105,7 @@ def test_search_and_type_filters() -> None:
 
     type_response = client().get("/api/v1/indicators", params={"type": "profitability"})
     assert type_response.status_code == 200
-    assert type_response.json()["total"] == 9
+    assert type_response.json()["total"] == 40
 
 
 def test_standard_filter() -> None:

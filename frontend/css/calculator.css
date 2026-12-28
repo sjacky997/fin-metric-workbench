@@ -959,3 +959,48 @@
 .signal-section li + li {
   margin-top: 4px;
 }
+
+.signal-section__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.signal-section__head h3 {
+  margin: 0;
+}
+
+.signal-icon {
+  width: 50px;
+  height: 34px;
+  flex: 0 0 auto;
+  color: var(--accent-strong);
+  background: var(--surface-soft, #f1f6f4);
+  border: 1px solid var(--line, #dfe7e4);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.signal-example {
+  margin-top: 10px;
+  padding: 9px 11px;
+  background: var(--surface-soft, #f7faf9);
+  border-left: 3px solid var(--accent, #0f766e);
+  border-radius: 4px;
+}
+
+.signal-example strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.78rem;
+  margin-bottom: 4px;
+}
+
+.signal-example ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}

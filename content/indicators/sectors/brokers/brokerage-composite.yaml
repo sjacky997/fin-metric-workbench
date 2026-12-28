@@ -1,0 +1,88 @@
+id: sector-brokers-brokerage-composite
+slug: brokerage-composite
+name_zh: 券商景氣綜合指標 · Brokerage activity composite
+name_en: Brokerage activity composite
+abbr: Brokerage composite
+title_zh: 券商景氣綜合指標 · Brokerage activity composite
+title_en: Brokerage activity composite
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- brokers
+indicator_types:
+- growth
+frequency: quarterly
+definition_zh: 以市場成交額增速、流動性環境與政策預期加權合成的券商景氣領先指標；權重為示意。
+definition_en: A weighted composite of market turnover growth, liquidity, and policy expectations as a leading brokerage activity
+  indicator; weights are illustrative.
+inputs:
+- key: turnover_growth
+  label_zh: 市場成交額增速
+  label_en: Market turnover growth
+  unit: percent
+  placeholder_zh: 例如 5
+  placeholder_en: e.g. 5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: liquidity_index
+  label_zh: 流動性指數
+  label_en: Liquidity index
+  unit: number
+  placeholder_zh: 例如 50
+  placeholder_en: e.g. 50
+  required: true
+  step: any
+  input_mode: decimal
+- key: policy_expectation_score
+  label_zh: 政策預期分數
+  label_en: Policy expectation score
+  unit: number
+  placeholder_zh: 例如 50
+  placeholder_en: e.g. 50
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: 0.4 * turnover_growth + 0.3 * liquidity_index + 0.3 * policy_expectation_score
+  latex: 0.4  \times  turnover\_growth + 0.3  \times  liquidity\_index + 0.3  \times  policy\_expectation\_score
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: number
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 券商
+  - 景氣
+  - 綜合
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；需看分項趨勢與權重敏感度。
+  standard_en: No universal threshold; examine components and weight sensitivity.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Brokerage composite
+  label_zh: 券商景氣綜合指標
+  label_en: Brokerage activity composite
+  definition_zh: 以市場成交額增速、流動性環境與政策預期加權合成的券商景氣領先指標；權重為示意。
+  definition_en: A weighted composite of market turnover growth, liquidity, and policy expectations as a leading brokerage
+    activity indicator; weights are illustrative.

@@ -306,6 +306,101 @@
       '</section>';
   }
 
+  function signalIcon(type) {
+    var body = '';
+    if (type === 'overbought') {
+      body = '<path d="M10 34a22 22 0 0 1 44 0" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 34 44 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="34" r="3" fill="currentColor"/>';
+    } else if (type === 'divergence') {
+      body = '<path d="M8 32 22 18 36 24 56 10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 14 22 26 36 20 56 30" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>';
+    } else if (type === 'crossover') {
+      body = '<path d="M7 30 22 16 34 26 57 12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M7 14 24 28 38 22 57 30" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="38" cy="21" r="3" fill="currentColor"/>';
+    } else if (type === 'trend') {
+      body = '<path d="M8 34 20 26 30 30 44 14 56 8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M48 10h9v9" fill="none" stroke="currentColor" stroke-width="3"/>';
+    } else if (type === 'range') {
+      body = '<path d="M8 13h48M8 31h48" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M10 23 18 15 26 29 34 18 42 27 54 20" fill="none" stroke="currentColor" stroke-width="3"/>';
+    } else if (type === 'reversal') {
+      body = '<path d="M8 12 22 33 34 22 56 34" fill="none" stroke="currentColor" stroke-width="3"/><path d="M46 34h10V24" fill="none" stroke="currentColor" stroke-width="3"/>';
+    } else if (type === 'breakout') {
+      body = '<path d="M10 13h30v18H10z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32 30 54 9" stroke="currentColor" stroke-width="3"/><path d="M45 9h10v10" fill="none" stroke="currentColor" stroke-width="3"/>';
+    } else if (type === 'support') {
+      body = '<path d="M8 34h48M8 18h48" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M12 20 22 31 32 22 42 31 54 20" fill="none" stroke="currentColor" stroke-width="3"/>';
+    } else if (type === 'channel') {
+      body = '<path d="M8 12 56 4M8 40 56 32" stroke="currentColor" stroke-width="2"/><path d="M10 34 22 16 34 27 46 10" fill="none" stroke="currentColor" stroke-width="3"/>';
+    } else if (type === 'volatility') {
+      body = '<path d="M32 7v10M32 27v10M16 22h10M38 22h10" stroke="currentColor" stroke-width="3"/><path d="M22 12l10 10-10 10M42 12 32 22l10 10" fill="none" stroke="currentColor" stroke-width="2"/>';
+    } else if (type === 'momentum') {
+      body = '<path d="M8 34 22 28 32 30 56 8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M47 8h10v10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 15h10" stroke="currentColor" stroke-width="2"/>';
+    } else if (type === 'volume') {
+      body = '<path d="M10 34v-8M19 34V18M28 34V9M37 34v-12M46 34V14M55 34V22" stroke="currentColor" stroke-width="5"/>';
+    } else if (type === 'breadth') {
+      body = '<path d="M10 34V24M19 34V13M28 34V19M37 34V8M46 34V16M55 34V26" stroke="currentColor" stroke-width="4"/><path d="M8 8h48" stroke="currentColor" stroke-width="1" opacity=".4"/>';
+    } else {
+      body = '<path d="M8 30 24 18 38 24 56 12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 15h48" stroke="currentColor" stroke-width="1" opacity=".4"/>';
+    }
+    return '<svg class="signal-icon" viewBox="0 0 64 44" aria-hidden="true" role="img">' + body + '</svg>';
+  }
+
+  var signalExamples = {
+    overbought: [
+      ['2020 年 3 月 COVID 衝擊：VIX 升破 80，主要指數 RSI 進入深度超賣，其後在政策刺激下反彈。', 'March 2020 COVID shock: VIX rose above 80, major indices became deeply oversold, and markets rebounded after policy support.'],
+      ['2008 年金融危機：信用利差與波動率同步飆升，RSI 長時間處於超賣區。', '2008 financial crisis: spreads and volatility surged while RSI stayed oversold for extended periods.']
+    ],
+    divergence: [
+      ['2000 年納斯達克見頂前，價格創新高而多項動能指標未能同步創新高，其後出現長期熊市。', 'Before the 2000 Nasdaq peak, price made new highs without confirming momentum highs, followed by a long bear market.'],
+      ['2015 年 A 股急漲後，指數高位與量能／動能出現背離，隨後去槓桿引發快速回調。', 'After the 2015 A-share rally, price diverged from volume and momentum before deleveraging triggered a sharp selloff.']
+    ],
+    crossover: [
+      ['2020 年 4 月前後，主要指數在極端超賣後出現均線與 MACD 由下向上的交叉，市場進入反彈。', 'Around April 2020, major indices produced upside moving-average and MACD crosses after extreme oversold conditions, marking a rebound.'],
+      ['2022 年加息周期中，納斯達克多次出現下向交叉，反彈多為短暫修復而非趨勢反轉。', 'During the 2022 rate-hike cycle, Nasdaq produced repeated downside crosses; rallies were often short-lived rather than trend reversals.']
+    ],
+    trend: [
+      ['2008 年金融危機後，ADX 長期高企且 +DI/−DI 方向明確，顯示強趨勢環境。', 'After the 2008 crisis, ADX stayed elevated with clear +DI/−DI direction, a strong-trend environment.'],
+      ['2022 年利率快速上升期間，趨勢型指標長時間維持空方方向，逆勢交易容易失效。', 'During the rapid 2022 rate shock, trend indicators stayed bearish for extended periods and counter-trend trades often failed.']
+    ],
+    range: [
+      ['2015 年 A 股急跌後的震盪期，CHOP 偏高、趨勢指標反覆交叉，均值回歸較趨勢策略有效。', 'In the choppy period after the 2015 A-share selloff, CHOP stayed high and trend signals whipsawed, favoring mean reversion.']
+    ],
+    reversal: [
+      ['2000 年納斯達克高位反轉與 2020 年 3 月低位反轉，都是結構性轉折的典型例子；事後看清晰，事前需確認。', 'The 2000 Nasdaq top and the March 2020 low were structural turns; they look clear in hindsight but need confirmation in real time.']
+    ],
+    breakout: [
+      ['2020 年疫情後復甦期間，指數突破區間高點並伴隨量能放大，是較典型的量價突破。', 'During the post-COVID recovery in 2020, index breakouts above range highs came with volume expansion, a classic volume-price breakout.'],
+      ['假突破常見於消息驅動的急漲：突破後迅速收回區間，形成反向訊號。', 'False breakouts are common in news-driven spikes: price breaks out then quickly returns into the range, creating a reversal signal.']
+    ],
+    support: [
+      ['2008 年與 2020 年的急跌段，前低與整數關口多次成為短線支撐；跌破後反彈不過則轉為壓力。', 'In the 2008 and 2020 selloffs, prior lows and round levels repeatedly acted as support; after a break, failed rebounds turned them into resistance.']
+    ],
+    channel: [
+      ['2022 年納斯達克熊市期間，價格多次沿布林帶下軌運行；反彈觸及中軌後再回落。', 'During the 2022 Nasdaq bear market, price often rode the lower Bollinger band; rebounds to the middle band failed.']
+    ],
+    volatility: [
+      ['2020 年 3 月 VIX 急升、ATR 與布林帶寬同步放大，其後波動壓縮並醞釀新方向。', 'In March 2020, VIX and ATR jumped and Bollinger width expanded; volatility later compressed before a new move.'],
+      ['2022 年加息期間，震盪後多次出現波動擴張與方向性突破，波動率本身成為重要訊號。', 'During the 2022 tightening cycle, periods of compression repeatedly led to volatility expansion and directional breaks.']
+    ],
+    momentum: [
+      ['2015 年 A 股去槓桿與 2022 年加息周期，動能指標由正轉負後，價格延續下跌；背離訊號需配合價格確認。', 'In the 2015 A-share deleveraging and 2022 rate-hike cycles, momentum turned negative and price followed lower; divergence needs price confirmation.']
+    ],
+    volume: [
+      ['2015 年 A 股高位放量後轉為下跌，量價背離與後續縮量下跌是重要觀察。', 'The 2015 A-share peak saw heavy volume followed by a decline; volume-price divergence and later shrinking-volume drops were important clues.'],
+      ['2020 年反彈初期量能回升，OBV 與價格同步，顯示資金確認。', 'In the early 2020 rebound, volume recovered and OBV rose with price, showing money-flow confirmation.']
+    ],
+    breadth: [
+      ['2000 年互聯網泡沫與 2008 年金融危機前，指數創新高但市場寬度未能同步，是典型的寬度背離。', 'Before the 2000 internet bubble and the 2008 crisis, indices made highs without confirming breadth, a classic breadth divergence.']
+    ]
+  };
+
+  function signalExamplesHtml(visual) {
+    var examples = signalExamples[visual] || [];
+    if (!examples.length) {
+      return '';
+    }
+    var language = state.get().lang;
+    return '<div class="signal-example"><strong>' + esc(t('歷史觀察（僅供理解，不保證重現）', 'Historical observations (for context only; not guaranteed to repeat)')) + '</strong><ul>' +
+      examples.map(function (item) {
+        return '<li>' + esc(language === 'en' ? item[1] : item[0]) + '</li>';
+      }).join('') + '</ul></div>';
+  }
+
   function signalsHtml(item) {
     var sections = item && item.signal_guide;
     if (!sections || !sections.length) {
@@ -316,7 +411,7 @@
       '<div class="section-heading">' +
         '<div>' +
           '<h2>' + esc(t('訊號解讀', 'Signal guide')) + '</h2>' +
-          '<p class="section-heading__hint">' + esc(t('以下為一般技術訊號，需配合趨勢、成交量與風險管理使用。', 'Technical signals are general references and should be combined with trend, volume, and risk management.')) + '</p>' +
+          '<p class="section-heading__hint">' + esc(t('以下為一般技術訊號，需配合趨勢、成交量與風險管理使用；圖示為示意。', 'Technical signals are general references and should be combined with trend, volume, and risk management; icons are illustrative.')) + '</p>' +
         '</div>' +
       '</div>' +
       sections.map(function (section) {
@@ -325,7 +420,10 @@
           var text = language === 'en' ? point.point_en : point.point_zh;
           return '<li>' + esc(text) + '</li>';
         }).join('');
-        return '<div class="signal-section"><h3>' + esc(title) + '</h3><ul>' + points + '</ul></div>';
+        return '<div class="signal-section">' +
+          '<div class="signal-section__head">' + signalIcon(section.visual) + '<h3>' + esc(title) + '</h3></div>' +
+          '<ul>' + points + '</ul>' + signalExamplesHtml(section.visual) +
+          '</div>';
       }).join('') +
       '</section>';
   }

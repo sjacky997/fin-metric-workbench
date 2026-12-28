@@ -89,3 +89,4 @@ signal_guide:
       is a death cross.
   - point_zh: 短期均線在長期均線之上且依序排列為多頭排列；反之為空頭排列。
     point_en: Short averages above long averages in sequence form a bullish alignment; the reverse is bearish.
+  visual: crossover

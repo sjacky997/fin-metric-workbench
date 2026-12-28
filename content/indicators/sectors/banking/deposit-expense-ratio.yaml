@@ -1,0 +1,78 @@
+id: sector-banking-deposit-expense-ratio
+slug: deposit-expense-ratio
+name_zh: 存款成本率 · Deposit expense ratio
+name_en: Deposit expense ratio
+abbr: Deposit expense ratio
+title_zh: 存款成本率 · Deposit expense ratio
+title_en: Deposit expense ratio
+subtitle_zh: 行業指標 · 季度／年度觀察
+subtitle_en: Sector metric · quarterly / annual view
+category: sector
+sector_tags:
+- banking
+indicator_types:
+- profitability
+frequency: quarterly
+definition_zh: 存款利息支出除以平均存款，衡量負債端的資金成本；邊際變化會直接驅動 NIM。
+definition_en: Interest expense on deposits divided by average deposits measures funding expense and directly affects NIM.
+inputs:
+- key: interest_expense_on_deposits
+  label_zh: 存款利息支出
+  label_en: Interest expense on deposits
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: average_deposits
+  label_zh: 平均存款
+  label_en: Average deposits
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: interest_expense_on_deposits / average_deposits * 100
+  latex: interest\_expense\_on\_deposits  \div  average\_deposits  \times  100
+  logic_desc_zh: 將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。
+  logic_desc_en: Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction,
+    and round to the output precision.
+  edge_cases_zh: 分母不可為零；需使用同一期間、同一行業口徑與同一幣種。
+  edge_cases_en: Denominators must not be zero; use the same period, sector basis, and currency.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 行業披露口徑
+  adjustment_zh: 行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。
+  adjustment_en: Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking,
+    insurance, and brokerage definitions differ significantly.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 銀行
+  - 存款成本
+  - NIM
+relations:
+  macro_factors: []
+  related_indicators: []
+version: '1.0'
+status: active
+interpretation:
+  standard_zh: 沒有統一門檻；需與同業、存款結構與政策利率一起看。存款成本上升通常壓縮 NIM。
+  standard_en: No universal threshold; compare with peers, deposit mix, and the policy rate. Rising deposit expense usually
+    compresses NIM.
+  short_term_zh: 指標改善短期可能影響市場預期與估值；惡化則相反。
+  short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
+  long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
+  long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+key_terms:
+- term: Deposit expense ratio
+  label_zh: 存款成本率
+  label_en: Deposit expense ratio
+  definition_zh: 存款利息支出除以平均存款，衡量負債端的資金成本；邊際變化會直接驅動 NIM。
+  definition_en: Interest expense on deposits divided by average deposits measures funding expense and directly affects NIM.

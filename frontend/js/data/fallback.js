@@ -2,7 +2,7 @@
   'use strict';
   global.FM_FALLBACK_DATA = {
   "meta": {
-    "indicator_count": 237,
+    "indicator_count": 347,
     "case_count": 3
   },
   "indicators": [
@@ -13931,6 +13931,1356 @@
       ]
     },
     {
+      "id": "sector-agriculture-breeding-sow-inventory",
+      "slug": "breeding-sow-inventory",
+      "name_zh": "能繁母豬存欄量 · Breeding sow inventory",
+      "name_en": "Breeding sow inventory",
+      "abbr": "Breeding sows",
+      "title_zh": "能繁母豬存欄量 · Breeding sow inventory",
+      "title_en": "Breeding sow inventory",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "agriculture"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "能繁母豬存欄量是生豬產能的領先指標；正常保有量 3750 萬頭，92%–103% 為綠色區域，領先生豬出欄約 10 個月。",
+      "definition_en": "Breeding sow inventory leads hog supply; the normal level is 37.5 million head, 92%–103% is the green zone, and it leads slaughter by about 10 months.",
+      "inputs": [
+        {
+          "key": "sow_inventory",
+          "label_zh": "能繁母豬存欄量",
+          "label_en": "Breeding sow inventory",
+          "unit": "number",
+          "placeholder_zh": "例如 3750",
+          "placeholder_en": "e.g. 3750",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "sow_inventory",
+        "latex": "sow\\_inventory",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0,
+        "suffix_zh": "萬頭",
+        "suffix_en": "10k head"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "農業",
+          "母豬",
+          "供給"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "低於 92% 為供給偏緊、92%–103% 為綠色、高於 103% 為供給偏鬆。",
+        "standard_en": "Below 92% is tight supply, 92%–103% is the green zone, and above 103% loose supply.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Breeding sows",
+          "label_zh": "能繁母豬存欄量",
+          "label_en": "Breeding sow inventory",
+          "definition_zh": "能繁母豬存欄量是生豬產能的領先指標；正常保有量 3750 萬頭，92%–103% 為綠色區域，領先生豬出欄約 10 個月。",
+          "definition_en": "Breeding sow inventory leads hog supply; the normal level is 37.5 million head, 92%–103% is the green zone, and it leads slaughter by about 10 months."
+        }
+      ]
+    },
+    {
+      "id": "sector-agriculture-full-expense-per-kg",
+      "slug": "full-expense-per-kg",
+      "name_zh": "完全成本 · Full expense per kilogram",
+      "name_en": "Full expense per kilogram",
+      "abbr": "Full expense/kg",
+      "title_zh": "完全成本 · Full expense per kilogram",
+      "title_en": "Full expense per kilogram",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "agriculture"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "每公斤生豬的綜合成本，包含飼料、人工、折舊與財務費用；行業平均約 12–13 元，頭部可壓至 10.5–11.5 元。",
+      "definition_en": "Full expense per kilogram of hogs, including feed, labour, depreciation, and finance; the industry average was about RMB 12–13, with leaders at 10.5–11.5.",
+      "inputs": [
+        {
+          "key": "feed_expense",
+          "label_zh": "飼料支出",
+          "label_en": "Feed expense",
+          "unit": "currency",
+          "placeholder_zh": "例如 900",
+          "placeholder_en": "e.g. 900",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "labor_expense",
+          "label_zh": "人工支出",
+          "label_en": "Labour expense",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "depreciation",
+          "label_zh": "折舊",
+          "label_en": "Depreciation",
+          "unit": "currency",
+          "placeholder_zh": "例如 50",
+          "placeholder_en": "e.g. 50",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "finance_expense",
+          "label_zh": "財務費用",
+          "label_en": "Finance expense",
+          "unit": "currency",
+          "placeholder_zh": "例如 50",
+          "placeholder_en": "e.g. 50",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "output_kg",
+          "label_zh": "出欄重量",
+          "label_en": "Output kilograms",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(feed_expense + labor_expense + depreciation + finance_expense) / output_kg",
+        "latex": "(feed\\_expense + labor\\_expense + depreciation + finance\\_expense)  \\div  output\\_kg",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "農業",
+          "養殖",
+          "完全成本"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；低於同業平均代表成本優勢。",
+        "standard_en": "No universal threshold; below the peer average indicates an expense advantage.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Full expense/kg",
+          "label_zh": "完全成本",
+          "label_en": "Full expense per kilogram",
+          "definition_zh": "每公斤生豬的綜合成本，包含飼料、人工、折舊與財務費用；行業平均約 12–13 元，頭部可壓至 10.5–11.5 元。",
+          "definition_en": "Full expense per kilogram of hogs, including feed, labour, depreciation, and finance; the industry average was about RMB 12–13, with leaders at 10.5–11.5."
+        }
+      ]
+    },
+    {
+      "id": "sector-agriculture-hog-corn-ratio",
+      "slug": "hog-corn-ratio",
+      "name_zh": "豬糧比價 · Hog-corn ratio",
+      "name_en": "Hog-corn ratio",
+      "abbr": "Hog-corn ratio",
+      "title_zh": "豬糧比價 · Hog-corn ratio",
+      "title_en": "Hog-corn ratio",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "agriculture"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "生豬價格除以玉米價格；5:1 為盈虧平衡線，6:1 為正常調控區間下限，低於 5:1 代表全行業深度虧損。",
+      "definition_en": "Hog price divided by corn price; 5:1 is break-even and 6:1 is the lower edge of the normal policy range; below 5:1 implies deep industry losses.",
+      "inputs": [
+        {
+          "key": "hog_price",
+          "label_zh": "生豬價格",
+          "label_en": "Hog price",
+          "unit": "currency",
+          "placeholder_zh": "例如 15",
+          "placeholder_en": "e.g. 15",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "corn_price",
+          "label_zh": "玉米價格",
+          "label_en": "Corn price",
+          "unit": "currency",
+          "placeholder_zh": "例如 3",
+          "placeholder_en": "e.g. 3",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "hog_price / corn_price",
+        "latex": "hog\\_price  \\div  corn\\_price",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "農業",
+          "豬糧比",
+          "周期"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "低於 5:1 為深度虧損、5:1–6:1 為虧損區、6:1 以上為正常區。",
+        "standard_en": "Below 5:1 is deep loss, 5:1–6:1 a loss zone, and above 6:1 normal.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Hog-corn ratio",
+          "label_zh": "豬糧比價",
+          "label_en": "Hog-corn ratio",
+          "definition_zh": "生豬價格除以玉米價格；5:1 為盈虧平衡線，6:1 為正常調控區間下限，低於 5:1 代表全行業深度虧損。",
+          "definition_en": "Hog price divided by corn price; 5:1 is break-even and 6:1 is the lower edge of the normal policy range; below 5:1 implies deep industry losses."
+        }
+      ]
+    },
+    {
+      "id": "sector-agriculture-per-head-profit",
+      "slug": "per-head-profit",
+      "name_zh": "自繁自養頭均盈利 · Profit per head",
+      "name_en": "Profit per head",
+      "abbr": "Profit/head",
+      "title_zh": "自繁自養頭均盈利 · Profit per head",
+      "title_en": "Profit per head",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "agriculture"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "以出欄均價減每公斤完全成本，再乘出欄體重，衡量自繁自養頭均盈利。",
+      "definition_en": "Slaughter price per kilogram less full expense per kilogram, multiplied by slaughter weight, measures profit per head.",
+      "inputs": [
+        {
+          "key": "hog_price",
+          "label_zh": "出欄均價",
+          "label_en": "Slaughter price",
+          "unit": "currency",
+          "placeholder_zh": "例如 16",
+          "placeholder_en": "e.g. 16",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "full_expense_per_kg",
+          "label_zh": "完全成本",
+          "label_en": "Full expense per kilogram",
+          "unit": "currency",
+          "placeholder_zh": "例如 13",
+          "placeholder_en": "e.g. 13",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "slaughter_weight",
+          "label_zh": "出欄體重",
+          "label_en": "Slaughter weight",
+          "unit": "number",
+          "placeholder_zh": "例如 120",
+          "placeholder_en": "e.g. 120",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(hog_price - full_expense_per_kg) * slaughter_weight",
+        "latex": "(hog\\_price - full\\_expense\\_per\\_kg)  \\times  slaughter\\_weight",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "農業",
+          "頭均盈利",
+          "周期"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "正值代表盈利、負值代表虧損；需看能繁母豬與豬糧比價。",
+        "standard_en": "Positive is profit and negative is loss; read with sow inventory and the hog-corn ratio.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Profit/head",
+          "label_zh": "頭均盈利",
+          "label_en": "Profit per head",
+          "definition_zh": "以出欄均價減每公斤完全成本，再乘出欄體重，衡量自繁自養頭均盈利。",
+          "definition_en": "Slaughter price per kilogram less full expense per kilogram, multiplied by slaughter weight, measures profit per head."
+        }
+      ]
+    },
+    {
+      "id": "sector-agriculture-slaughter-price",
+      "slug": "slaughter-price",
+      "name_zh": "出欄均價 · Slaughter price",
+      "name_en": "Slaughter price",
+      "abbr": "Slaughter price",
+      "title_zh": "出欄均價 · Slaughter price",
+      "title_en": "Slaughter price",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "agriculture"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "生豬出欄均價；與成本、體重的剪刀差決定養殖利潤。",
+      "definition_en": "Hog slaughter price; its spread with expense and weight drives farming profit.",
+      "inputs": [
+        {
+          "key": "slaughter_price",
+          "label_zh": "出欄均價",
+          "label_en": "Slaughter price",
+          "unit": "currency",
+          "placeholder_zh": "例如 16",
+          "placeholder_en": "e.g. 16",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "slaughter_price",
+        "latex": "slaughter\\_price",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "農業",
+          "生豬價格",
+          "周期"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看豬糧比價、能繁母豬與季節性。",
+        "standard_en": "No universal threshold; consider the hog-corn ratio, sow inventory, and seasonality.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Slaughter price",
+          "label_zh": "出欄均價",
+          "label_en": "Slaughter price",
+          "definition_zh": "生豬出欄均價；與成本、體重的剪刀差決定養殖利潤。",
+          "definition_en": "Hog slaughter price; its spread with expense and weight drives farming profit."
+        }
+      ]
+    },
+    {
+      "id": "sector-agriculture-slaughter-weight",
+      "slug": "slaughter-weight",
+      "name_zh": "出欄體重 · Slaughter weight",
+      "name_en": "Slaughter weight",
+      "abbr": "Slaughter weight",
+      "title_zh": "出欄體重 · Slaughter weight",
+      "title_en": "Slaughter weight",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "agriculture"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "出欄體重影響單頭收入；體重與價格的剪刀差決定利潤方向。",
+      "definition_en": "Slaughter weight affects revenue per head; its interaction with prices drives profit.",
+      "inputs": [
+        {
+          "key": "slaughter_weight",
+          "label_zh": "出欄體重",
+          "label_en": "Slaughter weight",
+          "unit": "number",
+          "placeholder_zh": "例如 120",
+          "placeholder_en": "e.g. 120",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "slaughter_weight",
+        "latex": "slaughter\\_weight",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "公斤/頭",
+        "suffix_en": "kg/head"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "農業",
+          "出欄體重",
+          "供給"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看品種、飼料與收購政策。",
+        "standard_en": "No universal threshold; consider breed, feed, and procurement policy.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Slaughter weight",
+          "label_zh": "出欄體重",
+          "label_en": "Slaughter weight",
+          "definition_zh": "出欄體重影響單頭收入；體重與價格的剪刀差決定利潤方向。",
+          "definition_en": "Slaughter weight affects revenue per head; its interaction with prices drives profit."
+        }
+      ]
+    },
+    {
+      "id": "sector-automotive-dealer-inventory",
+      "slug": "dealer-inventory",
+      "name_zh": "經銷商庫存係數 · Dealer inventory coefficient",
+      "name_en": "Dealer inventory coefficient",
+      "abbr": "Dealer inventory",
+      "title_zh": "經銷商庫存係數 · Dealer inventory coefficient",
+      "title_en": "Dealer inventory coefficient",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "automotive"
+      ],
+      "indicator_types": [
+        "risk"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "經銷商庫存除以月銷量；高於 1.5 進入警戒區，2026H1 曾運行於 1.48–1.95。",
+      "definition_en": "Dealer inventory divided by monthly sales; above 1.5 is a warning zone, and the range was 1.48–1.95 in H1 2026.",
+      "inputs": [
+        {
+          "key": "dealer_inventory",
+          "label_zh": "經銷商庫存",
+          "label_en": "Dealer inventory",
+          "unit": "number",
+          "placeholder_zh": "例如 150",
+          "placeholder_en": "e.g. 150",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "monthly_sales",
+          "label_zh": "月銷量",
+          "label_en": "Monthly sales",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "dealer_inventory / monthly_sales",
+        "latex": "dealer\\_inventory  \\div  monthly\\_sales",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "汽車",
+          "庫存",
+          "經銷商"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "低於 1.2 為較健康、1.2–1.5 為需觀察、高於 1.5 為警戒；需看車型與季節性。",
+        "standard_en": "Below 1.2 is generally healthy, 1.2–1.5 warrants watching, and above 1.5 is a warning; consider models and seasonality.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Dealer inventory",
+          "label_zh": "經銷商庫存係數",
+          "label_en": "Dealer inventory coefficient",
+          "definition_zh": "經銷商庫存除以月銷量；高於 1.5 進入警戒區，2026H1 曾運行於 1.48–1.95。",
+          "definition_en": "Dealer inventory divided by monthly sales; above 1.5 is a warning zone, and the range was 1.48–1.95 in H1 2026."
+        }
+      ]
+    },
+    {
+      "id": "sector-automotive-finance-penetration",
+      "slug": "finance-penetration",
+      "name_zh": "金融滲透率 · Finance penetration",
+      "name_en": "Finance penetration",
+      "abbr": "Finance penetration",
+      "title_zh": "金融滲透率 · Finance penetration",
+      "title_en": "Finance penetration",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "automotive"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "金融滲透銷量占總銷量比重，衡量金融與保險等衍生業務的滲透。",
+      "definition_en": "Financed sales as a share of total sales measure penetration of finance and insurance services.",
+      "inputs": [
+        {
+          "key": "financed_sales",
+          "label_zh": "金融滲透銷量",
+          "label_en": "Financed vehicle sales",
+          "unit": "number",
+          "placeholder_zh": "例如 60",
+          "placeholder_en": "e.g. 60",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_sales",
+          "label_zh": "總銷量",
+          "label_en": "Total vehicle sales",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "financed_sales / total_sales * 100",
+        "latex": "financed\\_sales  \\div  total\\_sales  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "汽車",
+          "金融",
+          "滲透"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看金融產品利率、貼息政策與殘值管理。",
+        "standard_en": "No universal threshold; consider rates, subsidies, and residual-value management.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Finance penetration",
+          "label_zh": "金融滲透率",
+          "label_en": "Finance penetration",
+          "definition_zh": "金融滲透銷量占總銷量比重，衡量金融與保險等衍生業務的滲透。",
+          "definition_en": "Financed sales as a share of total sales measure penetration of finance and insurance services."
+        }
+      ]
+    },
+    {
+      "id": "sector-automotive-inventory-warning",
+      "slug": "inventory-warning",
+      "name_zh": "庫存預警指數 · Inventory warning index",
+      "name_en": "Inventory warning index",
+      "abbr": "Inventory warning",
+      "title_zh": "庫存預警指數 · Inventory warning index",
+      "title_en": "Inventory warning index",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "automotive"
+      ],
+      "indicator_types": [
+        "risk"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "經銷商庫存預警指數；高於 55% 表示經銷商壓力偏大。",
+      "definition_en": "Dealer inventory warning index; above 55% indicates elevated dealer pressure.",
+      "inputs": [
+        {
+          "key": "inventory_warning_index",
+          "label_zh": "庫存預警指數",
+          "label_en": "Inventory warning index",
+          "unit": "percent",
+          "placeholder_zh": "例如 55",
+          "placeholder_en": "e.g. 55",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "inventory_warning_index",
+        "latex": "inventory\\_warning\\_index",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "汽車",
+          "預警指數",
+          "庫存"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "低於 50% 為較低、50%–55% 為需觀察、高於 55% 為壓力偏大。",
+        "standard_en": "Below 50% is lower, 50%–55% warrants watching, and above 55% is elevated pressure.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Inventory warning",
+          "label_zh": "庫存預警指數",
+          "label_en": "Inventory warning index",
+          "definition_zh": "經銷商庫存預警指數；高於 55% 表示經銷商壓力偏大。",
+          "definition_en": "Dealer inventory warning index; above 55% indicates elevated dealer pressure."
+        }
+      ]
+    },
+    {
+      "id": "sector-automotive-per-vehicle-gross-profit",
+      "slug": "per-vehicle-gross-profit",
+      "name_zh": "單車毛利 · Per-vehicle gross profit",
+      "name_en": "Per-vehicle gross profit",
+      "abbr": "Gross profit/vehicle",
+      "title_zh": "單車毛利 · Per-vehicle gross profit",
+      "title_en": "Per-vehicle gross profit",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "automotive"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "營業收入減營業成本，再除以銷量，衡量單車毛利。",
+      "definition_en": "Revenue less operating expense divided by vehicles sold measures gross profit per vehicle.",
+      "inputs": [
+        {
+          "key": "revenue",
+          "label_zh": "營業收入",
+          "label_en": "Revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "operating_expense",
+          "label_zh": "營業成本",
+          "label_en": "Operating expense",
+          "unit": "currency",
+          "placeholder_zh": "例如 800",
+          "placeholder_en": "e.g. 800",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "vehicles_sold",
+          "label_zh": "銷量",
+          "label_en": "Vehicles sold",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(revenue - operating_expense) / vehicles_sold",
+        "latex": "(revenue - operating\\_expense)  \\div  vehicles\\_sold",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "汽車",
+          "單車毛利",
+          "盈利"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看車型結構、折扣、原材料與產能利用率。",
+        "standard_en": "No universal threshold; consider model mix, discounts, raw materials, and utilisation.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Gross profit/vehicle",
+          "label_zh": "單車毛利",
+          "label_en": "Per-vehicle gross profit",
+          "definition_zh": "營業收入減營業成本，再除以銷量，衡量單車毛利。",
+          "definition_en": "Revenue less operating expense divided by vehicles sold measures gross profit per vehicle."
+        }
+      ]
+    },
+    {
+      "id": "sector-automotive-per-vehicle-net-profit",
+      "slug": "per-vehicle-net-profit",
+      "name_zh": "單車淨利 · Per-vehicle net profit",
+      "name_en": "Per-vehicle net profit",
+      "abbr": "Net profit/vehicle",
+      "title_zh": "單車淨利 · Per-vehicle net profit",
+      "title_en": "Per-vehicle net profit",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "automotive"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "淨利潤除以銷量，衡量單車淨利；2026H1 國內整車利潤率曾降至 1.5%。",
+      "definition_en": "Net profit divided by vehicles sold measures net profit per vehicle; the domestic vehicle margin fell to 1.5% in H1 2026.",
+      "inputs": [
+        {
+          "key": "net_profit",
+          "label_zh": "淨利潤",
+          "label_en": "Net profit",
+          "unit": "currency",
+          "placeholder_zh": "例如 300000",
+          "placeholder_en": "e.g. 300000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "vehicles_sold",
+          "label_zh": "銷量",
+          "label_en": "Vehicles sold",
+          "unit": "number",
+          "placeholder_zh": "例如 100000",
+          "placeholder_en": "e.g. 100000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "net_profit / vehicles_sold",
+        "latex": "net\\_profit  \\div  vehicles\\_sold",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "汽車",
+          "單車淨利",
+          "盈利"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看品牌定位、價格戰與規模效應。",
+        "standard_en": "No universal threshold; consider brand positioning, price competition, and scale.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Net profit/vehicle",
+          "label_zh": "單車淨利",
+          "label_en": "Per-vehicle net profit",
+          "definition_zh": "淨利潤除以銷量，衡量單車淨利；2026H1 國內整車利潤率曾降至 1.5%。",
+          "definition_en": "Net profit divided by vehicles sold measures net profit per vehicle; the domestic vehicle margin fell to 1.5% in H1 2026."
+        }
+      ]
+    },
+    {
+      "id": "sector-automotive-replacement-rate",
+      "slug": "replacement-rate",
+      "name_zh": "置換率 · Replacement rate",
+      "name_en": "Replacement rate",
+      "abbr": "Replacement rate",
+      "title_zh": "置換率 · Replacement rate",
+      "title_en": "Replacement rate",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "automotive"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "置換購車人數占總購車人數比重，反映存量市場的更新需求強度。",
+      "definition_en": "Replacement buyers as a share of total buyers measure replacement demand in the existing fleet.",
+      "inputs": [
+        {
+          "key": "replacement_buyers",
+          "label_zh": "置換購車人數",
+          "label_en": "Replacement buyers",
+          "unit": "number",
+          "placeholder_zh": "例如 40",
+          "placeholder_en": "e.g. 40",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_buyers",
+          "label_zh": "總購車人數",
+          "label_en": "Total buyers",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "replacement_buyers / total_buyers * 100",
+        "latex": "replacement\\_buyers  \\div  total\\_buyers  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "汽車",
+          "置換",
+          "需求"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看車齡結構、報廢政策與二手車市場。",
+        "standard_en": "No universal threshold; consider vehicle age, scrappage policy, and used-car markets.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Replacement rate",
+          "label_zh": "置換率",
+          "label_en": "Replacement rate",
+          "definition_zh": "置換購車人數占總購車人數比重，反映存量市場的更新需求強度。",
+          "definition_en": "Replacement buyers as a share of total buyers measure replacement demand in the existing fleet."
+        }
+      ]
+    },
+    {
+      "id": "sector-automotive-terminal-discount",
+      "slug": "terminal-discount",
+      "name_zh": "終端折扣率 · Terminal discount rate",
+      "name_en": "Terminal discount rate",
+      "abbr": "Terminal discount",
+      "title_zh": "終端折扣率 · Terminal discount rate",
+      "title_en": "Terminal discount rate",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "automotive"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "廠商指導價與終端成交價之差占指導價比重；折扣擴大直接壓縮單車毛利。",
+      "definition_en": "The gap between suggested and transaction prices as a share of the suggested price; wider discounts compress per-vehicle gross profit.",
+      "inputs": [
+        {
+          "key": "msrp",
+          "label_zh": "廠商指導價",
+          "label_en": "Manufacturer suggested price",
+          "unit": "currency",
+          "placeholder_zh": "例如 200000",
+          "placeholder_en": "e.g. 200000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "transaction_price",
+          "label_zh": "終端成交價",
+          "label_en": "Transaction price",
+          "unit": "currency",
+          "placeholder_zh": "例如 180000",
+          "placeholder_en": "e.g. 180000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(msrp - transaction_price) / msrp * 100",
+        "latex": "(msrp - transaction\\_price)  \\div  msrp  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "汽車",
+          "折扣",
+          "終端"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看車型、地区與庫存壓力。",
+        "standard_en": "No universal threshold; consider models, regions, and inventory pressure.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Terminal discount",
+          "label_zh": "終端折扣率",
+          "label_en": "Terminal discount rate",
+          "definition_zh": "廠商指導價與終端成交價之差占指導價比重；折扣擴大直接壓縮單車毛利。",
+          "definition_en": "The gap between suggested and transaction prices as a share of the suggested price; wider discounts compress per-vehicle gross profit."
+        }
+      ]
+    },
+    {
+      "id": "sector-automotive-utilization",
+      "slug": "utilization",
+      "name_zh": "產能利用率 · Plant utilisation",
+      "name_en": "Plant utilisation",
+      "abbr": "Utilization",
+      "title_zh": "產能利用率 · Plant utilisation",
+      "title_en": "Plant utilisation",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "automotive"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "整車廠實際產量除以總產能；國內總產能超過 4000 萬輛、內需不足 2200 萬輛，行業利用率曾低於 70%。",
+      "definition_en": "Actual vehicle output divided by total capacity; China had over 40 million units of capacity against less than 22 million of domestic demand, with utilisation below 70%.",
+      "inputs": [
+        {
+          "key": "actual_output",
+          "label_zh": "實際產量",
+          "label_en": "Actual output",
+          "unit": "number",
+          "placeholder_zh": "例如 700",
+          "placeholder_en": "e.g. 700",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "capacity",
+          "label_zh": "總產能",
+          "label_en": "Total capacity",
+          "unit": "number",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "actual_output / capacity * 100",
+        "latex": "actual\\_output  \\div  capacity  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "汽車",
+          "產能",
+          "利用率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 70% 以下為偏鬆、70%–80% 為中性、80% 以上為較高；需看車型與產線。",
+        "standard_en": "Below 70% is generally loose, 70%–80% neutral, and above 80% higher; consider models and lines.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Utilization",
+          "label_zh": "產能利用率",
+          "label_en": "Plant utilisation",
+          "definition_zh": "整車廠實際產量除以總產能；國內總產能超過 4000 萬輛、內需不足 2200 萬輛，行業利用率曾低於 70%。",
+          "definition_en": "Actual vehicle output divided by total capacity; China had over 40 million units of capacity against less than 22 million of domestic demand, with utilisation below 70%."
+        }
+      ]
+    },
+    {
       "id": "sector-banking-capital-adequacy",
       "slug": "capital-adequacy",
       "name_zh": "資本充足率 · Capital adequacy ratio",
@@ -14025,6 +15375,291 @@
           "label_en": "Risk-weighted assets",
           "definition_zh": "按風險權重調整後的資產規模。",
           "definition_en": "Assets adjusted for risk weights."
+        }
+      ]
+    },
+    {
+      "id": "sector-banking-corporate-loan-growth",
+      "slug": "corporate-loan-growth",
+      "name_zh": "對公貸款增速 · Corporate loan growth",
+      "name_en": "Corporate loan growth",
+      "abbr": "Corporate loan growth",
+      "title_zh": "對公貸款增速 · Corporate loan growth",
+      "title_en": "Corporate loan growth",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "banking"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "對公貸款餘額的同比增速；對公貸款較集中，與經濟周期同步。",
+      "definition_en": "Year-over-year growth in corporate loans, which are more concentrated and cyclical.",
+      "inputs": [
+        {
+          "key": "corporate_current",
+          "label_zh": "本期對公貸款",
+          "label_en": "Current corporate loans",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "corporate_prior",
+          "label_zh": "上期對公貸款",
+          "label_en": "Prior corporate loans",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(corporate_current / corporate_prior - 1) * 100",
+        "latex": "(corporate\\_current  \\div  corporate\\_prior - 1)  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "銀行",
+          "對公貸款",
+          "資產結構"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與製造業投資、基建與信用需求一起看。",
+        "standard_en": "No universal threshold; compare with manufacturing investment, infrastructure, and loan demand.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Corporate loan growth",
+          "label_zh": "對公貸款增速",
+          "label_en": "Corporate loan growth",
+          "definition_zh": "對公貸款餘額的同比增速；對公貸款較集中，與經濟周期同步。",
+          "definition_en": "Year-over-year growth in corporate loans, which are more concentrated and cyclical."
+        }
+      ]
+    },
+    {
+      "id": "sector-banking-demand-deposit-share",
+      "slug": "demand-deposit-share",
+      "name_zh": "活期存款佔比 · Demand deposit share",
+      "name_en": "Demand deposit share",
+      "abbr": "Demand deposit share",
+      "title_zh": "活期存款佔比 · Demand deposit share",
+      "title_en": "Demand deposit share",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "banking"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "活期存款佔總存款比重；活期佔比越高，負債端成本通常越穩定。",
+      "definition_en": "Demand deposits as a share of total deposits; a higher share usually means more stable funding expense.",
+      "inputs": [
+        {
+          "key": "demand_deposits",
+          "label_zh": "活期存款",
+          "label_en": "Demand deposits",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_deposits",
+          "label_zh": "存款總額",
+          "label_en": "Total deposits",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "demand_deposits / total_deposits * 100",
+        "latex": "demand\\_deposits  \\div  total\\_deposits  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "銀行",
+          "存款結構",
+          "活期"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；一般活期佔比高代表資金成本較低，但需看客戶結構與同業競爭。",
+        "standard_en": "No universal threshold; a higher share generally means cheaper funding, but customer mix and competition matter.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Demand deposit share",
+          "label_zh": "活期存款佔比",
+          "label_en": "Demand deposit share",
+          "definition_zh": "活期存款佔總存款比重；活期佔比越高，負債端成本通常越穩定。",
+          "definition_en": "Demand deposits as a share of total deposits; a higher share usually means more stable funding expense."
+        }
+      ]
+    },
+    {
+      "id": "sector-banking-deposit-expense-ratio",
+      "slug": "deposit-expense-ratio",
+      "name_zh": "存款成本率 · Deposit expense ratio",
+      "name_en": "Deposit expense ratio",
+      "abbr": "Deposit expense ratio",
+      "title_zh": "存款成本率 · Deposit expense ratio",
+      "title_en": "Deposit expense ratio",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "banking"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "存款利息支出除以平均存款，衡量負債端的資金成本；邊際變化會直接驅動 NIM。",
+      "definition_en": "Interest expense on deposits divided by average deposits measures funding expense and directly affects NIM.",
+      "inputs": [
+        {
+          "key": "interest_expense_on_deposits",
+          "label_zh": "存款利息支出",
+          "label_en": "Interest expense on deposits",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "average_deposits",
+          "label_zh": "平均存款",
+          "label_en": "Average deposits",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "interest_expense_on_deposits / average_deposits * 100",
+        "latex": "interest\\_expense\\_on\\_deposits  \\div  average\\_deposits  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "銀行",
+          "存款成本",
+          "NIM"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與同業、存款結構與政策利率一起看。存款成本上升通常壓縮 NIM。",
+        "standard_en": "No universal threshold; compare with peers, deposit mix, and the policy rate. Rising deposit expense usually compresses NIM.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Deposit expense ratio",
+          "label_zh": "存款成本率",
+          "label_en": "Deposit expense ratio",
+          "definition_zh": "存款利息支出除以平均存款，衡量負債端的資金成本；邊際變化會直接驅動 NIM。",
+          "definition_en": "Interest expense on deposits divided by average deposits measures funding expense and directly affects NIM."
         }
       ]
     },
@@ -14134,6 +15769,240 @@
           "label_en": "Net interest margin",
           "definition_zh": "銀行淨利息收入相對平均生息資產的比率。",
           "definition_en": "Net interest income relative to average earning assets."
+        }
+      ]
+    },
+    {
+      "id": "sector-banking-nim-leading-indicator",
+      "slug": "nim-leading-indicator",
+      "name_zh": "NIM 領先指標 · NIM leading indicator",
+      "name_en": "NIM leading indicator",
+      "abbr": "NIM leading",
+      "title_zh": "NIM 領先指標 · NIM leading indicator",
+      "title_en": "NIM leading indicator",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "banking"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "以國債收益率、工業增加值、PMI 與房地產貸款增速的加權組合，作為銀行景氣的領先指標；權重為示意。",
+      "definition_en": "A weighted composite of bond yields, industrial production, PMI, and property loan growth as a leading bank-activity indicator; weights are illustrative.",
+      "inputs": [
+        {
+          "key": "bond_yield",
+          "label_zh": "國債收益率",
+          "label_en": "Government bond yield",
+          "unit": "percent",
+          "placeholder_zh": "例如 2",
+          "placeholder_en": "e.g. 2",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "industrial_production_growth",
+          "label_zh": "工業增加值增速",
+          "label_en": "Industrial production growth",
+          "unit": "percent",
+          "placeholder_zh": "例如 5",
+          "placeholder_en": "e.g. 5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "pmi",
+          "label_zh": "PMI",
+          "label_en": "PMI",
+          "unit": "number",
+          "placeholder_zh": "例如 50",
+          "placeholder_en": "e.g. 50",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "property_loan_growth",
+          "label_zh": "房地產貸款增速",
+          "label_en": "Property loan growth",
+          "unit": "percent",
+          "placeholder_zh": "例如 5",
+          "placeholder_en": "e.g. 5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "0.4 * bond_yield + 0.2 * industrial_production_growth + 0.2 * pmi + 0.2 * property_loan_growth",
+        "latex": "0.4  \\times  bond\\_yield + 0.2  \\times  industrial\\_production\\_growth + 0.2  \\times  pmi + 0.2  \\times  property\\_loan\\_growth",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "銀行",
+          "NIM",
+          "領先指標"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看趨勢與分項，權重可依研究目的調整。",
+        "standard_en": "No universal threshold; focus on trend and components; weights can be adjusted for the research purpose.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "NIM leading",
+          "label_zh": "NIM 領先指標",
+          "label_en": "NIM leading indicator",
+          "definition_zh": "以國債收益率、工業增加值、PMI 與房地產貸款增速的加權組合，作為銀行景氣的領先指標；權重為示意。",
+          "definition_en": "A weighted composite of bond yields, industrial production, PMI, and property loan growth as a leading bank-activity indicator; weights are illustrative."
+        }
+      ]
+    },
+    {
+      "id": "sector-banking-npl-formation-rate",
+      "slug": "npl-formation-rate",
+      "name_zh": "不良生成率 · NPL formation rate",
+      "name_en": "NPL formation rate",
+      "abbr": "NPL formation",
+      "title_zh": "不良生成率 · NPL formation rate",
+      "title_en": "NPL formation rate",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "banking"
+      ],
+      "indicator_types": [
+        "risk"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "以不良餘額變化加回核銷與處置，再除以平均貸款，衡量剔除核銷後的「真實」不良生成。",
+      "definition_en": "Change in NPLs plus write-offs and disposals divided by average loans measures underlying NPL formation.",
+      "inputs": [
+        {
+          "key": "npl_current",
+          "label_zh": "本期不良餘額",
+          "label_en": "Current NPL balance",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "npl_prior",
+          "label_zh": "上期不良餘額",
+          "label_en": "Prior NPL balance",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "write_offs",
+          "label_zh": "本期核銷與處置",
+          "label_en": "Current write-offs and disposals",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "average_loans",
+          "label_zh": "平均貸款",
+          "label_en": "Average loans",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(npl_current - npl_prior + write_offs) / average_loans * 100",
+        "latex": "(npl\\_current - npl\\_prior + write\\_offs)  \\div  average\\_loans  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "銀行",
+          "不良生成",
+          "核銷"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；持續低於不良率代表資產質量穩定，接近或高於不良率代表新增壓力較大。",
+        "standard_en": "No universal threshold; persistently below the NPL ratio suggests stable asset quality, while approaching or exceeding it signals more new pressure.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "NPL formation",
+          "label_zh": "不良生成率",
+          "label_en": "NPL formation rate",
+          "definition_zh": "以不良餘額變化加回核銷與處置，再除以平均貸款，衡量剔除核銷後的「真實」不良生成。",
+          "definition_en": "Change in NPLs plus write-offs and disposals divided by average loans measures underlying NPL formation."
         }
       ]
     },
@@ -14330,6 +16199,2367 @@
           "label_en": "Non-performing loan",
           "definition_zh": "逾期、可疑或損失類的貸款。",
           "definition_en": "Loans classified as overdue, doubtful, or loss-making."
+        }
+      ]
+    },
+    {
+      "id": "sector-banking-provision-to-loans",
+      "slug": "provision-to-loans",
+      "name_zh": "撥貸比 · Provision-to-loans ratio",
+      "name_en": "Provision-to-loans ratio",
+      "abbr": "Provision/loans",
+      "title_zh": "撥貸比 · Provision-to-loans ratio",
+      "title_en": "Provision-to-loans ratio",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "banking"
+      ],
+      "indicator_types": [
+        "risk"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "撥備餘額除以貸款總額，與撥備覆蓋率互補，衡量損失吸收能力。",
+      "definition_en": "Loan-loss provisions divided by total loans complement the coverage ratio and measure loss absorption.",
+      "inputs": [
+        {
+          "key": "loan_loss_provisions",
+          "label_zh": "撥備餘額",
+          "label_en": "Loan-loss provisions",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_loans",
+          "label_zh": "貸款總額",
+          "label_en": "Total loans",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "loan_loss_provisions / total_loans * 100",
+        "latex": "loan\\_loss\\_provisions  \\div  total\\_loans  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "銀行",
+          "撥貸比",
+          "撥備"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 2.5% 以上較充足、1.5%–2.5% 為中等、低於 1.5% 為較低；監管與經濟周期會影響。",
+        "standard_en": "Above 2.5% is generally ample, 1.5%–2.5% moderate, and below 1.5% lower; regulation and the cycle matter.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Provision/loans",
+          "label_zh": "撥貸比",
+          "label_en": "Provision-to-loans ratio",
+          "definition_zh": "撥備餘額除以貸款總額，與撥備覆蓋率互補，衡量損失吸收能力。",
+          "definition_en": "Loan-loss provisions divided by total loans complement the coverage ratio and measure loss absorption."
+        }
+      ]
+    },
+    {
+      "id": "sector-banking-retail-loan-growth",
+      "slug": "retail-loan-growth",
+      "name_zh": "零售貸款增速 · Retail loan growth",
+      "name_en": "Retail loan growth",
+      "abbr": "Retail loan growth",
+      "title_zh": "零售貸款增速 · Retail loan growth",
+      "title_en": "Retail loan growth",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "banking"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "零售貸款餘額的同比增速；零售貸款風險較分散但定價通常較高。",
+      "definition_en": "Year-over-year growth in retail loans, which are more diversified but often priced higher.",
+      "inputs": [
+        {
+          "key": "retail_current",
+          "label_zh": "本期零售貸款",
+          "label_en": "Current retail loans",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "retail_prior",
+          "label_zh": "上期零售貸款",
+          "label_en": "Prior retail loans",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(retail_current / retail_prior - 1) * 100",
+        "latex": "(retail\\_current  \\div  retail\\_prior - 1)  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "銀行",
+          "零售貸款",
+          "資產結構"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與企業貸款、不良率與房貸政策一起看。",
+        "standard_en": "No universal threshold; compare with corporate lending, NPLs, and mortgage policy.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Retail loan growth",
+          "label_zh": "零售貸款增速",
+          "label_en": "Retail loan growth",
+          "definition_zh": "零售貸款餘額的同比增速；零售貸款風險較分散但定價通常較高。",
+          "definition_en": "Year-over-year growth in retail loans, which are more diversified but often priced higher."
+        }
+      ]
+    },
+    {
+      "id": "sector-banking-rwa-growth-vs-assets",
+      "slug": "rwa-growth-vs-assets",
+      "name_zh": "RWA 增速／總資產增速 · RWA-to-asset growth",
+      "name_en": "RWA-to-asset growth",
+      "abbr": "RWA/assets growth",
+      "title_zh": "RWA 增速／總資產增速 · RWA-to-asset growth",
+      "title_en": "RWA-to-asset growth",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "banking"
+      ],
+      "indicator_types": [
+        "risk"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "風險加權資產增速相對總資產增速的比值；大於 1 代表資本消耗快於規模擴張。",
+      "definition_en": "RWA growth relative to asset growth; above 1 means capital consumption is increasing faster than the balance sheet.",
+      "inputs": [
+        {
+          "key": "rwa_current",
+          "label_zh": "本期風險加權資產",
+          "label_en": "Current risk-weighted assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "rwa_prior",
+          "label_zh": "上期風險加權資產",
+          "label_en": "Prior risk-weighted assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "assets_current",
+          "label_zh": "本期總資產",
+          "label_en": "Current total assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "assets_prior",
+          "label_zh": "上期總資產",
+          "label_en": "Prior total assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(rwa_current / rwa_prior - 1) / (assets_current / assets_prior - 1)",
+        "latex": "(rwa\\_current  \\div  rwa\\_prior - 1)  \\div  (assets\\_current  \\div  assets\\_prior - 1)",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "銀行",
+          "RWA",
+          "資本充足"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "大於 1 代表資本充足率承壓；小於 1 代表資本消耗放緩；需注意分母為零或負值。",
+        "standard_en": "Above 1 means capital ratios face pressure; below 1 means slower capital consumption; watch zero or negative denominators.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "RWA/assets growth",
+          "label_zh": "RWA 增速／資產增速",
+          "label_en": "RWA-to-asset growth",
+          "definition_zh": "風險加權資產增速相對總資產增速的比值；大於 1 代表資本消耗快於規模擴張。",
+          "definition_en": "RWA growth relative to asset growth; above 1 means capital consumption is increasing faster than the balance sheet."
+        }
+      ]
+    },
+    {
+      "id": "sector-banking-watch-list-loan-ratio",
+      "slug": "watch-list-loan-ratio",
+      "name_zh": "關注類貸款率 · Watch-list loan ratio",
+      "name_en": "Watch-list loan ratio",
+      "abbr": "Watch-list ratio",
+      "title_zh": "關注類貸款率 · Watch-list loan ratio",
+      "title_en": "Watch-list loan ratio",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "banking"
+      ],
+      "indicator_types": [
+        "risk"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "五級分類中「關注」檔佔貸款總額的比例，通常領先不良率 1–2 個季度，是不良生成的早期預警。",
+      "definition_en": "Watch-list loans as a share of total loans are an early warning that often leads the NPL ratio by one to two quarters.",
+      "inputs": [
+        {
+          "key": "watch_list_loans",
+          "label_zh": "關注類貸款",
+          "label_en": "Watch-list loans",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_loans",
+          "label_zh": "貸款總額",
+          "label_en": "Total loans",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "watch_list_loans / total_loans * 100",
+        "latex": "watch\\_list\\_loans  \\div  total\\_loans  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "銀行",
+          "關注類",
+          "資產質量"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 2% 以下較穩健、2%–5% 為需觀察、5% 以上為壓力較高；需與不良生成率一起看。",
+        "standard_en": "Below 2% is generally stable, 2%–5% warrants watching, and above 5% signals higher pressure; read with the NPL formation rate.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Watch-list ratio",
+          "label_zh": "關注類貸款率",
+          "label_en": "Watch-list loan ratio",
+          "definition_zh": "五級分類中「關注」檔佔貸款總額的比例，通常領先不良率 1–2 個季度，是不良生成的早期預警。",
+          "definition_en": "Watch-list loans as a share of total loans are an early warning that often leads the NPL ratio by one to two quarters."
+        }
+      ]
+    },
+    {
+      "id": "sector-brokers-active-management-share",
+      "slug": "active-management-share",
+      "name_zh": "主動管理佔比 · Active management share",
+      "name_en": "Active management share",
+      "abbr": "Active share",
+      "title_zh": "主動管理佔比 · Active management share",
+      "title_en": "Active management share",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "brokers"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "主動管理規模占總資管規模比重；主動佔比越高，費率與盈利質量通常越高。",
+      "definition_en": "Active-management AUM as a share of total AUM; a higher share usually means better fee rates and earnings quality.",
+      "inputs": [
+        {
+          "key": "active_aum",
+          "label_zh": "主動管理規模",
+          "label_en": "Active management AUM",
+          "unit": "currency",
+          "placeholder_zh": "例如 600",
+          "placeholder_en": "e.g. 600",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_aum",
+          "label_zh": "總資管規模",
+          "label_en": "Total AUM",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "active_aum / total_aum * 100",
+        "latex": "active\\_aum  \\div  total\\_aum  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "券商",
+          "資管",
+          "主動管理"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；被動產品規模大但費率低，需同時看費率與盈利。",
+        "standard_en": "No universal threshold; passive products can be large but have lower fee rates; read with fees and profit.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Active share",
+          "label_zh": "主動管理佔比",
+          "label_en": "Active management share",
+          "definition_zh": "主動管理規模占總資管規模比重；主動佔比越高，費率與盈利質量通常越高。",
+          "definition_en": "Active-management AUM as a share of total AUM; a higher share usually means better fee rates and earnings quality."
+        }
+      ]
+    },
+    {
+      "id": "sector-brokers-aum",
+      "slug": "aum",
+      "name_zh": "資產管理規模 · AUM",
+      "name_en": "Assets under management",
+      "abbr": "AUM",
+      "title_zh": "資產管理規模 · AUM",
+      "title_en": "Assets under management",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "brokers"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "資產管理規模衡量券商資管業務的體量。",
+      "definition_en": "Assets under management measure the scale of asset management.",
+      "inputs": [
+        {
+          "key": "aum",
+          "label_zh": "資產管理規模",
+          "label_en": "Assets under management",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "aum",
+        "latex": "aum",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "券商",
+          "資管",
+          "AUM"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看主動管理佔比、費率與資金來源。",
+        "standard_en": "No universal threshold; read with active-management share, fee rates, and funding sources.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "AUM",
+          "label_zh": "資產管理規模",
+          "label_en": "Assets under management",
+          "definition_zh": "資產管理規模衡量券商資管業務的體量。",
+          "definition_en": "Assets under management measure the scale of asset management."
+        }
+      ]
+    },
+    {
+      "id": "sector-brokers-brokerage-composite",
+      "slug": "brokerage-composite",
+      "name_zh": "券商景氣綜合指標 · Brokerage activity composite",
+      "name_en": "Brokerage activity composite",
+      "abbr": "Brokerage composite",
+      "title_zh": "券商景氣綜合指標 · Brokerage activity composite",
+      "title_en": "Brokerage activity composite",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "brokers"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "以市場成交額增速、流動性環境與政策預期加權合成的券商景氣領先指標；權重為示意。",
+      "definition_en": "A weighted composite of market turnover growth, liquidity, and policy expectations as a leading brokerage activity indicator; weights are illustrative.",
+      "inputs": [
+        {
+          "key": "turnover_growth",
+          "label_zh": "市場成交額增速",
+          "label_en": "Market turnover growth",
+          "unit": "percent",
+          "placeholder_zh": "例如 5",
+          "placeholder_en": "e.g. 5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "liquidity_index",
+          "label_zh": "流動性指數",
+          "label_en": "Liquidity index",
+          "unit": "number",
+          "placeholder_zh": "例如 50",
+          "placeholder_en": "e.g. 50",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "policy_expectation_score",
+          "label_zh": "政策預期分數",
+          "label_en": "Policy expectation score",
+          "unit": "number",
+          "placeholder_zh": "例如 50",
+          "placeholder_en": "e.g. 50",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "0.4 * turnover_growth + 0.3 * liquidity_index + 0.3 * policy_expectation_score",
+        "latex": "0.4  \\times  turnover\\_growth + 0.3  \\times  liquidity\\_index + 0.3  \\times  policy\\_expectation\\_score",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "券商",
+          "景氣",
+          "綜合"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看分項趨勢與權重敏感度。",
+        "standard_en": "No universal threshold; examine components and weight sensitivity.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Brokerage composite",
+          "label_zh": "券商景氣綜合指標",
+          "label_en": "Brokerage activity composite",
+          "definition_zh": "以市場成交額增速、流動性環境與政策預期加權合成的券商景氣領先指標；權重為示意。",
+          "definition_en": "A weighted composite of market turnover growth, liquidity, and policy expectations as a leading brokerage activity indicator; weights are illustrative."
+        }
+      ]
+    },
+    {
+      "id": "sector-brokers-brokerage-market-share",
+      "slug": "brokerage-market-share",
+      "name_zh": "經紀業務市佔率 · Brokerage market share",
+      "name_en": "Brokerage market share",
+      "abbr": "Brokerage share",
+      "title_zh": "經紀業務市佔率 · Brokerage market share",
+      "title_en": "Brokerage market share",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "brokers"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "券商股基交易額占全市場比重，衡量零售經紀渠道的市場份額。",
+      "definition_en": "Brokerage stock and fund turnover as a share of the market measures retail distribution share.",
+      "inputs": [
+        {
+          "key": "brokerage_turnover",
+          "label_zh": "股基交易額",
+          "label_en": "Stock and fund turnover",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "market_turnover",
+          "label_zh": "全市場股基交易額",
+          "label_en": "Market stock and fund turnover",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "brokerage_turnover / market_turnover * 100",
+        "latex": "brokerage\\_turnover  \\div  market\\_turnover  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "券商",
+          "經紀",
+          "市佔率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；市佔率提升需與佣金率、獲客投入一起看。",
+        "standard_en": "No universal threshold; rising share should be read with commission rates and acquisition spending.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Brokerage share",
+          "label_zh": "經紀業務市佔率",
+          "label_en": "Brokerage market share",
+          "definition_zh": "券商股基交易額占全市場比重，衡量零售經紀渠道的市場份額。",
+          "definition_en": "Brokerage stock and fund turnover as a share of the market measures retail distribution share."
+        }
+      ]
+    },
+    {
+      "id": "sector-brokers-ipo-pipeline",
+      "slug": "ipo-pipeline",
+      "name_zh": "投行儲備 · IPO pipeline",
+      "name_en": "IPO pipeline",
+      "abbr": "IPO pipeline",
+      "title_zh": "投行儲備 · IPO pipeline",
+      "title_en": "IPO pipeline",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "brokers"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "IPO、再融資與在審項目數量，是投行收入的領先指標。",
+      "definition_en": "The number of IPO, refinancing, and pending projects is a leading indicator of investment-banking revenue.",
+      "inputs": [
+        {
+          "key": "ipo_pipeline",
+          "label_zh": "IPO／再融資在審項目數",
+          "label_en": "Number of IPO and refinancing projects in the pipeline",
+          "unit": "number",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "ipo_pipeline",
+        "latex": "ipo\\_pipeline",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "券商",
+          "投行",
+          "項目儲備"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看項目規模、註冊制進度與市場窗口。",
+        "standard_en": "No universal threshold; consider project size, approval progress, and market windows.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "IPO pipeline",
+          "label_zh": "投行項目儲備",
+          "label_en": "IPO pipeline",
+          "definition_zh": "IPO、再融資與在審項目數量，是投行收入的領先指標。",
+          "definition_en": "The number of IPO, refinancing, and pending projects is a leading indicator of investment-banking revenue."
+        }
+      ]
+    },
+    {
+      "id": "sector-brokers-margin-balance",
+      "slug": "margin-balance",
+      "name_zh": "兩融餘額 · Margin financing balance",
+      "name_en": "Margin financing balance",
+      "abbr": "Margin balance",
+      "title_zh": "兩融餘額 · Margin financing balance",
+      "title_en": "Margin financing balance",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "brokers"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "融資融券餘額反映資本中介業務的規模，也反映市場槓桿需求。",
+      "definition_en": "Margin financing and securities lending balances show the scale of capital intermediation and market leverage demand.",
+      "inputs": [
+        {
+          "key": "margin_balance",
+          "label_zh": "兩融餘額",
+          "label_en": "Margin financing balance",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "margin_balance",
+        "latex": "margin\\_balance",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "券商",
+          "兩融",
+          "槓桿"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；餘額上升代表槓桿需求增加，但也提高波動風險。",
+        "standard_en": "No universal threshold; rising balances mean more leverage demand but also more volatility risk.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Margin balance",
+          "label_zh": "兩融餘額",
+          "label_en": "Margin financing balance",
+          "definition_zh": "融資融券餘額反映資本中介業務的規模，也反映市場槓桿需求。",
+          "definition_en": "Margin financing and securities lending balances show the scale of capital intermediation and market leverage demand."
+        }
+      ]
+    },
+    {
+      "id": "sector-brokers-margin-share",
+      "slug": "margin-share",
+      "name_zh": "兩融市佔率 · Margin financing market share",
+      "name_en": "Margin financing market share",
+      "abbr": "Margin share",
+      "title_zh": "兩融市佔率 · Margin financing market share",
+      "title_en": "Margin financing market share",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "brokers"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "券商兩融餘額占全市場比重，衡量資本中介業務的市場份額。",
+      "definition_en": "The brokerage margin balance as a share of the total market measures its intermediation share.",
+      "inputs": [
+        {
+          "key": "margin_balance",
+          "label_zh": "兩融餘額",
+          "label_en": "Margin financing balance",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "market_margin_balance",
+          "label_zh": "全市場兩融餘額",
+          "label_en": "Market margin balance",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "margin_balance / market_margin_balance * 100",
+        "latex": "margin\\_balance  \\div  market\\_margin\\_balance  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "券商",
+          "兩融",
+          "市佔率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與資本實力、融資利率與客戶結構一起看。",
+        "standard_en": "No universal threshold; read with capital strength, financing rates, and client mix.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Margin share",
+          "label_zh": "兩融市佔率",
+          "label_en": "Margin financing market share",
+          "definition_zh": "券商兩融餘額占全市場比重，衡量資本中介業務的市場份額。",
+          "definition_en": "The brokerage margin balance as a share of the total market measures its intermediation share."
+        }
+      ]
+    },
+    {
+      "id": "sector-brokers-proprietary-equity-share",
+      "slug": "proprietary-equity-share",
+      "name_zh": "自營權益倉位 · Proprietary equity share",
+      "name_en": "Proprietary equity share",
+      "abbr": "Proprietary equity",
+      "title_zh": "自營權益倉位 · Proprietary equity share",
+      "title_en": "Proprietary equity share",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "brokers"
+      ],
+      "indicator_types": [
+        "risk"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "自營權益倉位占自營總倉位比重，決定券商業績的 Beta 暴露。",
+      "definition_en": "Proprietary equity positions as a share of total proprietary positions determine the earnings beta of the brokerage.",
+      "inputs": [
+        {
+          "key": "equity_positions",
+          "label_zh": "自營權益倉位",
+          "label_en": "Proprietary equity positions",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_proprietary_positions",
+          "label_zh": "自營總倉位",
+          "label_en": "Total proprietary positions",
+          "unit": "currency",
+          "placeholder_zh": "例如 500",
+          "placeholder_en": "e.g. 500",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "equity_positions / total_proprietary_positions * 100",
+        "latex": "equity\\_positions  \\div  total\\_proprietary\\_positions  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "券商",
+          "自營",
+          "Beta"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；權益倉位高在牛市放大盈利、熊市放大虧損。",
+        "standard_en": "No universal threshold; high equity exposure magnifies profits in bull markets and losses in bear markets.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Proprietary equity",
+          "label_zh": "自營權益倉位",
+          "label_en": "Proprietary equity share",
+          "definition_zh": "自營權益倉位占自營總倉位比重，決定券商業績的 Beta 暴露。",
+          "definition_en": "Proprietary equity positions as a share of total proprietary positions determine the earnings beta of the brokerage."
+        }
+      ]
+    },
+    {
+      "id": "sector-brokers-proprietary-fixed-income-share",
+      "slug": "proprietary-fixed-income-share",
+      "name_zh": "自營固收倉位 · Proprietary fixed-income share",
+      "name_en": "Proprietary fixed-income share",
+      "abbr": "Proprietary fixed income",
+      "title_zh": "自營固收倉位 · Proprietary fixed-income share",
+      "title_en": "Proprietary fixed-income share",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "brokers"
+      ],
+      "indicator_types": [
+        "risk"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "自營固定收益倉位占自營總倉位比重，反映利率風險與信用風險暴露。",
+      "definition_en": "Proprietary fixed-income positions as a share of total proprietary positions reflect rate and default-risk exposure.",
+      "inputs": [
+        {
+          "key": "fixed_income_positions",
+          "label_zh": "自營固收倉位",
+          "label_en": "Proprietary fixed-income positions",
+          "unit": "currency",
+          "placeholder_zh": "例如 400",
+          "placeholder_en": "e.g. 400",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_proprietary_positions",
+          "label_zh": "自營總倉位",
+          "label_en": "Total proprietary positions",
+          "unit": "currency",
+          "placeholder_zh": "例如 500",
+          "placeholder_en": "e.g. 500",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "fixed_income_positions / total_proprietary_positions * 100",
+        "latex": "fixed\\_income\\_positions  \\div  total\\_proprietary\\_positions  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "券商",
+          "自營",
+          "固收"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看久期、信用等級與利率環境。",
+        "standard_en": "No universal threshold; consider duration, ratings, and the rate environment.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Proprietary fixed income",
+          "label_zh": "自營固收倉位",
+          "label_en": "Proprietary fixed-income share",
+          "definition_zh": "自營固定收益倉位占自營總倉位比重，反映利率風險與信用風險暴露。",
+          "definition_en": "Proprietary fixed-income positions as a share of total proprietary positions reflect rate and default-risk exposure."
+        }
+      ]
+    },
+    {
+      "id": "sector-chemicals-finished-inventory-days",
+      "slug": "finished-inventory-days",
+      "name_zh": "產成品存貨週轉天數 · Finished goods inventory days",
+      "name_en": "Finished goods inventory days",
+      "abbr": "Inventory days",
+      "title_zh": "產成品存貨週轉天數 · Finished goods inventory days",
+      "title_en": "Finished goods inventory days",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "chemicals"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "平均存貨除以營業成本再乘 360；2024 年曾升至 21 天以上，回落至 18 天以下常代表補庫周期的起點。",
+      "definition_en": "Average inventory divided by operating expense times 360; it rose above 21 days in 2024, and falling below 18 days often marks the start of restocking.",
+      "inputs": [
+        {
+          "key": "average_inventory",
+          "label_zh": "平均存貨",
+          "label_en": "Average inventory",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "operating_expense",
+          "label_zh": "營業成本",
+          "label_en": "Operating expense",
+          "unit": "currency",
+          "placeholder_zh": "例如 360",
+          "placeholder_en": "e.g. 360",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "average_inventory / operating_expense * 360",
+        "latex": "average\\_inventory  \\div  operating\\_expense  \\times  360",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "天",
+        "suffix_en": "days"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "化工",
+          "存貨",
+          "週轉"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；18 天以下偏低、18–21 天為中性、21 天以上偏高。",
+        "standard_en": "No universal threshold; below 18 days is low, 18–21 neutral, and above 21 high.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Inventory days",
+          "label_zh": "產成品存貨週轉天數",
+          "label_en": "Finished goods inventory days",
+          "definition_zh": "平均存貨除以營業成本再乘 360；2024 年曾升至 21 天以上，回落至 18 天以下常代表補庫周期的起點。",
+          "definition_en": "Average inventory divided by operating expense times 360; it rose above 21 days in 2024, and falling below 18 days often marks the start of restocking."
+        }
+      ]
+    },
+    {
+      "id": "sector-chemicals-inventory-cycle",
+      "slug": "inventory-cycle",
+      "name_zh": "庫存周期位置 · Inventory cycle position",
+      "name_en": "Inventory cycle position",
+      "abbr": "Inventory cycle",
+      "title_zh": "庫存周期位置 · Inventory cycle position",
+      "title_en": "Inventory cycle position",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "chemicals"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "以存貨與價格變動方向組成 0–3 分數：0 主動去庫、1 被動補庫、2 被動去庫、3 主動補庫。",
+      "definition_en": "A 0–3 score from inventory and price direction: 0 active destocking, 1 passive restocking, 2 passive destocking, 3 active restocking.",
+      "inputs": [
+        {
+          "key": "inventory_change",
+          "label_zh": "存貨變動",
+          "label_en": "Inventory change",
+          "unit": "percent",
+          "placeholder_zh": "例如 5",
+          "placeholder_en": "e.g. 5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "price_change",
+          "label_zh": "產品價格變動",
+          "label_en": "Product price change",
+          "unit": "percent",
+          "placeholder_zh": "例如 3",
+          "placeholder_en": "e.g. 3",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "gt(inventory_change, 0) * 2 + gt(price_change, 0)",
+        "latex": "gt(inventory\\_change, 0)  \\times  2 + gt(price\\_change, 0)",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "化工",
+          "庫存周期",
+          "階段"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "0 為主動去庫、1 為被動補庫、2 為被動去庫、3 為主動補庫；需與開工率和價差交叉驗證。",
+        "standard_en": "0 active destocking, 1 passive restocking, 2 passive destocking, 3 active restocking; cross-check with operating rate and spread.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Inventory cycle",
+          "label_zh": "庫存周期位置",
+          "label_en": "Inventory cycle position",
+          "definition_zh": "以存貨與價格變動方向組成 0–3 分數：0 主動去庫、1 被動補庫、2 被動去庫、3 主動補庫。",
+          "definition_en": "A 0–3 score from inventory and price direction: 0 active destocking, 1 passive restocking, 2 passive destocking, 3 active restocking."
+        }
+      ]
+    },
+    {
+      "id": "sector-chemicals-operating-rate",
+      "slug": "operating-rate",
+      "name_zh": "開工率 · Operating rate",
+      "name_en": "Operating rate",
+      "abbr": "Operating rate",
+      "title_zh": "開工率 · Operating rate",
+      "title_en": "Operating rate",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "chemicals"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "實際產量除以設計產能；需分品種（乙烯、丙烯、PX、純苯、地煉）觀察，避免單一口徑失真。",
+      "definition_en": "Actual output divided by design capacity; review by product (ethylene, propylene, PX, benzene, refining) to avoid a misleading aggregate.",
+      "inputs": [
+        {
+          "key": "actual_output",
+          "label_zh": "實際產量",
+          "label_en": "Actual output",
+          "unit": "number",
+          "placeholder_zh": "例如 85",
+          "placeholder_en": "e.g. 85",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "capacity",
+          "label_zh": "設計產能",
+          "label_en": "Design capacity",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "actual_output / capacity * 100",
+        "latex": "actual\\_output  \\div  capacity  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "化工",
+          "開工率",
+          "供給"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；高開工率需與價差和庫存一起看。",
+        "standard_en": "No universal threshold; read high utilisation with spread and inventory.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Operating rate",
+          "label_zh": "開工率",
+          "label_en": "Operating rate",
+          "definition_zh": "實際產量除以設計產能；需分品種（乙烯、丙烯、PX、純苯、地煉）觀察，避免單一口徑失真。",
+          "definition_en": "Actual output divided by design capacity; review by product (ethylene, propylene, PX, benzene, refining) to avoid a misleading aggregate."
+        }
+      ]
+    },
+    {
+      "id": "sector-chemicals-spread",
+      "slug": "spread",
+      "name_zh": "價差 · Product spread",
+      "name_en": "Product spread",
+      "abbr": "Spread",
+      "title_zh": "價差 · Product spread",
+      "title_en": "Product spread",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "chemicals"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "產品價格減原料價格，衡量化工企業毛利率的直接驅動；比絕對價格更重要。",
+      "definition_en": "Product price less feedstock price is the direct driver of chemical margins and matters more than absolute prices.",
+      "inputs": [
+        {
+          "key": "product_price",
+          "label_zh": "產品價格",
+          "label_en": "Product price",
+          "unit": "currency",
+          "placeholder_zh": "例如 8000",
+          "placeholder_en": "e.g. 8000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "feedstock_price",
+          "label_zh": "原料價格",
+          "label_en": "Feedstock price",
+          "unit": "currency",
+          "placeholder_zh": "例如 6000",
+          "placeholder_en": "e.g. 6000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "product_price - feedstock_price",
+        "latex": "product\\_price - feedstock\\_price",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "化工",
+          "價差",
+          "盈利"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；價差擴張時即使開工率不變，利潤也可改善。",
+        "standard_en": "No universal threshold; widening spreads can improve profit even when operating rates are unchanged.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Spread",
+          "label_zh": "價差",
+          "label_en": "Product spread",
+          "definition_zh": "產品價格減原料價格，衡量化工企業毛利率的直接驅動；比絕對價格更重要。",
+          "definition_en": "Product price less feedstock price is the direct driver of chemical margins and matters more than absolute prices."
+        }
+      ]
+    },
+    {
+      "id": "sector-consumer-electronics-asp",
+      "slug": "asp",
+      "name_zh": "平均售價 · ASP",
+      "name_en": "Average selling price",
+      "abbr": "ASP",
+      "title_zh": "平均售價 · ASP",
+      "title_en": "Average selling price",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "consumer-electronics"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "收入除以銷量，衡量平均售價；高端機型與新功能搭載率決定 ASP。",
+      "definition_en": "Revenue divided by units sold measures average selling price; premium mix and new feature adoption drive ASP.",
+      "inputs": [
+        {
+          "key": "revenue",
+          "label_zh": "收入",
+          "label_en": "Revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "units_sold",
+          "label_zh": "銷量",
+          "label_en": "Units sold",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "revenue / units_sold",
+        "latex": "revenue  \\div  units\\_sold",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "消費電子",
+          "ASP",
+          "產品組合"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看產品組合、匯率與促銷。",
+        "standard_en": "No universal threshold; consider mix, currency, and promotions.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "ASP",
+          "label_zh": "平均售價",
+          "label_en": "Average selling price",
+          "definition_zh": "收入除以銷量，衡量平均售價；高端機型與新功能搭載率決定 ASP。",
+          "definition_en": "Revenue divided by units sold measures average selling price; premium mix and new feature adoption drive ASP."
+        }
+      ]
+    },
+    {
+      "id": "sector-consumer-electronics-attach-rate",
+      "slug": "attach-rate",
+      "name_zh": "搭載率 · Feature attach rate",
+      "name_en": "Feature attach rate",
+      "abbr": "Attach rate",
+      "title_zh": "搭載率 · Feature attach rate",
+      "title_en": "Feature attach rate",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "consumer-electronics"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "搭載新功能（如折疊屏、AI 硬件）的銷量占比，衡量滲透率與零部件價值量。",
+      "definition_en": "Units with a new feature (e.g., foldable, AI hardware) as a share of total units measures adoption and component value.",
+      "inputs": [
+        {
+          "key": "units_with_feature",
+          "label_zh": "搭載該功能銷量",
+          "label_en": "Units with feature",
+          "unit": "number",
+          "placeholder_zh": "例如 30",
+          "placeholder_en": "e.g. 30",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_units",
+          "label_zh": "總銷量",
+          "label_en": "Total units",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "units_with_feature / total_units * 100",
+        "latex": "units\\_with\\_feature  \\div  total\\_units  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "消費電子",
+          "搭載率",
+          "新功能"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看功能成熟度、滲透曲線與價格。",
+        "standard_en": "No universal threshold; consider feature maturity, adoption curve, and pricing.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Attach rate",
+          "label_zh": "搭載率",
+          "label_en": "Feature attach rate",
+          "definition_zh": "搭載新功能（如折疊屏、AI 硬件）的銷量占比，衡量滲透率與零部件價值量。",
+          "definition_en": "Units with a new feature (e.g., foldable, AI hardware) as a share of total units measures adoption and component value."
+        }
+      ]
+    },
+    {
+      "id": "sector-consumer-electronics-bom-expense-ratio",
+      "slug": "bom-expense-ratio",
+      "name_zh": "BOM 成本佔比 · BOM expense ratio",
+      "name_en": "BOM expense ratio",
+      "abbr": "BOM ratio",
+      "title_zh": "BOM 成本佔比 · BOM expense ratio",
+      "title_en": "BOM expense ratio",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "consumer-electronics"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "物料成本占零售價比例；iPhone 約 43%–47%，BOM 結構變化影響零部件供應商的價值量分配。",
+      "definition_en": "BOM expense as a share of retail price; for iPhone it was about 43%–47%, and mix changes shift value among component suppliers.",
+      "inputs": [
+        {
+          "key": "bom_expense",
+          "label_zh": "BOM 物料成本",
+          "label_en": "BOM expense",
+          "unit": "currency",
+          "placeholder_zh": "例如 450",
+          "placeholder_en": "e.g. 450",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "retail_price",
+          "label_zh": "零售價",
+          "label_en": "Retail price",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "bom_expense / retail_price * 100",
+        "latex": "bom\\_expense  \\div  retail\\_price  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "消費電子",
+          "BOM",
+          "成本"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看產品定位、晶片與存儲成本。",
+        "standard_en": "No universal threshold; consider positioning, chip, and memory expense.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "BOM ratio",
+          "label_zh": "BOM 成本佔比",
+          "label_en": "BOM expense ratio",
+          "definition_zh": "物料成本占零售價比例；iPhone 約 43%–47%，BOM 結構變化影響零部件供應商的價值量分配。",
+          "definition_en": "BOM expense as a share of retail price; for iPhone it was about 43%–47%, and mix changes shift value among component suppliers."
+        }
+      ]
+    },
+    {
+      "id": "sector-consumer-electronics-channel-inventory",
+      "slug": "channel-inventory",
+      "name_zh": "渠道庫存 · Channel inventory",
+      "name_en": "Channel inventory",
+      "abbr": "Channel inventory",
+      "title_zh": "渠道庫存 · Channel inventory",
+      "title_en": "Channel inventory",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "consumer-electronics"
+      ],
+      "indicator_types": [
+        "risk"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "渠道庫存天數；新機上市後需與重複下單、應收賬款與現金流一起看。",
+      "definition_en": "Channel inventory days; after launches, read with reorders, receivables, and cash flow.",
+      "inputs": [
+        {
+          "key": "channel_inventory_days",
+          "label_zh": "渠道庫存天數",
+          "label_en": "Channel inventory days",
+          "unit": "number",
+          "placeholder_zh": "例如 30",
+          "placeholder_en": "e.g. 30",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "channel_inventory_days",
+        "latex": "channel\\_inventory\\_days",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "天",
+        "suffix_en": "days"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "消費電子",
+          "渠道庫存",
+          "風險"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；庫存天數上升代表渠道囤貨或需求轉弱。",
+        "standard_en": "No universal threshold; rising days mean channel stuffing or weaker demand.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Channel inventory",
+          "label_zh": "渠道庫存",
+          "label_en": "Channel inventory",
+          "definition_zh": "渠道庫存天數；新機上市後需與重複下單、應收賬款與現金流一起看。",
+          "definition_en": "Channel inventory days; after launches, read with reorders, receivables, and cash flow."
+        }
+      ]
+    },
+    {
+      "id": "sector-consumer-electronics-reorder-rate",
+      "slug": "reorder-rate",
+      "name_zh": "重複下單率 · Re-order rate",
+      "name_en": "Re-order rate",
+      "abbr": "Re-order rate",
+      "title_zh": "重複下單率 · Re-order rate",
+      "title_en": "Re-order rate",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "consumer-electronics"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "重複下單數占總訂單數比重；持續性決定收入是真實需求還是渠道囤貨。",
+      "definition_en": "Reorders as a share of total orders; persistence distinguishes real demand from channel stuffing.",
+      "inputs": [
+        {
+          "key": "reorders",
+          "label_zh": "重複下單數",
+          "label_en": "Reorders",
+          "unit": "number",
+          "placeholder_zh": "例如 40",
+          "placeholder_en": "e.g. 40",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_orders",
+          "label_zh": "總訂單數",
+          "label_en": "Total orders",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "reorders / total_orders * 100",
+        "latex": "reorders  \\div  total\\_orders  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "消費電子",
+          "重複下單",
+          "需求"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看新機周期、庫存與終端銷售。",
+        "standard_en": "No universal threshold; consider launch cycles, inventory, and sell-through.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Re-order rate",
+          "label_zh": "重複下單率",
+          "label_en": "Re-order rate",
+          "definition_zh": "重複下單數占總訂單數比重；持續性決定收入是真實需求還是渠道囤貨。",
+          "definition_en": "Reorders as a share of total orders; persistence distinguishes real demand from channel stuffing."
+        }
+      ]
+    },
+    {
+      "id": "sector-consumer-electronics-shipments",
+      "slug": "shipments",
+      "name_zh": "出貨量 · Product shipments",
+      "name_en": "Product shipments",
+      "abbr": "Shipments",
+      "title_zh": "出貨量 · Product shipments",
+      "title_en": "Product shipments",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "consumer-electronics"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "分品類（智能手機、PC、可穿戴）出貨量是整條供應鏈的量價錨；iPhone 年出貨量約 2.2–2.3 億部。",
+      "definition_en": "Category shipments (smartphones, PCs, wearables) anchor the supply chain; iPhone annual shipments were about 220–230 million units.",
+      "inputs": [
+        {
+          "key": "shipments",
+          "label_zh": "出貨量",
+          "label_en": "Shipments",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "shipments",
+        "latex": "shipments",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "消費電子",
+          "出貨量",
+          "智慧手機"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看同比、通路庫存與新機周期。",
+        "standard_en": "No universal threshold; consider year-over-year trends, channel inventory, and launch cycles.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Shipments",
+          "label_zh": "出貨量",
+          "label_en": "Product shipments",
+          "definition_zh": "分品類（智能手機、PC、可穿戴）出貨量是整條供應鏈的量價錨；iPhone 年出貨量約 2.2–2.3 億部。",
+          "definition_en": "Category shipments (smartphones, PCs, wearables) anchor the supply chain; iPhone annual shipments were about 220–230 million units."
+        }
+      ]
+    },
+    {
+      "id": "sector-consumer-electronics-utilization",
+      "slug": "utilization",
+      "name_zh": "稼動率 · Assembly/component utilisation",
+      "name_en": "Assembly and component utilisation",
+      "abbr": "Utilization",
+      "title_zh": "稼動率 · Assembly/component utilisation",
+      "title_en": "Assembly and component utilisation",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "consumer-electronics"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "代工廠或零部件廠實際產出除以設計產能；龍頭稼動率由 60% 升至 80% 曾是利潤修復主因。",
+      "definition_en": "Actual output divided by design capacity at assembly or component plants; a leader moving from 60% to 80% drove profit recovery.",
+      "inputs": [
+        {
+          "key": "actual_output",
+          "label_zh": "實際產出",
+          "label_en": "Actual output",
+          "unit": "number",
+          "placeholder_zh": "例如 800",
+          "placeholder_en": "e.g. 800",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "capacity",
+          "label_zh": "設計產能",
+          "label_en": "Design capacity",
+          "unit": "number",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "actual_output / capacity * 100",
+        "latex": "actual\\_output  \\div  capacity  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "消費電子",
+          "稼動率",
+          "產能"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看產品周期、固定成本與良率。",
+        "standard_en": "No universal threshold; consider product cycles, fixed expense, and yield.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Utilization",
+          "label_zh": "稼動率",
+          "label_en": "Assembly and component utilisation",
+          "definition_zh": "代工廠或零部件廠實際產出除以設計產能；龍頭稼動率由 60% 升至 80% 曾是利潤修復主因。",
+          "definition_en": "Actual output divided by design capacity at assembly or component plants; a leader moving from 60% to 80% drove profit recovery."
+        }
+      ]
+    },
+    {
+      "id": "sector-consumer-electronics-yield",
+      "slug": "yield",
+      "name_zh": "良率 · Yield",
+      "name_en": "Yield",
+      "abbr": "Yield",
+      "title_zh": "良率 · Yield",
+      "title_en": "Yield",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "consumer-electronics"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "良品數除以總投料數；良率越低，同等良品所需投料越多，直接影響成本與交付。",
+      "definition_en": "Good units divided by total input units; lower yield requires more input for the same good output, affecting expense and delivery.",
+      "inputs": [
+        {
+          "key": "good_units",
+          "label_zh": "良品數",
+          "label_en": "Good units",
+          "unit": "number",
+          "placeholder_zh": "例如 900",
+          "placeholder_en": "e.g. 900",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_units",
+          "label_zh": "總投料數",
+          "label_en": "Total input units",
+          "unit": "number",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "good_units / total_units * 100",
+        "latex": "good\\_units  \\div  total\\_units  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "消費電子",
+          "良率",
+          "成本"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看產品複雜度、新機爬坡與供應商能力。",
+        "standard_en": "No universal threshold; consider complexity, launch ramp, and supplier capability.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Yield",
+          "label_zh": "良率",
+          "label_en": "Yield",
+          "definition_zh": "良品數除以總投料數；良率越低，同等良品所需投料越多，直接影響成本與交付。",
+          "definition_en": "Good units divided by total input units; lower yield requires more input for the same good output, affecting expense and delivery."
         }
       ]
     },
@@ -14931,6 +19161,2012 @@
       }
     },
     {
+      "id": "sector-insurance-agent-activity",
+      "slug": "agent-activity",
+      "name_zh": "代理人活動率 · Agent activity rate",
+      "name_en": "Agent activity rate",
+      "abbr": "Agent activity",
+      "title_zh": "代理人活動率 · Agent activity rate",
+      "title_en": "Agent activity rate",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "insurance"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "活動代理人數（出勤／開單）占代理人總數比例，衡量渠道質量。",
+      "definition_en": "Active agents (attendance or production) as a share of total agents measure channel quality.",
+      "inputs": [
+        {
+          "key": "active_agents",
+          "label_zh": "活動代理人",
+          "label_en": "Active agents",
+          "unit": "number",
+          "placeholder_zh": "例如 6000",
+          "placeholder_en": "e.g. 6000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "agents",
+          "label_zh": "代理人總數",
+          "label_en": "Total agents",
+          "unit": "number",
+          "placeholder_zh": "例如 10000",
+          "placeholder_en": "e.g. 10000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "active_agents / agents * 100",
+        "latex": "active\\_agents  \\div  agents  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "保險",
+          "活動率",
+          "渠道"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；活動率下降通常領先產能與 NBV 轉弱。",
+        "standard_en": "No universal threshold; falling activity often leads productivity and NBV weakness.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Agent activity",
+          "label_zh": "代理人活動率",
+          "label_en": "Agent activity rate",
+          "definition_zh": "活動代理人數（出勤／開單）占代理人總數比例，衡量渠道質量。",
+          "definition_en": "Active agents (attendance or production) as a share of total agents measure channel quality."
+        }
+      ]
+    },
+    {
+      "id": "sector-insurance-agent-count",
+      "slug": "agent-count",
+      "name_zh": "代理人數量 · Agent count",
+      "name_en": "Agent count",
+      "abbr": "Agents",
+      "title_zh": "代理人數量 · Agent count",
+      "title_en": "Agent count",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "insurance"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "代理人人數是壽險渠道規模的直接指標。",
+      "definition_en": "The number of agents is a direct measure of life-insurance distribution scale.",
+      "inputs": [
+        {
+          "key": "agents",
+          "label_zh": "代理人數",
+          "label_en": "Number of agents",
+          "unit": "number",
+          "placeholder_zh": "例如 10000",
+          "placeholder_en": "e.g. 10000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "agents",
+        "latex": "agents",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "保險",
+          "代理人",
+          "渠道"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與活動率、人均產能與 NBV 一起看。",
+        "standard_en": "No universal threshold; read with activity, productivity, and NBV.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Agents",
+          "label_zh": "代理人數量",
+          "label_en": "Agent count",
+          "definition_zh": "代理人人數是壽險渠道規模的直接指標。",
+          "definition_en": "The number of agents is a direct measure of life-insurance distribution scale."
+        }
+      ]
+    },
+    {
+      "id": "sector-insurance-agent-productivity",
+      "slug": "agent-productivity",
+      "name_zh": "人均產能 · Agent productivity",
+      "name_en": "Agent productivity",
+      "abbr": "Agent productivity",
+      "title_zh": "人均產能 · Agent productivity",
+      "title_en": "Agent productivity",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "insurance"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "新業務價值除以平均代理人數，衡量單一代理人的產能。",
+      "definition_en": "New business value divided by average agents measures productivity per agent.",
+      "inputs": [
+        {
+          "key": "new_business_value",
+          "label_zh": "新業務價值",
+          "label_en": "New business value",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "average_agents",
+          "label_zh": "平均代理人數",
+          "label_en": "Average agents",
+          "unit": "number",
+          "placeholder_zh": "例如 10000",
+          "placeholder_en": "e.g. 10000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "new_business_value / average_agents",
+        "latex": "new\\_business\\_value  \\div  average\\_agents",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "保險",
+          "人均產能",
+          "代理人"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與活動率、產品結構與渠道投入比較。",
+        "standard_en": "No universal threshold; compare with activity, product mix, and channel investment.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Agent productivity",
+          "label_zh": "人均產能",
+          "label_en": "Agent productivity",
+          "definition_zh": "新業務價值除以平均代理人數，衡量單一代理人的產能。",
+          "definition_en": "New business value divided by average agents measures productivity per agent."
+        }
+      ]
+    },
+    {
+      "id": "sector-insurance-business-concentration",
+      "slug": "business-concentration",
+      "name_zh": "業務集中度 · Business concentration",
+      "name_en": "Business concentration",
+      "abbr": "Business concentration",
+      "title_zh": "業務集中度 · Business concentration",
+      "title_en": "Business concentration",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "insurance"
+      ],
+      "indicator_types": [
+        "risk"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "最大業務收入占總收入比重；低於 30% 較均衡，高於 50% 代表過度依賴。",
+      "definition_en": "The largest business line as a share of total revenue; below 30% is balanced and above 50% is concentrated.",
+      "inputs": [
+        {
+          "key": "largest_business_revenue",
+          "label_zh": "最大業務收入",
+          "label_en": "Largest business revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 30",
+          "placeholder_en": "e.g. 30",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_revenue",
+          "label_zh": "總收入",
+          "label_en": "Total revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "largest_business_revenue / total_revenue * 100",
+        "latex": "largest\\_business\\_revenue  \\div  total\\_revenue  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "保險",
+          "業務集中度",
+          "風險"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "低於 30% 為均衡、30%–50% 為中度集中、高於 50% 為過度依賴。",
+        "standard_en": "Below 30% is balanced, 30%–50% moderately concentrated, and above 50% over-reliant.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Business concentration",
+          "label_zh": "業務集中度",
+          "label_en": "Business concentration",
+          "definition_zh": "最大業務收入占總收入比重；低於 30% 較均衡，高於 50% 代表過度依賴。",
+          "definition_en": "The largest business line as a share of total revenue; below 30% is balanced and above 50% is concentrated."
+        }
+      ]
+    },
+    {
+      "id": "sector-insurance-combined-ratio",
+      "slug": "combined-ratio",
+      "name_zh": "綜合成本率 · Combined ratio",
+      "name_en": "Combined ratio",
+      "abbr": "Combined ratio",
+      "title_zh": "綜合成本率 · Combined ratio",
+      "title_en": "Combined ratio",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "insurance"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "財險綜合成本率等於賠付率加費用率；低於 100% 為承保盈利，高於 100% 為承保虧損。",
+      "definition_en": "The property combined ratio adds loss and expense ratios; below 100% is underwriting profit and above 100% underwriting loss.",
+      "inputs": [
+        {
+          "key": "loss_ratio",
+          "label_zh": "賠付率",
+          "label_en": "Loss ratio",
+          "unit": "percent",
+          "placeholder_zh": "例如 60",
+          "placeholder_en": "e.g. 60",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "expense_ratio",
+          "label_zh": "費用率",
+          "label_en": "Expense ratio",
+          "unit": "percent",
+          "placeholder_zh": "例如 35",
+          "placeholder_en": "e.g. 35",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "loss_ratio + expense_ratio",
+        "latex": "loss\\_ratio + expense\\_ratio",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "保險",
+          "綜合成本率",
+          "財險"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "低於 95% 為較好、95%–100% 為接近盈虧平衡、高於 100% 為承保虧損。",
+        "standard_en": "Below 95% is strong, 95%–100% near break-even, and above 100% an underwriting loss.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Combined ratio",
+          "label_zh": "綜合成本率",
+          "label_en": "Combined ratio",
+          "definition_zh": "財險綜合成本率等於賠付率加費用率；低於 100% 為承保盈利，高於 100% 為承保虧損。",
+          "definition_en": "The property combined ratio adds loss and expense ratios; below 100% is underwriting profit and above 100% underwriting loss."
+        }
+      ]
+    },
+    {
+      "id": "sector-insurance-comprehensive-investment-yield",
+      "slug": "comprehensive-investment-yield",
+      "name_zh": "綜合投資收益率 · Comprehensive investment yield",
+      "name_en": "Comprehensive investment yield",
+      "abbr": "Comprehensive investment yield",
+      "title_zh": "綜合投資收益率 · Comprehensive investment yield",
+      "title_en": "Comprehensive investment yield",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "insurance"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "淨投資收益加上浮盈浮虧，再除以平均投資資產，衡量含市值變動的綜合投資回報。",
+      "definition_en": "Net investment income plus unrealized gains and losses divided by average invested assets measures total investment return.",
+      "inputs": [
+        {
+          "key": "net_investment_income",
+          "label_zh": "淨投資收益",
+          "label_en": "Net investment income",
+          "unit": "currency",
+          "placeholder_zh": "例如 30",
+          "placeholder_en": "e.g. 30",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "unrealized_gains_losses",
+          "label_zh": "浮盈浮虧",
+          "label_en": "Unrealized gains and losses",
+          "unit": "currency",
+          "placeholder_zh": "例如 10",
+          "placeholder_en": "e.g. 10",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "average_invested_assets",
+          "label_zh": "平均投資資產",
+          "label_en": "Average invested assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(net_investment_income + unrealized_gains_losses) / average_invested_assets * 100",
+        "latex": "(net\\_investment\\_income + unrealized\\_gains\\_losses)  \\div  average\\_invested\\_assets  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "保險",
+          "綜合投資收益率",
+          "投資"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；對權益倉位與利率環境較敏感，波動通常大於淨投資收益率。",
+        "standard_en": "No universal threshold; it is more sensitive to equity exposure and rates and usually more volatile.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Comprehensive investment yield",
+          "label_zh": "綜合投資收益率",
+          "label_en": "Comprehensive investment yield",
+          "definition_zh": "淨投資收益加上浮盈浮虧，再除以平均投資資產，衡量含市值變動的綜合投資回報。",
+          "definition_en": "Net investment income plus unrealized gains and losses divided by average invested assets measures total investment return."
+        }
+      ]
+    },
+    {
+      "id": "sector-insurance-ev",
+      "slug": "ev",
+      "name_zh": "內含價值 · EV",
+      "name_en": "Embedded value",
+      "abbr": "EV",
+      "title_zh": "內含價值 · EV",
+      "title_en": "Embedded value",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "insurance"
+      ],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "EV 是調整後淨資產加上有效業務價值，是壽險估值的核心錨。",
+      "definition_en": "Embedded value adds adjusted net assets and the value of in-force business and is a core life-insurer valuation anchor.",
+      "inputs": [
+        {
+          "key": "adjusted_net_assets",
+          "label_zh": "調整後淨資產",
+          "label_en": "Adjusted net assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 500",
+          "placeholder_en": "e.g. 500",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "value_of_inforce_business",
+          "label_zh": "有效業務價值",
+          "label_en": "Value of in-force business",
+          "unit": "currency",
+          "placeholder_zh": "例如 300",
+          "placeholder_en": "e.g. 300",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "adjusted_net_assets + value_of_inforce_business",
+        "latex": "adjusted\\_net\\_assets + value\\_of\\_inforce\\_business",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "保險",
+          "EV",
+          "壽險"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看 EV 增速、NBV 與精算假設。",
+        "standard_en": "No universal threshold; review EV growth, NBV, and actuarial assumptions.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "EV",
+          "label_zh": "內含價值",
+          "label_en": "Embedded value",
+          "definition_zh": "EV 是調整後淨資產加上有效業務價值，是壽險估值的核心錨。",
+          "definition_en": "Embedded value adds adjusted net assets and the value of in-force business and is a core life-insurer valuation anchor."
+        }
+      ]
+    },
+    {
+      "id": "sector-insurance-ev-growth",
+      "slug": "ev-growth",
+      "name_zh": "EV 增速 · EV growth",
+      "name_en": "EV growth",
+      "abbr": "EV growth",
+      "title_zh": "EV 增速 · EV growth",
+      "title_en": "EV growth",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "insurance"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "內含價值的同比增速，衡量壽險價值創造速度。",
+      "definition_en": "Year-over-year embedded-value growth measures value creation in life insurance.",
+      "inputs": [
+        {
+          "key": "ev_current",
+          "label_zh": "本期 EV",
+          "label_en": "Current EV",
+          "unit": "currency",
+          "placeholder_zh": "例如 500",
+          "placeholder_en": "e.g. 500",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "ev_prior",
+          "label_zh": "上期 EV",
+          "label_en": "Prior EV",
+          "unit": "currency",
+          "placeholder_zh": "例如 450",
+          "placeholder_en": "e.g. 450",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(ev_current / ev_prior - 1) * 100",
+        "latex": "(ev\\_current  \\div  ev\\_prior - 1)  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "保險",
+          "EV 增速",
+          "價值"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與 NBV 增速、股東回報與精算假設比較。",
+        "standard_en": "No universal threshold; compare with NBV growth, shareholder returns, and actuarial assumptions.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "EV growth",
+          "label_zh": "EV 增速",
+          "label_en": "EV growth",
+          "definition_zh": "內含價值的同比增速，衡量壽險價值創造速度。",
+          "definition_en": "Year-over-year embedded-value growth measures value creation in life insurance."
+        }
+      ]
+    },
+    {
+      "id": "sector-insurance-nbv",
+      "slug": "nbv",
+      "name_zh": "新業務價值 · NBV",
+      "name_en": "New business value",
+      "abbr": "NBV",
+      "title_zh": "新業務價值 · NBV",
+      "title_en": "New business value",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "insurance"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "NBV 是壽險公司當年新保單的未來利潤現值，衡量新單創造價值。",
+      "definition_en": "New business value is the present value of future profits from new life policies issued in the year.",
+      "inputs": [
+        {
+          "key": "new_business_value",
+          "label_zh": "新業務價值",
+          "label_en": "New business value",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "new_business_value",
+        "latex": "new\\_business\\_value",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "保險",
+          "NBV",
+          "壽險"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看成長率、NBV Margin 與渠道質量。",
+        "standard_en": "No universal threshold; look at growth, NBV margin, and channel quality.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "NBV",
+          "label_zh": "新業務價值",
+          "label_en": "New business value",
+          "definition_zh": "NBV 是壽險公司當年新保單的未來利潤現值，衡量新單創造價值。",
+          "definition_en": "New business value is the present value of future profits from new life policies issued in the year."
+        }
+      ]
+    },
+    {
+      "id": "sector-insurance-nbv-margin",
+      "slug": "nbv-margin",
+      "name_zh": "NBV Margin · 新業務價值利潤率",
+      "name_en": "NBV margin",
+      "abbr": "NBV margin",
+      "title_zh": "NBV Margin · 新業務價值利潤率",
+      "title_en": "NBV margin",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "insurance"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "NBV 除以首年保費，衡量新單的盈利效率。",
+      "definition_en": "New business value divided by first-year premiums measures the profitability of new policies.",
+      "inputs": [
+        {
+          "key": "new_business_value",
+          "label_zh": "新業務價值",
+          "label_en": "New business value",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "first_year_premium",
+          "label_zh": "首年保費",
+          "label_en": "First-year premium",
+          "unit": "currency",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "new_business_value / first_year_premium * 100",
+        "latex": "new\\_business\\_value  \\div  first\\_year\\_premium  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "保險",
+          "NBV Margin",
+          "新單"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 20% 以下偏低、20%–35% 為中等、35% 以上為較高；產品結構與渠道會影響。",
+        "standard_en": "Below 20% is low, 20%–35% moderate, and above 35% high; product mix and channel matter.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "NBV margin",
+          "label_zh": "NBV Margin",
+          "label_en": "New business value margin",
+          "definition_zh": "NBV 除以首年保費，衡量新單的盈利效率。",
+          "definition_en": "New business value divided by first-year premiums measures the profitability of new policies."
+        }
+      ]
+    },
+    {
+      "id": "sector-insurance-net-investment-yield",
+      "slug": "net-investment-yield",
+      "name_zh": "淨投資收益率 · Net investment yield",
+      "name_en": "Net investment yield",
+      "abbr": "Net investment yield",
+      "title_zh": "淨投資收益率 · Net investment yield",
+      "title_en": "Net investment yield",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "insurance"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "淨投資收益（利息與股息）除以平均投資資產，衡量經常性投資回報。",
+      "definition_en": "Net investment income (interest and dividends) divided by average invested assets measures recurring investment return.",
+      "inputs": [
+        {
+          "key": "net_investment_income",
+          "label_zh": "淨投資收益",
+          "label_en": "Net investment income",
+          "unit": "currency",
+          "placeholder_zh": "例如 30",
+          "placeholder_en": "e.g. 30",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "average_invested_assets",
+          "label_zh": "平均投資資產",
+          "label_en": "Average invested assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "net_investment_income / average_invested_assets * 100",
+        "latex": "net\\_investment\\_income  \\div  average\\_invested\\_assets  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "保險",
+          "淨投資收益率",
+          "投資"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與負債成本、資產久期與利率環境比較。",
+        "standard_en": "No universal threshold; compare with liability expense, asset duration, and the rate environment.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Net investment yield",
+          "label_zh": "淨投資收益率",
+          "label_en": "Net investment yield",
+          "definition_zh": "淨投資收益（利息與股息）除以平均投資資產，衡量經常性投資回報。",
+          "definition_en": "Net investment income (interest and dividends) divided by average invested assets measures recurring investment return."
+        }
+      ]
+    },
+    {
+      "id": "sector-insurance-persistency",
+      "slug": "persistency",
+      "name_zh": "續期保費率 · Persistency",
+      "name_en": "Persistency",
+      "abbr": "Persistency",
+      "title_zh": "續期保費率 · Persistency",
+      "title_en": "Persistency",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "insurance"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "實際續期保費除以應收續期保費，衡量保單留存與渠道質量。",
+      "definition_en": "Renewal premium received divided by renewal premium due measures policy retention and channel quality.",
+      "inputs": [
+        {
+          "key": "renewal_premium",
+          "label_zh": "續期保費",
+          "label_en": "Renewal premium",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "renewal_due_premium",
+          "label_zh": "應收續期保費",
+          "label_en": "Renewal premium due",
+          "unit": "currency",
+          "placeholder_zh": "例如 120",
+          "placeholder_en": "e.g. 120",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "renewal_premium / renewal_due_premium * 100",
+        "latex": "renewal\\_premium  \\div  renewal\\_due\\_premium  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "保險",
+          "續期",
+          "留存"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 90% 以上為較好、85%–90% 為中等、低於 85% 為偏低；險種與渠道差異大。",
+        "standard_en": "Above 90% is generally good, 85%–90% moderate, and below 85% low; product and channel differences are large.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Persistency",
+          "label_zh": "續期保費率",
+          "label_en": "Persistency",
+          "definition_zh": "實際續期保費除以應收續期保費，衡量保單留存與渠道質量。",
+          "definition_en": "Renewal premium received divided by renewal premium due measures policy retention and channel quality."
+        }
+      ]
+    },
+    {
+      "id": "sector-insurance-solvency",
+      "slug": "solvency",
+      "name_zh": "綜合償付能力充足率 · Solvency ratio",
+      "name_en": "Solvency ratio",
+      "abbr": "Solvency",
+      "title_zh": "綜合償付能力充足率 · Solvency ratio",
+      "title_en": "Solvency ratio",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "insurance"
+      ],
+      "indicator_types": [
+        "risk"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "實際資本除以最低資本；監管要求通常不低於 100%，是保險公司資本約束的硬刻度。",
+      "definition_en": "Actual capital divided by minimum capital; regulation is usually at least 100%, a hard capital constraint.",
+      "inputs": [
+        {
+          "key": "actual_capital",
+          "label_zh": "實際資本",
+          "label_en": "Actual capital",
+          "unit": "currency",
+          "placeholder_zh": "例如 150",
+          "placeholder_en": "e.g. 150",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "minimum_capital",
+          "label_zh": "最低資本",
+          "label_en": "Minimum capital",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "actual_capital / minimum_capital * 100",
+        "latex": "actual\\_capital  \\div  minimum\\_capital  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "保險",
+          "償付能力",
+          "資本"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 100% 為監管底線、120%–150% 為較穩健、低於 100% 為不足；需看監管口徑。",
+        "standard_en": "100% is a regulatory floor, 120%–150% more comfortable, and below 100% insufficient; the regulatory basis matters.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Solvency",
+          "label_zh": "償付能力充足率",
+          "label_en": "Solvency ratio",
+          "definition_zh": "實際資本除以最低資本；監管要求通常不低於 100%，是保險公司資本約束的硬刻度。",
+          "definition_en": "Actual capital divided by minimum capital; regulation is usually at least 100%, a hard capital constraint."
+        }
+      ]
+    },
+    {
+      "id": "sector-internet-platforms-arpu",
+      "slug": "arpu",
+      "name_zh": "ARPU · 每用戶平均收入",
+      "name_en": "Average revenue per user",
+      "abbr": "ARPU",
+      "title_zh": "ARPU · 每用戶平均收入",
+      "title_en": "Average revenue per user",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "internet-platforms"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "ARPU 以收入除以平均用戶數，衡量變現效率。",
+      "definition_en": "ARPU divides revenue by average users to measure monetisation efficiency.",
+      "inputs": [
+        {
+          "key": "revenue",
+          "label_zh": "收入",
+          "label_en": "Revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "average_users",
+          "label_zh": "平均用戶數",
+          "label_en": "Average users",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "revenue / average_users",
+        "latex": "revenue  \\div  average\\_users",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "互聯網",
+          "ARPU",
+          "變現"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看用戶結構、採用率與廣告／電商屬性。",
+        "standard_en": "No universal threshold; consider user mix, paying rate, and advertising or commerce mix.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "ARPU",
+          "label_zh": "ARPU",
+          "label_en": "Average revenue per user",
+          "definition_zh": "ARPU 以收入除以平均用戶數，衡量變現效率。",
+          "definition_en": "ARPU divides revenue by average users to measure monetisation efficiency."
+        }
+      ]
+    },
+    {
+      "id": "sector-internet-platforms-cac-payback",
+      "slug": "cac-payback",
+      "name_zh": "獲客成本回收期 · CAC payback",
+      "name_en": "Customer acquisition expense payback",
+      "abbr": "CAC payback",
+      "title_zh": "獲客成本回收期 · CAC payback",
+      "title_en": "Customer acquisition expense payback",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "internet-platforms"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "CAC 除以每月 ARPU 減邊際成本，以月為單位衡量回收期；越短代表增長越能自給現金流。",
+      "definition_en": "Customer acquisition expense divided by monthly ARPU less marginal expense gives payback in months; shorter means growth is more self-funding.",
+      "inputs": [
+        {
+          "key": "cac",
+          "label_zh": "獲客成本",
+          "label_en": "Customer acquisition expense",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "arpu",
+          "label_zh": "每月 ARPU",
+          "label_en": "Monthly ARPU",
+          "unit": "currency",
+          "placeholder_zh": "例如 50",
+          "placeholder_en": "e.g. 50",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "marginal_expense",
+          "label_zh": "邊際成本",
+          "label_en": "Marginal expense",
+          "unit": "currency",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "cac / (arpu - marginal_expense)",
+        "latex": "cac  \\div  (arpu - marginal\\_expense)",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "個月",
+        "suffix_en": "months"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "互聯網",
+          "CAC",
+          "回收期"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；一般 12 個月以內較健康、18 個月以上需謹慎；需看留存與毛利率。",
+        "standard_en": "No universal threshold; under 12 months is generally healthy and above 18 months needs caution; consider retention and gross margin.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "CAC payback",
+          "label_zh": "獲客成本回收期",
+          "label_en": "Customer acquisition expense payback",
+          "definition_zh": "CAC 除以每月 ARPU 減邊際成本，以月為單位衡量回收期；越短代表增長越能自給現金流。",
+          "definition_en": "Customer acquisition expense divided by monthly ARPU less marginal expense gives payback in months; shorter means growth is more self-funding."
+        }
+      ]
+    },
+    {
+      "id": "sector-internet-platforms-dau-mau",
+      "slug": "dau-mau",
+      "name_zh": "DAU／MAU · Daily-to-monthly active ratio",
+      "name_en": "Daily-to-monthly active ratio",
+      "abbr": "DAU/MAU",
+      "title_zh": "DAU／MAU · Daily-to-monthly active ratio",
+      "title_en": "Daily-to-monthly active ratio",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "internet-platforms"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "日活與月活之比，衡量使用頻率與留存質量；快手 2025Q3 曾由 57% 降至 51%。",
+      "definition_en": "Daily active users divided by monthly active users measures frequency and retention; Kuaishou fell from 57% to 51% in Q3 2025.",
+      "inputs": [
+        {
+          "key": "dau",
+          "label_zh": "日活躍用戶",
+          "label_en": "Daily active users",
+          "unit": "number",
+          "placeholder_zh": "例如 510",
+          "placeholder_en": "e.g. 510",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "mau",
+          "label_zh": "月活躍用戶",
+          "label_en": "Monthly active users",
+          "unit": "number",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "dau / mau * 100",
+        "latex": "dau  \\div  mau  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "互聯網",
+          "DAU/MAU",
+          "黏性"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；一般越高代表黏性越強，但社交、內容與工具類差異大。",
+        "standard_en": "No universal threshold; higher is generally stickier, though social, content, and utility platforms differ.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "DAU/MAU",
+          "label_zh": "DAU／MAU",
+          "label_en": "Daily-to-monthly active ratio",
+          "definition_zh": "日活與月活之比，衡量使用頻率與留存質量；快手 2025Q3 曾由 57% 降至 51%。",
+          "definition_en": "Daily active users divided by monthly active users measures frequency and retention; Kuaishou fell from 57% to 51% in Q3 2025."
+        }
+      ]
+    },
+    {
+      "id": "sector-internet-platforms-revenue-per-dau",
+      "slug": "revenue-per-dau",
+      "name_zh": "每 DAU 收入 · Revenue per DAU",
+      "name_en": "Revenue per DAU",
+      "abbr": "Revenue/DAU",
+      "title_zh": "每 DAU 收入 · Revenue per DAU",
+      "title_en": "Revenue per DAU",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "internet-platforms"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "以廣告收入除以平均 DAU，拆解變現的用戶效率，避免總收入被用戶規模增長掩蓋。",
+      "definition_en": "Advertising revenue divided by average DAU isolates monetisation per active user from headline user growth.",
+      "inputs": [
+        {
+          "key": "ad_revenue",
+          "label_zh": "廣告收入",
+          "label_en": "Advertising revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "average_dau",
+          "label_zh": "平均日活",
+          "label_en": "Average DAU",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "ad_revenue / average_dau",
+        "latex": "ad\\_revenue  \\div  average\\_dau",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "互聯網",
+          "DAU",
+          "廣告"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看廣告負載、eCPM 與用戶時長。",
+        "standard_en": "No universal threshold; consider ad load, eCPM, and time spent.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Revenue/DAU",
+          "label_zh": "每 DAU 收入",
+          "label_en": "Revenue per DAU",
+          "definition_zh": "以廣告收入除以平均 DAU，拆解變現的用戶效率，避免總收入被用戶規模增長掩蓋。",
+          "definition_en": "Advertising revenue divided by average DAU isolates monetisation per active user from headline user growth."
+        }
+      ]
+    },
+    {
+      "id": "sector-internet-platforms-take-rate",
+      "slug": "take-rate",
+      "name_zh": "變現率 · Take rate",
+      "name_en": "Take rate",
+      "abbr": "Take rate",
+      "title_zh": "變現率 · Take rate",
+      "title_en": "Take rate",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "internet-platforms"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "平台收入除以 GMV，衡量平台在交易鏈條中的抽成能力。",
+      "definition_en": "Platform revenue divided by GMV measures the platform share of transaction value.",
+      "inputs": [
+        {
+          "key": "platform_revenue",
+          "label_zh": "平台收入",
+          "label_en": "Platform revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "gmv",
+          "label_zh": "GMV",
+          "label_en": "Gross merchandise value",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "platform_revenue / gmv * 100",
+        "latex": "platform\\_revenue  \\div  gmv  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "互聯網",
+          "Take Rate",
+          "變現"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；電商、廣告與本地生活差異大，需看變現率與 GMV 增速的平衡。",
+        "standard_en": "No universal threshold; e-commerce, advertising, and local services differ; balance take rate with GMV growth.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Take rate",
+          "label_zh": "變現率",
+          "label_en": "Take rate",
+          "definition_zh": "平台收入除以 GMV，衡量平台在交易鏈條中的抽成能力。",
+          "definition_en": "Platform revenue divided by GMV measures the platform share of transaction value."
+        }
+      ]
+    },
+    {
+      "id": "sector-internet-platforms-time-per-dau",
+      "slug": "time-per-dau",
+      "name_zh": "每 DAU 使用時長 · Time spent per DAU",
+      "name_en": "Time spent per DAU",
+      "abbr": "Time/DAU",
+      "title_zh": "每 DAU 使用時長 · Time spent per DAU",
+      "title_en": "Time spent per DAU",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "internet-platforms"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "總使用時長除以日活，衡量用戶使用深度，是廣告庫存與變現深度的先行指標。",
+      "definition_en": "Total usage time divided by DAU measures engagement depth and leads ad inventory and monetisation.",
+      "inputs": [
+        {
+          "key": "total_usage_minutes",
+          "label_zh": "總使用時長",
+          "label_en": "Total usage minutes",
+          "unit": "number",
+          "placeholder_zh": "例如 6000",
+          "placeholder_en": "e.g. 6000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "dau",
+          "label_zh": "日活躍用戶",
+          "label_en": "Daily active users",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "total_usage_minutes / dau",
+        "latex": "total\\_usage\\_minutes  \\div  dau",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "分鐘",
+        "suffix_en": "minutes"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "互聯網",
+          "使用時長",
+          "廣告"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看產品類型與用戶結構。",
+        "standard_en": "No universal threshold; consider product type and user mix.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Time/DAU",
+          "label_zh": "每 DAU 使用時長",
+          "label_en": "Time spent per DAU",
+          "definition_zh": "總使用時長除以日活，衡量用戶使用深度，是廣告庫存與變現深度的先行指標。",
+          "definition_en": "Total usage time divided by DAU measures engagement depth and leads ad inventory and monetisation."
+        }
+      ]
+    },
+    {
+      "id": "sector-logistics-per-parcel-expense",
+      "slug": "per-parcel-expense",
+      "name_zh": "單票成本 · Expense per parcel",
+      "name_en": "Expense per parcel",
+      "abbr": "Expense/parcel",
+      "title_zh": "單票成本 · Expense per parcel",
+      "title_en": "Expense per parcel",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "logistics"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "總營業成本除以包裹量，衡量單票成本；單票收入減單票成本等於單票毛利。",
+      "definition_en": "Total operating expense divided by parcel volume measures expense per parcel; revenue per parcel less this figure equals gross profit per parcel.",
+      "inputs": [
+        {
+          "key": "total_expense",
+          "label_zh": "總營業成本",
+          "label_en": "Total operating expense",
+          "unit": "currency",
+          "placeholder_zh": "例如 900",
+          "placeholder_en": "e.g. 900",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "parcels",
+          "label_zh": "包裹量",
+          "label_en": "Parcel volume",
+          "unit": "number",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "total_expense / parcels",
+        "latex": "total\\_expense  \\div  parcels",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "物流",
+          "快遞",
+          "成本"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看規模效應、幹線運輸與末端派送。",
+        "standard_en": "No universal threshold; consider scale, line-haul, and last-mile delivery.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Expense/parcel",
+          "label_zh": "單票成本",
+          "label_en": "Expense per parcel",
+          "definition_zh": "總營業成本除以包裹量，衡量單票成本；單票收入減單票成本等於單票毛利。",
+          "definition_en": "Total operating expense divided by parcel volume measures expense per parcel; revenue per parcel less this figure equals gross profit per parcel."
+        }
+      ]
+    },
+    {
+      "id": "sector-logistics-per-parcel-revenue",
+      "slug": "per-parcel-revenue",
+      "name_zh": "單票收入 · Revenue per parcel",
+      "name_en": "Revenue per parcel",
+      "abbr": "Revenue/parcel",
+      "title_zh": "單票收入 · Revenue per parcel",
+      "title_en": "Revenue per parcel",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "logistics"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "營業收入除以包裹量，衡量單票收入；件量增速與單票成本的賽跑決定利潤彈性。",
+      "definition_en": "Revenue divided by parcel volume measures revenue per parcel; the race between volume growth and per-parcel expense drives profit.",
+      "inputs": [
+        {
+          "key": "revenue",
+          "label_zh": "營業收入",
+          "label_en": "Revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "parcels",
+          "label_zh": "包裹量",
+          "label_en": "Parcel volume",
+          "unit": "number",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "revenue / parcels",
+        "latex": "revenue  \\div  parcels",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "物流",
+          "快遞",
+          "單票"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看單票毛利與件量增速。",
+        "standard_en": "No universal threshold; consider per-parcel gross profit and volume growth.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Revenue/parcel",
+          "label_zh": "單票收入",
+          "label_en": "Revenue per parcel",
+          "definition_zh": "營業收入除以包裹量，衡量單票收入；件量增速與單票成本的賽跑決定利潤彈性。",
+          "definition_en": "Revenue divided by parcel volume measures revenue per parcel; the race between volume growth and per-parcel expense drives profit."
+        }
+      ]
+    },
+    {
       "id": "sector-manufacturing-capacity-utilization",
       "slug": "capacity-utilization",
       "name_zh": "產能利用率 · Capacity utilisation",
@@ -15118,6 +21354,1560 @@
         "long_term_zh": "長期敏感度取決於採購集中度、對沖與產品定價能力。",
         "long_term_en": "Long-run sensitivity depends on procurement concentration, hedging, and pricing power."
       }
+    },
+    {
+      "id": "sector-new-energy-vehicle-battery-per-vehicle",
+      "slug": "battery-per-vehicle",
+      "name_zh": "單車帶電量 · Battery capacity per vehicle",
+      "name_en": "Battery capacity per vehicle",
+      "abbr": "Battery/vehicle",
+      "title_zh": "單車帶電量 · Battery capacity per vehicle",
+      "title_en": "Battery capacity per vehicle",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "new-energy-vehicle"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "電池總帶電量除以車輛銷量，衡量單車平均帶電量；是電池需求的核心量價因子。",
+      "definition_en": "Total battery energy divided by vehicle sales measures average battery capacity per vehicle, a core demand factor.",
+      "inputs": [
+        {
+          "key": "total_battery_energy",
+          "label_zh": "電池總帶電量",
+          "label_en": "Total battery energy",
+          "unit": "number",
+          "placeholder_zh": "例如 6450",
+          "placeholder_en": "e.g. 6450",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "vehicle_sales",
+          "label_zh": "車輛銷量",
+          "label_en": "Vehicle sales",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "total_battery_energy / vehicle_sales",
+        "latex": "total\\_battery\\_energy  \\div  vehicle\\_sales",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "kWh/輛",
+        "suffix_en": "kWh/vehicle"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "新能源車",
+          "鋰電",
+          "帶電量"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；乘用車帶電量提升可對沖銷量增速放緩；商用車更高。",
+        "standard_en": "No universal threshold; higher passenger-car capacity can offset slower unit growth; commercial vehicles are higher.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Battery/vehicle",
+          "label_zh": "單車帶電量",
+          "label_en": "Battery capacity per vehicle",
+          "definition_zh": "電池總帶電量除以車輛銷量，衡量單車平均帶電量；是電池需求的核心量價因子。",
+          "definition_en": "Total battery energy divided by vehicle sales measures average battery capacity per vehicle, a core demand factor."
+        }
+      ]
+    },
+    {
+      "id": "sector-new-energy-vehicle-battery-utilization",
+      "slug": "battery-utilization",
+      "name_zh": "電池廠產能利用率 · Battery plant utilisation",
+      "name_en": "Battery plant utilisation",
+      "abbr": "Battery utilization",
+      "title_zh": "電池廠產能利用率 · Battery plant utilisation",
+      "title_en": "Battery plant utilisation",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "new-energy-vehicle"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "電池廠實際產出除以設計產能；寧德時代 2026H1 約 95%，高於 2025H1 的 90%。",
+      "definition_en": "Battery plant actual output divided by design capacity; CATL reached about 95% in H1 2026 versus 90% in H1 2025.",
+      "inputs": [
+        {
+          "key": "actual_output",
+          "label_zh": "實際產出",
+          "label_en": "Actual output",
+          "unit": "number",
+          "placeholder_zh": "例如 950",
+          "placeholder_en": "e.g. 950",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "capacity",
+          "label_zh": "設計產能",
+          "label_en": "Design capacity",
+          "unit": "number",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "actual_output / capacity * 100",
+        "latex": "actual\\_output  \\div  capacity  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "新能源車",
+          "電池",
+          "稼動率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 90% 以上為高景氣、80%–90% 為中性、低於 80% 為偏鬆；需看庫存與價格。",
+        "standard_en": "Above 90% is generally strong, 80%–90% neutral, and below 80% loose; read with inventory and prices.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Battery utilization",
+          "label_zh": "電池廠產能利用率",
+          "label_en": "Battery plant utilisation",
+          "definition_zh": "電池廠實際產出除以設計產能；寧德時代 2026H1 約 95%，高於 2025H1 的 90%。",
+          "definition_en": "Battery plant actual output divided by design capacity; CATL reached about 95% in H1 2026 versus 90% in H1 2025."
+        }
+      ]
+    },
+    {
+      "id": "sector-new-energy-vehicle-commercial-battery-leverage",
+      "slug": "commercial-battery-leverage",
+      "name_zh": "商用車帶電量槓桿 · Commercial vehicle battery leverage",
+      "name_en": "Commercial vehicle battery leverage",
+      "abbr": "Commercial battery leverage",
+      "title_zh": "商用車帶電量槓桿 · Commercial vehicle battery leverage",
+      "title_en": "Commercial vehicle battery leverage",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "new-energy-vehicle"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "商用車單車帶電量除以乘用車單車帶電量，衡量商用車電動化對電池需求的槓桿。",
+      "definition_en": "Commercial vehicle battery capacity per vehicle divided by passenger-car capacity measures the leverage of commercial electrification.",
+      "inputs": [
+        {
+          "key": "commercial_battery_per_vehicle",
+          "label_zh": "商用車單車帶電量",
+          "label_en": "Commercial vehicle battery per vehicle",
+          "unit": "number",
+          "placeholder_zh": "例如 220",
+          "placeholder_en": "e.g. 220",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "passenger_battery_per_vehicle",
+          "label_zh": "乘用車單車帶電量",
+          "label_en": "Passenger vehicle battery per vehicle",
+          "unit": "number",
+          "placeholder_zh": "例如 69",
+          "placeholder_en": "e.g. 69",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "commercial_battery_per_vehicle / passenger_battery_per_vehicle",
+        "latex": "commercial\\_battery\\_per\\_vehicle  \\div  passenger\\_battery\\_per\\_vehicle",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "新能源車",
+          "商用車",
+          "電池"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "比值越高代表商用車電動化對電池需求的邊際拉動越大；沒有統一門檻。",
+        "standard_en": "A higher ratio means more battery demand leverage from commercial electrification; no universal threshold.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Commercial battery leverage",
+          "label_zh": "商用車帶電量槓桿",
+          "label_en": "Commercial vehicle battery leverage",
+          "definition_zh": "商用車單車帶電量除以乘用車單車帶電量，衡量商用車電動化對電池需求的槓桿。",
+          "definition_en": "Commercial vehicle battery capacity per vehicle divided by passenger-car capacity measures the leverage of commercial electrification."
+        }
+      ]
+    },
+    {
+      "id": "sector-new-energy-vehicle-expense-pass-through",
+      "slug": "expense-pass-through",
+      "name_zh": "成本傳導率 · Input-expense pass-through",
+      "name_en": "Input-expense pass-through",
+      "abbr": "Expense pass-through",
+      "title_zh": "成本傳導率 · Input-expense pass-through",
+      "title_en": "Input-expense pass-through",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "new-energy-vehicle"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "電池單價變動除以碳酸鋰價格變動，衡量原料成本向電池售價的傳導程度。",
+      "definition_en": "Battery price change divided by lithium price change measures pass-through from raw-material expense to battery prices.",
+      "inputs": [
+        {
+          "key": "battery_price_change",
+          "label_zh": "電池單價變動",
+          "label_en": "Battery price change",
+          "unit": "percent",
+          "placeholder_zh": "例如 5",
+          "placeholder_en": "e.g. 5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "lithium_price_change",
+          "label_zh": "碳酸鋰價格變動",
+          "label_en": "Lithium price change",
+          "unit": "percent",
+          "placeholder_zh": "例如 10",
+          "placeholder_en": "e.g. 10",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "battery_price_change / lithium_price_change",
+        "latex": "battery\\_price\\_change  \\div  lithium\\_price\\_change",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "新能源車",
+          "鋰價",
+          "傳導"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "接近或大於 1 代表傳導充分；小於 1 代表毛利率受壓。",
+        "standard_en": "At or above 1 means full pass-through; below 1 means margin pressure.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Expense pass-through",
+          "label_zh": "成本傳導率",
+          "label_en": "Input-expense pass-through",
+          "definition_zh": "電池單價變動除以碳酸鋰價格變動，衡量原料成本向電池售價的傳導程度。",
+          "definition_en": "Battery price change divided by lithium price change measures pass-through from raw-material expense to battery prices."
+        }
+      ]
+    },
+    {
+      "id": "sector-new-energy-vehicle-lithium-carbonate-price",
+      "slug": "lithium-carbonate-price",
+      "name_zh": "碳酸鋰價格 · Lithium carbonate price",
+      "name_en": "Lithium carbonate price",
+      "abbr": "Lithium price",
+      "title_zh": "碳酸鋰價格 · Lithium carbonate price",
+      "title_en": "Lithium carbonate price",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "new-energy-vehicle"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "碳酸鋰價格直接影響電池成本與產業鏈利潤分配；2026 年常見區間約 15–20 萬元／噸。",
+      "definition_en": "Lithium carbonate prices directly affect battery expense and supply-chain profit allocation; a common 2026 range is RMB 150,000–200,000 per tonne.",
+      "inputs": [
+        {
+          "key": "lithium_price",
+          "label_zh": "碳酸鋰價格",
+          "label_en": "Lithium carbonate price",
+          "unit": "currency",
+          "placeholder_zh": "例如 180000",
+          "placeholder_en": "e.g. 180000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "lithium_price",
+        "latex": "lithium\\_price",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "新能源車",
+          "鋰價",
+          "成本"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；價格上行時需看電池單價能否傳導。",
+        "standard_en": "No universal threshold; when prices rise, check whether battery prices can pass the increase through.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Lithium price",
+          "label_zh": "碳酸鋰價格",
+          "label_en": "Lithium carbonate price",
+          "definition_zh": "碳酸鋰價格直接影響電池成本與產業鏈利潤分配；2026 年常見區間約 15–20 萬元／噸。",
+          "definition_en": "Lithium carbonate prices directly affect battery expense and supply-chain profit allocation; a common 2026 range is RMB 150,000–200,000 per tonne."
+        }
+      ]
+    },
+    {
+      "id": "sector-new-energy-vehicle-storage-shipment-share",
+      "slug": "storage-shipment-share",
+      "name_zh": "儲能出貨佔比 · Storage shipment share",
+      "name_en": "Storage shipment share",
+      "abbr": "Storage share",
+      "title_zh": "儲能出貨佔比 · Storage shipment share",
+      "title_en": "Storage shipment share",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "new-energy-vehicle"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "儲能電池出貨量占電池總出貨量比重；儲能增速獨立於車銷量周期，可平滑產能利用率。",
+      "definition_en": "Storage battery shipments as a share of total battery shipments; storage growth is less tied to auto cycles and can smooth utilisation.",
+      "inputs": [
+        {
+          "key": "storage_shipments",
+          "label_zh": "儲能電池出貨量",
+          "label_en": "Storage battery shipments",
+          "unit": "number",
+          "placeholder_zh": "例如 300",
+          "placeholder_en": "e.g. 300",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_shipments",
+          "label_zh": "電池總出貨量",
+          "label_en": "Total battery shipments",
+          "unit": "number",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "storage_shipments / total_shipments * 100",
+        "latex": "storage\\_shipments  \\div  total\\_shipments  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "新能源車",
+          "儲能",
+          "出貨"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；佔比上升代表收入結構更多元、周期敏感度下降。",
+        "standard_en": "No universal threshold; a rising share means a more diversified revenue mix and lower cycle sensitivity.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Storage share",
+          "label_zh": "儲能出貨佔比",
+          "label_en": "Storage shipment share",
+          "definition_zh": "儲能電池出貨量占電池總出貨量比重；儲能增速獨立於車銷量周期，可平滑產能利用率。",
+          "definition_en": "Storage battery shipments as a share of total battery shipments; storage growth is less tied to auto cycles and can smooth utilisation."
+        }
+      ]
+    },
+    {
+      "id": "sector-new-energy-vehicle-tco",
+      "slug": "tco",
+      "name_zh": "TCO（全生命周期成本） · Total ownership expense",
+      "name_en": "Total ownership expense",
+      "abbr": "TCO",
+      "title_zh": "TCO（全生命周期成本） · Total ownership expense",
+      "title_en": "Total ownership expense",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "new-energy-vehicle"
+      ],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "TCO 以購置價格加使用期支出減殘值，衡量全生命周期成本；電動車相對燃油車的 TCO 優勢是滲透的底層驅動。",
+      "definition_en": "TCO adds purchase price and lifetime operating expense and subtracts residual value; the EV-versus-ICE TCO gap underpins adoption.",
+      "inputs": [
+        {
+          "key": "purchase_price",
+          "label_zh": "購置價格",
+          "label_en": "Purchase price",
+          "unit": "currency",
+          "placeholder_zh": "例如 200000",
+          "placeholder_en": "e.g. 200000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "operating_expense",
+          "label_zh": "使用期支出",
+          "label_en": "Operating expense over life",
+          "unit": "currency",
+          "placeholder_zh": "例如 50000",
+          "placeholder_en": "e.g. 50000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "residual_value",
+          "label_zh": "殘值",
+          "label_en": "Residual value",
+          "unit": "currency",
+          "placeholder_zh": "例如 40000",
+          "placeholder_en": "e.g. 40000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "purchase_price + operating_expense - residual_value",
+        "latex": "purchase\\_price + operating\\_expense - residual\\_value",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "新能源車",
+          "TCO",
+          "需求"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與同級燃油車比較，TCO 平價通常領先銷量滲透。",
+        "standard_en": "No universal threshold; compare with equivalent ICE vehicles; TCO parity often leads sales penetration.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "TCO",
+          "label_zh": "TCO",
+          "label_en": "Total ownership expense",
+          "definition_zh": "TCO 以購置價格加使用期支出減殘值，衡量全生命周期成本；電動車相對燃油車的 TCO 優勢是滲透的底層驅動。",
+          "definition_en": "TCO adds purchase price and lifetime operating expense and subtracts residual value; the EV-versus-ICE TCO gap underpins adoption."
+        }
+      ]
+    },
+    {
+      "id": "sector-pharma-biotech-clinical-success",
+      "slug": "clinical-success",
+      "name_zh": "臨床階段成功率 · Stage-weighted success rate",
+      "name_en": "Stage-weighted success rate",
+      "abbr": "Stage success",
+      "title_zh": "臨床階段成功率 · Stage-weighted success rate",
+      "title_en": "Stage-weighted success rate",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "pharma-biotech"
+      ],
+      "indicator_types": [
+        "risk"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "以各臨床階段管線數乘對應成功率再加權平均，衡量整體臨床階段的風險調整成功率。",
+      "definition_en": "Counts each clinical-stage asset weighted by its stage success rate to show the portfolio risk-adjusted success rate.",
+      "inputs": [
+        {
+          "key": "phase1_count",
+          "label_zh": "I 期管線數",
+          "label_en": "Phase I assets",
+          "unit": "number",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "phase1_success",
+          "label_zh": "I 期成功率",
+          "label_en": "Phase I success rate",
+          "unit": "percent",
+          "placeholder_zh": "例如 60",
+          "placeholder_en": "e.g. 60",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "phase2_count",
+          "label_zh": "II 期管線數",
+          "label_en": "Phase II assets",
+          "unit": "number",
+          "placeholder_zh": "例如 15",
+          "placeholder_en": "e.g. 15",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "phase2_success",
+          "label_zh": "II 期成功率",
+          "label_en": "Phase II success rate",
+          "unit": "percent",
+          "placeholder_zh": "例如 35",
+          "placeholder_en": "e.g. 35",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "phase3_count",
+          "label_zh": "III 期管線數",
+          "label_en": "Phase III assets",
+          "unit": "number",
+          "placeholder_zh": "例如 8",
+          "placeholder_en": "e.g. 8",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "phase3_success",
+          "label_zh": "III 期成功率",
+          "label_en": "Phase III success rate",
+          "unit": "percent",
+          "placeholder_zh": "例如 60",
+          "placeholder_en": "e.g. 60",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(phase1_count * phase1_success + phase2_count * phase2_success + phase3_count * phase3_success) / (phase1_count + phase2_count + phase3_count)",
+        "latex": "(phase1\\_count  \\times  phase1\\_success + phase2\\_count  \\times  phase2\\_success + phase3\\_count  \\times  phase3\\_success)  \\div  (phase1\\_count + phase2\\_count + phase3\\_count)",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "醫藥",
+          "臨床",
+          "成功率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看疾病領域、階段分佈與同業基準。",
+        "standard_en": "No universal threshold; consider disease area, stage mix, and peer benchmarks.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Stage success",
+          "label_zh": "臨床階段成功率",
+          "label_en": "Stage-weighted success rate",
+          "definition_zh": "以各臨床階段管線數乘對應成功率再加權平均，衡量整體臨床階段的風險調整成功率。",
+          "definition_en": "Counts each clinical-stage asset weighted by its stage success rate to show the portfolio risk-adjusted success rate."
+        }
+      ]
+    },
+    {
+      "id": "sector-pharma-biotech-patent-cliff",
+      "slug": "patent-cliff",
+      "name_zh": "專利懸崖風險 · Patent cliff exposure",
+      "name_en": "Patent cliff exposure",
+      "abbr": "Patent cliff",
+      "title_zh": "專利懸崖風險 · Patent cliff exposure",
+      "title_en": "Patent cliff exposure",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "pharma-biotech"
+      ],
+      "indicator_types": [
+        "risk"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "專利到期收入占總收入比重；比重越高，專利懸崖與生物類似藥／仿製藥競爭的現金流風險越大。",
+      "definition_en": "Revenue exposed to patent expiry as a share of total revenue; a higher share means greater cliff and generic or biosimilar exposure.",
+      "inputs": [
+        {
+          "key": "patent_expiring_revenue",
+          "label_zh": "專利到期收入",
+          "label_en": "Revenue exposed to patent expiry",
+          "unit": "currency",
+          "placeholder_zh": "例如 300",
+          "placeholder_en": "e.g. 300",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_revenue",
+          "label_zh": "總收入",
+          "label_en": "Total revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "patent_expiring_revenue / total_revenue * 100",
+        "latex": "patent\\_expiring\\_revenue  \\div  total\\_revenue  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "醫藥",
+          "專利懸崖",
+          "風險"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；高於 30% 需密切追蹤到期時間表與替代產品。",
+        "standard_en": "No universal threshold; above 30% warrants close attention to expiry timing and replacement products.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Patent cliff",
+          "label_zh": "專利到期收入佔比",
+          "label_en": "Patent-expiring revenue share",
+          "definition_zh": "專利到期收入占總收入比重；比重越高，專利懸崖與生物類似藥／仿製藥競爭的現金流風險越大。",
+          "definition_en": "Revenue exposed to patent expiry as a share of total revenue; a higher share means greater cliff and generic or biosimilar exposure."
+        }
+      ]
+    },
+    {
+      "id": "sector-pharma-biotech-patent-life",
+      "slug": "patent-life",
+      "name_zh": "專利剩餘年限 · Patent life",
+      "name_en": "Weighted average patent life",
+      "abbr": "Patent life",
+      "title_zh": "專利剩餘年限 · Patent life",
+      "title_en": "Weighted average patent life",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "pharma-biotech"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "專利組合加權平均剩餘年限；年限越短，現金流久期越短，估值越敏感於折現率。",
+      "definition_en": "Weighted average remaining patent life; shorter life means shorter cash-flow duration and greater sensitivity to discount rates.",
+      "inputs": [
+        {
+          "key": "total_patent_years",
+          "label_zh": "專利剩餘年限合計",
+          "label_en": "Total remaining patent years",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "patent_count",
+          "label_zh": "專利數量",
+          "label_en": "Number of patents",
+          "unit": "number",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "total_patent_years / patent_count",
+        "latex": "total\\_patent\\_years  \\div  patent\\_count",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "年",
+        "suffix_en": "years"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "醫藥",
+          "專利",
+          "久期"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看產品生命週期、專利保護強度與後續管線。",
+        "standard_en": "No universal threshold; consider product life cycle, protection, and the pipeline.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Patent life",
+          "label_zh": "專利剩餘年限",
+          "label_en": "Weighted average patent life",
+          "definition_zh": "專利組合加權平均剩餘年限；年限越短，現金流久期越短，估值越敏感於折現率。",
+          "definition_en": "Weighted average remaining patent life; shorter life means shorter cash-flow duration and greater sensitivity to discount rates."
+        }
+      ]
+    },
+    {
+      "id": "sector-pharma-biotech-pipeline-npv",
+      "slug": "pipeline-npv",
+      "name_zh": "管線 NPV · Pipeline NPV",
+      "name_en": "Pipeline NPV",
+      "abbr": "Pipeline NPV",
+      "title_zh": "管線 NPV · Pipeline NPV",
+      "title_en": "Pipeline NPV",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "pharma-biotech"
+      ],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "將單一管線的峰值銷售、利潤率與折現率代入，得到未調整成功率的管線 NPV。",
+      "definition_en": "Discounts peak sales and margin to present value and subtracts pipeline R&D expense for an unadjusted pipeline NPV.",
+      "inputs": [
+        {
+          "key": "peak_sales",
+          "label_zh": "峰值銷售",
+          "label_en": "Peak sales",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "margin",
+          "label_zh": "利潤率",
+          "label_en": "Margin",
+          "unit": "percent",
+          "placeholder_zh": "例如 30",
+          "placeholder_en": "e.g. 30",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "discount_rate",
+          "label_zh": "折現率",
+          "label_en": "Discount rate",
+          "unit": "percent",
+          "placeholder_zh": "例如 10",
+          "placeholder_en": "e.g. 10",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "years",
+          "label_zh": "上市年數",
+          "label_en": "Years to launch",
+          "unit": "number",
+          "placeholder_zh": "例如 5",
+          "placeholder_en": "e.g. 5",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "rd_expense",
+          "label_zh": "該管線研發投入",
+          "label_en": "R&D expense for the pipeline",
+          "unit": "currency",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "peak_sales * margin / 100 / pow(1 + discount_rate / 100, years) - rd_expense",
+        "latex": "peak\\_sales  \\times  margin  \\div  100  \\div  pow(1 + discount\\_rate  \\div  100, years) - rd\\_expense",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "醫藥",
+          "NPV",
+          "管線"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；正 NPV 代表在假設成立時可創造價值，需與成功率調整後 rNPV 一起看。",
+        "standard_en": "No universal threshold; positive NPV means value under the assumptions but should be read with probability-adjusted rNPV.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Pipeline NPV",
+          "label_zh": "管線 NPV",
+          "label_en": "Pipeline NPV",
+          "definition_zh": "將單一管線的峰值銷售、利潤率與折現率代入，得到未調整成功率的管線 NPV。",
+          "definition_en": "Discounts peak sales and margin to present value and subtracts pipeline R&D expense for an unadjusted pipeline NPV."
+        }
+      ]
+    },
+    {
+      "id": "sector-pharma-biotech-rd-capitalization",
+      "slug": "rd-capitalization",
+      "name_zh": "研發資本化率 · R&D capitalization rate",
+      "name_en": "R&D capitalization rate",
+      "abbr": "R&D capitalization",
+      "title_zh": "研發資本化率 · R&D capitalization rate",
+      "title_en": "R&D capitalization rate",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "pharma-biotech"
+      ],
+      "indicator_types": [
+        "risk"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "資本化研發占研發總投入比例；資本化率過高可能隱藏費用、虛增利潤。",
+      "definition_en": "Capitalised R&D as a share of total R&D spending; a high rate can defer expense and overstate profit.",
+      "inputs": [
+        {
+          "key": "capitalized_rd",
+          "label_zh": "資本化研發",
+          "label_en": "Capitalised R&D",
+          "unit": "currency",
+          "placeholder_zh": "例如 80",
+          "placeholder_en": "e.g. 80",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_rd",
+          "label_zh": "研發總投入",
+          "label_en": "Total R&D spending",
+          "unit": "currency",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "capitalized_rd / total_rd * 100",
+        "latex": "capitalized\\_rd  \\div  total\\_rd  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "醫藥",
+          "研發資本化",
+          "會計"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與研發階段、會計政策和現金流一起看。",
+        "standard_en": "No universal threshold; read with R&D stage, accounting policy, and cash flow.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "R&D capitalization",
+          "label_zh": "研發資本化率",
+          "label_en": "R&D capitalization rate",
+          "definition_zh": "資本化研發占研發總投入比例；資本化率過高可能隱藏費用、虛增利潤。",
+          "definition_en": "Capitalised R&D as a share of total R&D spending; a high rate can defer expense and overstate profit."
+        }
+      ]
+    },
+    {
+      "id": "sector-pharma-biotech-rd-expense-ratio",
+      "slug": "rd-expense-ratio",
+      "name_zh": "研發費用率 · R&D expense ratio",
+      "name_en": "R&D expense ratio",
+      "abbr": "R&D/revenue",
+      "title_zh": "研發費用率 · R&D expense ratio",
+      "title_en": "R&D expense ratio",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "pharma-biotech"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "研發費用占營業收入比例，反映投入強度；不同發展階段與商業模式差異大。",
+      "definition_en": "R&D expense as a share of revenue measures investment intensity; stage and business model matter.",
+      "inputs": [
+        {
+          "key": "rd_expense",
+          "label_zh": "研發費用",
+          "label_en": "R&D expense",
+          "unit": "currency",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "revenue",
+          "label_zh": "營業收入",
+          "label_en": "Revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "rd_expense / revenue * 100",
+        "latex": "rd\\_expense  \\div  revenue  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "醫藥",
+          "研發費用",
+          "投入"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看研發產出、資本化率與同業比較。",
+        "standard_en": "No universal threshold; consider R&D output, capitalisation rate, and peers.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "R&D/revenue",
+          "label_zh": "研發費用率",
+          "label_en": "R&D expense ratio",
+          "definition_zh": "研發費用占營業收入比例，反映投入強度；不同發展階段與商業模式差異大。",
+          "definition_en": "R&D expense as a share of revenue measures investment intensity; stage and business model matter."
+        }
+      ]
+    },
+    {
+      "id": "sector-pharma-biotech-rd-roi",
+      "slug": "rd-roi",
+      "name_zh": "研發投入回報率 · R&D ROI",
+      "name_en": "R&D return on investment",
+      "abbr": "R&D ROI",
+      "title_zh": "研發投入回報率 · R&D ROI",
+      "title_en": "R&D return on investment",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "pharma-biotech"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "以商業化峰值銷售減累計研發投入，再除以累計研發投入，衡量新藥研發的經濟回報；Deloitte 2025 年單一新藥平均研發支出約 26.7 億美元。",
+      "definition_en": "Commercial peak sales less cumulative R&D expense divided by cumulative R&D expense measures economic return; Deloitte estimated about USD 2.67 billion average R&D spending per new drug in 2025.",
+      "inputs": [
+        {
+          "key": "commercial_peak_sales",
+          "label_zh": "商業化峰值銷售",
+          "label_en": "Commercial peak sales",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "cumulative_rd_expense",
+          "label_zh": "累計研發投入",
+          "label_en": "Cumulative R&D expense",
+          "unit": "currency",
+          "placeholder_zh": "例如 500",
+          "placeholder_en": "e.g. 500",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(commercial_peak_sales - cumulative_rd_expense) / cumulative_rd_expense * 100",
+        "latex": "(commercial\\_peak\\_sales - cumulative\\_rd\\_expense)  \\div  cumulative\\_rd\\_expense  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "醫藥",
+          "研發",
+          "ROI"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；研發效率與失敗率是長期回報的核心約束。",
+        "standard_en": "No universal threshold; R&D efficiency and failure rates constrain long-run returns.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "R&D ROI",
+          "label_zh": "研發投入回報率",
+          "label_en": "R&D return on investment",
+          "definition_zh": "以商業化峰值銷售減累計研發投入，再除以累計研發投入，衡量新藥研發的經濟回報；Deloitte 2025 年單一新藥平均研發支出約 26.7 億美元。",
+          "definition_en": "Commercial peak sales less cumulative R&D expense divided by cumulative R&D expense measures economic return; Deloitte estimated about USD 2.67 billion average R&D spending per new drug in 2025."
+        }
+      ]
+    },
+    {
+      "id": "sector-pharma-biotech-rnvp",
+      "slug": "rnvp",
+      "name_zh": "風險調整後 NPV · rNPV",
+      "name_en": "Risk-adjusted NPV",
+      "abbr": "rNPV",
+      "title_zh": "風險調整後 NPV · rNPV",
+      "title_en": "Risk-adjusted NPV",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "pharma-biotech"
+      ],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "以獲批成功率（LOA）加權後折現，衡量風險調整後的管線價值。",
+      "definition_en": "Weights peak sales and margin by the likelihood of approval and discounts to present value for risk-adjusted pipeline value.",
+      "inputs": [
+        {
+          "key": "peak_sales",
+          "label_zh": "峰值銷售",
+          "label_en": "Peak sales",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "probability",
+          "label_zh": "獲批成功率",
+          "label_en": "Probability of approval",
+          "unit": "percent",
+          "placeholder_zh": "例如 40",
+          "placeholder_en": "e.g. 40",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "margin",
+          "label_zh": "利潤率",
+          "label_en": "Margin",
+          "unit": "percent",
+          "placeholder_zh": "例如 30",
+          "placeholder_en": "e.g. 30",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "discount_rate",
+          "label_zh": "折現率",
+          "label_en": "Discount rate",
+          "unit": "percent",
+          "placeholder_zh": "例如 10",
+          "placeholder_en": "e.g. 10",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "years",
+          "label_zh": "上市年數",
+          "label_en": "Years to launch",
+          "unit": "number",
+          "placeholder_zh": "例如 5",
+          "placeholder_en": "e.g. 5",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "rd_expense",
+          "label_zh": "該管線研發投入",
+          "label_en": "R&D expense for the pipeline",
+          "unit": "currency",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "peak_sales * probability / 100 * margin / 100 / pow(1 + discount_rate / 100, years) - rd_expense",
+        "latex": "peak\\_sales  \\times  probability  \\div  100  \\times  margin  \\div  100  \\div  pow(1 + discount\\_rate  \\div  100, years) - rd\\_expense",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "醫藥",
+          "rNPV",
+          "創新藥"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；成功率、折現率與峰值銷售假設會大幅影響結果。",
+        "standard_en": "No universal threshold; approval probability, discount rate, and peak-sales assumptions drive the result.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "rNPV",
+          "label_zh": "風險調整後 NPV",
+          "label_en": "Risk-adjusted NPV",
+          "definition_zh": "以獲批成功率（LOA）加權後折現，衡量風險調整後的管線價值。",
+          "definition_en": "Weights peak sales and margin by the likelihood of approval and discounts to present value for risk-adjusted pipeline value."
+        }
+      ]
     },
     {
       "id": "sector-real-estate-contract-liabilities",
@@ -15411,6 +23201,2072 @@
         "long_term_zh": "長期需看現金流與項目交付；平均安全墊不能替代逐條檢查。",
         "long_term_en": "Long-run resilience depends on cash flow and project delivery; an average buffer does not replace line-by-line checks."
       }
+    },
+    {
+      "id": "sector-restaurants-average-ticket",
+      "slug": "average-ticket",
+      "name_zh": "客單價 · Average ticket",
+      "name_en": "Average ticket",
+      "abbr": "Average ticket",
+      "title_zh": "客單價 · Average ticket",
+      "title_en": "Average ticket",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "restaurants"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "營業收入除以接待人次，衡量客單價與定價力。",
+      "definition_en": "Revenue divided by covers measures average ticket and pricing power.",
+      "inputs": [
+        {
+          "key": "revenue",
+          "label_zh": "營業收入",
+          "label_en": "Revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "covers",
+          "label_zh": "接待人次",
+          "label_en": "Covers",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "revenue / covers",
+        "latex": "revenue  \\div  covers",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "餐飲",
+          "客單價",
+          "定價"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看品牌定位、菜單與折扣。",
+        "standard_en": "No universal threshold; consider brand positioning, menu, and discounts.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Average ticket",
+          "label_zh": "客單價",
+          "label_en": "Average ticket",
+          "definition_zh": "營業收入除以接待人次，衡量客單價與定價力。",
+          "definition_en": "Revenue divided by covers measures average ticket and pricing power."
+        }
+      ]
+    },
+    {
+      "id": "sector-restaurants-payback-period",
+      "slug": "payback-period",
+      "name_zh": "單店投資回收期 · Store payback period",
+      "name_en": "Store payback period",
+      "abbr": "Payback",
+      "title_zh": "單店投資回收期 · Store payback period",
+      "title_en": "Store payback period",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "restaurants"
+      ],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "單店初始投資除以年 EBITDA，衡量投資回收期；越短代表擴張越具吸引力。",
+      "definition_en": "Initial store investment divided by annual EBITDA gives the payback period; shorter means more attractive expansion.",
+      "inputs": [
+        {
+          "key": "initial_investment",
+          "label_zh": "單店初始投資",
+          "label_en": "Initial store investment",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "annual_store_ebitda",
+          "label_zh": "單店年 EBITDA",
+          "label_en": "Annual store EBITDA",
+          "unit": "currency",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "initial_investment / annual_store_ebitda",
+        "latex": "initial\\_investment  \\div  annual\\_store\\_ebitda",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "年",
+        "suffix_en": "years"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "餐飲",
+          "投資回收期",
+          "單店"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；一般 2–3 年較好、3–5 年為中等、5 年以上需謹慎；需看租金與品牌周期。",
+        "standard_en": "No universal threshold; 2–3 years is generally good, 3–5 years moderate, and above 5 years needs caution; consider rent and brand cycles.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Payback",
+          "label_zh": "單店投資回收期",
+          "label_en": "Store payback period",
+          "definition_zh": "單店初始投資除以年 EBITDA，衡量投資回收期；越短代表擴張越具吸引力。",
+          "definition_en": "Initial store investment divided by annual EBITDA gives the payback period; shorter means more attractive expansion."
+        }
+      ]
+    },
+    {
+      "id": "sector-restaurants-single-store-ebitda-margin",
+      "slug": "single-store-ebitda-margin",
+      "name_zh": "單店 EBITDA 利潤率 · Store EBITDA margin",
+      "name_en": "Store EBITDA margin",
+      "abbr": "Store EBITDA margin",
+      "title_zh": "單店 EBITDA 利潤率 · Store EBITDA margin",
+      "title_en": "Store EBITDA margin",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "restaurants"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "單店 EBITDA 除以單店營收，衡量單店經濟性；是連鎖餐飲擴張可持續性的底層約束。",
+      "definition_en": "Store EBITDA divided by store revenue measures unit economics and constrains sustainable chain expansion.",
+      "inputs": [
+        {
+          "key": "store_ebitda",
+          "label_zh": "單店 EBITDA",
+          "label_en": "Store EBITDA",
+          "unit": "currency",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "store_revenue",
+          "label_zh": "單店營收",
+          "label_en": "Store revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "store_ebitda / store_revenue * 100",
+        "latex": "store\\_ebitda  \\div  store\\_revenue  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "餐飲",
+          "單店模型",
+          "EBITDA"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看品牌、租金、人工與規模。",
+        "standard_en": "No universal threshold; consider brand, rent, labour, and scale.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Store EBITDA margin",
+          "label_zh": "單店 EBITDA 利潤率",
+          "label_en": "Store EBITDA margin",
+          "definition_zh": "單店 EBITDA 除以單店營收，衡量單店經濟性；是連鎖餐飲擴張可持續性的底層約束。",
+          "definition_en": "Store EBITDA divided by store revenue measures unit economics and constrains sustainable chain expansion."
+        }
+      ]
+    },
+    {
+      "id": "sector-restaurants-table-turnover",
+      "slug": "table-turnover",
+      "name_zh": "翻台率 · Table turnover",
+      "name_en": "Table turnover",
+      "abbr": "Table turnover",
+      "title_zh": "翻台率 · Table turnover",
+      "title_en": "Table turnover",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "restaurants"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "接待人次除以座位數與營業天數，衡量門店效率；與客單價共同拆解同店增長的量價來源。",
+      "definition_en": "Covers divided by seats and operating days measures table turnover; read with average ticket to decompose same-store growth.",
+      "inputs": [
+        {
+          "key": "covers",
+          "label_zh": "接待人次",
+          "label_en": "Covers",
+          "unit": "number",
+          "placeholder_zh": "例如 800",
+          "placeholder_en": "e.g. 800",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "seats",
+          "label_zh": "座位數",
+          "label_en": "Seats",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "days",
+          "label_zh": "營業天數",
+          "label_en": "Operating days",
+          "unit": "number",
+          "placeholder_zh": "例如 30",
+          "placeholder_en": "e.g. 30",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "covers / (seats * days)",
+        "latex": "covers  \\div  (seats  \\times  days)",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "餐飲",
+          "翻台率",
+          "門店"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；快餐、正餐與咖啡差異大，需看同店與客流。",
+        "standard_en": "No universal threshold; fast food, casual dining, and coffee differ; consider same-store sales and traffic.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Table turnover",
+          "label_zh": "翻台率",
+          "label_en": "Table turnover",
+          "definition_zh": "接待人次除以座位數與營業天數，衡量門店效率；與客單價共同拆解同店增長的量價來源。",
+          "definition_en": "Covers divided by seats and operating days measures table turnover; read with average ticket to decompose same-store growth."
+        }
+      ]
+    },
+    {
+      "id": "sector-semiconductor-advanced-node-share",
+      "slug": "advanced-node-share",
+      "name_zh": "先進製程收入佔比 · Advanced-node revenue share",
+      "name_en": "Advanced-node revenue share",
+      "abbr": "Advanced node",
+      "title_zh": "先進製程收入佔比 · Advanced-node revenue share",
+      "title_en": "Advanced-node revenue share",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "semiconductor"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "先進製程（如 N2、N3）收入占總收入比重；佔比越高，ASP 與毛利通常越高，但初期良率與折舊壓力也越大。",
+      "definition_en": "Advanced-node revenue as a share of total revenue; a higher share usually lifts ASP and margins, but early yield and depreciation pressure rise.",
+      "inputs": [
+        {
+          "key": "advanced_node_revenue",
+          "label_zh": "先進製程收入",
+          "label_en": "Advanced-node revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 60",
+          "placeholder_en": "e.g. 60",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_revenue",
+          "label_zh": "總收入",
+          "label_en": "Total revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "advanced_node_revenue / total_revenue * 100",
+        "latex": "advanced\\_node\\_revenue  \\div  total\\_revenue  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "半導體",
+          "先進製程",
+          "產品組合"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看節點定義、良率與客戶集中度。",
+        "standard_en": "No universal threshold; consider node definitions, yield, and customer concentration.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Advanced node",
+          "label_zh": "先進製程收入佔比",
+          "label_en": "Advanced-node revenue share",
+          "definition_zh": "先進製程（如 N2、N3）收入占總收入比重；佔比越高，ASP 與毛利通常越高，但初期良率與折舊壓力也越大。",
+          "definition_en": "Advanced-node revenue as a share of total revenue; a higher share usually lifts ASP and margins, but early yield and depreciation pressure rise."
+        }
+      ]
+    },
+    {
+      "id": "sector-semiconductor-asp",
+      "slug": "asp",
+      "name_zh": "單片 ASP · Wafer ASP",
+      "name_en": "Wafer average selling price",
+      "abbr": "ASP",
+      "title_zh": "單片 ASP · Wafer ASP",
+      "title_en": "Wafer average selling price",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "semiconductor"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "收入除以出貨量，衡量單片 ASP；產品組合（HPC、手機、車用）會直接影響 ASP 與毛利。",
+      "definition_en": "Revenue divided by wafer shipments measures ASP; product mix (HPC, mobile, automotive) affects ASP and margins.",
+      "inputs": [
+        {
+          "key": "revenue",
+          "label_zh": "收入",
+          "label_en": "Revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "wafer_shipments",
+          "label_zh": "晶圓出貨量",
+          "label_en": "Wafer shipments",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "revenue / wafer_shipments",
+        "latex": "revenue  \\div  wafer\\_shipments",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "半導體",
+          "ASP",
+          "產品組合"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看製程節點、產品組合與匯率。",
+        "standard_en": "No universal threshold; consider node, product mix, and currency.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "ASP",
+          "label_zh": "單片 ASP",
+          "label_en": "Wafer average selling price",
+          "definition_zh": "收入除以出貨量，衡量單片 ASP；產品組合（HPC、手機、車用）會直接影響 ASP 與毛利。",
+          "definition_en": "Revenue divided by wafer shipments measures ASP; product mix (HPC, mobile, automotive) affects ASP and margins."
+        }
+      ]
+    },
+    {
+      "id": "sector-semiconductor-capex",
+      "slug": "capex",
+      "name_zh": "資本支出 · Capex",
+      "name_en": "Capital expenditure",
+      "abbr": "Capex",
+      "title_zh": "資本支出 · Capex",
+      "title_en": "Capital expenditure",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "semiconductor"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "晶圓廠資本支出，通常領先產能 2–3 年；是供給週期的核心前瞻指標。",
+      "definition_en": "Fab capital expenditure usually leads capacity by two to three years and is a core supply-cycle indicator.",
+      "inputs": [
+        {
+          "key": "capital_expenditure",
+          "label_zh": "資本支出",
+          "label_en": "Capital expenditure",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "capital_expenditure",
+        "latex": "capital\\_expenditure",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "半導體",
+          "資本支出",
+          "供給"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看 Capex/折舊、客戶需求與製程遷移。",
+        "standard_en": "No universal threshold; examine capex/depreciation, customer demand, and node migration.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Capex",
+          "label_zh": "資本支出",
+          "label_en": "Capital expenditure",
+          "definition_zh": "晶圓廠資本支出，通常領先產能 2–3 年；是供給週期的核心前瞻指標。",
+          "definition_en": "Fab capital expenditure usually leads capacity by two to three years and is a core supply-cycle indicator."
+        }
+      ]
+    },
+    {
+      "id": "sector-semiconductor-capex-to-depreciation",
+      "slug": "capex-to-depreciation",
+      "name_zh": "資本支出／折舊 · Capex-to-depreciation",
+      "name_en": "Capex-to-depreciation",
+      "abbr": "Capex/D&A",
+      "title_zh": "資本支出／折舊 · Capex-to-depreciation",
+      "title_en": "Capex-to-depreciation",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "semiconductor"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "資本支出除以折舊攤銷；大於 1 代表擴張期，小於 1 代表收縮或維持。",
+      "definition_en": "Capital expenditure divided by depreciation and amortisation; above 1 means expansion and below 1 contraction or maintenance.",
+      "inputs": [
+        {
+          "key": "capital_expenditure",
+          "label_zh": "資本支出",
+          "label_en": "Capital expenditure",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "depreciation_amortization",
+          "label_zh": "折舊與攤銷",
+          "label_en": "Depreciation and amortisation",
+          "unit": "currency",
+          "placeholder_zh": "例如 80",
+          "placeholder_en": "e.g. 80",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "capital_expenditure / depreciation_amortization",
+        "latex": "capital\\_expenditure  \\div  depreciation\\_amortization",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "半導體",
+          "資本支出",
+          "折舊"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "大於 1 為擴張、約 1 為維持、小於 1 為收縮；需看產能落地與需求。",
+        "standard_en": "Above 1 is expansion, around 1 maintenance, and below 1 contraction; watch capacity delivery and demand.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Capex/D&A",
+          "label_zh": "資本支出／折舊",
+          "label_en": "Capex-to-depreciation",
+          "definition_zh": "資本支出除以折舊攤銷；大於 1 代表擴張期，小於 1 代表收縮或維持。",
+          "definition_en": "Capital expenditure divided by depreciation and amortisation; above 1 means expansion and below 1 contraction or maintenance."
+        }
+      ]
+    },
+    {
+      "id": "sector-semiconductor-inventory-days",
+      "slug": "inventory-days",
+      "name_zh": "存貨週轉天數 · Inventory days",
+      "name_en": "Inventory days",
+      "abbr": "Inventory days",
+      "title_zh": "存貨週轉天數 · Inventory days",
+      "title_en": "Inventory days",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "semiconductor"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "平均存貨除以營業成本再乘 360，衡量半導體存貨週轉天數；拐點常領先毛利率拐點 1–2 個季度。",
+      "definition_en": "Average inventory divided by operating expense times 360 measures semiconductor inventory days; turns often lead gross-margin turns by one to two quarters.",
+      "inputs": [
+        {
+          "key": "average_inventory",
+          "label_zh": "平均存貨",
+          "label_en": "Average inventory",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "production_expense",
+          "label_zh": "營業成本",
+          "label_en": "Production and operating expense",
+          "unit": "currency",
+          "placeholder_zh": "例如 360",
+          "placeholder_en": "e.g. 360",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "average_inventory / production_expense * 360",
+        "latex": "average\\_inventory  \\div  production\\_expense  \\times  360",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "天",
+        "suffix_en": "days"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "半導體",
+          "存貨",
+          "週轉"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；週轉天數上升代表庫存累積，下降代表去化。",
+        "standard_en": "No universal threshold; rising days mean inventory build and falling days mean destocking.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Inventory days",
+          "label_zh": "存貨週轉天數",
+          "label_en": "Inventory days",
+          "definition_zh": "平均存貨除以營業成本再乘 360，衡量半導體存貨週轉天數；拐點常領先毛利率拐點 1–2 個季度。",
+          "definition_en": "Average inventory divided by operating expense times 360 measures semiconductor inventory days; turns often lead gross-margin turns by one to two quarters."
+        }
+      ]
+    },
+    {
+      "id": "sector-semiconductor-utilization",
+      "slug": "utilization",
+      "name_zh": "產能利用率 · Fab utilisation",
+      "name_en": "Fab utilisation",
+      "abbr": "Utilization",
+      "title_zh": "產能利用率 · Fab utilisation",
+      "title_en": "Fab utilisation",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "semiconductor"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "晶圓廠實際產出除以設計產能，衡量供需與折舊吸收；聯電 2025Q4 整體約 78%。",
+      "definition_en": "Actual wafer output divided by design capacity measures supply-demand and fixed-expense absorption; UMC was about 78% in Q4 2025.",
+      "inputs": [
+        {
+          "key": "actual_output",
+          "label_zh": "實際產出",
+          "label_en": "Actual output",
+          "unit": "number",
+          "placeholder_zh": "例如 8000",
+          "placeholder_en": "e.g. 8000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "capacity",
+          "label_zh": "設計產能",
+          "label_en": "Design capacity",
+          "unit": "number",
+          "placeholder_zh": "例如 10000",
+          "placeholder_en": "e.g. 10000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "actual_output / capacity * 100",
+        "latex": "actual\\_output  \\div  capacity  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "半導體",
+          "稼動率",
+          "產能"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 80% 以上為緊張、70%–80% 為中性、低於 70% 為偏鬆；先進與成熟製程差異大。",
+        "standard_en": "Above 80% is generally tight, 70%–80% neutral, and below 70% loose; leading-edge and mature nodes differ.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Utilization",
+          "label_zh": "產能利用率",
+          "label_en": "Fab utilisation",
+          "definition_zh": "晶圓廠實際產出除以設計產能，衡量供需與折舊吸收；聯電 2025Q4 整體約 78%。",
+          "definition_en": "Actual wafer output divided by design capacity measures supply-demand and fixed-expense absorption; UMC was about 78% in Q4 2025."
+        }
+      ]
+    },
+    {
+      "id": "sector-semiconductor-wafer-shipments",
+      "slug": "wafer-shipments",
+      "name_zh": "晶圓出貨量 · Wafer shipments",
+      "name_en": "Wafer shipments",
+      "abbr": "Wafer shipments",
+      "title_zh": "晶圓出貨量 · Wafer shipments",
+      "title_en": "Wafer shipments",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "semiconductor"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "以 12 吋約當片計的出貨量；與產能利用率同步觀察，可區分需求驅動與庫存回補。",
+      "definition_en": "Wafer shipments in 12-inch equivalents; read with utilisation to separate demand from restocking.",
+      "inputs": [
+        {
+          "key": "wafer_shipments",
+          "label_zh": "12 吋約當片出貨量",
+          "label_en": "12-inch equivalent wafer shipments",
+          "unit": "number",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "wafer_shipments",
+        "latex": "wafer\\_shipments",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "半導體",
+          "出貨量",
+          "晶圓"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與設計客戶的訂單、庫存與製程節點比較。",
+        "standard_en": "No universal threshold; compare with customer orders, inventory, and node mix.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Wafer shipments",
+          "label_zh": "晶圓出貨量",
+          "label_en": "Wafer shipments",
+          "definition_zh": "以 12 吋約當片計的出貨量；與產能利用率同步觀察，可區分需求驅動與庫存回補。",
+          "definition_en": "Wafer shipments in 12-inch equivalents; read with utilisation to separate demand from restocking."
+        }
+      ]
+    },
+    {
+      "id": "sector-semiconductor-yield",
+      "slug": "yield",
+      "name_zh": "良率 · Yield",
+      "name_en": "Yield",
+      "abbr": "Yield",
+      "title_zh": "良率 · Yield",
+      "title_en": "Yield",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "semiconductor"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "良品數除以總投料數；良率直接決定單位成本，良率下降會增加同等良品所需投料。",
+      "definition_en": "Good units divided by total input units; yield drives unit expense, and lower yield requires more input for the same good output.",
+      "inputs": [
+        {
+          "key": "good_units",
+          "label_zh": "良品數",
+          "label_en": "Good units",
+          "unit": "number",
+          "placeholder_zh": "例如 900",
+          "placeholder_en": "e.g. 900",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_units",
+          "label_zh": "總投料數",
+          "label_en": "Total input units",
+          "unit": "number",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "good_units / total_units * 100",
+        "latex": "good\\_units  \\div  total\\_units  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "半導體",
+          "良率",
+          "成本"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "一般以 90% 以上為成熟製程較好、80%–90% 為中等、低於 80% 為偏低；新製程初期會更低。",
+        "standard_en": "Above 90% is generally good for mature nodes, 80%–90% moderate, and below 80% low; new nodes start lower.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Yield",
+          "label_zh": "良率",
+          "label_en": "Yield",
+          "definition_zh": "良品數除以總投料數；良率直接決定單位成本，良率下降會增加同等良品所需投料。",
+          "definition_en": "Good units divided by total input units; yield drives unit expense, and lower yield requires more input for the same good output."
+        }
+      ]
+    },
+    {
+      "id": "sector-shipping-freight-index",
+      "slug": "freight-index",
+      "name_zh": "運價指數 · Freight index",
+      "name_en": "Freight index",
+      "abbr": "Freight index",
+      "title_zh": "運價指數 · Freight index",
+      "title_en": "Freight index",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "shipping"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "BDI、SCFI 或 BCI 等運價指數，是航運企業收入的直接驅動。",
+      "definition_en": "Freight indices such as BDI, SCFI, or BCI directly drive shipping revenue.",
+      "inputs": [
+        {
+          "key": "freight_index",
+          "label_zh": "運價指數",
+          "label_en": "Freight index",
+          "unit": "number",
+          "placeholder_zh": "例如 1500",
+          "placeholder_en": "e.g. 1500",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "freight_index",
+        "latex": "freight\\_index",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "航運",
+          "運價",
+          "BDI"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；不同指數口徑與航線不同，需看同比與季節性。",
+        "standard_en": "No universal threshold; index bases and routes differ; track year-over-year and seasonality.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Freight index",
+          "label_zh": "運價指數",
+          "label_en": "Freight index",
+          "definition_zh": "BDI、SCFI 或 BCI 等運價指數，是航運企業收入的直接驅動。",
+          "definition_en": "Freight indices such as BDI, SCFI, or BCI directly drive shipping revenue."
+        }
+      ]
+    },
+    {
+      "id": "sector-shipping-vessel-utilization",
+      "slug": "vessel-utilization",
+      "name_zh": "船舶利用率 · Vessel utilisation",
+      "name_en": "Vessel utilisation",
+      "abbr": "Vessel utilization",
+      "title_zh": "船舶利用率 · Vessel utilisation",
+      "title_en": "Vessel utilisation",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "shipping"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "實際載貨量除以總載貨能力，衡量船舶利用率；滿載率決定固定成本攤薄。",
+      "definition_en": "Actual cargo volume divided by total capacity measures utilisation; load factor drives fixed-expense absorption.",
+      "inputs": [
+        {
+          "key": "cargo_volume",
+          "label_zh": "實際載貨量",
+          "label_en": "Actual cargo volume",
+          "unit": "number",
+          "placeholder_zh": "例如 800",
+          "placeholder_en": "e.g. 800",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "capacity",
+          "label_zh": "總載貨能力",
+          "label_en": "Total capacity",
+          "unit": "number",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "cargo_volume / capacity * 100",
+        "latex": "cargo\\_volume  \\div  capacity  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "航運",
+          "利用率",
+          "船舶"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看航線、船型與運價指數。",
+        "standard_en": "No universal threshold; consider routes, vessel types, and freight indices.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Vessel utilization",
+          "label_zh": "船舶利用率",
+          "label_en": "Vessel utilisation",
+          "definition_zh": "實際載貨量除以總載貨能力，衡量船舶利用率；滿載率決定固定成本攤薄。",
+          "definition_en": "Actual cargo volume divided by total capacity measures utilisation; load factor drives fixed-expense absorption."
+        }
+      ]
+    },
+    {
+      "id": "sector-steel-blast-furnace-capacity",
+      "slug": "blast-furnace-capacity",
+      "name_zh": "高爐產能利用率 · Blast furnace utilisation",
+      "name_en": "Blast furnace capacity utilisation",
+      "abbr": "Blast furnace utilisation",
+      "title_zh": "高爐產能利用率 · Blast furnace utilisation",
+      "title_en": "Blast furnace capacity utilisation",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "steel"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "鐵水產量除以高爐產能，衡量高爐產能利用程度。",
+      "definition_en": "Hot metal output divided by blast-furnace capacity measures utilisation.",
+      "inputs": [
+        {
+          "key": "hot_metal_output",
+          "label_zh": "鐵水產量",
+          "label_en": "Hot metal output",
+          "unit": "number",
+          "placeholder_zh": "例如 8000",
+          "placeholder_en": "e.g. 8000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "blast_capacity",
+          "label_zh": "高爐產能",
+          "label_en": "Blast furnace capacity",
+          "unit": "number",
+          "placeholder_zh": "例如 10000",
+          "placeholder_en": "e.g. 10000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "hot_metal_output / blast_capacity * 100",
+        "latex": "hot\\_metal\\_output  \\div  blast\\_capacity  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "鋼鐵",
+          "高爐",
+          "產能利用率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與開工率和檢修計劃一起看。",
+        "standard_en": "No universal threshold; read with operating rate and maintenance schedules.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Blast furnace utilisation",
+          "label_zh": "高爐產能利用率",
+          "label_en": "Blast furnace capacity utilisation",
+          "definition_zh": "鐵水產量除以高爐產能，衡量高爐產能利用程度。",
+          "definition_en": "Hot metal output divided by blast-furnace capacity measures utilisation."
+        }
+      ]
+    },
+    {
+      "id": "sector-steel-blast-furnace-gross-profit",
+      "slug": "blast-furnace-gross-profit",
+      "name_zh": "高爐噸鋼毛利 · Blast furnace margin",
+      "name_en": "Blast furnace margin",
+      "abbr": "Blast furnace margin",
+      "title_zh": "高爐噸鋼毛利 · Blast furnace margin",
+      "title_en": "Blast furnace margin",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "steel"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "螺紋鋼價格減高爐噸鋼成本，衡量高爐流程的噸鋼毛利；高爐與電爐的成本曲線差異決定供給彈性。",
+      "definition_en": "Rebar price less blast-furnace expense per tonne measures blast-furnace margin; the gap versus electric furnaces determines supply flexibility.",
+      "inputs": [
+        {
+          "key": "rebar_price",
+          "label_zh": "螺紋鋼價格",
+          "label_en": "Rebar price",
+          "unit": "currency",
+          "placeholder_zh": "例如 3500",
+          "placeholder_en": "e.g. 3500",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "blast_furnace_expense",
+          "label_zh": "高爐噸鋼成本",
+          "label_en": "Blast furnace expense per tonne",
+          "unit": "currency",
+          "placeholder_zh": "例如 3200",
+          "placeholder_en": "e.g. 3200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "rebar_price - blast_furnace_expense",
+        "latex": "rebar\\_price - blast\\_furnace\\_expense",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "鋼鐵",
+          "高爐",
+          "噸鋼毛利"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "正值代表盈利、負值代表虧損；高爐成本曲線通常較平穩但啟動調整慢。",
+        "standard_en": "Positive is profit and negative loss; the blast-furnace expense curve is smoother but slower to adjust.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Blast furnace margin",
+          "label_zh": "高爐噸鋼毛利",
+          "label_en": "Blast furnace margin",
+          "definition_zh": "螺紋鋼價格減高爐噸鋼成本，衡量高爐流程的噸鋼毛利；高爐與電爐的成本曲線差異決定供給彈性。",
+          "definition_en": "Rebar price less blast-furnace expense per tonne measures blast-furnace margin; the gap versus electric furnaces determines supply flexibility."
+        }
+      ]
+    },
+    {
+      "id": "sector-steel-blast-furnace-operating-rate",
+      "slug": "blast-furnace-operating-rate",
+      "name_zh": "高爐開工率 · Blast furnace operating rate",
+      "name_en": "Blast furnace operating rate",
+      "abbr": "Blast furnace operating",
+      "title_zh": "高爐開工率 · Blast furnace operating rate",
+      "title_en": "Blast furnace operating rate",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "steel"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "247 家鋼廠中開工高爐占比，是供給端的核心高頻數據。",
+      "definition_en": "Operating blast furnaces as a share of 247 mills is a core high-frequency supply indicator.",
+      "inputs": [
+        {
+          "key": "operating_furnaces",
+          "label_zh": "開工高爐數",
+          "label_en": "Operating blast furnaces",
+          "unit": "number",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_furnaces",
+          "label_zh": "高爐總數",
+          "label_en": "Total blast furnaces",
+          "unit": "number",
+          "placeholder_zh": "例如 247",
+          "placeholder_en": "e.g. 247",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "operating_furnaces / total_furnaces * 100",
+        "latex": "operating\\_furnaces  \\div  total\\_furnaces  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "鋼鐵",
+          "高爐",
+          "開工率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與高爐產能利用率、鐵水產量一起看。",
+        "standard_en": "No universal threshold; read with capacity utilisation and hot metal output.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Blast furnace operating",
+          "label_zh": "高爐開工率",
+          "label_en": "Blast furnace operating rate",
+          "definition_zh": "247 家鋼廠中開工高爐占比，是供給端的核心高頻數據。",
+          "definition_en": "Operating blast furnaces as a share of 247 mills is a core high-frequency supply indicator."
+        }
+      ]
+    },
+    {
+      "id": "sector-steel-electric-furnace-capacity",
+      "slug": "electric-furnace-capacity",
+      "name_zh": "電爐產能利用率 · Electric furnace utilisation",
+      "name_en": "Electric furnace capacity utilisation",
+      "abbr": "Electric furnace utilisation",
+      "title_zh": "電爐產能利用率 · Electric furnace utilisation",
+      "title_en": "Electric furnace capacity utilisation",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "steel"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "電爐產量除以電爐產能，衡量電爐流程的產能利用；可降至 50% 附近。",
+      "definition_en": "Electric-furnace output divided by capacity measures utilisation, which can fall to around 50%.",
+      "inputs": [
+        {
+          "key": "electric_output",
+          "label_zh": "電爐產量",
+          "label_en": "Electric furnace output",
+          "unit": "number",
+          "placeholder_zh": "例如 5000",
+          "placeholder_en": "e.g. 5000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "electric_capacity",
+          "label_zh": "電爐產能",
+          "label_en": "Electric furnace capacity",
+          "unit": "number",
+          "placeholder_zh": "例如 10000",
+          "placeholder_en": "e.g. 10000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "electric_output / electric_capacity * 100",
+        "latex": "electric\\_output  \\div  electric\\_capacity  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "鋼鐵",
+          "電爐",
+          "產能利用率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與開工率和噸鋼毛利一起看。",
+        "standard_en": "No universal threshold; read with operating rate and margin.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Electric furnace utilisation",
+          "label_zh": "電爐產能利用率",
+          "label_en": "Electric furnace capacity utilisation",
+          "definition_zh": "電爐產量除以電爐產能，衡量電爐流程的產能利用；可降至 50% 附近。",
+          "definition_en": "Electric-furnace output divided by capacity measures utilisation, which can fall to around 50%."
+        }
+      ]
+    },
+    {
+      "id": "sector-steel-electric-furnace-gross-profit",
+      "slug": "electric-furnace-gross-profit",
+      "name_zh": "電爐噸鋼毛利 · Electric furnace margin",
+      "name_en": "Electric furnace margin",
+      "abbr": "Electric furnace margin",
+      "title_zh": "電爐噸鋼毛利 · Electric furnace margin",
+      "title_en": "Electric furnace margin",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "steel"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "螺紋鋼價格減電爐噸鋼成本，衡量電爐流程的噸鋼毛利；電爐對利潤更敏感，接近盈虧線時率先減產。",
+      "definition_en": "Rebar price less electric-furnace expense measures its margin; electric furnaces are more profit-sensitive and cut output first near break-even.",
+      "inputs": [
+        {
+          "key": "rebar_price",
+          "label_zh": "螺紋鋼價格",
+          "label_en": "Rebar price",
+          "unit": "currency",
+          "placeholder_zh": "例如 3500",
+          "placeholder_en": "e.g. 3500",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "electric_furnace_expense",
+          "label_zh": "電爐噸鋼成本",
+          "label_en": "Electric furnace expense per tonne",
+          "unit": "currency",
+          "placeholder_zh": "例如 3400",
+          "placeholder_en": "e.g. 3400",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "rebar_price - electric_furnace_expense",
+        "latex": "rebar\\_price - electric\\_furnace\\_expense",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "鋼鐵",
+          "電爐",
+          "噸鋼毛利"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "正值代表盈利、負值代表虧損；電爐產能利用率可降至 50% 附近。",
+        "standard_en": "Positive is profit and negative loss; electric-furnace utilisation can fall to around 50%.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Electric furnace margin",
+          "label_zh": "電爐噸鋼毛利",
+          "label_en": "Electric furnace margin",
+          "definition_zh": "螺紋鋼價格減電爐噸鋼成本，衡量電爐流程的噸鋼毛利；電爐對利潤更敏感，接近盈虧線時率先減產。",
+          "definition_en": "Rebar price less electric-furnace expense measures its margin; electric furnaces are more profit-sensitive and cut output first near break-even."
+        }
+      ]
+    },
+    {
+      "id": "sector-steel-electric-furnace-operating-rate",
+      "slug": "electric-furnace-operating-rate",
+      "name_zh": "電爐開工率 · Electric furnace operating rate",
+      "name_en": "Electric furnace operating rate",
+      "abbr": "Electric furnace operating",
+      "title_zh": "電爐開工率 · Electric furnace operating rate",
+      "title_en": "Electric furnace operating rate",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "steel"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "電爐開工數占電爐總數比重；電爐對利潤更敏感，接近盈虧線時率先減產。",
+      "definition_en": "Operating electric furnaces as a share of the total; electric furnaces are more profit-sensitive and cut first near break-even.",
+      "inputs": [
+        {
+          "key": "operating_furnaces",
+          "label_zh": "開工電爐數",
+          "label_en": "Operating electric furnaces",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_furnaces",
+          "label_zh": "電爐總數",
+          "label_en": "Total electric furnaces",
+          "unit": "number",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "operating_furnaces / total_furnaces * 100",
+        "latex": "operating\\_furnaces  \\div  total\\_furnaces  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "鋼鐵",
+          "電爐",
+          "開工率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與電爐產能利用率和噸鋼毛利一起看。",
+        "standard_en": "No universal threshold; read with electric-furnace utilisation and margin.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Electric furnace operating",
+          "label_zh": "電爐開工率",
+          "label_en": "Electric furnace operating rate",
+          "definition_zh": "電爐開工數占電爐總數比重；電爐對利潤更敏感，接近盈虧線時率先減產。",
+          "definition_en": "Operating electric furnaces as a share of the total; electric furnaces are more profit-sensitive and cut first near break-even."
+        }
+      ]
+    },
+    {
+      "id": "sector-steel-hot-metal-output",
+      "slug": "hot-metal-output",
+      "name_zh": "鐵水產量 · Hot metal output",
+      "name_en": "Hot metal output",
+      "abbr": "Hot metal output",
+      "title_zh": "鐵水產量 · Hot metal output",
+      "title_en": "Hot metal output",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "steel"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "鐵水產量是高爐開工率與產能利用率的量口徑；趨勢比開工率更不易受短期檢修扭曲。",
+      "definition_en": "Hot metal output is the volume basis for blast-furnace operating and utilisation rates and is less distorted by short maintenance than operating rates.",
+      "inputs": [
+        {
+          "key": "hot_metal_output",
+          "label_zh": "鐵水產量",
+          "label_en": "Hot metal output",
+          "unit": "number",
+          "placeholder_zh": "例如 8000",
+          "placeholder_en": "e.g. 8000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "hot_metal_output",
+        "latex": "hot\\_metal\\_output",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "鋼鐵",
+          "鐵水",
+          "產量"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與開工率、檢修和需求一起看。",
+        "standard_en": "No universal threshold; read with operating rate, maintenance, and demand.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Hot metal output",
+          "label_zh": "鐵水產量",
+          "label_en": "Hot metal output",
+          "definition_zh": "鐵水產量是高爐開工率與產能利用率的量口徑；趨勢比開工率更不易受短期檢修扭曲。",
+          "definition_en": "Hot metal output is the volume basis for blast-furnace operating and utilisation rates and is less distorted by short maintenance than operating rates."
+        }
+      ]
+    },
+    {
+      "id": "sector-steel-profitability-ratio",
+      "slug": "profitability-ratio",
+      "name_zh": "鋼廠盈利率 · Profitable mill share",
+      "name_en": "Profitable mill share",
+      "abbr": "Mill profitability",
+      "title_zh": "鋼廠盈利率 · Profitable mill share",
+      "title_en": "Profitable mill share",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "steel"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "盈利鋼廠數占總鋼廠數比重；2026 年曾降至 7%–8%，顯示虧損面廣泛。",
+      "definition_en": "Profitable mills as a share of total mills; it fell to 7%–8% in 2026, showing broad losses.",
+      "inputs": [
+        {
+          "key": "profitable_mills",
+          "label_zh": "盈利鋼廠數",
+          "label_en": "Profitable mills",
+          "unit": "number",
+          "placeholder_zh": "例如 18",
+          "placeholder_en": "e.g. 18",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_mills",
+          "label_zh": "鋼廠總數",
+          "label_en": "Total mills",
+          "unit": "number",
+          "placeholder_zh": "例如 247",
+          "placeholder_en": "e.g. 247",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "profitable_mills / total_mills * 100",
+        "latex": "profitable\\_mills  \\div  total\\_mills  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "鋼鐵",
+          "盈利率",
+          "盈利面"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "低於 20% 為虧損面廣、20%–50% 為分化、高於 50% 為盈利面較好。",
+        "standard_en": "Below 20% means broad losses, 20%–50% mixed, and above 50% relatively healthy.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Mill profitability",
+          "label_zh": "鋼廠盈利率",
+          "label_en": "Profitable mill share",
+          "definition_zh": "盈利鋼廠數占總鋼廠數比重；2026 年曾降至 7%–8%，顯示虧損面廣泛。",
+          "definition_en": "Profitable mills as a share of total mills; it fell to 7%–8% in 2026, showing broad losses."
+        }
+      ]
     },
     {
       "id": "sector-technology-saas-arr",
@@ -15961,6 +25817,740 @@
         "long_term_zh": "長期需看增長與現金流的可持續性；不同階段的企業標準不同。",
         "long_term_en": "Long-run sustainability of growth and cash flow matters; companies at different stages need different benchmarks."
       }
+    },
+    {
+      "id": "sector-telecom-5g-penetration",
+      "slug": "5g-penetration",
+      "name_zh": "5G 用戶滲透率 · 5G penetration",
+      "name_en": "5G penetration",
+      "abbr": "5G penetration",
+      "title_zh": "5G 用戶滲透率 · 5G penetration",
+      "title_en": "5G penetration",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "telecom"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "5G 用戶數除以移動用戶總數；三大運營商合計 5G 滲透率曾達 65.3%。",
+      "definition_en": "5G users divided by total mobile users; the three major operators reached 65.3% combined 5G penetration.",
+      "inputs": [
+        {
+          "key": "five_g_users",
+          "label_zh": "5G 用戶數",
+          "label_en": "5G users",
+          "unit": "number",
+          "placeholder_zh": "例如 650",
+          "placeholder_en": "e.g. 650",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "mobile_users",
+          "label_zh": "移動用戶總數",
+          "label_en": "Total mobile users",
+          "unit": "number",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "five_g_users / mobile_users * 100",
+        "latex": "5g\\_users  \\div  mobile\\_users  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "電信",
+          "5G",
+          "滲透"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；滲透率越高，進一步提升 ARPU 的邊際難度越大。",
+        "standard_en": "No universal threshold; higher penetration makes further ARPU gains harder.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "5G penetration",
+          "label_zh": "5G 用戶滲透率",
+          "label_en": "5G penetration",
+          "definition_zh": "5G 用戶數除以移動用戶總數；三大運營商合計 5G 滲透率曾達 65.3%。",
+          "definition_en": "5G users divided by total mobile users; the three major operators reached 65.3% combined 5G penetration."
+        }
+      ]
+    },
+    {
+      "id": "sector-telecom-broadband-net-adds",
+      "slug": "broadband-net-adds",
+      "name_zh": "寬帶用戶淨增 · Broadband net adds",
+      "name_en": "Broadband net adds",
+      "abbr": "Broadband net adds",
+      "title_zh": "寬帶用戶淨增 · Broadband net adds",
+      "title_en": "Broadband net adds",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "telecom"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "寬帶用戶淨增；反映家庭寬帶市場的增長與競爭。",
+      "definition_en": "Broadband net additions reflect growth and competition in home broadband.",
+      "inputs": [
+        {
+          "key": "broadband_net_adds",
+          "label_zh": "寬帶用戶淨增",
+          "label_en": "Broadband net additions",
+          "unit": "number",
+          "placeholder_zh": "例如 500",
+          "placeholder_en": "e.g. 500",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "broadband_net_adds",
+        "latex": "broadband\\_net\\_adds",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0,
+        "suffix_zh": "萬戶",
+        "suffix_en": "10k"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "電信",
+          "用戶淨增",
+          "寬帶"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看千兆滲透與家寬 ARPU。",
+        "standard_en": "No universal threshold; consider gigabit penetration and home ARPU.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Broadband net adds",
+          "label_zh": "寬帶用戶淨增",
+          "label_en": "Broadband net adds",
+          "definition_zh": "寬帶用戶淨增；反映家庭寬帶市場的增長與競爭。",
+          "definition_en": "Broadband net additions reflect growth and competition in home broadband."
+        }
+      ]
+    },
+    {
+      "id": "sector-telecom-capex",
+      "slug": "capex",
+      "name_zh": "資本開支 · Capex",
+      "name_en": "Capital expenditure",
+      "abbr": "Capex",
+      "title_zh": "資本開支 · Capex",
+      "title_en": "Capital expenditure",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "telecom"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "電信運營商資本開支；強度決定折舊壓力與自由現金流，三大運營商 Capex 持續下調是利潤率改善的結構性來源。",
+      "definition_en": "Telecom capital expenditure drives depreciation and free cash flow; sustained cuts by the three major operators supported margins.",
+      "inputs": [
+        {
+          "key": "capital_expenditure",
+          "label_zh": "資本開支",
+          "label_en": "Capital expenditure",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "capital_expenditure",
+        "latex": "capital\\_expenditure",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "電信",
+          "資本開支",
+          "折舊"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看 Capex/收入、5G 周期與折舊。",
+        "standard_en": "No universal threshold; consider capex/revenue, 5G cycles, and depreciation.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Capex",
+          "label_zh": "資本開支",
+          "label_en": "Capital expenditure",
+          "definition_zh": "電信運營商資本開支；強度決定折舊壓力與自由現金流，三大運營商 Capex 持續下調是利潤率改善的結構性來源。",
+          "definition_en": "Telecom capital expenditure drives depreciation and free cash flow; sustained cuts by the three major operators supported margins."
+        }
+      ]
+    },
+    {
+      "id": "sector-telecom-capex-to-revenue",
+      "slug": "capex-to-revenue",
+      "name_zh": "資本開支／收入 · Capex-to-revenue",
+      "name_en": "Capex-to-revenue",
+      "abbr": "Capex/revenue",
+      "title_zh": "資本開支／收入 · Capex-to-revenue",
+      "title_en": "Capex-to-revenue",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "telecom"
+      ],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "資本開支除以營業收入，衡量資本強度；Capex 持續下降可改善自由現金流。",
+      "definition_en": "Capital expenditure divided by revenue measures intensity; falling capex can improve free cash flow.",
+      "inputs": [
+        {
+          "key": "capital_expenditure",
+          "label_zh": "資本開支",
+          "label_en": "Capital expenditure",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "revenue",
+          "label_zh": "營業收入",
+          "label_en": "Revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "capital_expenditure / revenue * 100",
+        "latex": "capital\\_expenditure  \\div  revenue  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "電信",
+          "資本開支",
+          "收入"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看 5G/算力投資周期與折舊。",
+        "standard_en": "No universal threshold; consider 5G and computing investment cycles and depreciation.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Capex/revenue",
+          "label_zh": "資本開支／收入",
+          "label_en": "Capex-to-revenue",
+          "definition_zh": "資本開支除以營業收入，衡量資本強度；Capex 持續下降可改善自由現金流。",
+          "definition_en": "Capital expenditure divided by revenue measures intensity; falling capex can improve free cash flow."
+        }
+      ]
+    },
+    {
+      "id": "sector-telecom-home-arpu",
+      "slug": "home-arpu",
+      "name_zh": "家庭綜合 ARPU · Home ARPU",
+      "name_en": "Home ARPU",
+      "abbr": "Home ARPU",
+      "title_zh": "家庭綜合 ARPU · Home ARPU",
+      "title_en": "Home ARPU",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "telecom"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "家庭業務收入除以平均家庭用戶；2025H1 中國移動家庭綜合 ARPU 約 46.8 元。",
+      "definition_en": "Home revenue divided by average home users; China Mobile home ARPU was about RMB 46.8 in H1 2025.",
+      "inputs": [
+        {
+          "key": "home_revenue",
+          "label_zh": "家庭業務收入",
+          "label_en": "Home revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "average_home_users",
+          "label_zh": "平均家庭用戶",
+          "label_en": "Average home users",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "home_revenue / average_home_users",
+        "latex": "home\\_revenue  \\div  average\\_home\\_users",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "電信",
+          "ARPU",
+          "家庭"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看寬帶、千兆與智慧家庭組成。",
+        "standard_en": "No universal threshold; consider broadband, gigabit, and smart-home mix.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Home ARPU",
+          "label_zh": "家庭綜合 ARPU",
+          "label_en": "Home ARPU",
+          "definition_zh": "家庭業務收入除以平均家庭用戶；2025H1 中國移動家庭綜合 ARPU 約 46.8 元。",
+          "definition_en": "Home revenue divided by average home users; China Mobile home ARPU was about RMB 46.8 in H1 2025."
+        }
+      ]
+    },
+    {
+      "id": "sector-telecom-mobile-arpu",
+      "slug": "mobile-arpu",
+      "name_zh": "移動 ARPU · Mobile ARPU",
+      "name_en": "Mobile ARPU",
+      "abbr": "Mobile ARPU",
+      "title_zh": "移動 ARPU · Mobile ARPU",
+      "title_en": "Mobile ARPU",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "telecom"
+      ],
+      "indicator_types": [
+        "profitability"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "移動服務收入除以平均移動用戶；中國移動 2025H1 約 45–49 元區間。",
+      "definition_en": "Mobile service revenue divided by average mobile users; China Mobile was about RMB 45–49 in H1 2025.",
+      "inputs": [
+        {
+          "key": "mobile_service_revenue",
+          "label_zh": "移動服務收入",
+          "label_en": "Mobile service revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "average_mobile_users",
+          "label_zh": "平均移動用戶",
+          "label_en": "Average mobile users",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "mobile_service_revenue / average_mobile_users",
+        "latex": "mobile\\_service\\_revenue  \\div  average\\_mobile\\_users",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "CNY"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "電信",
+          "ARPU",
+          "移動"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看 5G 滲透、套餐與流量增長。",
+        "standard_en": "No universal threshold; consider 5G penetration, plans, and data growth.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Mobile ARPU",
+          "label_zh": "移動 ARPU",
+          "label_en": "Mobile ARPU",
+          "definition_zh": "移動服務收入除以平均移動用戶；中國移動 2025H1 約 45–49 元區間。",
+          "definition_en": "Mobile service revenue divided by average mobile users; China Mobile was about RMB 45–49 in H1 2025."
+        }
+      ]
+    },
+    {
+      "id": "sector-telecom-mobile-data-growth",
+      "slug": "mobile-data-growth",
+      "name_zh": "移動流量增速 · Mobile data growth",
+      "name_en": "Mobile data growth",
+      "abbr": "Mobile data growth",
+      "title_zh": "移動流量增速 · Mobile data growth",
+      "title_en": "Mobile data growth",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "telecom"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "移動數據流量的同比增速，是 ARPU 的量端；流量回升可部分對沖 ARPU 下行。",
+      "definition_en": "Year-over-year mobile data growth is the volume side of ARPU and can partly offset ARPU declines.",
+      "inputs": [
+        {
+          "key": "current_data",
+          "label_zh": "本期移動流量",
+          "label_en": "Current mobile data",
+          "unit": "number",
+          "placeholder_zh": "例如 110",
+          "placeholder_en": "e.g. 110",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_data",
+          "label_zh": "上期移動流量",
+          "label_en": "Prior mobile data",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_data / prior_data - 1) * 100",
+        "latex": "(current\\_data  \\div  prior\\_data - 1)  \\times  100",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "電信",
+          "流量",
+          "ARPU"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看套餐、5G 與視頻／AI 應用。",
+        "standard_en": "No universal threshold; consider plans, 5G, and video or AI usage.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Mobile data growth",
+          "label_zh": "移動流量增速",
+          "label_en": "Mobile data growth",
+          "definition_zh": "移動數據流量的同比增速，是 ARPU 的量端；流量回升可部分對沖 ARPU 下行。",
+          "definition_en": "Year-over-year mobile data growth is the volume side of ARPU and can partly offset ARPU declines."
+        }
+      ]
+    },
+    {
+      "id": "sector-telecom-mobile-net-adds",
+      "slug": "mobile-net-adds",
+      "name_zh": "移動用戶淨增 · Mobile net adds",
+      "name_en": "Mobile net adds",
+      "abbr": "Mobile net adds",
+      "title_zh": "移動用戶淨增 · Mobile net adds",
+      "title_en": "Mobile net adds",
+      "subtitle_zh": "行業指標 · 季度／年度觀察",
+      "subtitle_en": "Sector metric · quarterly / annual view",
+      "category": "sector",
+      "sector_tags": [
+        "telecom"
+      ],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "移動用戶淨增；用戶規模增長放緩後，ARPU 與用戶結構成為主要增長來源。",
+      "definition_en": "Mobile net additions; as subscriber growth slows, ARPU and user mix become the main growth drivers.",
+      "inputs": [
+        {
+          "key": "mobile_net_adds",
+          "label_zh": "移動用戶淨增",
+          "label_en": "Mobile net additions",
+          "unit": "number",
+          "placeholder_zh": "例如 1000",
+          "placeholder_en": "e.g. 1000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "mobile_net_adds",
+        "latex": "mobile\\_net\\_adds",
+        "logic_desc_zh": "將各輸入值代入公式，先處理括號，再按乘除、加減順序計算，最後依輸出精度四捨五入。",
+        "logic_desc_en": "Substitute the inputs, evaluate parentheses first, then multiplication and division, then addition and subtraction, and round to the output precision.",
+        "edge_cases_zh": "分母不可為零；需使用同一期間、同一行業口徑與同一幣種。",
+        "edge_cases_en": "Denominators must not be zero; use the same period, sector basis, and currency."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0,
+        "suffix_zh": "萬戶",
+        "suffix_en": "10k"
+      },
+      "accounting_notes": {
+        "standards": [
+          "行業披露口徑"
+        ],
+        "adjustment_zh": "行業指標需按公司披露、平均餘額與合併報表範圍調整；銀行、保險與券商的口徑差異尤其大。",
+        "adjustment_en": "Sector metrics need adjustment for company disclosure, average balances, and consolidation scope; banking, insurance, and brokerage definitions differ significantly."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "電信",
+          "用戶淨增",
+          "移動"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": []
+      },
+      "version": "1.0",
+      "status": "active",
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看市場飽和、競爭與物聯網卡口徑。",
+        "standard_en": "No universal threshold; consider saturation, competition, and IoT-card treatment.",
+        "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
+        "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
+        "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+      },
+      "key_terms": [
+        {
+          "term": "Mobile net adds",
+          "label_zh": "移動用戶淨增",
+          "label_en": "Mobile net adds",
+          "definition_zh": "移動用戶淨增；用戶規模增長放緩後，ARPU 與用戶結構成為主要增長來源。",
+          "definition_en": "Mobile net additions; as subscriber growth slows, ARPU and user mix become the main growth drivers."
+        }
+      ]
     },
     {
       "id": "valuation-beta",
@@ -19222,7 +29812,8 @@
               "point_zh": "漲跌家數達極端值常為情緒過熱或恐慌的逆向訊號。",
               "point_en": "Extreme advance-decline readings can be contrarian signals of overheated or panicked sentiment."
             }
-          ]
+          ],
+          "visual": "breadth"
         }
       ]
     },
@@ -19357,7 +29948,8 @@
               "point_zh": "ADX > 25 表示趨勢明確；> 40～50 為強趨勢；ADX 自高位回落代表趨勢減弱。",
               "point_en": "ADX above 25 means a clear trend; above 40–50 a strong trend; falling from high levels means weakening trend."
             }
-          ]
+          ],
+          "visual": "trend"
         },
         {
           "title_zh": "方向交叉",
@@ -19367,7 +29959,8 @@
               "point_zh": "+DI 上穿 -DI 偏多；-DI 上穿 +DI 偏空。",
               "point_en": "+DI crossing above -DI is bullish; -DI crossing above +DI is bearish."
             }
-          ]
+          ],
+          "visual": "trend"
         }
       ]
     },
@@ -19586,7 +30179,8 @@
               "point_zh": "ATR 跳升代表波動放大、止損需放寬；ATR 持續萎縮代表觀望或醞釀突破。",
               "point_en": "A jump in ATR means larger volatility and wider stops; persistently falling ATR means caution or a coiled move."
             }
-          ]
+          ],
+          "visual": "trend"
         }
       ]
     },
@@ -19932,7 +30526,8 @@
               "point_zh": "價格由軌外回到帶內，常為均值回歸訊號；持續在軌外代表趨勢強。",
               "point_en": "Re-entry from outside the band is often mean reversion; remaining outside signals trend strength."
             }
-          ]
+          ],
+          "visual": "channel"
         }
       ]
     },
@@ -20056,7 +30651,8 @@
               "point_zh": "價格突破上軌偏強勢但易過熱；跌破下軌偏弱勢但易超賣；由軌外回到帶內常為均值回歸。",
               "point_en": "A break above the upper band is strong but can be overbought; below the lower band is weak but can be oversold; re-entry can mean mean reversion."
             }
-          ]
+          ],
+          "visual": "volatility"
         },
         {
           "title_zh": "TTM Squeeze",
@@ -20066,7 +30662,8 @@
               "point_zh": "布林帶收口並落入肯特納通道內，後續突破方向常伴隨波動擴張。",
               "point_en": "When Bollinger bands contract inside Keltner channels, a subsequent breakout often brings volatility expansion."
             }
-          ]
+          ],
+          "visual": "volatility"
         }
       ]
     },
@@ -20193,7 +30790,8 @@
               "point_zh": "CCI 由極端區回落可能代表均值回歸；突破 ±100 也可能代表趨勢啟動。",
               "point_en": "A pullback from an extreme can signal mean reversion; a break through ±100 can also mark a trend start."
             }
-          ]
+          ],
+          "visual": "overbought"
         }
       ]
     },
@@ -20427,7 +31025,8 @@
               "point_zh": "CHOP > 61.8 偏區間震盪，適合均值回歸；< 38.2 偏趨勢行情，適合順勢。",
               "point_en": "CHOP above 61.8 is choppy and suits mean reversion; below 38.2 is trending and suits trend-following."
             }
-          ]
+          ],
+          "visual": "range"
         }
       ]
     },
@@ -20538,7 +31137,8 @@
               "point_zh": "CMF > 0 偏買壓、< 0 偏賣壓；由負轉正或由正轉負為資金流向轉折。",
               "point_en": "CMF above 0 indicates buying pressure and below 0 selling pressure; crossing zero marks a money-flow turn."
             }
-          ]
+          ],
+          "visual": "volume"
         }
       ]
     },
@@ -20649,7 +31249,8 @@
               "point_zh": "CMO > +50 為超買，< -50 為超賣；> +70 或 < -70 為極端。",
               "point_en": "CMO above +50 is overbought and below -50 oversold; above +70 or below -70 is extreme."
             }
-          ]
+          ],
+          "visual": "overbought"
         }
       ]
     },
@@ -20765,7 +31366,8 @@
               "point_zh": "突破後迅速收回區間內為假突破，常反向成為止損或反轉訊號。",
               "point_en": "A quick return inside the range after a breakout is a false breakout and can become a stop or reversal signal."
             }
-          ]
+          ],
+          "visual": "breakout"
         },
         {
           "title_zh": "支撐／阻力回測",
@@ -20775,7 +31377,8 @@
               "point_zh": "突破後回測不破為確認；跌破後反彈不過為壓力確認。",
               "point_en": "A retest of a breakout that holds confirms it; a failed rebound after a breakdown confirms resistance."
             }
-          ]
+          ],
+          "visual": "support"
         }
       ]
     },
@@ -20999,7 +31602,8 @@
               "point_zh": "短期壓在長期之上為多頭排列，反之為空頭排列。",
               "point_en": "Short EMAs above long EMAs form a bullish alignment; the reverse is bearish."
             }
-          ]
+          ],
+          "visual": "crossover"
         }
       ]
     },
@@ -21222,7 +31826,8 @@
               "point_zh": "38.2%、50%、61.8% 為常見回撤支撐／阻力；跌破 61.8% 常削弱原趨勢。",
               "point_en": "38.2%, 50%, and 61.8% are common retracement support/resistance levels; a break below 61.8% often weakens the trend."
             }
-          ]
+          ],
+          "visual": "support"
         },
         {
           "title_zh": "支撐／阻力回測",
@@ -21232,7 +31837,8 @@
               "point_zh": "回撤位附近出現反彈可作支撐確認；跌破後反彈不過該位可作壓力確認。",
               "point_en": "A bounce near a retracement level confirms support; a failed rebound after a break confirms resistance."
             }
-          ]
+          ],
+          "visual": "support"
         }
       ]
     },
@@ -21376,7 +31982,8 @@
               "point_zh": "FVE 正值代表買方主導，負值代表賣方主導；由負轉正或由正轉負為壓力轉折。",
               "point_en": "Positive FVE indicates buyer dominance and negative seller dominance; a zero cross marks a pressure turn."
             }
-          ]
+          ],
+          "visual": "volume"
         }
       ]
     },
@@ -21690,7 +32297,8 @@
               "point_zh": "價格在雲帶上方偏多，下方偏空；雲帶厚度可作支撐阻力。",
               "point_en": "Price above the cloud is bullish and below it bearish; cloud thickness offers support and resistance."
             }
-          ]
+          ],
+          "visual": "trend"
         }
       ]
     },
@@ -21804,7 +32412,8 @@
               "point_zh": "K、D > 80 為超買，< 20 為超賣；J > 100 或 < 0 為極端區。",
               "point_en": "K or D above 80 is overbought and below 20 oversold; J above 100 or below 0 is an extreme."
             }
-          ]
+          ],
+          "visual": "overbought"
         },
         {
           "title_zh": "交叉",
@@ -21814,7 +32423,8 @@
               "point_zh": "K 上穿 D 為金叉，下穿為死叉；J 線更敏感，但假訊號也更多。",
               "point_en": "K crossing above D is a golden cross and below D a death cross; J is more sensitive but produces more false signals."
             }
-          ]
+          ],
+          "visual": "crossover"
         },
         {
           "title_zh": "背離",
@@ -21824,7 +32434,8 @@
               "point_zh": "價格創新高／低而 KDJ 未確認，代表動能背離。",
               "point_en": "A new price high or low not confirmed by KDJ is a momentum divergence."
             }
-          ]
+          ],
+          "visual": "divergence"
         }
       ]
     },
@@ -21936,7 +32547,8 @@
               "point_zh": "價格突破上軌／下軌為趨勢突破訊號；回踩中軌為趨勢延續觀察點。",
               "point_en": "A break above or below the channel is a trend breakout; a pullback to the midline is a trend-continuation observation."
             }
-          ]
+          ],
+          "visual": "channel"
         }
       ]
     },
@@ -22071,7 +32683,8 @@
               "point_zh": "KST 上穿零軸偏多、下穿偏空；與自身訊號線交叉可作確認。",
               "point_en": "KST crossing above zero is bullish and below zero bearish; crosses of its signal line add confirmation."
             }
-          ]
+          ],
+          "visual": "trend"
         }
       ]
     },
@@ -22181,7 +32794,8 @@
               "point_zh": "價格偏離均線過大即為超買／超賣；短線常見 +8%～+10% 超買、-8%～-10% 超賣，需依波動與週期調整。",
               "point_en": "A large deviation from the moving average can be overbought or oversold; +8% to +10% and -8% to -10% are common short-term references, adjusted for volatility and period."
             }
-          ]
+          ],
+          "visual": "overbought"
         }
       ]
     },
@@ -22302,7 +32916,8 @@
               "point_zh": "MACD 柱狀圖由綠翻紅或由紅翻綠，代表短線動能轉折。",
               "point_en": "The histogram flipping from green to red or red to green signals a short-term momentum turn."
             }
-          ]
+          ],
+          "visual": "crossover"
         },
         {
           "title_zh": "背離",
@@ -22312,7 +32927,8 @@
               "point_zh": "價格創新高但 MACD 未創新高為頂背離；價格創新低但 MACD 未創新低為底背離。",
               "point_en": "A new price high without a new MACD high is bearish divergence; a new price low without a new MACD low is bullish divergence."
             }
-          ]
+          ],
+          "visual": "divergence"
         }
       ]
     },
@@ -22426,7 +33042,8 @@
               "point_zh": "柱狀圖與價格背離時，提示動能可能衰竭。",
               "point_en": "Divergence between histogram and price can signal fading momentum."
             }
-          ]
+          ],
+          "visual": "momentum"
         }
       ]
     },
@@ -22647,7 +33264,8 @@
               "point_zh": "Mass Index > 27 後回落常作為趨勢反轉警訊；需配合價格確認。",
               "point_en": "Mass Index above 27 followed by a drop is often a reversal warning; confirm with price."
             }
-          ]
+          ],
+          "visual": "reversal"
         }
       ]
     },
@@ -22758,7 +33376,8 @@
               "point_zh": "MFI > 80 為超買，< 20 為超賣；價量結合，比單一價格指標更嚴格。",
               "point_en": "MFI above 80 is overbought and below 20 oversold; combining price and volume makes it stricter than a price-only oscillator."
             }
-          ]
+          ],
+          "visual": "overbought"
         },
         {
           "title_zh": "背離",
@@ -22768,7 +33387,8 @@
               "point_zh": "MFI 與價格背離代表資金動能衰竭；高位回落尤其值得留意。",
               "point_en": "MFI divergence from price signals fading money-flow momentum; a pullback from high levels deserves attention."
             }
-          ]
+          ],
+          "visual": "divergence"
         }
       ]
     },
@@ -23092,7 +33712,8 @@
               "point_zh": "價格上漲但 OBV 未同步放大或走低，代表上漲缺乏資金確認。",
               "point_en": "Price rising while OBV fails to rise or falls means the advance lacks money-flow confirmation."
             }
-          ]
+          ],
+          "visual": "volume"
         }
       ]
     },
@@ -23215,7 +33836,8 @@
               "point_zh": "價格在樞軸線上方偏多、下方偏空；觸及 R1／S1、R2／S2 為支撐阻力反應點。",
               "point_en": "Price above pivot is bullish and below it bearish; R1/S1 and R2/S2 are support/resistance reaction levels."
             }
-          ]
+          ],
+          "visual": "support"
         },
         {
           "title_zh": "突破與缺口",
@@ -23229,7 +33851,8 @@
               "point_zh": "跳空突破且不回補偏強；缺口快速回補常為動能不足；假突破後迅速收回區間常成反向訊號。",
               "point_en": "A gap breakout that holds is strong; a quick gap fill suggests weak momentum; a false breakout that returns into the range can be a reversal signal."
             }
-          ]
+          ],
+          "visual": "breakout"
         }
       ]
     },
@@ -23540,7 +34163,8 @@
               "point_zh": "RSI = 50 為多空分界；50 上方偏多，下方偏空。",
               "point_en": "RSI 50 is the long-short divide; above 50 is more bullish and below 50 more bearish."
             }
-          ]
+          ],
+          "visual": "overbought"
         },
         {
           "title_zh": "背離",
@@ -23554,7 +34178,8 @@
               "point_zh": "上升趨勢中價格回調低點抬高、RSI 低點降低，為隱藏背離，屬趨勢延續觀察。",
               "point_en": "In an uptrend, higher price lows with lower RSI lows form hidden divergence, a trend-continuation observation."
             }
-          ]
+          ],
+          "visual": "divergence"
         }
       ]
     },
@@ -23776,7 +34401,8 @@
               "point_zh": "價格由下向上穿越 SAR 點為翻多；由上向下穿越為翻空；SAR 亦作追蹤止損。",
               "point_en": "Price crossing above SAR flips bullish and crossing below flips bearish; SAR also serves as a trailing stop."
             }
-          ]
+          ],
+          "visual": "reversal"
         }
       ]
     },
@@ -23890,7 +34516,8 @@
               "point_zh": "短期均線在長期均線之上且依序排列為多頭排列；反之為空頭排列。",
               "point_en": "Short averages above long averages in sequence form a bullish alignment; the reverse is bearish."
             }
-          ]
+          ],
+          "visual": "crossover"
         }
       ]
     },
@@ -24016,7 +34643,8 @@
               "point_zh": "%K 上穿 %D 可視為短期轉強，下穿為轉弱；需配合趨勢。",
               "point_en": "%K crossing above %D can be read as short-term strengthening and a downside cross as weakening; confirm with trend."
             }
-          ]
+          ],
+          "visual": "overbought"
         },
         {
           "title_zh": "背離",
@@ -24026,7 +34654,8 @@
               "point_zh": "價格創新高但 %K 未創新高，或價格創新低但 %K 未創新低，代表動能背離。",
               "point_en": "A new price high without a new %K high, or a new price low without a new %K low, is a momentum divergence."
             }
-          ]
+          ],
+          "visual": "divergence"
         }
       ]
     },
@@ -24146,7 +34775,8 @@
               "point_zh": "取值 0～1；> 0.8 為超買，< 0.2 為超賣；對短期轉折更敏感。",
               "point_en": "Range 0–1; above 0.8 is overbought and below 0.2 oversold; it is more sensitive to short-term turns."
             }
-          ]
+          ],
+          "visual": "overbought"
         }
       ]
     },
@@ -24269,7 +34899,8 @@
               "point_zh": "價格突破 SuperTrend 線的方向翻轉，同時給出多空與移動止損。",
               "point_en": "A break of the SuperTrend line flips direction and provides both a long/short signal and a trailing stop."
             }
-          ]
+          ],
+          "visual": "reversal"
         }
       ]
     },
@@ -24379,7 +35010,8 @@
               "point_zh": "TRIX 上穿零軸偏多、下穿偏空；TRIX 與價格背離可用於觀察動能衰竭。",
               "point_en": "TRIX crossing above zero is bullish and below zero bearish; divergence from price can signal fading momentum."
             }
-          ]
+          ],
+          "visual": "crossover"
         }
       ]
     },
@@ -24501,7 +35133,8 @@
               "point_zh": "> 70 為超買，< 30 為超賣；多週期加權降低單一週期誤判。",
               "point_en": "Above 70 is overbought and below 30 oversold; multi-period weighting reduces single-period false signals."
             }
-          ]
+          ],
+          "visual": "overbought"
         }
       ]
     },
@@ -25012,7 +35645,8 @@
               "point_zh": "量比 > 1.5～2 為放量，< 0.5～0.8 為縮量；放量突破偏有效，放量滯漲偏警訊。",
               "point_en": "A volume ratio above 1.5–2 is expansion and below 0.5–0.8 contraction; expansion on a breakout is constructive, expansion with stalling price is a warning."
             }
-          ]
+          ],
+          "visual": "volume"
         }
       ]
     },
@@ -25134,7 +35768,8 @@
               "point_zh": "Vortex 兩線交叉確認趨勢方向與反轉；差值由負轉正偏多。",
               "point_en": "A Vortex line crossover confirms trend direction and reversal; a spread turning positive is bullish."
             }
-          ]
+          ],
+          "visual": "crossover"
         }
       ]
     },
@@ -25256,7 +35891,8 @@
               "point_zh": "VPT 與價格同向確認量價趨勢；與價格背離時提示內部動能轉弱。",
               "point_en": "VPT moving with price confirms volume-price trend; divergence from price signals weakening internal momentum."
             }
-          ]
+          ],
+          "visual": "volume"
         }
       ]
     },
@@ -25368,7 +36004,8 @@
               "point_zh": "價格站上 VWAP 偏多方控盤，跌破偏空方控盤；日內回踩 VWAP 不破為支撐確認。",
               "point_en": "Price above VWAP is bullish control and below it bearish; an intraday retest of VWAP that holds confirms support."
             }
-          ]
+          ],
+          "visual": "volume"
         }
       ]
     },
@@ -25589,7 +36226,8 @@
               "point_zh": "高於 -20 為超買，低於 -80 為超賣；方向與隨機指標相反。",
               "point_en": "Above -20 is overbought and below -80 oversold; it moves inversely to the stochastic oscillator."
             }
-          ]
+          ],
+          "visual": "overbought"
         }
       ]
     },
@@ -25803,7 +36441,8 @@
               "point_zh": "價格創新高但量能或寬度未確認時，需留意假突破與結構轉弱。",
               "point_en": "A new high without volume or breadth confirmation needs watching for false breakouts and weakening structure."
             }
-          ]
+          ],
+          "visual": "trend"
         }
       ]
     }
