@@ -69,6 +69,17 @@ class Relations(BaseModel):
     related_indicators: list[str] = Field(default_factory=list)
 
 
+class IndustryThreshold(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    industry_zh: str = ""
+    industry_en: str = ""
+    range_zh: str = ""
+    range_en: str = ""
+    note_zh: str = ""
+    note_en: str = ""
+
+
 class ValidationRule(BaseModel):
     model_config = ConfigDict(extra="allow")
 
@@ -124,6 +135,7 @@ class Indicator(BaseModel):
     accounting_notes: AccountingNotes
     key_terms: list[KeyTerm] = Field(default_factory=list)
     validation: list[ValidationRule] = Field(default_factory=list)
+    industry_thresholds: list[IndustryThreshold] = Field(default_factory=list)
     interpretation: InterpretationSpec = Field(default_factory=InterpretationSpec)
     ui: UISpec
     relations: Relations

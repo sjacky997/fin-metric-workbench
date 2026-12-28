@@ -1,10 +1,10 @@
 id: general-asset-turnover
 slug: asset-turnover
 name_zh: 總資產周轉率 · Asset turnover
-name_en: Asset turnover · Asset turnover
+name_en: Asset turnover
 abbr: Asset turnover
 title_zh: 總資產周轉率 · Asset turnover
-title_en: Asset turnover · Asset turnover
+title_en: Asset turnover
 subtitle_zh: 季度 · 資產運用效率
 subtitle_en: Quarterly · asset utilisation
 category: general
@@ -74,3 +74,40 @@ interpretation:
   long_term_zh: 長期高周轉需要持續的需求與營運效率；資本密集型企業的比率通常較低。
   long_term_en: Long-run high turnover needs demand and operating efficiency; capital-intensive businesses usually run lower
     ratios.
+industry_thresholds:
+- industry_zh: 銀行業
+  industry_en: Banking
+  range_zh: 不適用
+  range_en: Not meaningful
+  note_zh: 資產主要為金融資產，與一般企業不可比。
+  note_en: Assets are mainly financial and are not comparable with ordinary companies.
+- industry_zh: 能源與公用事業
+  industry_en: Energy & utilities
+  range_zh: 0.3–0.6×
+  range_en: 0.3–0.6×
+  note_zh: 資本密集，資產基數大。
+  note_en: Capital-intensive with a large asset base.
+- industry_zh: 房地產
+  industry_en: Real estate
+  range_zh: 0.2–0.5×
+  range_en: 0.2–0.5×
+  note_zh: 項目周期長，結轉較慢。
+  note_en: Long project cycles slow revenue recognition.
+- industry_zh: 製造業
+  industry_en: Manufacturing
+  range_zh: 0.8–1.5×
+  range_en: 0.8–1.5×
+  note_zh: 產能利用率與自動化會影響。
+  note_en: Utilisation and automation matter.
+- industry_zh: 消費零售
+  industry_en: Consumer & retail
+  range_zh: 1.5–3.0×
+  range_en: 1.5–3.0×
+  note_zh: 周轉快，但存貨與門店效率會影響。
+  note_en: High turnover, though inventory and store efficiency matter.
+- industry_zh: 科技與 SaaS
+  industry_en: Technology & SaaS
+  range_zh: 0.5–1.0×
+  range_en: 0.5–1.0×
+  note_zh: 輕資產，遞延收入會影響。
+  note_en: Asset-light; deferred revenue matters.

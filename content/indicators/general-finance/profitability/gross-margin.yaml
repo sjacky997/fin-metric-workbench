@@ -1,10 +1,10 @@
 id: general-gross-margin
 slug: gross-margin
 name_zh: 毛利率 · Gross profit margin
-name_en: Gross margin · Gross profit margin
+name_en: Gross margin
 abbr: GPM
 title_zh: 毛利率 · Gross profit margin
-title_en: Gross margin · Gross profit margin
+title_en: Gross margin
 subtitle_zh: 季度 · 毛利水平
 subtitle_en: Quarterly · gross profit level
 category: general
@@ -81,3 +81,40 @@ key_terms:
   label_en: COGS
   definition_zh: 直接與產品銷售相關的營業支出。
   definition_en: Direct operating expense tied to goods sold.
+industry_thresholds:
+- industry_zh: 銀行業
+  industry_en: Banking
+  range_zh: 不適用
+  range_en: Not meaningful
+  note_zh: 銀行看淨息差 NIM，而非毛利率。
+  note_en: Banks use net interest margin rather than gross margin.
+- industry_zh: 能源與公用事業
+  industry_en: Energy & utilities
+  range_zh: 20%–40%
+  range_en: 20%–40%
+  note_zh: 燃料、監管與電價機制會影響。
+  note_en: Fuel, regulation, and tariff mechanisms matter.
+- industry_zh: 房地產
+  industry_en: Real estate
+  range_zh: 20%–35%
+  range_en: 20%–35%
+  note_zh: 項目結轉與土地成本會影響。
+  note_en: Project recognition and land expense matter.
+- industry_zh: 製造業
+  industry_en: Manufacturing
+  range_zh: 15%–30%
+  range_en: 15%–30%
+  note_zh: 原材料與規模經濟會影響。
+  note_en: Raw materials and scale matter.
+- industry_zh: 消費零售
+  industry_en: Consumer & retail
+  range_zh: 20%–40%
+  range_en: 20%–40%
+  note_zh: 折扣、產品組合與渠道會影響。
+  note_en: Discounts, product mix, and channels matter.
+- industry_zh: 科技與 SaaS
+  industry_en: Technology & SaaS
+  range_zh: 70%–85%
+  range_en: 70%–85%
+  note_zh: 軟件與訂閱收入通常有較高毛利。
+  note_en: Software and subscription revenue often carries higher gross margin.

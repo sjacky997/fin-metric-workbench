@@ -1,10 +1,10 @@
 id: general-interest-coverage
 slug: interest-coverage
 name_zh: 利息保障倍數 · Interest coverage
-name_en: Interest coverage · Interest coverage
+name_en: Interest coverage
 abbr: Interest coverage
 title_zh: 利息保障倍數 · Interest coverage
-title_en: Interest coverage · Interest coverage
+title_en: Interest coverage
 subtitle_zh: 季度 · 利息覆蓋
 subtitle_en: Quarterly · interest cover
 category: general
@@ -78,3 +78,40 @@ key_terms:
   label_en: Earnings before interest and taxes
   definition_zh: 扣除利息與稅項前的經營利潤。
   definition_en: Operating profit before interest and taxes.
+industry_thresholds:
+- industry_zh: 銀行業
+  industry_en: Banking
+  range_zh: 不適用
+  range_en: Not meaningful
+  note_zh: 利息是銀行核心業務，不能看一般利息保障倍數。
+  note_en: Interest is a core banking business, so a general coverage ratio is not meaningful.
+- industry_zh: 能源與公用事業
+  industry_en: Energy & utilities
+  range_zh: 2.5–4.0×
+  range_en: 2.5–4.0×
+  note_zh: 穩定但高負債。
+  note_en: Stable but highly leveraged.
+- industry_zh: 房地產
+  industry_en: Real estate
+  range_zh: 3.0–5.0×
+  range_en: 3.0–5.0×
+  note_zh: 項目周期與利率敏感度會影響。
+  note_en: Project cycles and rate sensitivity matter.
+- industry_zh: 製造業
+  industry_en: Manufacturing
+  range_zh: 5.0–10.0×
+  range_en: 5.0–10.0×
+  note_zh: 盈利波動與負債水平會影響。
+  note_en: Earnings volatility and debt levels matter.
+- industry_zh: 消費零售
+  industry_en: Consumer & retail
+  range_zh: 4.0–8.0×
+  range_en: 4.0–8.0×
+  note_zh: 租賃利息會拉低倍數。
+  note_en: Lease interest lowers coverage.
+- industry_zh: 科技與 SaaS
+  industry_en: Technology & SaaS
+  range_zh: 10.0×+
+  range_en: 10.0×+
+  note_zh: 不少公司負債低或無債務。
+  note_en: Many companies carry little or no debt.

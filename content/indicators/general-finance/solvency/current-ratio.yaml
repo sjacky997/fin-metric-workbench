@@ -1,10 +1,10 @@
 id: general-current-ratio
 slug: current-ratio
 name_zh: 流動比率 · Current ratio
-name_en: Current ratio · Current ratio
+name_en: Current ratio
 abbr: Current ratio
 title_zh: 流動比率 · Current ratio
-title_en: Current ratio · Current ratio
+title_en: Current ratio
 subtitle_zh: 季度 · 短期償債能力
 subtitle_en: Quarterly · short-term liquidity
 category: general
@@ -74,3 +74,40 @@ interpretation:
   short_term_en: A falling current ratio can quickly raise short-term repayment pressure; a rising ratio adds a buffer.
   long_term_zh: 長期過高可能代表資金運用效率不足；過低則需看現金流與借貸彈性。
   long_term_en: A persistently high ratio may signal inefficient use of funds; a low ratio needs cash flow and borrowing flexibility.
+industry_thresholds:
+- industry_zh: 銀行業
+  industry_en: Banking
+  range_zh: 不適用
+  range_en: Not meaningful
+  note_zh: 資產負債結構不同，改看流動性覆蓋率。
+  note_en: The balance-sheet structure differs; use liquidity coverage instead.
+- industry_zh: 能源與公用事業
+  industry_en: Energy & utilities
+  range_zh: 0.8–1.2
+  range_en: 0.8–1.2
+  note_zh: 穩定收費現金流支持較低比率。
+  note_en: Stable utility cash flow supports a lower ratio.
+- industry_zh: 房地產
+  industry_en: Real estate
+  range_zh: 1.0–1.5
+  range_en: 1.0–1.5
+  note_zh: 預收與應付工程款會影響。
+  note_en: Pre-sales and construction payables affect the ratio.
+- industry_zh: 製造業
+  industry_en: Manufacturing
+  range_zh: 1.2–2.0
+  range_en: 1.2–2.0
+  note_zh: 存貨與應收帳款佔比較高。
+  note_en: Inventory and receivables are relatively large.
+- industry_zh: 消費零售
+  industry_en: Consumer & retail
+  range_zh: 1.0–1.5
+  range_en: 1.0–1.5
+  note_zh: 現金銷售有助流動性，但存貨佔比高。
+  note_en: Cash sales help liquidity, but inventory is large.
+- industry_zh: 科技與 SaaS
+  industry_en: Technology & SaaS
+  range_zh: 1.5–3.0
+  range_en: 1.5–3.0
+  note_zh: 遞延收入與現金餘額會影響。
+  note_en: Deferred revenue and cash balances matter.

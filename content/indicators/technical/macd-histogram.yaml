@@ -1,10 +1,10 @@
 id: technical-macd-histogram
 slug: macd-histogram
 name_zh: MACD 柱狀圖 · MACD histogram
-name_en: MACD histogram · MACD histogram
+name_en: MACD histogram
 abbr: MACD hist.
 title_zh: MACD 柱狀圖 · MACD histogram
-title_en: MACD histogram · MACD histogram
+title_en: MACD histogram
 subtitle_zh: 日線 · 快線與訊號線的距離
 subtitle_en: Daily · distance between MACD and its signal line
 category: technical

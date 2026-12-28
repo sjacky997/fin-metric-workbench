@@ -1,10 +1,10 @@
 id: general-net-margin
 slug: net-margin
 name_zh: 淨利率 · Net profit margin
-name_en: Net margin · Net profit margin
+name_en: Net margin
 abbr: NPM
 title_zh: 淨利率 · Net profit margin
-title_en: Net margin · Net profit margin
+title_en: Net margin
 subtitle_zh: 季度 · 最終盈利水平
 subtitle_en: Quarterly · bottom-line profitability
 category: general
@@ -73,3 +73,40 @@ interpretation:
     expenses, or taxes.
   long_term_zh: 長期淨利率需觀察費用控制與一次性項目；高利潤率可能吸引競爭。
   long_term_en: Long-run net margin requires watching expense discipline and one-off items; high margins can attract competition.
+industry_thresholds:
+- industry_zh: 銀行業
+  industry_en: Banking
+  range_zh: 20%–35%
+  range_en: 20%–35%
+  note_zh: 撥備與利息會影響，通常更常看 ROA/ROE。
+  note_en: Provisions and interest matter; ROA/ROE are usually more relevant.
+- industry_zh: 能源與公用事業
+  industry_en: Energy & utilities
+  range_zh: 10%–20%
+  range_en: 10%–20%
+  note_zh: 資本開支與監管回報會影響。
+  note_en: Capital spending and regulated returns matter.
+- industry_zh: 房地產
+  industry_en: Real estate
+  range_zh: 5%–15%
+  range_en: 5%–15%
+  note_zh: 利息資本化與項目結轉會影響。
+  note_en: Capitalised interest and project recognition matter.
+- industry_zh: 製造業
+  industry_en: Manufacturing
+  range_zh: 5%–10%
+  range_en: 5%–10%
+  note_zh: 規模、價格與自動化程度會影響。
+  note_en: Scale, pricing, and automation matter.
+- industry_zh: 消費零售
+  industry_en: Consumer & retail
+  range_zh: 2%–8%
+  range_en: 2%–8%
+  note_zh: 薄利多銷，周轉與費用控制重要。
+  note_en: Low-margin, high-volume models need turnover and expense control.
+- industry_zh: 科技與 SaaS
+  industry_en: Technology & SaaS
+  range_zh: 10%–25%
+  range_en: 10%–25%
+  note_zh: 成熟期水平；高增長期可能虧損。
+  note_en: Mature-stage levels; high-growth companies may be loss-making.

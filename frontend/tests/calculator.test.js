@@ -17,7 +17,9 @@ const FM = setup([
   'js/utils/format.js',
   'js/utils/formula.js',
   'js/components/variable-form.js',
-  'js/components/result-panel.js'
+  'js/components/result-panel.js',
+  'js/components/formula-view.js',
+  'js/components/indicator-diagram.js'
 ]);
 
 const { check, done } = createHarness();
@@ -41,6 +43,16 @@ check('supports the whitelisted functions and unary minus', () => {
   assert.strictEqual(formula.evaluateExpression('min(4, 2, 8)'), 2);
   assert.strictEqual(formula.evaluateExpression('gt(2, 1) + lt(1, 2)'), 2);
   assert.strictEqual(formula.evaluateExpression('gte(3, 2) + lte(3, 2)'), 1);
+});
+
+check('formula display includes the output symbol and equals sign', () => {
+  const html = FM.components.formulaView.renderHtml({
+    abbr: 'GDP',
+    title_en: 'GDP · Gross domestic product',
+    formula: { expression: 'a + b' }
+  }, { accounting: false });
+  assert.match(html, /GDP = a \+ b/);
+  assert.match(html, /data-copy-text="GDP = a \+ b"/);
 });
 
 check('rejects division by zero and unknown names', () => {
@@ -152,6 +164,18 @@ check('explains the API calculation source in the result panel', () => {
   }, indicator);
   assert.match(html, /API 計算/);
   assert.match(html, /FastAPI 後端/);
+});
+
+check('renders explanatory diagrams for every technical indicator', () => {
+  const technical = indicators.filter((indicator) => indicator.category === 'technical');
+  assert.strictEqual(technical.length, 12);
+  technical.forEach((indicator) => {
+    const html = FM.components.indicatorDiagram.renderHtml(indicator);
+    assert.match(html, new RegExp('data-diagram-id="' + indicator.id + '"'));
+    assert.match(html, /<svg/);
+    assert.match(html, /diagram-caption/);
+  });
+  assert.strictEqual(FM.components.indicatorDiagram.renderHtml(indicators.find((item) => item.id === 'macro-cpi')), '');
 });
 
 check('every indicator has bilingual judgement guidance', () => {

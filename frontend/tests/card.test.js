@@ -40,6 +40,8 @@ check('loads the full indicator catalogue', () => {
   assert.ok(find('general-piotroski-f-score'));
   assert.ok(find('valuation-fcff'));
   assert.ok(find('valuation-dcf-per-share'));
+  assert.strictEqual(find('general-sustainable-growth').title_en, 'Sustainable growth rate');
+  assert.strictEqual(find('general-debt-to-asset').industry_thresholds.length, 6);
 });
 
 check('removes category badge duplicates from tags', () => {

@@ -1,10 +1,10 @@
 id: valuation-graham-value
 slug: graham-value
 name_zh: 格雷厄姆估值 · Graham number
-name_en: Graham value · Graham number
+name_en: Graham number
 abbr: Graham number
 title_zh: 格雷厄姆估值 · Graham number
-title_en: Graham value · Graham number
+title_en: Graham number
 subtitle_zh: 季度 · 保守的每股價值上限
 subtitle_en: Quarterly · conservative per-share value benchmark
 category: valuation

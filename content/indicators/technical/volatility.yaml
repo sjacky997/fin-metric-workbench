@@ -1,10 +1,10 @@
 id: technical-volatility
 slug: volatility
 name_zh: 年化波動率 · Annualised volatility
-name_en: Annualised volatility · Annualised volatility
+name_en: Annualised volatility
 abbr: Volatility
 title_zh: 年化波動率 · Annualised volatility
-title_en: Annualised volatility · Annualised volatility
+title_en: Annualised volatility
 subtitle_zh: 日線 · 日收益率波動年化
 subtitle_en: Daily · annualised daily-return volatility
 category: technical

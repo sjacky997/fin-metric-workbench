@@ -106,10 +106,10 @@
       "id": "macro-exchange-rate",
       "slug": "exchange-rate",
       "name_zh": "匯率 · CNY/USD 即期匯率",
-      "name_en": "Exchange rate · CNY/USD spot rate",
+      "name_en": "CNY/USD exchange rate",
       "abbr": "CNY/USD",
       "title_zh": "匯率 · CNY/USD 即期匯率",
-      "title_en": "Exchange rate · CNY/USD spot rate",
+      "title_en": "CNY/USD exchange rate",
       "subtitle_zh": "每日 · 外匯價格",
       "subtitle_en": "Daily · foreign exchange",
       "category": "macro",
@@ -208,12 +208,12 @@
     {
       "id": "macro-gdp",
       "slug": "gdp",
-      "name_zh": "GDP · 支出法國內生產總值",
+      "name_zh": "GDP · 國內生產總值",
       "name_en": "GDP · Expenditure-based gross domestic product",
       "abbr": "GDP",
-      "title_zh": "GDP · 支出法國內生產總值",
+      "title_zh": "GDP · 國內生產總值",
       "title_en": "GDP · Expenditure-based gross domestic product",
-      "subtitle_zh": "季度 · 經濟總量與增長",
+      "subtitle_zh": "季度 · 支出法 GDP",
       "subtitle_en": "Quarterly · economic output",
       "category": "macro",
       "sector_tags": [],
@@ -221,7 +221,7 @@
         "macro"
       ],
       "frequency": "quarterly",
-      "definition_zh": "支出法國內生產總值從最終消費、資本形成與淨出口三個角度加總，衡量一段時間內經濟體創造的最終產品與服務價值。",
+      "definition_zh": "國內生產總值（支出法）從最終消費、資本形成與淨出口三個角度加總，衡量一段時間內經濟體創造的最終產品與服務價值。",
       "definition_en": "Expenditure-based GDP sums final consumption, gross capital formation, and net exports to measure the value of final goods and services produced in an economy.",
       "inputs": [
         {
@@ -549,10 +549,10 @@
       "id": "macro-policy-rate",
       "slug": "policy-rate",
       "name_zh": "政策利率 · 實際政策利率",
-      "name_en": "Policy rate · Real policy rate",
+      "name_en": "Real policy rate",
       "abbr": "Policy rate",
       "title_zh": "政策利率 · 實際政策利率",
-      "title_en": "Policy rate · Real policy rate",
+      "title_en": "Real policy rate",
       "subtitle_zh": "月度 · 政策利率與通脹",
       "subtitle_en": "Monthly · policy rate and inflation",
       "category": "macro",
@@ -741,10 +741,10 @@
       "id": "macro-treasury-yield",
       "slug": "treasury-yield",
       "name_zh": "國債收益率 · 10Y-1Y 期限利差",
-      "name_en": "Treasury yields · 10Y-1Y term spread",
+      "name_en": "10Y-1Y Treasury yield spread",
       "abbr": "10Y-1Y",
       "title_zh": "國債收益率 · 10Y-1Y 期限利差",
-      "title_en": "Treasury yields · 10Y-1Y term spread",
+      "title_en": "10Y-1Y Treasury yield spread",
       "subtitle_zh": "每日 · 利率曲線形態",
       "subtitle_en": "Daily · shape of the yield curve",
       "category": "macro",
@@ -991,10 +991,10 @@
       "id": "general-asset-turnover",
       "slug": "asset-turnover",
       "name_zh": "總資產周轉率 · Asset turnover",
-      "name_en": "Asset turnover · Asset turnover",
+      "name_en": "Asset turnover",
       "abbr": "Asset turnover",
       "title_zh": "總資產周轉率 · Asset turnover",
-      "title_en": "Asset turnover · Asset turnover",
+      "title_en": "Asset turnover",
       "subtitle_zh": "季度 · 資產運用效率",
       "subtitle_en": "Quarterly · asset utilisation",
       "category": "general",
@@ -1074,7 +1074,57 @@
         "short_term_en": "Rising asset turnover can quickly show revenue growing faster than assets; a decline may mean assets are expanding faster than revenue.",
         "long_term_zh": "長期高周轉需要持續的需求與營運效率；資本密集型企業的比率通常較低。",
         "long_term_en": "Long-run high turnover needs demand and operating efficiency; capital-intensive businesses usually run lower ratios."
-      }
+      },
+      "industry_thresholds": [
+        {
+          "industry_zh": "銀行業",
+          "industry_en": "Banking",
+          "range_zh": "不適用",
+          "range_en": "Not meaningful",
+          "note_zh": "資產主要為金融資產，與一般企業不可比。",
+          "note_en": "Assets are mainly financial and are not comparable with ordinary companies."
+        },
+        {
+          "industry_zh": "能源與公用事業",
+          "industry_en": "Energy & utilities",
+          "range_zh": "0.3–0.6×",
+          "range_en": "0.3–0.6×",
+          "note_zh": "資本密集，資產基數大。",
+          "note_en": "Capital-intensive with a large asset base."
+        },
+        {
+          "industry_zh": "房地產",
+          "industry_en": "Real estate",
+          "range_zh": "0.2–0.5×",
+          "range_en": "0.2–0.5×",
+          "note_zh": "項目周期長，結轉較慢。",
+          "note_en": "Long project cycles slow revenue recognition."
+        },
+        {
+          "industry_zh": "製造業",
+          "industry_en": "Manufacturing",
+          "range_zh": "0.8–1.5×",
+          "range_en": "0.8–1.5×",
+          "note_zh": "產能利用率與自動化會影響。",
+          "note_en": "Utilisation and automation matter."
+        },
+        {
+          "industry_zh": "消費零售",
+          "industry_en": "Consumer & retail",
+          "range_zh": "1.5–3.0×",
+          "range_en": "1.5–3.0×",
+          "note_zh": "周轉快，但存貨與門店效率會影響。",
+          "note_en": "High turnover, though inventory and store efficiency matter."
+        },
+        {
+          "industry_zh": "科技與 SaaS",
+          "industry_en": "Technology & SaaS",
+          "range_zh": "0.5–1.0×",
+          "range_en": "0.5–1.0×",
+          "note_zh": "輕資產，遞延收入會影響。",
+          "note_en": "Asset-light; deferred revenue matters."
+        }
+      ]
     },
     {
       "id": "general-beneish-m-score",
@@ -1245,10 +1295,10 @@
       "id": "general-current-ratio",
       "slug": "current-ratio",
       "name_zh": "流動比率 · Current ratio",
-      "name_en": "Current ratio · Current ratio",
+      "name_en": "Current ratio",
       "abbr": "Current ratio",
       "title_zh": "流動比率 · Current ratio",
-      "title_en": "Current ratio · Current ratio",
+      "title_en": "Current ratio",
       "subtitle_zh": "季度 · 短期償債能力",
       "subtitle_en": "Quarterly · short-term liquidity",
       "category": "general",
@@ -1328,16 +1378,66 @@
         "short_term_en": "A falling current ratio can quickly raise short-term repayment pressure; a rising ratio adds a buffer.",
         "long_term_zh": "長期過高可能代表資金運用效率不足；過低則需看現金流與借貸彈性。",
         "long_term_en": "A persistently high ratio may signal inefficient use of funds; a low ratio needs cash flow and borrowing flexibility."
-      }
+      },
+      "industry_thresholds": [
+        {
+          "industry_zh": "銀行業",
+          "industry_en": "Banking",
+          "range_zh": "不適用",
+          "range_en": "Not meaningful",
+          "note_zh": "資產負債結構不同，改看流動性覆蓋率。",
+          "note_en": "The balance-sheet structure differs; use liquidity coverage instead."
+        },
+        {
+          "industry_zh": "能源與公用事業",
+          "industry_en": "Energy & utilities",
+          "range_zh": "0.8–1.2",
+          "range_en": "0.8–1.2",
+          "note_zh": "穩定收費現金流支持較低比率。",
+          "note_en": "Stable utility cash flow supports a lower ratio."
+        },
+        {
+          "industry_zh": "房地產",
+          "industry_en": "Real estate",
+          "range_zh": "1.0–1.5",
+          "range_en": "1.0–1.5",
+          "note_zh": "預收與應付工程款會影響。",
+          "note_en": "Pre-sales and construction payables affect the ratio."
+        },
+        {
+          "industry_zh": "製造業",
+          "industry_en": "Manufacturing",
+          "range_zh": "1.2–2.0",
+          "range_en": "1.2–2.0",
+          "note_zh": "存貨與應收帳款佔比較高。",
+          "note_en": "Inventory and receivables are relatively large."
+        },
+        {
+          "industry_zh": "消費零售",
+          "industry_en": "Consumer & retail",
+          "range_zh": "1.0–1.5",
+          "range_en": "1.0–1.5",
+          "note_zh": "現金銷售有助流動性，但存貨佔比高。",
+          "note_en": "Cash sales help liquidity, but inventory is large."
+        },
+        {
+          "industry_zh": "科技與 SaaS",
+          "industry_en": "Technology & SaaS",
+          "range_zh": "1.5–3.0",
+          "range_en": "1.5–3.0",
+          "note_zh": "遞延收入與現金餘額會影響。",
+          "note_en": "Deferred revenue and cash balances matter."
+        }
+      ]
     },
     {
       "id": "general-days-inventory",
       "slug": "days-inventory",
       "name_zh": "Days Inventory · 存貨周轉天數",
-      "name_en": "Days Inventory · Days inventory",
+      "name_en": "Days inventory",
       "abbr": "Days inventory",
       "title_zh": "Days Inventory · 存貨周轉天數",
-      "title_en": "Days Inventory · Days inventory",
+      "title_en": "Days inventory",
       "subtitle_zh": "季度 · 存貨去化速度",
       "subtitle_en": "Quarterly · inventory clearing speed",
       "category": "general",
@@ -1439,16 +1539,66 @@
           "definition_zh": "直接與產品銷售相關的營業支出。",
           "definition_en": "Direct operating expense tied to goods sold."
         }
+      ],
+      "industry_thresholds": [
+        {
+          "industry_zh": "銀行業",
+          "industry_en": "Banking",
+          "range_zh": "不適用",
+          "range_en": "Not applicable",
+          "note_zh": "銀行沒有實體存貨。",
+          "note_en": "Banks have no physical inventory."
+        },
+        {
+          "industry_zh": "能源與公用事業",
+          "industry_en": "Energy & utilities",
+          "range_zh": "不適用",
+          "range_en": "Not applicable",
+          "note_zh": "公用事業通常沒有存貨周轉概念。",
+          "note_en": "Utilities generally do not report inventory days."
+        },
+        {
+          "industry_zh": "房地產",
+          "industry_en": "Real estate",
+          "range_zh": "高（數年）",
+          "range_en": "High (several years)",
+          "note_zh": "開發周期長，應看存貨去化與預售。",
+          "note_en": "Development cycles are long; use inventory clearing and pre-sales."
+        },
+        {
+          "industry_zh": "製造業",
+          "industry_en": "Manufacturing",
+          "range_zh": "45–90 天",
+          "range_en": "45–90 days",
+          "note_zh": "原材料與製成品結構會影響。",
+          "note_en": "Raw-material and finished-goods mix matter."
+        },
+        {
+          "industry_zh": "消費零售",
+          "industry_en": "Consumer & retail",
+          "range_zh": "30–90 天",
+          "range_en": "30–90 days",
+          "note_zh": "生鮮與快時尚較短，耐用品的存貨天數較長。",
+          "note_en": "Fresh food and fast fashion are shorter; durables are longer."
+        },
+        {
+          "industry_zh": "科技與 SaaS",
+          "industry_en": "Technology & SaaS",
+          "range_zh": "不適用",
+          "range_en": "Not applicable",
+          "note_zh": "通常沒有實體存貨。",
+          "note_en": "Usually no physical inventory."
+        }
       ]
     },
     {
       "id": "general-debt-to-asset",
       "slug": "debt-to-asset",
       "name_zh": "資產負債率 · Debt-to-asset ratio",
-      "name_en": "Debt-to-asset ratio · Debt-to-asset ratio",
+      "name_en": "Debt-to-asset ratio",
       "abbr": "Debt/assets",
       "title_zh": "資產負債率 · Debt-to-asset ratio",
-      "title_en": "Debt-to-asset ratio · Debt-to-asset ratio",
+      "title_en": "Debt-to-asset ratio",
       "subtitle_zh": "季度 · 財務槓桿",
       "subtitle_en": "Quarterly · financial leverage",
       "category": "general",
@@ -1528,16 +1678,66 @@
         "short_term_en": "Higher leverage can quickly amplify equity returns but also raises interest and refinancing risk.",
         "long_term_zh": "長期高槓桿需靠現金流與資產質量支撐；去槓桿可能壓抑增長。",
         "long_term_en": "Long-run high leverage needs cash flow and asset quality; deleveraging can restrain growth."
-      }
+      },
+      "industry_thresholds": [
+        {
+          "industry_zh": "銀行業",
+          "industry_en": "Banking",
+          "range_zh": "90%–95%+",
+          "range_en": "Above 90%–95%",
+          "note_zh": "存款負債為主，與一般企業不可直接比較；資本另看 CET1。",
+          "note_en": "Deposits dominate liabilities and are not comparable with ordinary companies; capital is measured by CET1."
+        },
+        {
+          "industry_zh": "能源與公用事業",
+          "industry_en": "Energy & utilities",
+          "range_zh": "50%–70%",
+          "range_en": "50%–70%",
+          "note_zh": "收費現金流穩定，可承受較高槓桿。",
+          "note_en": "Stable utility cash flow supports higher leverage."
+        },
+        {
+          "industry_zh": "房地產",
+          "industry_en": "Real estate",
+          "range_zh": "70%–80%+",
+          "range_en": "70%–80%+",
+          "note_zh": "預售、項目融資與土地儲備會影響；三道紅線另有限制。",
+          "note_en": "Pre-sales, project finance, and land reserves matter; the three red lines add separate limits."
+        },
+        {
+          "industry_zh": "製造業",
+          "industry_en": "Manufacturing",
+          "range_zh": "40%–60%",
+          "range_en": "40%–60%",
+          "note_zh": "資本密集度與行業周期會影響。",
+          "note_en": "Capital intensity and the industry cycle matter."
+        },
+        {
+          "industry_zh": "消費零售",
+          "industry_en": "Consumer & retail",
+          "range_zh": "50%–70%",
+          "range_en": "50%–70%",
+          "note_zh": "租賃負債可能推高比率。",
+          "note_en": "Lease liabilities can raise the ratio."
+        },
+        {
+          "industry_zh": "科技與 SaaS",
+          "industry_en": "Technology & SaaS",
+          "range_zh": "20%–50%",
+          "range_en": "20%–50%",
+          "note_zh": "輕資產、低負債較常見，但收購與遞延收入會影響。",
+          "note_en": "Asset-light companies often carry less debt; acquisitions and deferred revenue can change the picture."
+        }
+      ]
     },
     {
       "id": "general-free-cashflow",
       "slug": "free-cashflow",
       "name_zh": "自由現金流 · Free cash flow",
-      "name_en": "Free cash flow · Free cash flow",
+      "name_en": "Free cash flow",
       "abbr": "FCF",
       "title_zh": "自由現金流 · Free cash flow",
-      "title_en": "Free cash flow · Free cash flow",
+      "title_en": "Free cash flow",
       "subtitle_zh": "季度 · 可分配現金",
       "subtitle_en": "Quarterly · cash available after investment",
       "category": "general",
@@ -1633,10 +1833,10 @@
       "id": "general-gross-margin",
       "slug": "gross-margin",
       "name_zh": "毛利率 · Gross profit margin",
-      "name_en": "Gross margin · Gross profit margin",
+      "name_en": "Gross margin",
       "abbr": "GPM",
       "title_zh": "毛利率 · Gross profit margin",
-      "title_en": "Gross margin · Gross profit margin",
+      "title_en": "Gross margin",
       "subtitle_zh": "季度 · 毛利水平",
       "subtitle_en": "Quarterly · gross profit level",
       "category": "general",
@@ -1725,16 +1925,66 @@
           "definition_zh": "直接與產品銷售相關的營業支出。",
           "definition_en": "Direct operating expense tied to goods sold."
         }
+      ],
+      "industry_thresholds": [
+        {
+          "industry_zh": "銀行業",
+          "industry_en": "Banking",
+          "range_zh": "不適用",
+          "range_en": "Not meaningful",
+          "note_zh": "銀行看淨息差 NIM，而非毛利率。",
+          "note_en": "Banks use net interest margin rather than gross margin."
+        },
+        {
+          "industry_zh": "能源與公用事業",
+          "industry_en": "Energy & utilities",
+          "range_zh": "20%–40%",
+          "range_en": "20%–40%",
+          "note_zh": "燃料、監管與電價機制會影響。",
+          "note_en": "Fuel, regulation, and tariff mechanisms matter."
+        },
+        {
+          "industry_zh": "房地產",
+          "industry_en": "Real estate",
+          "range_zh": "20%–35%",
+          "range_en": "20%–35%",
+          "note_zh": "項目結轉與土地成本會影響。",
+          "note_en": "Project recognition and land expense matter."
+        },
+        {
+          "industry_zh": "製造業",
+          "industry_en": "Manufacturing",
+          "range_zh": "15%–30%",
+          "range_en": "15%–30%",
+          "note_zh": "原材料與規模經濟會影響。",
+          "note_en": "Raw materials and scale matter."
+        },
+        {
+          "industry_zh": "消費零售",
+          "industry_en": "Consumer & retail",
+          "range_zh": "20%–40%",
+          "range_en": "20%–40%",
+          "note_zh": "折扣、產品組合與渠道會影響。",
+          "note_en": "Discounts, product mix, and channels matter."
+        },
+        {
+          "industry_zh": "科技與 SaaS",
+          "industry_en": "Technology & SaaS",
+          "range_zh": "70%–85%",
+          "range_en": "70%–85%",
+          "note_zh": "軟件與訂閱收入通常有較高毛利。",
+          "note_en": "Software and subscription revenue often carries higher gross margin."
+        }
       ]
     },
     {
       "id": "general-interest-coverage",
       "slug": "interest-coverage",
       "name_zh": "利息保障倍數 · Interest coverage",
-      "name_en": "Interest coverage · Interest coverage",
+      "name_en": "Interest coverage",
       "abbr": "Interest coverage",
       "title_zh": "利息保障倍數 · Interest coverage",
-      "title_en": "Interest coverage · Interest coverage",
+      "title_en": "Interest coverage",
       "subtitle_zh": "季度 · 利息覆蓋",
       "subtitle_en": "Quarterly · interest cover",
       "category": "general",
@@ -1823,16 +2073,66 @@
           "definition_zh": "扣除利息與稅項前的經營利潤。",
           "definition_en": "Operating profit before interest and taxes."
         }
+      ],
+      "industry_thresholds": [
+        {
+          "industry_zh": "銀行業",
+          "industry_en": "Banking",
+          "range_zh": "不適用",
+          "range_en": "Not meaningful",
+          "note_zh": "利息是銀行核心業務，不能看一般利息保障倍數。",
+          "note_en": "Interest is a core banking business, so a general coverage ratio is not meaningful."
+        },
+        {
+          "industry_zh": "能源與公用事業",
+          "industry_en": "Energy & utilities",
+          "range_zh": "2.5–4.0×",
+          "range_en": "2.5–4.0×",
+          "note_zh": "穩定但高負債。",
+          "note_en": "Stable but highly leveraged."
+        },
+        {
+          "industry_zh": "房地產",
+          "industry_en": "Real estate",
+          "range_zh": "3.0–5.0×",
+          "range_en": "3.0–5.0×",
+          "note_zh": "項目周期與利率敏感度會影響。",
+          "note_en": "Project cycles and rate sensitivity matter."
+        },
+        {
+          "industry_zh": "製造業",
+          "industry_en": "Manufacturing",
+          "range_zh": "5.0–10.0×",
+          "range_en": "5.0–10.0×",
+          "note_zh": "盈利波動與負債水平會影響。",
+          "note_en": "Earnings volatility and debt levels matter."
+        },
+        {
+          "industry_zh": "消費零售",
+          "industry_en": "Consumer & retail",
+          "range_zh": "4.0–8.0×",
+          "range_en": "4.0–8.0×",
+          "note_zh": "租賃利息會拉低倍數。",
+          "note_en": "Lease interest lowers coverage."
+        },
+        {
+          "industry_zh": "科技與 SaaS",
+          "industry_en": "Technology & SaaS",
+          "range_zh": "10.0×+",
+          "range_en": "10.0×+",
+          "note_zh": "不少公司負債低或無債務。",
+          "note_en": "Many companies carry little or no debt."
+        }
       ]
     },
     {
       "id": "general-inventory-turnover",
       "slug": "inventory-turnover",
       "name_zh": "存貨周轉率 · Inventory turnover",
-      "name_en": "Inventory turnover · Inventory turnover",
+      "name_en": "Inventory turnover",
       "abbr": "Inventory turnover",
       "title_zh": "存貨周轉率 · Inventory turnover",
-      "title_en": "Inventory turnover · Inventory turnover",
+      "title_en": "Inventory turnover",
       "subtitle_zh": "季度 · 存貨變現速度",
       "subtitle_en": "Quarterly · inventory velocity",
       "category": "general",
@@ -1921,16 +2221,66 @@
           "definition_zh": "直接與產品銷售相關的營業支出。",
           "definition_en": "Direct operating expense tied to goods sold."
         }
+      ],
+      "industry_thresholds": [
+        {
+          "industry_zh": "銀行業",
+          "industry_en": "Banking",
+          "range_zh": "不適用",
+          "range_en": "Not applicable",
+          "note_zh": "銀行沒有實體存貨。",
+          "note_en": "Banks have no physical inventory."
+        },
+        {
+          "industry_zh": "能源與公用事業",
+          "industry_en": "Energy & utilities",
+          "range_zh": "不適用",
+          "range_en": "Not applicable",
+          "note_zh": "公用事業通常沒有存貨周轉概念。",
+          "note_en": "Utilities generally do not report inventory turnover."
+        },
+        {
+          "industry_zh": "房地產",
+          "industry_en": "Real estate",
+          "range_zh": "低；不以倍數",
+          "range_en": "Low; use days",
+          "note_zh": "開發周期長，宜看存貨去化與項目進度。",
+          "note_en": "Development cycles are long; use inventory clearing and project progress."
+        },
+        {
+          "industry_zh": "製造業",
+          "industry_en": "Manufacturing",
+          "range_zh": "4–8×",
+          "range_en": "4–8×",
+          "note_zh": "行業差異大，原材料與製成品結構會影響。",
+          "note_en": "Wide industry variation; raw-material and finished-goods mix matter."
+        },
+        {
+          "industry_zh": "消費零售",
+          "industry_en": "Consumer & retail",
+          "range_zh": "6–12×",
+          "range_en": "6–12×",
+          "note_zh": "生鮮與快時尚較高，耐用品較低。",
+          "note_en": "Fresh food and fast fashion turn faster; durables turn slower."
+        },
+        {
+          "industry_zh": "科技與 SaaS",
+          "industry_en": "Technology & SaaS",
+          "range_zh": "不適用",
+          "range_en": "Not applicable",
+          "note_zh": "通常沒有實體存貨。",
+          "note_en": "Usually no physical inventory."
+        }
       ]
     },
     {
       "id": "general-net-margin",
       "slug": "net-margin",
       "name_zh": "淨利率 · Net profit margin",
-      "name_en": "Net margin · Net profit margin",
+      "name_en": "Net margin",
       "abbr": "NPM",
       "title_zh": "淨利率 · Net profit margin",
-      "title_en": "Net margin · Net profit margin",
+      "title_en": "Net margin",
       "subtitle_zh": "季度 · 最終盈利水平",
       "subtitle_en": "Quarterly · bottom-line profitability",
       "category": "general",
@@ -2010,16 +2360,66 @@
         "short_term_en": "Rising net margin can quickly lift earnings and valuation expectations; a decline may reflect gross profit, expenses, or taxes.",
         "long_term_zh": "長期淨利率需觀察費用控制與一次性項目；高利潤率可能吸引競爭。",
         "long_term_en": "Long-run net margin requires watching expense discipline and one-off items; high margins can attract competition."
-      }
+      },
+      "industry_thresholds": [
+        {
+          "industry_zh": "銀行業",
+          "industry_en": "Banking",
+          "range_zh": "20%–35%",
+          "range_en": "20%–35%",
+          "note_zh": "撥備與利息會影響，通常更常看 ROA/ROE。",
+          "note_en": "Provisions and interest matter; ROA/ROE are usually more relevant."
+        },
+        {
+          "industry_zh": "能源與公用事業",
+          "industry_en": "Energy & utilities",
+          "range_zh": "10%–20%",
+          "range_en": "10%–20%",
+          "note_zh": "資本開支與監管回報會影響。",
+          "note_en": "Capital spending and regulated returns matter."
+        },
+        {
+          "industry_zh": "房地產",
+          "industry_en": "Real estate",
+          "range_zh": "5%–15%",
+          "range_en": "5%–15%",
+          "note_zh": "利息資本化與項目結轉會影響。",
+          "note_en": "Capitalised interest and project recognition matter."
+        },
+        {
+          "industry_zh": "製造業",
+          "industry_en": "Manufacturing",
+          "range_zh": "5%–10%",
+          "range_en": "5%–10%",
+          "note_zh": "規模、價格與自動化程度會影響。",
+          "note_en": "Scale, pricing, and automation matter."
+        },
+        {
+          "industry_zh": "消費零售",
+          "industry_en": "Consumer & retail",
+          "range_zh": "2%–8%",
+          "range_en": "2%–8%",
+          "note_zh": "薄利多銷，周轉與費用控制重要。",
+          "note_en": "Low-margin, high-volume models need turnover and expense control."
+        },
+        {
+          "industry_zh": "科技與 SaaS",
+          "industry_en": "Technology & SaaS",
+          "range_zh": "10%–25%",
+          "range_en": "10%–25%",
+          "note_zh": "成熟期水平；高增長期可能虧損。",
+          "note_en": "Mature-stage levels; high-growth companies may be loss-making."
+        }
+      ]
     },
     {
       "id": "general-net-profit-growth",
       "slug": "net-profit-growth",
       "name_zh": "淨利潤增長率 · Net profit growth",
-      "name_en": "Net profit growth · Net profit growth",
+      "name_en": "Net profit growth",
       "abbr": "Net profit growth",
       "title_zh": "淨利潤增長率 · Net profit growth",
-      "title_en": "Net profit growth · Net profit growth",
+      "title_en": "Net profit growth",
       "subtitle_zh": "季度 · 盈利增長",
       "subtitle_en": "Quarterly · earnings growth",
       "category": "general",
@@ -2105,10 +2505,10 @@
       "id": "general-operating-cashflow",
       "slug": "operating-cashflow",
       "name_zh": "經營活動現金流 · Operating cash flow",
-      "name_en": "Operating cash flow · Cash from operations",
+      "name_en": "Operating cash flow",
       "abbr": "CFO",
       "title_zh": "經營活動現金流 · Operating cash flow",
-      "title_en": "Operating cash flow · Cash from operations",
+      "title_en": "Operating cash flow",
       "subtitle_zh": "季度 · 經營現金創造",
       "subtitle_en": "Quarterly · cash generation from operations",
       "category": "general",
@@ -2448,10 +2848,10 @@
       "id": "general-revenue-growth",
       "slug": "revenue-growth",
       "name_zh": "營業收入增長率 · Revenue growth",
-      "name_en": "Revenue growth · Revenue growth",
+      "name_en": "Revenue growth",
       "abbr": "Revenue growth",
       "title_zh": "營業收入增長率 · Revenue growth",
-      "title_en": "Revenue growth · Revenue growth",
+      "title_en": "Revenue growth",
       "subtitle_zh": "季度 · 收入增長",
       "subtitle_en": "Quarterly · top-line growth",
       "category": "general",
@@ -2727,6 +3127,56 @@
           "definition_zh": "淨利潤相對平均股東權益的比率。",
           "definition_en": "Net income divided by average shareholders equity."
         }
+      ],
+      "industry_thresholds": [
+        {
+          "industry_zh": "銀行業",
+          "industry_en": "Banking",
+          "range_zh": "8%–15%",
+          "range_en": "8%–15%",
+          "note_zh": "受資本充足率與槓桿影響。",
+          "note_en": "Capital adequacy and leverage matter."
+        },
+        {
+          "industry_zh": "能源與公用事業",
+          "industry_en": "Energy & utilities",
+          "range_zh": "8%–12%",
+          "range_en": "8%–12%",
+          "note_zh": "受監管回報與資本開支影響。",
+          "note_en": "Regulated returns and capital spending matter."
+        },
+        {
+          "industry_zh": "房地產",
+          "industry_en": "Real estate",
+          "range_zh": "8%–15%",
+          "range_en": "8%–15%",
+          "note_zh": "項目周期與槓桿會放大波動。",
+          "note_en": "Project cycles and leverage amplify volatility."
+        },
+        {
+          "industry_zh": "製造業",
+          "industry_en": "Manufacturing",
+          "range_zh": "10%–18%",
+          "range_en": "10%–18%",
+          "note_zh": "規模與自動化會影響。",
+          "note_en": "Scale and automation matter."
+        },
+        {
+          "industry_zh": "消費零售",
+          "industry_en": "Consumer & retail",
+          "range_zh": "12%–20%",
+          "range_en": "12%–20%",
+          "note_zh": "高周轉與品牌力可支撐較高 ROE。",
+          "note_en": "High turnover and brand power can support higher ROE."
+        },
+        {
+          "industry_zh": "科技與 SaaS",
+          "industry_en": "Technology & SaaS",
+          "range_zh": "5%–20%+",
+          "range_en": "5%–20%+",
+          "note_zh": "早期可能為負；成熟後取決於訂閱經濟。",
+          "note_en": "Early-stage companies can be negative; mature returns depend on subscription economics."
+        }
       ]
     },
     {
@@ -2836,16 +3286,66 @@
           "definition_zh": "稅後經營利潤相對投入資本的比率。",
           "definition_en": "After-tax operating profit divided by invested capital."
         }
+      ],
+      "industry_thresholds": [
+        {
+          "industry_zh": "銀行業",
+          "industry_en": "Banking",
+          "range_zh": "不適用",
+          "range_en": "Not meaningful",
+          "note_zh": "銀行更常看 ROTE 或 ROE；資本定義不同。",
+          "note_en": "Banks usually report ROTE or ROE; capital definitions differ."
+        },
+        {
+          "industry_zh": "能源與公用事業",
+          "industry_en": "Energy & utilities",
+          "range_zh": "6%–10%",
+          "range_en": "6%–10%",
+          "note_zh": "受監管回報與資本開支影響。",
+          "note_en": "Regulated returns and capital spending matter."
+        },
+        {
+          "industry_zh": "房地產",
+          "industry_en": "Real estate",
+          "range_zh": "7%–12%",
+          "range_en": "7%–12%",
+          "note_zh": "項目周期與土地儲備會影響。",
+          "note_en": "Project cycles and land reserves matter."
+        },
+        {
+          "industry_zh": "製造業",
+          "industry_en": "Manufacturing",
+          "range_zh": "10%–15%",
+          "range_en": "10%–15%",
+          "note_zh": "資本密集度與產能利用率會影響。",
+          "note_en": "Capital intensity and utilisation matter."
+        },
+        {
+          "industry_zh": "消費零售",
+          "industry_en": "Consumer & retail",
+          "range_zh": "12%–20%",
+          "range_en": "12%–20%",
+          "note_zh": "高周轉可支撐較高回報。",
+          "note_en": "High turnover can support higher returns."
+        },
+        {
+          "industry_zh": "科技與 SaaS",
+          "industry_en": "Technology & SaaS",
+          "range_zh": "15%–30%+",
+          "range_en": "15%–30%+",
+          "note_zh": "輕資產、高毛利，但增長投入會壓低短期回報。",
+          "note_en": "Asset-light and high-margin, though growth spending can depress near-term returns."
+        }
       ]
     },
     {
       "id": "general-sustainable-growth",
       "slug": "sustainable-growth",
       "name_zh": "永續增長率 · Sustainable growth rate",
-      "name_en": "Sustainable growth rate · Sustainable growth rate",
+      "name_en": "Sustainable growth rate",
       "abbr": "SGR",
       "title_zh": "永續增長率 · Sustainable growth rate",
-      "title_en": "Sustainable growth rate · Sustainable growth rate",
+      "title_en": "Sustainable growth rate",
       "subtitle_zh": "季度 · 不靠外部股權的內生增長",
       "subtitle_en": "Quarterly · internally funded growth",
       "category": "general",
@@ -2947,10 +3447,10 @@
       "id": "sector-banking-capital-adequacy",
       "slug": "capital-adequacy",
       "name_zh": "資本充足率 · Capital adequacy ratio",
-      "name_en": "Capital adequacy · Capital adequacy ratio",
+      "name_en": "Capital adequacy ratio",
       "abbr": "Capital adequacy",
       "title_zh": "資本充足率 · Capital adequacy ratio",
-      "title_en": "Capital adequacy · Capital adequacy ratio",
+      "title_en": "Capital adequacy ratio",
       "subtitle_zh": "季度 · 資本緩衝",
       "subtitle_en": "Quarterly · capital buffer",
       "category": "sector",
@@ -3252,10 +3752,10 @@
       "id": "sector-banking-provision-coverage",
       "slug": "provision-coverage",
       "name_zh": "撥備覆蓋率 · Provision coverage",
-      "name_en": "Provision coverage · Provision coverage",
+      "name_en": "Provision coverage",
       "abbr": "Provision coverage",
       "title_zh": "撥備覆蓋率 · Provision coverage",
-      "title_en": "Provision coverage · Provision coverage",
+      "title_en": "Provision coverage",
       "subtitle_zh": "季度 · 風險緩衝",
       "subtitle_en": "Quarterly · risk buffer",
       "category": "sector",
@@ -3350,10 +3850,10 @@
       "id": "sector-consumer-retail-inventory-days",
       "slug": "inventory-days",
       "name_zh": "存貨周轉天數 · Inventory days",
-      "name_en": "Inventory days · Inventory days",
+      "name_en": "Inventory days",
       "abbr": "Inventory days",
       "title_zh": "存貨周轉天數 · Inventory days",
-      "title_en": "Inventory days · Inventory days",
+      "title_en": "Inventory days",
       "subtitle_zh": "季度 · 存貨去化",
       "subtitle_en": "Quarterly · inventory clearing",
       "category": "sector",
@@ -3452,10 +3952,10 @@
       "id": "sector-consumer-retail-sales-per-area",
       "slug": "sales-per-area",
       "name_zh": "坪效 · Sales per unit of area",
-      "name_en": "Sales per area · Sales per unit of area",
+      "name_en": "Sales per area",
       "abbr": "Sales/area",
       "title_zh": "坪效 · Sales per unit of area",
-      "title_en": "Sales per area · Sales per unit of area",
+      "title_en": "Sales per area",
       "subtitle_zh": "季度 · 門店空間效率",
       "subtitle_en": "Quarterly · store space productivity",
       "category": "sector",
@@ -3642,10 +4142,10 @@
       "id": "sector-energy-utilities-carbon-intensity",
       "slug": "carbon-intensity",
       "name_zh": "碳強度 · Carbon intensity",
-      "name_en": "Carbon intensity · Carbon intensity",
+      "name_en": "Carbon intensity",
       "abbr": "Carbon intensity",
       "title_zh": "碳強度 · Carbon intensity",
-      "title_en": "Carbon intensity · Carbon intensity",
+      "title_en": "Carbon intensity",
       "subtitle_zh": "年度 · 發電排放強度",
       "subtitle_en": "Yearly · generation emissions intensity",
       "category": "sector",
@@ -3856,10 +4356,10 @@
       "id": "sector-energy-utilities-utilization-hours",
       "slug": "utilization-hours",
       "name_zh": "利用小時 · Utilisation hours",
-      "name_en": "Utilisation hours · Utilisation hours",
+      "name_en": "Utilisation hours",
       "abbr": "Util. hours",
       "title_zh": "利用小時 · Utilisation hours",
-      "title_en": "Utilisation hours · Utilisation hours",
+      "title_en": "Utilisation hours",
       "subtitle_zh": "月度 · 發電設備使用",
       "subtitle_en": "Monthly · generation asset use",
       "category": "sector",
@@ -3947,10 +4447,10 @@
       "id": "sector-manufacturing-capacity-utilization",
       "slug": "capacity-utilization",
       "name_zh": "產能利用率 · Capacity utilisation",
-      "name_en": "Capacity utilisation · Capacity utilisation",
+      "name_en": "Capacity utilisation",
       "abbr": "Capacity use",
       "title_zh": "產能利用率 · Capacity utilisation",
-      "title_en": "Capacity utilisation · Capacity utilisation",
+      "title_en": "Capacity utilisation",
       "subtitle_zh": "季度 · 產能使用程度",
       "subtitle_en": "Quarterly · capacity use",
       "category": "sector",
@@ -4036,10 +4536,10 @@
       "id": "sector-manufacturing-raw-material-sensitivity",
       "slug": "raw-material-sensitivity",
       "name_zh": "原材料價格敏感度 · Input price sensitivity",
-      "name_en": "Input price sensitivity · Input price sensitivity",
+      "name_en": "Input price sensitivity",
       "abbr": "Input sensitivity",
       "title_zh": "原材料價格敏感度 · Input price sensitivity",
-      "title_en": "Input price sensitivity · Input price sensitivity",
+      "title_en": "Input price sensitivity",
       "subtitle_zh": "季度 · 原材料價格傳導",
       "subtitle_en": "Quarterly · input price pass-through",
       "category": "sector",
@@ -4136,10 +4636,10 @@
       "id": "sector-real-estate-contract-liabilities",
       "slug": "contract-liabilities",
       "name_zh": "合同負債佔比 · Contract liabilities ratio",
-      "name_en": "Contract liabilities ratio · Contract liabilities ratio",
+      "name_en": "Contract liabilities ratio",
       "abbr": "Contract liabilities",
       "title_zh": "合同負債佔比 · Contract liabilities ratio",
-      "title_en": "Contract liabilities ratio · Contract liabilities ratio",
+      "title_en": "Contract liabilities ratio",
       "subtitle_zh": "季度 · 預售回款結構",
       "subtitle_en": "Quarterly · presale receipts structure",
       "category": "sector",
@@ -4225,10 +4725,10 @@
       "id": "sector-real-estate-sales-cycle",
       "slug": "sales-cycle",
       "name_zh": "銷售周期 · Sales cycle",
-      "name_en": "Sales cycle · Sales cycle",
+      "name_en": "Sales cycle",
       "abbr": "Sales cycle",
       "title_zh": "銷售周期 · Sales cycle",
-      "title_en": "Sales cycle · Sales cycle",
+      "title_en": "Sales cycle",
       "subtitle_zh": "季度 · 項目去化",
       "subtitle_en": "Quarterly · project absorption",
       "category": "sector",
@@ -4327,10 +4827,10 @@
       "id": "sector-real-estate-three-red-lines",
       "slug": "three-red-lines",
       "name_zh": "三道紅線 · 平均安全墊",
-      "name_en": "Three red lines · Average safety margin",
+      "name_en": "Three red lines",
       "abbr": "Three red lines",
       "title_zh": "三道紅線 · 平均安全墊",
-      "title_en": "Three red lines · Average safety margin",
+      "title_en": "Three red lines",
       "subtitle_zh": "季度 · 財務約束",
       "subtitle_en": "Quarterly · financial constraints",
       "category": "sector",
@@ -4979,10 +5479,10 @@
       "id": "valuation-beta",
       "slug": "beta",
       "name_zh": "貝塔係數 · Beta",
-      "name_en": "Beta · Beta",
+      "name_en": "Beta",
       "abbr": "Beta",
       "title_zh": "貝塔係數 · Beta",
-      "title_en": "Beta · Beta",
+      "title_en": "Beta",
       "subtitle_zh": "月度 · 相對市場的系統風險",
       "subtitle_en": "Monthly · systematic risk relative to the market",
       "category": "valuation",
@@ -5473,10 +5973,10 @@
       "id": "valuation-dividend-yield",
       "slug": "dividend-yield",
       "name_zh": "股息率 · Dividend yield",
-      "name_en": "Dividend yield · Dividend yield",
+      "name_en": "Dividend yield",
       "abbr": "Dividend yield",
       "title_zh": "股息率 · Dividend yield",
-      "title_en": "Dividend yield · Dividend yield",
+      "title_en": "Dividend yield",
       "subtitle_zh": "每日 · 現金回報",
       "subtitle_en": "Daily · cash return",
       "category": "valuation",
@@ -5554,7 +6054,57 @@
         "short_term_en": "A higher yield can quickly attract income-focused capital; a lower yield may come from a price rise or a dividend cut.",
         "long_term_zh": "長期需看派息可持續性、盈利與現金流；高股息不代表總回報高。",
         "long_term_en": "Long-run sustainability depends on payout, earnings, and cash flow; a high yield does not guarantee total return."
-      }
+      },
+      "industry_thresholds": [
+        {
+          "industry_zh": "銀行業",
+          "industry_en": "Banking",
+          "range_zh": "4%–7%",
+          "range_en": "4%–7%",
+          "note_zh": "受盈利、資本充足率與派息政策影響。",
+          "note_en": "Earnings, capital adequacy, and payout policy matter."
+        },
+        {
+          "industry_zh": "能源與公用事業",
+          "industry_en": "Energy & utilities",
+          "range_zh": "3%–6%",
+          "range_en": "3%–6%",
+          "note_zh": "穩定現金流支持較高派息。",
+          "note_en": "Stable cash flow supports higher payouts."
+        },
+        {
+          "industry_zh": "房地產",
+          "industry_en": "Real estate",
+          "range_zh": "3%–8%",
+          "range_en": "3%–8%",
+          "note_zh": "受項目結轉與負債水平影響。",
+          "note_en": "Project recognition and leverage matter."
+        },
+        {
+          "industry_zh": "製造業",
+          "industry_en": "Manufacturing",
+          "range_zh": "1%–3%",
+          "range_en": "1%–3%",
+          "note_zh": "周期與資本開支會影響。",
+          "note_en": "Cycles and capital spending matter."
+        },
+        {
+          "industry_zh": "消費零售",
+          "industry_en": "Consumer & retail",
+          "range_zh": "1%–4%",
+          "range_en": "1%–4%",
+          "note_zh": "增長與派息政策會影響。",
+          "note_en": "Growth and payout policy matter."
+        },
+        {
+          "industry_zh": "科技與 SaaS",
+          "industry_en": "Technology & SaaS",
+          "range_zh": "0%–1%",
+          "range_en": "0%–1%",
+          "note_zh": "多數增長型公司保留現金再投資。",
+          "note_en": "Most growth companies retain cash for reinvestment."
+        }
+      ]
     },
     {
       "id": "valuation-earnings-yield",
@@ -5673,10 +6223,10 @@
       "id": "valuation-enterprise-value",
       "slug": "enterprise-value",
       "name_zh": "企業價值 · Enterprise value",
-      "name_en": "Enterprise value · Enterprise value",
+      "name_en": "Enterprise value",
       "abbr": "EV",
       "title_zh": "企業價值 · Enterprise value",
-      "title_en": "Enterprise value · Enterprise value",
+      "title_en": "Enterprise value",
       "subtitle_zh": "每日 · 股權與債務的整體價值",
       "subtitle_en": "Daily · value of equity and debt together",
       "category": "valuation",
@@ -5900,6 +6450,56 @@
           "label_en": "Earnings before interest, taxes, depreciation, and amortisation",
           "definition_zh": "扣除利息、稅項、折舊與攤銷前的盈利。",
           "definition_en": "Earnings before interest, taxes, depreciation, and amortisation."
+        }
+      ],
+      "industry_thresholds": [
+        {
+          "industry_zh": "銀行業",
+          "industry_en": "Banking",
+          "range_zh": "不適用",
+          "range_en": "Not meaningful",
+          "note_zh": "銀行沒有一般 EBITDA 概念。",
+          "note_en": "The ordinary EBITDA concept does not apply to banks."
+        },
+        {
+          "industry_zh": "能源與公用事業",
+          "industry_en": "Energy & utilities",
+          "range_zh": "8–12×",
+          "range_en": "8–12×",
+          "note_zh": "穩定現金流與監管回報支撐。",
+          "note_en": "Stable cash flow and regulated returns support this range."
+        },
+        {
+          "industry_zh": "房地產",
+          "industry_en": "Real estate",
+          "range_zh": "8–12×",
+          "range_en": "8–12×",
+          "note_zh": "槓桿與項目周期會影響。",
+          "note_en": "Leverage and project cycles matter."
+        },
+        {
+          "industry_zh": "製造業",
+          "industry_en": "Manufacturing",
+          "range_zh": "6–10×",
+          "range_en": "6–10×",
+          "note_zh": "周期與資本開支會影響。",
+          "note_en": "Cycles and capital spending matter."
+        },
+        {
+          "industry_zh": "消費零售",
+          "industry_en": "Consumer & retail",
+          "range_zh": "6–10×",
+          "range_en": "6–10×",
+          "note_zh": "租賃負債與增長會影響。",
+          "note_en": "Lease liabilities and growth matter."
+        },
+        {
+          "industry_zh": "科技與 SaaS",
+          "industry_en": "Technology & SaaS",
+          "range_zh": "15–30×",
+          "range_en": "15–30×",
+          "note_zh": "高增長、高毛利可支撐較高倍數。",
+          "note_en": "High growth and high gross margin support higher multiples."
         }
       ]
     },
@@ -6290,10 +6890,10 @@
       "id": "valuation-graham-value",
       "slug": "graham-value",
       "name_zh": "格雷厄姆估值 · Graham number",
-      "name_en": "Graham value · Graham number",
+      "name_en": "Graham number",
       "abbr": "Graham number",
       "title_zh": "格雷厄姆估值 · Graham number",
-      "title_en": "Graham value · Graham number",
+      "title_en": "Graham number",
       "subtitle_zh": "季度 · 保守的每股價值上限",
       "subtitle_en": "Quarterly · conservative per-share value benchmark",
       "category": "valuation",
@@ -6526,10 +7126,10 @@
       "id": "valuation-median-ps-value",
       "slug": "median-ps-value",
       "name_zh": "Median PS Value · 中位市銷率估值",
-      "name_en": "Median PS Value · Median price-to-sales value",
+      "name_en": "Median PS Value",
       "abbr": "Median PS",
       "title_zh": "Median PS Value · 中位市銷率估值",
-      "title_en": "Median PS Value · Median price-to-sales value",
+      "title_en": "Median PS Value",
       "subtitle_zh": "季度 · 歷史中位 P/S",
       "subtitle_en": "Quarterly · historical median P/S",
       "category": "valuation",
@@ -6979,6 +7579,56 @@
           "definition_zh": "股價相對每股淨資產的倍數。",
           "definition_en": "Price per share relative to book value per share."
         }
+      ],
+      "industry_thresholds": [
+        {
+          "industry_zh": "銀行業",
+          "industry_en": "Banking",
+          "range_zh": "0.5–1.5×",
+          "range_en": "0.5–1.5×",
+          "note_zh": "與 ROE、資本充足率和資產質量相關。",
+          "note_en": "Related to ROE, capital adequacy, and asset quality."
+        },
+        {
+          "industry_zh": "能源與公用事業",
+          "industry_en": "Energy & utilities",
+          "range_zh": "1–2×",
+          "range_en": "1–2×",
+          "note_zh": "穩定資產與監管回報支撐。",
+          "note_en": "Stable assets and regulated returns support this range."
+        },
+        {
+          "industry_zh": "房地產",
+          "industry_en": "Real estate",
+          "range_zh": "0.5–1.5×",
+          "range_en": "0.5–1.5×",
+          "note_zh": "土地儲備與負債結構會影響。",
+          "note_en": "Land reserves and leverage matter."
+        },
+        {
+          "industry_zh": "製造業",
+          "industry_en": "Manufacturing",
+          "range_zh": "1–3×",
+          "range_en": "1–3×",
+          "note_zh": "資本回報與資產更新需求會影響。",
+          "note_en": "Returns and asset-renewal needs matter."
+        },
+        {
+          "industry_zh": "消費零售",
+          "industry_en": "Consumer & retail",
+          "range_zh": "1–3×",
+          "range_en": "1–3×",
+          "note_zh": "品牌與周轉會影響。",
+          "note_en": "Brand and turnover matter."
+        },
+        {
+          "industry_zh": "科技與 SaaS",
+          "industry_en": "Technology & SaaS",
+          "range_zh": "5–15×",
+          "range_en": "5–15×",
+          "note_zh": "輕資產、高 ROE 可支撐較高倍數。",
+          "note_en": "Asset-light, high-ROE models can support higher multiples."
+        }
       ]
     },
     {
@@ -7075,16 +7725,66 @@
           "definition_zh": "股價相對每股盈利的倍數。",
           "definition_en": "Price per share relative to earnings per share."
         }
+      ],
+      "industry_thresholds": [
+        {
+          "industry_zh": "銀行業",
+          "industry_en": "Banking",
+          "range_zh": "5–12×",
+          "range_en": "5–12×",
+          "note_zh": "受資本回報、資產質量與利率周期影響。",
+          "note_en": "Returns, asset quality, and the rate cycle matter."
+        },
+        {
+          "industry_zh": "能源與公用事業",
+          "industry_en": "Energy & utilities",
+          "range_zh": "10–18×",
+          "range_en": "10–18×",
+          "note_zh": "穩定現金流與監管回報支持較高倍數。",
+          "note_en": "Stable cash flow and regulated returns support higher multiples."
+        },
+        {
+          "industry_zh": "房地產",
+          "industry_en": "Real estate",
+          "range_zh": "5–12×",
+          "range_en": "5–12×",
+          "note_zh": "槓桿、利率與土地儲備會影響。",
+          "note_en": "Leverage, rates, and land reserves matter."
+        },
+        {
+          "industry_zh": "製造業",
+          "industry_en": "Manufacturing",
+          "range_zh": "10–20×",
+          "range_en": "10–20×",
+          "note_zh": "周期與資本回報會影響。",
+          "note_en": "Cycles and returns on capital matter."
+        },
+        {
+          "industry_zh": "消費零售",
+          "industry_en": "Consumer & retail",
+          "range_zh": "10–20×",
+          "range_en": "10–20×",
+          "note_zh": "品牌、增長與利潤率會影響。",
+          "note_en": "Brand, growth, and margins matter."
+        },
+        {
+          "industry_zh": "科技與 SaaS",
+          "industry_en": "Technology & SaaS",
+          "range_zh": "25–50×+",
+          "range_en": "25–50×+",
+          "note_zh": "高增長與訂閱收入可支撐較高倍數，增長放緩時會快速壓縮。",
+          "note_en": "High growth and subscription revenue support higher multiples; slowing growth can compress them quickly."
+        }
       ]
     },
     {
       "id": "valuation-peter-lynch-fair-value",
       "slug": "peter-lynch-fair-value",
       "name_zh": "Peter Lynch Fair Value · 彼得林奇合理價",
-      "name_en": "Peter Lynch Fair Value · Peter Lynch fair value",
+      "name_en": "Peter Lynch Fair Value",
       "abbr": "Lynch value",
       "title_zh": "Peter Lynch Fair Value · 彼得林奇合理價",
-      "title_en": "Peter Lynch Fair Value · Peter Lynch fair value",
+      "title_en": "Peter Lynch Fair Value",
       "subtitle_zh": "季度 · EPS 與增長率",
       "subtitle_en": "Quarterly · EPS and growth",
       "category": "valuation",
@@ -7187,10 +7887,10 @@
       "id": "valuation-safety-margin",
       "slug": "safety-margin",
       "name_zh": "安全邊際 · Margin of safety",
-      "name_en": "Safety margin · Margin of safety",
+      "name_en": "Margin of safety",
       "abbr": "Safety margin",
       "title_zh": "安全邊際 · Margin of safety",
-      "title_en": "Safety margin · Margin of safety",
+      "title_en": "Margin of safety",
       "subtitle_zh": "每日 · 內在價值相對價格的折價",
       "subtitle_en": "Daily · discount of price to intrinsic value",
       "category": "valuation",
@@ -7527,10 +8227,10 @@
       "id": "technical-bollinger-width",
       "slug": "bollinger-width",
       "name_zh": "布林帶寬度 · Bollinger band width",
-      "name_en": "Bollinger band width · Bollinger band width",
+      "name_en": "Bollinger band width",
       "abbr": "BB width",
       "title_zh": "布林帶寬度 · Bollinger band width",
-      "title_en": "Bollinger band width · Bollinger band width",
+      "title_en": "Bollinger band width",
       "subtitle_zh": "日線 · 波動擴張或收縮",
       "subtitle_en": "Daily · volatility expansion or contraction",
       "category": "technical",
@@ -7942,10 +8642,10 @@
       "id": "technical-macd-histogram",
       "slug": "macd-histogram",
       "name_zh": "MACD 柱狀圖 · MACD histogram",
-      "name_en": "MACD histogram · MACD histogram",
+      "name_en": "MACD histogram",
       "abbr": "MACD hist.",
       "title_zh": "MACD 柱狀圖 · MACD histogram",
-      "title_en": "MACD histogram · MACD histogram",
+      "title_en": "MACD histogram",
       "subtitle_zh": "日線 · 快線與訊號線的距離",
       "subtitle_en": "Daily · distance between MACD and its signal line",
       "category": "technical",
@@ -8330,10 +9030,10 @@
       "id": "technical-stochastic-k",
       "slug": "stochastic-k",
       "name_zh": "隨機指標 %K · Stochastic %K",
-      "name_en": "Stochastic %K · Stochastic %K",
+      "name_en": "Stochastic %K",
       "abbr": "%K",
       "title_zh": "隨機指標 %K · Stochastic %K",
-      "title_en": "Stochastic %K · Stochastic %K",
+      "title_en": "Stochastic %K",
       "subtitle_zh": "日線 · 收盤價在期間區間的位置",
       "subtitle_en": "Daily · position of the close within the period range",
       "category": "technical",
@@ -8439,10 +9139,10 @@
       "id": "technical-volatility",
       "slug": "volatility",
       "name_zh": "年化波動率 · Annualised volatility",
-      "name_en": "Annualised volatility · Annualised volatility",
+      "name_en": "Annualised volatility",
       "abbr": "Volatility",
       "title_zh": "年化波動率 · Annualised volatility",
-      "title_en": "Annualised volatility · Annualised volatility",
+      "title_en": "Annualised volatility",
       "subtitle_zh": "日線 · 日收益率波動年化",
       "subtitle_en": "Daily · annualised daily-return volatility",
       "category": "technical",
@@ -8535,10 +9235,10 @@
       "id": "technical-volume-ratio",
       "slug": "volume-ratio",
       "name_zh": "量比 · Volume ratio",
-      "name_en": "Volume ratio · Volume ratio",
+      "name_en": "Volume ratio",
       "abbr": "Volume ratio",
       "title_zh": "量比 · Volume ratio",
-      "title_en": "Volume ratio · Volume ratio",
+      "title_en": "Volume ratio",
       "subtitle_zh": "日線 · 成交量相對平均量",
       "subtitle_en": "Daily · volume relative to its average",
       "category": "technical",

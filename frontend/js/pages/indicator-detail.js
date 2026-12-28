@@ -221,6 +221,13 @@
       '</section>';
   }
 
+  function diagramHtml(item) {
+    if (!item || item.category !== 'technical' || !FM.components.indicatorDiagram) {
+      return '';
+    }
+    return FM.components.indicatorDiagram.renderHtml(item);
+  }
+
   function renderCalculator() {
     var node = byId('detail-calculator');
     if (!node || !indicator) {
@@ -228,6 +235,7 @@
     }
     var language = state.get().lang;
     node.innerHTML = '' +
+      diagramHtml(indicator) +
       '<div class="detail-layout">' +
         '<div class="detail-layout__main">' +
           '<div id="detail-formula"></div>' +
@@ -298,6 +306,31 @@
       '</section>';
   }
 
+  function thresholdsHtml(item) {
+    var rows = item && item.industry_thresholds;
+    if (!rows || !rows.length) {
+      return '';
+    }
+    var language = state.get().lang;
+    return '<section class="panel threshold-panel">' +
+      '<div class="section-heading">' +
+        '<div>' +
+          '<h2>' + esc(t('行業閾值', 'Industry thresholds')) + '</h2>' +
+          '<p class="section-heading__hint">' + esc(t('以下為常見範圍，會因商業模式、生命週期與監管而異；不是硬性標準。', 'Common ranges only; business model, life cycle, and regulation can change them. Not hard rules.')) + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="threshold-table-wrap"><table class="threshold-table">' +
+        '<thead><tr><th>' + esc(t('行業', 'Industry')) + '</th><th>' + esc(t('一般參考', 'Typical range')) + '</th><th>' + esc(t('說明', 'Note')) + '</th></tr></thead>' +
+        '<tbody>' + rows.map(function (row) {
+          var industry = language === 'en' ? row.industry_en : row.industry_zh;
+          var range = language === 'en' ? row.range_en : row.range_zh;
+          var note = language === 'en' ? row.note_en : row.note_zh;
+          return '<tr><td>' + esc(industry) + '</td><td><strong>' + esc(range) + '</strong></td><td>' + esc(note) + '</td></tr>';
+        }).join('') + '</tbody>' +
+      '</table></div>' +
+      '</section>';
+  }
+
   function renderEncyclopedia() {
     var node = byId('detail-encyclopedia');
     if (!node || !indicator) {
@@ -311,8 +344,10 @@
           '<div class="section-heading"><h2>' + esc(t('定義', 'Definition')) + '</h2></div>' +
           '<p class="definition-text">' + esc(definition || '') + '</p>' +
         '</section>' +
+        diagramHtml(indicator) +
         termsHtml(indicator) +
         interpretationHtml(indicator) +
+        thresholdsHtml(indicator) +
         '<div id="detail-encyclopedia-formula"></div>' +
         infoHtml(indicator) +
         relatedHtml(indicator) +

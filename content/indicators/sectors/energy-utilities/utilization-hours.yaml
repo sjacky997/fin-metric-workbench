@@ -1,10 +1,10 @@
 id: sector-energy-utilities-utilization-hours
 slug: utilization-hours
 name_zh: 利用小時 · Utilisation hours
-name_en: Utilisation hours · Utilisation hours
+name_en: Utilisation hours
 abbr: Util. hours
 title_zh: 利用小時 · Utilisation hours
-title_en: Utilisation hours · Utilisation hours
+title_en: Utilisation hours
 subtitle_zh: 月度 · 發電設備使用
 subtitle_en: Monthly · generation asset use
 category: sector

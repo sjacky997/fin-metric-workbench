@@ -160,6 +160,12 @@ def validate_indicator(path: Path, seen_ids: dict[str, Path], errors: list[str])
     if "related_indicators" not in relations:
         fail(errors, f"{rel}: missing relations.related_indicators")
 
+    for field in ("name_en", "title_en"):
+        english_title = str(item.get(field) or "")
+        title_parts = [part.strip() for part in english_title.split("·")]
+        if len(title_parts) > 1 and title_parts[0] and title_parts[0].casefold() == title_parts[-1].casefold():
+            fail(errors, f"{rel}: {field} repeats its first and last phrase")
+
     for key_term in item.get("key_terms") or []:
         if not isinstance(key_term, dict):
             fail(errors, f"{rel}: each key_terms entry must be a mapping")
@@ -167,6 +173,14 @@ def validate_indicator(path: Path, seen_ids: dict[str, Path], errors: list[str])
         for field in ("term", "label_zh", "label_en", "definition_zh", "definition_en"):
             if not key_term.get(field):
                 fail(errors, f"{rel}: key term missing {field}")
+
+    for threshold in item.get("industry_thresholds") or []:
+        if not isinstance(threshold, dict):
+            fail(errors, f"{rel}: each industry threshold must be a mapping")
+            continue
+        for field in ("industry_zh", "industry_en", "range_zh", "range_en", "note_zh", "note_en"):
+            if not threshold.get(field):
+                fail(errors, f"{rel}: industry threshold missing {field}")
 
     for rule in item.get("validation") or []:
         if not isinstance(rule, dict):

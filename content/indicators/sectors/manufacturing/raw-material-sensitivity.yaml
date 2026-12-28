@@ -1,10 +1,10 @@
 id: sector-manufacturing-raw-material-sensitivity
 slug: raw-material-sensitivity
 name_zh: 原材料價格敏感度 · Input price sensitivity
-name_en: Input price sensitivity · Input price sensitivity
+name_en: Input price sensitivity
 abbr: Input sensitivity
 title_zh: 原材料價格敏感度 · Input price sensitivity
-title_en: Input price sensitivity · Input price sensitivity
+title_en: Input price sensitivity
 subtitle_zh: 季度 · 原材料價格傳導
 subtitle_en: Quarterly · input price pass-through
 category: sector

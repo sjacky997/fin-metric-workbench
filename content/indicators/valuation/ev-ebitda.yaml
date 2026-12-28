@@ -102,3 +102,40 @@ key_terms:
   label_en: Earnings before interest, taxes, depreciation, and amortisation
   definition_zh: 扣除利息、稅項、折舊與攤銷前的盈利。
   definition_en: Earnings before interest, taxes, depreciation, and amortisation.
+industry_thresholds:
+- industry_zh: 銀行業
+  industry_en: Banking
+  range_zh: 不適用
+  range_en: Not meaningful
+  note_zh: 銀行沒有一般 EBITDA 概念。
+  note_en: The ordinary EBITDA concept does not apply to banks.
+- industry_zh: 能源與公用事業
+  industry_en: Energy & utilities
+  range_zh: 8–12×
+  range_en: 8–12×
+  note_zh: 穩定現金流與監管回報支撐。
+  note_en: Stable cash flow and regulated returns support this range.
+- industry_zh: 房地產
+  industry_en: Real estate
+  range_zh: 8–12×
+  range_en: 8–12×
+  note_zh: 槓桿與項目周期會影響。
+  note_en: Leverage and project cycles matter.
+- industry_zh: 製造業
+  industry_en: Manufacturing
+  range_zh: 6–10×
+  range_en: 6–10×
+  note_zh: 周期與資本開支會影響。
+  note_en: Cycles and capital spending matter.
+- industry_zh: 消費零售
+  industry_en: Consumer & retail
+  range_zh: 6–10×
+  range_en: 6–10×
+  note_zh: 租賃負債與增長會影響。
+  note_en: Lease liabilities and growth matter.
+- industry_zh: 科技與 SaaS
+  industry_en: Technology & SaaS
+  range_zh: 15–30×
+  range_en: 15–30×
+  note_zh: 高增長、高毛利可支撐較高倍數。
+  note_en: High growth and high gross margin support higher multiples.

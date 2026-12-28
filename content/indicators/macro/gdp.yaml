@@ -1,18 +1,18 @@
 id: macro-gdp
 slug: gdp
-name_zh: GDP · 支出法國內生產總值
+name_zh: GDP · 國內生產總值
 name_en: GDP · Expenditure-based gross domestic product
 abbr: GDP
-title_zh: GDP · 支出法國內生產總值
+title_zh: GDP · 國內生產總值
 title_en: GDP · Expenditure-based gross domestic product
-subtitle_zh: 季度 · 經濟總量與增長
+subtitle_zh: 季度 · 支出法 GDP
 subtitle_en: Quarterly · economic output
 category: macro
 sector_tags: []
 indicator_types:
 - macro
 frequency: quarterly
-definition_zh: 支出法國內生產總值從最終消費、資本形成與淨出口三個角度加總，衡量一段時間內經濟體創造的最終產品與服務價值。
+definition_zh: 國內生產總值（支出法）從最終消費、資本形成與淨出口三個角度加總，衡量一段時間內經濟體創造的最終產品與服務價值。
 definition_en: Expenditure-based GDP sums final consumption, gross capital formation, and net exports to measure the value
   of final goods and services produced in an economy.
 inputs:

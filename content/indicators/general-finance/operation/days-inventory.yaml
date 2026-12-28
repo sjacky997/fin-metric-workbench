@@ -1,10 +1,10 @@
 id: general-days-inventory
 slug: days-inventory
 name_zh: Days Inventory · 存貨周轉天數
-name_en: Days Inventory · Days inventory
+name_en: Days inventory
 abbr: Days inventory
 title_zh: Days Inventory · 存貨周轉天數
-title_en: Days Inventory · Days inventory
+title_en: Days inventory
 subtitle_zh: 季度 · 存貨去化速度
 subtitle_en: Quarterly · inventory clearing speed
 category: general
@@ -90,3 +90,40 @@ key_terms:
   label_en: COGS
   definition_zh: 直接與產品銷售相關的營業支出。
   definition_en: Direct operating expense tied to goods sold.
+industry_thresholds:
+- industry_zh: 銀行業
+  industry_en: Banking
+  range_zh: 不適用
+  range_en: Not applicable
+  note_zh: 銀行沒有實體存貨。
+  note_en: Banks have no physical inventory.
+- industry_zh: 能源與公用事業
+  industry_en: Energy & utilities
+  range_zh: 不適用
+  range_en: Not applicable
+  note_zh: 公用事業通常沒有存貨周轉概念。
+  note_en: Utilities generally do not report inventory days.
+- industry_zh: 房地產
+  industry_en: Real estate
+  range_zh: 高（數年）
+  range_en: High (several years)
+  note_zh: 開發周期長，應看存貨去化與預售。
+  note_en: Development cycles are long; use inventory clearing and pre-sales.
+- industry_zh: 製造業
+  industry_en: Manufacturing
+  range_zh: 45–90 天
+  range_en: 45–90 days
+  note_zh: 原材料與製成品結構會影響。
+  note_en: Raw-material and finished-goods mix matter.
+- industry_zh: 消費零售
+  industry_en: Consumer & retail
+  range_zh: 30–90 天
+  range_en: 30–90 days
+  note_zh: 生鮮與快時尚較短，耐用品的存貨天數較長。
+  note_en: Fresh food and fast fashion are shorter; durables are longer.
+- industry_zh: 科技與 SaaS
+  industry_en: Technology & SaaS
+  range_zh: 不適用
+  range_en: Not applicable
+  note_zh: 通常沒有實體存貨。
+  note_en: Usually no physical inventory.

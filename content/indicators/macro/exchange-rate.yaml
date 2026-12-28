@@ -1,10 +1,10 @@
 id: macro-exchange-rate
 slug: exchange-rate
 name_zh: 匯率 · CNY/USD 即期匯率
-name_en: Exchange rate · CNY/USD spot rate
+name_en: CNY/USD exchange rate
 abbr: CNY/USD
 title_zh: 匯率 · CNY/USD 即期匯率
-title_en: Exchange rate · CNY/USD spot rate
+title_en: CNY/USD exchange rate
 subtitle_zh: 每日 · 外匯價格
 subtitle_en: Daily · foreign exchange
 category: macro

@@ -1,10 +1,10 @@
 id: valuation-beta
 slug: beta
 name_zh: 貝塔係數 · Beta
-name_en: Beta · Beta
+name_en: Beta
 abbr: Beta
 title_zh: 貝塔係數 · Beta
-title_en: Beta · Beta
+title_en: Beta
 subtitle_zh: 月度 · 相對市場的系統風險
 subtitle_en: Monthly · systematic risk relative to the market
 category: valuation

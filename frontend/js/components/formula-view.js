@@ -26,12 +26,28 @@
     return labels[standard] || standard;
   }
 
+  function lhsOf(indicator, language) {
+    var formula = (indicator && indicator.formula) || {};
+    var explicit = language === 'en' ? formula.lhs_en : formula.lhs_zh;
+    if (explicit) {
+      return explicit;
+    }
+    if (indicator && indicator.abbr) {
+      return indicator.abbr;
+    }
+    var title = indicator ? (language === 'en' ? indicator.title_en : indicator.title_zh) : '';
+    return title ? String(title).split('·')[0].trim() : '';
+  }
+
   function renderHtml(indicator, options) {
     options = options || {};
     var language = lang();
     var formula = (indicator && indicator.formula) || {};
     var expression = formula.expression || '';
     var pretty = FM.utils.formula.prettifyExpression(expression);
+    var lhs = lhsOf(indicator, language);
+    var displayExpression = lhs ? lhs + ' = ' + pretty : pretty;
+    var copyExpression = lhs ? lhs + ' = ' + expression : expression;
     var latex = formula.latex || '';
     var logic = language === 'en' ? formula.logic_desc_en : formula.logic_desc_zh;
     var edge = language === 'en' ? formula.edge_cases_en : formula.edge_cases_zh;
@@ -49,10 +65,10 @@
       '<section class="formula-card">' +
         '<div class="section-heading">' +
           '<h2>' + (language === 'en' ? 'Formula and methodology' : '公式與口徑') + '</h2>' +
-          (expression ? '<button type="button" class="btn btn--ghost btn--sm" data-copy-formula data-copy-text="' + esc(expression) + '">' + esc(copyLabel) + '</button>' : '') +
+          (expression ? '<button type="button" class="btn btn--ghost btn--sm" data-copy-formula data-copy-text="' + esc(copyExpression) + '">' + esc(copyLabel) + '</button>' : '') +
         '</div>' +
         (expression
-          ? '<div class="formula-expression" role="textbox" aria-readonly="true">' + esc(pretty) + '</div>'
+          ? '<div class="formula-expression" role="textbox" aria-readonly="true">' + esc(displayExpression) + '</div>'
           : '<p class="muted-text">' + (language === 'en' ? 'No formula is available for this indicator yet.' : '此指標尚未提供公式。') + '</p>') +
         (logic
           ? '<div class="formula-block"><h3>' + (language === 'en' ? 'How to read it' : '計算邏輯') + '</h3><p>' + esc(logic) + '</p></div>'

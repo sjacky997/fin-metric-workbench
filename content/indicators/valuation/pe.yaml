@@ -80,3 +80,40 @@ key_terms:
   label_en: Price-to-earnings
   definition_zh: 股價相對每股盈利的倍數。
   definition_en: Price per share relative to earnings per share.
+industry_thresholds:
+- industry_zh: 銀行業
+  industry_en: Banking
+  range_zh: 5–12×
+  range_en: 5–12×
+  note_zh: 受資本回報、資產質量與利率周期影響。
+  note_en: Returns, asset quality, and the rate cycle matter.
+- industry_zh: 能源與公用事業
+  industry_en: Energy & utilities
+  range_zh: 10–18×
+  range_en: 10–18×
+  note_zh: 穩定現金流與監管回報支持較高倍數。
+  note_en: Stable cash flow and regulated returns support higher multiples.
+- industry_zh: 房地產
+  industry_en: Real estate
+  range_zh: 5–12×
+  range_en: 5–12×
+  note_zh: 槓桿、利率與土地儲備會影響。
+  note_en: Leverage, rates, and land reserves matter.
+- industry_zh: 製造業
+  industry_en: Manufacturing
+  range_zh: 10–20×
+  range_en: 10–20×
+  note_zh: 周期與資本回報會影響。
+  note_en: Cycles and returns on capital matter.
+- industry_zh: 消費零售
+  industry_en: Consumer & retail
+  range_zh: 10–20×
+  range_en: 10–20×
+  note_zh: 品牌、增長與利潤率會影響。
+  note_en: Brand, growth, and margins matter.
+- industry_zh: 科技與 SaaS
+  industry_en: Technology & SaaS
+  range_zh: 25–50×+
+  range_en: 25–50×+
+  note_zh: 高增長與訂閱收入可支撐較高倍數，增長放緩時會快速壓縮。
+  note_en: High growth and subscription revenue support higher multiples; slowing growth can compress them quickly.

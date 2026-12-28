@@ -1,10 +1,10 @@
 id: macro-policy-rate
 slug: policy-rate
 name_zh: 政策利率 · 實際政策利率
-name_en: Policy rate · Real policy rate
+name_en: Real policy rate
 abbr: Policy rate
 title_zh: 政策利率 · 實際政策利率
-title_en: Policy rate · Real policy rate
+title_en: Real policy rate
 subtitle_zh: 月度 · 政策利率與通脹
 subtitle_en: Monthly · policy rate and inflation
 category: macro

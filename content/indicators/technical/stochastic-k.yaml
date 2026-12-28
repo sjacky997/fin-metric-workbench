@@ -1,10 +1,10 @@
 id: technical-stochastic-k
 slug: stochastic-k
 name_zh: 隨機指標 %K · Stochastic %K
-name_en: Stochastic %K · Stochastic %K
+name_en: Stochastic %K
 abbr: '%K'
 title_zh: 隨機指標 %K · Stochastic %K
-title_en: Stochastic %K · Stochastic %K
+title_en: Stochastic %K
 subtitle_zh: 日線 · 收盤價在期間區間的位置
 subtitle_en: Daily · position of the close within the period range
 category: technical

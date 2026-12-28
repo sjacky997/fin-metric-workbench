@@ -1,10 +1,10 @@
 id: sector-consumer-retail-inventory-days
 slug: inventory-days
 name_zh: 存貨周轉天數 · Inventory days
-name_en: Inventory days · Inventory days
+name_en: Inventory days
 abbr: Inventory days
 title_zh: 存貨周轉天數 · Inventory days
-title_en: Inventory days · Inventory days
+title_en: Inventory days
 subtitle_zh: 季度 · 存貨去化
 subtitle_en: Quarterly · inventory clearing
 category: sector

@@ -91,3 +91,40 @@ key_terms:
   label_en: Return on invested capital
   definition_zh: 稅後經營利潤相對投入資本的比率。
   definition_en: After-tax operating profit divided by invested capital.
+industry_thresholds:
+- industry_zh: 銀行業
+  industry_en: Banking
+  range_zh: 不適用
+  range_en: Not meaningful
+  note_zh: 銀行更常看 ROTE 或 ROE；資本定義不同。
+  note_en: Banks usually report ROTE or ROE; capital definitions differ.
+- industry_zh: 能源與公用事業
+  industry_en: Energy & utilities
+  range_zh: 6%–10%
+  range_en: 6%–10%
+  note_zh: 受監管回報與資本開支影響。
+  note_en: Regulated returns and capital spending matter.
+- industry_zh: 房地產
+  industry_en: Real estate
+  range_zh: 7%–12%
+  range_en: 7%–12%
+  note_zh: 項目周期與土地儲備會影響。
+  note_en: Project cycles and land reserves matter.
+- industry_zh: 製造業
+  industry_en: Manufacturing
+  range_zh: 10%–15%
+  range_en: 10%–15%
+  note_zh: 資本密集度與產能利用率會影響。
+  note_en: Capital intensity and utilisation matter.
+- industry_zh: 消費零售
+  industry_en: Consumer & retail
+  range_zh: 12%–20%
+  range_en: 12%–20%
+  note_zh: 高周轉可支撐較高回報。
+  note_en: High turnover can support higher returns.
+- industry_zh: 科技與 SaaS
+  industry_en: Technology & SaaS
+  range_zh: 15%–30%+
+  range_en: 15%–30%+
+  note_zh: 輕資產、高毛利，但增長投入會壓低短期回報。
+  note_en: Asset-light and high-margin, though growth spending can depress near-term returns.

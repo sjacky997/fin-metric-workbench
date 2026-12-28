@@ -78,3 +78,40 @@ key_terms:
   label_en: Price-to-book
   definition_zh: 股價相對每股淨資產的倍數。
   definition_en: Price per share relative to book value per share.
+industry_thresholds:
+- industry_zh: 銀行業
+  industry_en: Banking
+  range_zh: 0.5–1.5×
+  range_en: 0.5–1.5×
+  note_zh: 與 ROE、資本充足率和資產質量相關。
+  note_en: Related to ROE, capital adequacy, and asset quality.
+- industry_zh: 能源與公用事業
+  industry_en: Energy & utilities
+  range_zh: 1–2×
+  range_en: 1–2×
+  note_zh: 穩定資產與監管回報支撐。
+  note_en: Stable assets and regulated returns support this range.
+- industry_zh: 房地產
+  industry_en: Real estate
+  range_zh: 0.5–1.5×
+  range_en: 0.5–1.5×
+  note_zh: 土地儲備與負債結構會影響。
+  note_en: Land reserves and leverage matter.
+- industry_zh: 製造業
+  industry_en: Manufacturing
+  range_zh: 1–3×
+  range_en: 1–3×
+  note_zh: 資本回報與資產更新需求會影響。
+  note_en: Returns and asset-renewal needs matter.
+- industry_zh: 消費零售
+  industry_en: Consumer & retail
+  range_zh: 1–3×
+  range_en: 1–3×
+  note_zh: 品牌與周轉會影響。
+  note_en: Brand and turnover matter.
+- industry_zh: 科技與 SaaS
+  industry_en: Technology & SaaS
+  range_zh: 5–15×
+  range_en: 5–15×
+  note_zh: 輕資產、高 ROE 可支撐較高倍數。
+  note_en: Asset-light, high-ROE models can support higher multiples.

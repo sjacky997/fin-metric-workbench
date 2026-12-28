@@ -1,10 +1,10 @@
 id: general-debt-to-asset
 slug: debt-to-asset
 name_zh: 資產負債率 · Debt-to-asset ratio
-name_en: Debt-to-asset ratio · Debt-to-asset ratio
+name_en: Debt-to-asset ratio
 abbr: Debt/assets
 title_zh: 資產負債率 · Debt-to-asset ratio
-title_en: Debt-to-asset ratio · Debt-to-asset ratio
+title_en: Debt-to-asset ratio
 subtitle_zh: 季度 · 財務槓桿
 subtitle_en: Quarterly · financial leverage
 category: general
@@ -74,3 +74,40 @@ interpretation:
   short_term_en: Higher leverage can quickly amplify equity returns but also raises interest and refinancing risk.
   long_term_zh: 長期高槓桿需靠現金流與資產質量支撐；去槓桿可能壓抑增長。
   long_term_en: Long-run high leverage needs cash flow and asset quality; deleveraging can restrain growth.
+industry_thresholds:
+- industry_zh: 銀行業
+  industry_en: Banking
+  range_zh: 90%–95%+
+  range_en: Above 90%–95%
+  note_zh: 存款負債為主，與一般企業不可直接比較；資本另看 CET1。
+  note_en: Deposits dominate liabilities and are not comparable with ordinary companies; capital is measured by CET1.
+- industry_zh: 能源與公用事業
+  industry_en: Energy & utilities
+  range_zh: 50%–70%
+  range_en: 50%–70%
+  note_zh: 收費現金流穩定，可承受較高槓桿。
+  note_en: Stable utility cash flow supports higher leverage.
+- industry_zh: 房地產
+  industry_en: Real estate
+  range_zh: 70%–80%+
+  range_en: 70%–80%+
+  note_zh: 預售、項目融資與土地儲備會影響；三道紅線另有限制。
+  note_en: Pre-sales, project finance, and land reserves matter; the three red lines add separate limits.
+- industry_zh: 製造業
+  industry_en: Manufacturing
+  range_zh: 40%–60%
+  range_en: 40%–60%
+  note_zh: 資本密集度與行業周期會影響。
+  note_en: Capital intensity and the industry cycle matter.
+- industry_zh: 消費零售
+  industry_en: Consumer & retail
+  range_zh: 50%–70%
+  range_en: 50%–70%
+  note_zh: 租賃負債可能推高比率。
+  note_en: Lease liabilities can raise the ratio.
+- industry_zh: 科技與 SaaS
+  industry_en: Technology & SaaS
+  range_zh: 20%–50%
+  range_en: 20%–50%
+  note_zh: 輕資產、低負債較常見，但收購與遞延收入會影響。
+  note_en: Asset-light companies often carry less debt; acquisitions and deferred revenue can change the picture.

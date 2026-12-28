@@ -79,3 +79,40 @@ key_terms:
   label_en: Return on equity
   definition_zh: 淨利潤相對平均股東權益的比率。
   definition_en: Net income divided by average shareholders equity.
+industry_thresholds:
+- industry_zh: 銀行業
+  industry_en: Banking
+  range_zh: 8%–15%
+  range_en: 8%–15%
+  note_zh: 受資本充足率與槓桿影響。
+  note_en: Capital adequacy and leverage matter.
+- industry_zh: 能源與公用事業
+  industry_en: Energy & utilities
+  range_zh: 8%–12%
+  range_en: 8%–12%
+  note_zh: 受監管回報與資本開支影響。
+  note_en: Regulated returns and capital spending matter.
+- industry_zh: 房地產
+  industry_en: Real estate
+  range_zh: 8%–15%
+  range_en: 8%–15%
+  note_zh: 項目周期與槓桿會放大波動。
+  note_en: Project cycles and leverage amplify volatility.
+- industry_zh: 製造業
+  industry_en: Manufacturing
+  range_zh: 10%–18%
+  range_en: 10%–18%
+  note_zh: 規模與自動化會影響。
+  note_en: Scale and automation matter.
+- industry_zh: 消費零售
+  industry_en: Consumer & retail
+  range_zh: 12%–20%
+  range_en: 12%–20%
+  note_zh: 高周轉與品牌力可支撐較高 ROE。
+  note_en: High turnover and brand power can support higher ROE.
+- industry_zh: 科技與 SaaS
+  industry_en: Technology & SaaS
+  range_zh: 5%–20%+
+  range_en: 5%–20%+
+  note_zh: 早期可能為負；成熟後取決於訂閱經濟。
+  note_en: Early-stage companies can be negative; mature returns depend on subscription economics.

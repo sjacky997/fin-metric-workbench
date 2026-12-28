@@ -90,6 +90,12 @@ def test_detail_and_missing_detail() -> None:
     assert item["id"] == "macro-cpi"
     assert item["formula"]["expression"].startswith("((current_index")
 
+    gdp = client().get("/api/v1/indicators/macro-gdp").json()["item"]
+    assert gdp["title_zh"] == "GDP · 國內生產總值"
+    debt = client().get("/api/v1/indicators/general-debt-to-asset").json()["item"]
+    assert len(debt["industry_thresholds"]) == 6
+    assert any(row["industry_en"] == "Banking" for row in debt["industry_thresholds"])
+
     missing = client().get("/api/v1/indicators/does-not-exist")
     assert missing.status_code == 404
     assert missing.json()["code"] == "indicator_not_found"

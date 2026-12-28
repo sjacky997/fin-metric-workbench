@@ -1,10 +1,10 @@
 id: macro-treasury-yield
 slug: treasury-yield
 name_zh: 國債收益率 · 10Y-1Y 期限利差
-name_en: Treasury yields · 10Y-1Y term spread
+name_en: 10Y-1Y Treasury yield spread
 abbr: 10Y-1Y
 title_zh: 國債收益率 · 10Y-1Y 期限利差
-title_en: Treasury yields · 10Y-1Y term spread
+title_en: 10Y-1Y Treasury yield spread
 subtitle_zh: 每日 · 利率曲線形態
 subtitle_en: Daily · shape of the yield curve
 category: macro

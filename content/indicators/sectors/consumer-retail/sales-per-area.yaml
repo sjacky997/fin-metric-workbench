@@ -1,10 +1,10 @@
 id: sector-consumer-retail-sales-per-area
 slug: sales-per-area
 name_zh: 坪效 · Sales per unit of area
-name_en: Sales per area · Sales per unit of area
+name_en: Sales per area
 abbr: Sales/area
 title_zh: 坪效 · Sales per unit of area
-title_en: Sales per area · Sales per unit of area
+title_en: Sales per area
 subtitle_zh: 季度 · 門店空間效率
 subtitle_en: Quarterly · store space productivity
 category: sector
