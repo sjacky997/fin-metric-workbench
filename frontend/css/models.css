@@ -430,7 +430,7 @@
 .model-list__head,
 .model-row {
   display: grid;
-  grid-template-columns: minmax(96px, 130px) minmax(0, 1fr) minmax(150px, 220px) 78px;
+  grid-template-columns: minmax(180px, 210px) minmax(0, 1fr) minmax(150px, 220px) 78px;
   gap: 16px;
   align-items: center;
 }
@@ -457,6 +457,14 @@
   display: flex;
   align-items: flex-start;
   min-width: 0;
+}
+
+.model-row__category .badge {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.25;
 }
 
 .model-row__main {
