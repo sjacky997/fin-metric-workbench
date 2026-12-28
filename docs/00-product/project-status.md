@@ -15,6 +15,8 @@
 - 58 個技術指標的詳情頁圖解；12 個專屬圖解、其他為分類示意；布林帶寬度圖標示上／中／下軌與帶寬。
 - 14 個行業敏感指標的「行業閾值」表。
 - 公式顯示包含輸出符號與等號；英文標題已移除重複片段，GDP 中文名稱為「國內生產總值」。
+- 公式區塊新增「公式因子說明」表；沒有統一門檻的指標加入歷史數據參考，70 城新房／二手房加入具體歷史數據。
+- 行業頁與計數文案統一為「共 N 個指標」。
 - WACC、安全邊際、企業價值、格雷厄姆數、Beta、DCF、NNWC、NCAV；ROIC 沿用 `general-roic`。
 - 永續增長率、Piotroski F-Score、Beneish M-Score、Altman Z-Score、Greenblatt Earnings Yield、Yacktman Forward Rate、Greenblatt ROC、Days Inventory、Peter Lynch Fair Value、Median PS Value、FCFF、FCFE。
 - 新增 44 個基本面因子：EP／BP／SP／OCFP／NCFP、速動／現金／現金流償債比率、應收與固定資產周轉、現金流質量、成長、每股指標、Ohlson O-Score、Graham G-Score、治理因子與股利保障倍數。
@@ -26,7 +28,7 @@
 - 白名單公式求值：前端 JavaScript 與後端 Python 各一份。
 - FastAPI API、CORS、案例與回饋端點。
 - 後端同時提供 API 與靜態前端，預設同源 `/api/v1`。
-- 前端 38 項測試、後端 29 項測試、模型資料驗證與內容驗證。
+- 前端 39 項測試、後端 29 項測試、模型資料驗證與內容驗證。
 - Apache License 2.0（Copyright 2026 sjacky997）。
 - 本地測試預設埠：`8001`。
 
