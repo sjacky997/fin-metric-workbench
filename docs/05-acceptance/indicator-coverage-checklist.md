@@ -1,17 +1,17 @@
 # 指標覆蓋檢查表
 
-最後更新：2026-12-27
+最後更新：2026-12-28
 
 ## 內容數量
 
 | 類別 | 數量 | 狀態 |
 |---|---:|---|
 | 宏觀市場 | 8 | 完成 |
-| 通用財務 | 14 | 完成 |
+| 通用財務 | 19 | 完成 |
 | 行業板塊 | 20（6 個行業） | 完成 |
-| 估值與市場 | 12 | 完成 |
+| 估值與市場 | 21 | 完成 |
 | 技術分析 | 12 | 完成 |
-| 合計 | 66 | 完成 |
+| 合計 | 80 | 完成 |
 
 ## 宏觀市場
 
@@ -40,6 +40,11 @@
 - [x] `general-asset-turnover`
 - [x] `general-operating-cashflow`
 - [x] `general-free-cashflow`
+- [x] `general-sustainable-growth`
+- [x] `general-piotroski-f-score`
+- [x] `general-beneish-m-score`
+- [x] `general-altman-z-score`
+- [x] `general-days-inventory`
 
 ## 行業板塊
 
@@ -79,6 +84,15 @@
 - [x] `valuation-dcf`
 - [x] `valuation-nnwc`
 - [x] `valuation-ncav`
+- [x] `valuation-earnings-yield`
+- [x] `valuation-forward-rate-of-return`
+- [x] `valuation-greenblatt-roc`
+- [x] `valuation-peter-lynch-fair-value`
+- [x] `valuation-median-ps-value`
+- [x] `valuation-fcff`
+- [x] `valuation-fcfe`
+- [x] `valuation-dcf-equity`
+- [x] `valuation-dcf-per-share`
 
 ## 案例
 
@@ -102,6 +116,9 @@
 - [x] 每個指標都有判斷標準、短期影響與長期影響
 - [x] 主要指標有 key_terms，功能卡與百科顯示
 - [x] 指標百科有 References 多國資料來源
+- [x] References 26 條連結已檢查；21/26 直接成功，5 個官方站限制自動請求
+- [x] DCF 強制 r > g，並提供股權價值與每股價值橋接
+- [x] 公式引擎支援 gt/gte/lt/lte/eq/neq
 - [x] API 失敗本地降級
 
 ## 約束

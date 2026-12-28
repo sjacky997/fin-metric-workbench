@@ -11,6 +11,11 @@
 | `general-roe` | net_income=100, average_equity=500 | 比率 × 100 | 20.00% |
 | `general-roic` | EBIT=100, 稅率=25%, 投入資本=400 | EBIT(1−稅率)/資本×100 | 18.75% |
 | `general-current-ratio` | 流動資產=200, 流動負債=100 | 相除 | 2.00× |
+| `general-sustainable-growth` | ROE=15%, 留存=60% | ROE×留存 | 9.00% |
+| `general-piotroski-f-score` | 九項訊號皆成立 | 九項 0/1 相加 | 9 分 |
+| `general-beneish-m-score` | 八個指數皆為 1 | 原始八變數模型 | 2.20 |
+| `general-altman-z-score` | 營運資金 100、留存 200、EBIT 80、總資產 800、市值 600、負債 300、銷售 700 | 五比率加權 | 2.91 |
+| `general-days-inventory` | 平均存貨=100, COGS=300, 天數=90 | 存貨/COGS×天數 | 30.0 天 |
 | `sector-banking-nim` | 利息收入=500, 利息支出=200, 平均生息資產=10000 | 淨利息收入/生息資產×100 | 3.00% |
 | `sector-technology-saas-ltv` | 每月收入=100, 毛利率=80, 月流失率=2% | 收入×毛利率/流失率 | 4,000.00（貨幣） |
 | `sector-technology-saas-rule-of-40` | 收入增長=25%, FCF margin=10% | 相加 | 35.00% |
@@ -22,7 +27,16 @@
 | `valuation-enterprise-value` | market cap=500M, debt=200M, cash=50M | 相加減 | 650,000,000 |
 | `valuation-graham-value` | eps=2, BVPS=10 | sqrt(22.5×EPS×BVPS) | 21.21 |
 | `valuation-beta` | covariance=0.012, variance=0.010 | 相除 | 1.20 |
-| `valuation-dcf` | FCF 100–146.41, WACC=10%, g=2% | 五年折現＋終值 | 1,613.64 |
+| `valuation-dcf` | FCFF 100–146.41, WACC=10%, g=2% | 五年折現＋終值（企業價值） | 1,613.64 |
+| `valuation-earnings-yield` | EBIT=100, EV=1000 | EBIT/EV×100 | 10.00% |
+| `valuation-forward-rate-of-return` | 正常化 FCF=80, EV=1000 | FCF/EV×100 | 8.00% |
+| `valuation-greenblatt-roc` | EBIT=100, 淨營運資金=150, 淨固定資產=350 | EBIT/投入資本×100 | 20.00% |
+| `valuation-peter-lynch-fair-value` | EPS=2, 增長率=15% | EPS×min(增長,20) | 30.00 |
+| `valuation-median-ps-value` | 中位 P/S=2.5, 每股收入=30 | 相乘 | 75.00 |
+| `valuation-fcff` | EBIT=100, 稅=25%, D&A=20, Capex=40, 營運資金增加=10 | 企業現金流 | 45.00 |
+| `valuation-fcfe` | FCFF=70, 利息=15, 稅=25%, 淨借款=5 | 股權現金流 | 63.75 |
+| `valuation-dcf-equity` | 企業價值=1200, 現金=100, 負債=300 | 加現金減債務 | 1,000.00 |
+| `valuation-dcf-per-share` | 股權價值=1000, 股數=100 | 相除 | 10.00 |
 | `valuation-nnwc` | 流動項目 1,400, 總負債 700, 股數 100 | 相除 | 7.00 |
 | `valuation-ncav` | 流動資產 1,400, 總負債 700, 股數 100 | 相除 | 7.00 |
 | `technical-sma` | sum_of_closes=2000, period=20 | 相除 | 100.00（貨幣） |
@@ -40,10 +54,11 @@
 | 傳入 `net_income=abc` | 422；輸入不是有效數值 |
 | 未知 `indicator_id` | 404；找不到指標 |
 | 公式包含 `danger(a)` | 公式驗證失敗，不執行 |
+| DCF 的 discount_rate ≤ terminal_growth | 422；折現率必須高於永續增長率 |
 
 ## 自動化覆蓋
 
-- `frontend/tests/calculator.test.js`：檢查所有 66 個公式皆可驗證、變量已聲明、以樣本值求值得到有限結果。
+- `frontend/tests/calculator.test.js`：檢查所有 80 個公式皆可驗證、變量已聲明、以樣本值求值得到有限結果。
 - `backend/tests/test_formulas.py`：同一組檢查的 Python 版本。
 - `backend/tests/test_calculation.py`：API 成功、缺輸入、除零、未知指標與英文步驟標籤。
 - `scripts/validate_content.py`：檢查公式字元白名單、變量與輸入宣告的一致性。

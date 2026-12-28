@@ -4,8 +4,8 @@
 
 ## 已完成
 
-- 66 個指標 YAML：宏觀 8、通用財務 14、行業 20、估值 12、技術分析 12。
-- 3 個 Markdown 案例與 26 個多國資料來源。
+- 80 個指標 YAML：宏觀 8、通用財務 19、行業 20、估值 21、技術分析 12。
+- 3 個 Markdown 案例與 26 個多國資料來源；References 連結已做 HTTP 檢查（21/26 直接成功，5 個官方站限制自動請求）。
 - 10 個前端頁面：首頁、詳情、宏觀、通用財務、行業、估值、技術分析、搜尋、案例、反饋。
 - 宏觀、通用財務、行業、估值、技術分析的分類與篩選。
 - 行業專業／通用分區、標籤去重與行業提示。
@@ -13,11 +13,14 @@
 - 主要指標的 `key_terms`：關鍵詞與解釋，顯示於功能卡與指標百科。
 - 指標百科的 References：按分類列出中國、美國、歐盟、日本、英國與國際機構的資料來源。
 - WACC、安全邊際、企業價值、格雷厄姆數、Beta、DCF、NNWC、NCAV；ROIC 沿用 `general-roic`。
+- 永續增長率、Piotroski F-Score、Beneish M-Score、Altman Z-Score、Greenblatt Earnings Yield、Yacktman Forward Rate、Greenblatt ROC、Days Inventory、Peter Lynch Fair Value、Median PS Value、FCFF、FCFE。
+- DCF 更名為企業價值（FCFF）計算，新增 DCF 股權價值與每股價值橋接；計算器強制 `r > g`。
+- `quality` 指標類型與比較函數 `gt`/`gte`/`lt`/`lte`/`eq`/`neq`。
 - 技術分析獨立模組，包含趨勢、動量、波動率與成交量指標。
 - 白名單公式求值：前端 JavaScript 與後端 Python 各一份。
 - FastAPI API、CORS、案例與回饋端點。
 - 後端同時提供 API 與靜態前端，預設同源 `/api/v1`。
-- 前端 27 項測試、後端 26 項測試與內容驗證。
+- 前端 27 項測試、後端 29 項測試與內容驗證。
 - Apache License 2.0（Copyright 2026 sjacky997）。
 - 本地測試預設埠：`8001`。
 
@@ -82,6 +85,7 @@ interpretation:
 - 尚未建立資料庫模型與 seed 流程；P1 以 YAML 掃描為主。
 - 宏觀關聯、情景試算、公式沙盒與技術面插件尚在規劃。
 - 尚未接入真實市場數據源；技術指標目前以手動輸入計算。
+- References 的 5 個官方站會限制自動化 HTTP 請求；已提供 `scripts/check_reference_links.py` 與 README 說明。
 - 前端案例詳情面板未實作完整焦點限制，目前提供關閉按鈕與 Escape 關閉。
 
 ## 驗證指令

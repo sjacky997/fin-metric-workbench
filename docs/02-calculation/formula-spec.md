@@ -44,8 +44,14 @@
 | `round(x)` | 1 至 2 | 四捨五入；第二個參數為小數位數 |
 | `floor(x)` | 1 | 向下取整 |
 | `ceil(x)` | 1 | 向上取整 |
+| `gt(x, y)` | 2 | x > y 時回傳 1，否則 0 |
+| `gte(x, y)` | 2 | x ≥ y 時回傳 1，否則 0 |
+| `lt(x, y)` | 2 | x < y 時回傳 1，否則 0 |
+| `lte(x, y)` | 2 | x ≤ y 時回傳 1，否則 0 |
+| `eq(x, y)` | 2 | x = y 時回傳 1，否則 0 |
+| `neq(x, y)` | 2 | x ≠ y 時回傳 1，否則 0 |
 
-未列出的函數視為未支援。
+未列出的函數視為未支援。比較函數用於評分模型（例如 Piotroski F-Score 的九項二元訊號）。
 
 ## 5. 變量
 
@@ -64,6 +70,8 @@
 6. 檢查結果為有限數值。
 7. 依 `output.precision` 四捨五入。
 
+若指標提供 `validation` 規則，會在求值前檢查；例如 DCF 的 `greater_than` 規則要求 `discount_rate > terminal_growth`。不符合時回傳 422。
+
 ## 7. 計算步驟
 
 後端與前端都應提供至少兩步：
@@ -72,6 +80,19 @@
 2. 代入：將變量替換為輸入值後的美化公式。
 
 步驟是顯示用途，不作為再次求值的來源。
+
+## 8. 指標驗證規則
+
+```yaml
+validation:
+  - type: greater_than
+    left: discount_rate
+    right: terminal_growth
+    message_zh: "折現率必須高於永續增長率。"
+    message_en: "The discount rate must be greater than terminal growth."
+```
+
+後端與前端都會在求值前套用同一規則；DCF 的 `discount_rate ≤ terminal_growth` 會顯示輸入驗證錯誤，不會產生終值。
 
 ## 8. 錯誤處理
 

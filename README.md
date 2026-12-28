@@ -6,9 +6,11 @@
 
 目前完成方案一（MVP）的擴充版本：
 
-- 66 個指標：宏觀市場 8、通用財務 14、行業板塊 20、估值與市場 12、技術分析 12。
+- 80 個指標：宏觀市場 8、通用財務 19、行業板塊 20、估值與市場 21、技術分析 12。
 - 3 個案例、雙語介面、計算器、判斷標準、關鍵詞說明、References、搜尋、反饋與後端 API。
 - WACC、安全邊際、企業價值、格雷厄姆數、Beta、DCF、NNWC、NCAV 等估值工具；ROIC 沿用既有的 `general-roic`，並與 WACC 建立關聯。
+- 永續增長率、Piotroski F-Score、Beneish M-Score、Altman Z-Score、Greenblatt Earnings Yield、Yacktman Forward Rate of Return、Greenblatt ROC、Peter Lynch Fair Value、Median PS Value、FCFF、FCFE 等進階篩選工具。
+- DCF 明確標示為企業價值（FCFF）計算，另設 DCF 股權價值與 DCF 每股價值作為橋接；Interest Coverage 沿用既有的 `general-interest-coverage`，Days Inventory 新增一般財務版 `general-days-inventory`。
 - 26 個涵蓋中國、美國、歐盟、日本、英國與國際機構的資料來源。
 - Apache License 2.0。
 
@@ -61,7 +63,7 @@ python3 -m http.server 8001
 - **頂部導航**：站點級功能：首頁、技術分析、搜尋、案例庫、意見反饋。
 - **第二行分類導航**：基本面分類專頁入口：全部、宏觀市場、通用財務、行業板塊、估值與市場；所有頁面都會保留這一行，切換到任何分類後仍可繼續前往其他分類。
 - **技術分析**：獨立頂部模組，入口為 `technical.html`。
-- **首頁「全部」**：列出全部 66 個指標，包括技術分析指標；搜尋頁可篩選五個分類。
+- **首頁「全部」**：列出全部 80 個指標，包括技術分析指標；搜尋頁可篩選五個分類。
 - 舊的 `index.html?category=macro` 等連結會自動轉到對應分類頁。
 
 技術分析入口目前預設顯示；可用 `?ff_technical=0` 或 `?ff=!technical` 隱藏，`featureFlags.technical` 的預設值為 `true`。
@@ -97,11 +99,11 @@ interpretation:
 
 ```text
 content/
-├── indicators/       66 個指標 YAML
+├── indicators/       80 個指標 YAML
 │   ├── macro/        8 個宏觀指標
-│   ├── general-finance/
+│   ├── general-finance/  19 個通用財務指標
 │   ├── sectors/      6 個行業、20 個專業指標
-│   ├── valuation/    12 個估值指標
+│   ├── valuation/    21 個估值指標
 │   └── technical/    12 個技術分析指標
 ├── data-sources.yaml 26 個多國資料來源
 └── cases/            3 個 Markdown 案例
@@ -144,6 +146,24 @@ python3 scripts/validate_content.py
 
 結果面板會以狀態標籤與說明文字區分兩者。
 
+## References 連結核驗
+
+2026-12-28 已對 26 條資料來源做 HTTP 檢查：21 條直接回傳成功；IMF、OECD、World Bank、BLS 與 SEC 對自動化請求回傳 403，但它們都是官方機構網站，瀏覽器通常可正常開啟。原 FRED 連結在本次網絡環境逾時，已改用聯邦儲備局官方資料頁（FRED 亦提供相同系列）。References 仍保留這些來源，並建議點擊前先確認原始機構公告。可用 `python3 scripts/check_reference_links.py` 重跑檢查。
+
+## DCF 與股權橋接
+
+- `valuation-dcf` 使用五年 FCFF 與 WACC 折現，結果是**企業價值**，不是股權價值。
+- 計算器會檢查 `r > g`（折現率必須高於永續增長率）；不成立時顯示驗證錯誤。
+- `valuation-dcf-equity`：企業價值 + 現金 − 總債務，得到股權價值。
+- `valuation-dcf-per-share`：股權價值 ÷ 流通股數，得到每股價值。
+- 使用時需確保 FCFF 與 WACC 口徑一致；終值假設會高度影響結果。
+
+## 進階分數與口徑
+
+- 通用財務新增品質評分：Piotroski F-Score（`general-piotroski-f-score`）與 Beneish M-Score（`general-beneish-m-score`）；Altman Z-Score 為財務困境風險指標。
+- 公式引擎支援比較函數 `gt`、`gte`、`lt`、`lte`、`eq`、`neq`，Piotroski F-Score 因此可由原始財務輸入直接計算九項訊號。
+- Days Inventory 有一般財務版與消費零售行業版；Interest Coverage 與 ROIC 則沿用既有指標，不重複建立。
+
 ## 測試
 
 ```bash
@@ -160,7 +180,7 @@ python -m pytest
 python3 scripts/validate_content.py
 ```
 
-目前覆蓋：前端 27 項測試、後端 26 項測試、66 個指標、3 個案例與 26 個資料來源的內容驗證，以及瀏覽器中的 API 整合測試。
+目前覆蓋：前端 27 項測試、後端 29 項測試、80 個指標、3 個案例與 26 個資料來源的內容驗證，以及瀏覽器中的 API 整合測試。
 
 ## 專案原則
 
@@ -192,7 +212,7 @@ LICENSE            Apache License 2.0
 
 ## 開發與版本控制
 
-靜態 CSS／JavaScript 使用 `?v=20261228-2` 版本參數，避免瀏覽器沿用舊快取；更新前端資源時請同步遞增版本參數。
+靜態 CSS／JavaScript 使用 `?v=20261228-3` 版本參數，避免瀏覽器沿用舊快取；更新前端資源時請同步遞增版本參數。
 
 每次完成一個可驗證的小變更，就提交並推送：
 
