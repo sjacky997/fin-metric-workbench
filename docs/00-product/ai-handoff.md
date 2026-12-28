@@ -6,7 +6,7 @@
 
 > **2026-12-28 更新（優先於下方舊敘述）**
 >
-> - 指標總數更新為 237：宏觀 75、通用財務 58、行業 20、估值 26、技術分析 58。
+> - 指標總數更新為 347：宏觀 75、通用財務 58、行業 130、估值 26、技術分析 58。
 > - 技術分析已成為獨立頂部導航模組，內含 58 個指標與五個技術子類；宏觀頁另有八個宏觀子類；`featureFlags.technical` 目前預設 `true`，可用 `?ff_technical=0` 或 `?ff=!technical` 隱藏入口。
 > - 所有技術指標詳情頁加入概念圖解；公式顯示包含左側輸出符號與等號；14 個行業敏感指標有行業閾值表。
 > - 英文標題已移除重複英文片段；GDP 中文名稱統一為「國內生產總值」。
@@ -189,13 +189,16 @@ fin-metric-workbench/
 │   │   │   ├── cashflow/               # 現金流質量
 │   │   │   ├── per-share/              # 每股指標
 │   │   │   └── composite/              # 綜合、評分與治理
-│   │   ├── sectors/
+│   │   ├── sectors/                 # 21 個行業、130 個專業指標
 │   │   │   ├── banking/               # nim, npl-ratio, provision-coverage, capital-adequacy
 │   │   │   ├── technology-saas/       # arr, ndr, cac, ltv, rule-of-40
 │   │   │   ├── manufacturing/         # capacity-utilization, raw-material-sensitivity
 │   │   │   ├── consumer-retail/       # sssg, sales-per-area, inventory-days
 │   │   │   ├── real-estate/           # contract-liabilities, three-red-lines, sales-cycle
 │   │   │   └── energy-utilities/      # utilization-hours, lcoe, carbon-intensity
+│   │   │   # 另含 insurance, brokers, semiconductor, new-energy-vehicle, internet-platforms,
+│   │   │   # pharma-biotech, automotive, agriculture, chemicals, steel, consumer-electronics,
+│   │   │   # telecom, logistics, shipping, restaurants
 │   │   ├── valuation/                 # 26 個估值指標
 │   │   └── technical/                 # 58 個技術分析指標
 │   └── cases/                         # dupont-analysis.md, sector-benchmark.md, basic-calculation.md

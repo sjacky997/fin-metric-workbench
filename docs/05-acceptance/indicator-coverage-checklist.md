@@ -8,10 +8,10 @@
 |---|---:|---|
 | 宏觀市場 | 75（8 個子類） | 完成 |
 | 通用財務 | 58 | 完成 |
-| 行業板塊 | 20（6 個行業） | 完成 |
+| 行業板塊 | 130（21 個行業） | 完成 |
 | 估值與市場 | 26 | 完成 |
 | 技術分析 | 58 | 完成 |
-| 合計 | 237 | 完成 |
+| 合計 | 347 | 完成 |
 
 ## 宏觀市場
 
@@ -64,6 +64,11 @@
 - [x] 成長：`operating-profit-growth`、`roe-growth`、`total-assets-growth`、`growth-acceleration`、`single-quarter-revenue-growth`
 - [x] 每股：`basic-eps`、`diluted-eps`、`adjusted-eps`、`book-value-per-share`、`ocf-per-share`、`revenue-per-share`、`dividend-per-share`、`dividend-payout-ratio`
 - [x] 綜合／治理：`ohlson-o-score`、`graham-g-score`、`governance-factor`、`dividend-coverage`
+
+行業板塊擴充（2026-12-28）：
+- 銀行：新增關注類貸款率、不良生成率、撥貸比、存款成本率、活期存款佔比、零售／對公貸款增速、RWA 增速與 NIM 領先指標
+- 新增行業：保險（13）、券商（9）、半導體（8）、新能源車與鋰電（7）、互聯網平台（6）、醫藥與生物科技（8）、傳統汽車（8）、農業與養殖（6）、化工（4）、鋼鐵（8）、消費電子（8）、電信運營商（8）、物流（2）、航運（2）、餐飲（4）
+- 技術訊號區塊加入 SVG 圖示與歷史市場案例；圖示涵蓋超買超賣、背離、交叉、趨勢、區間、反轉、突破、支撐、通道、波動、動能、成交量與市場寬度
 
 ## 行業板塊
 

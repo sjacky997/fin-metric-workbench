@@ -4,7 +4,7 @@
 
 ## 已完成
 
-- 237 個指標 YAML：宏觀 75、通用財務 58、行業 20、估值 26、技術分析 58。
+- 347 個指標 YAML：宏觀 75、通用財務 58、行業 130、估值 26、技術分析 58。
 - 3 個 Markdown 案例與 26 個多國資料來源；References 連結已做 HTTP 檢查（21/26 直接成功，5 個官方站限制自動請求）。
 - 11 個前端頁面：首頁、詳情、宏觀、通用財務、行業、估值、技術分析、搜尋、案例、反饋、設定。
 - 宏觀、通用財務、行業、估值、技術分析的分類與篩選。
@@ -18,7 +18,7 @@
 - WACC、安全邊際、企業價值、格雷厄姆數、Beta、DCF、NNWC、NCAV；ROIC 沿用 `general-roic`。
 - 永續增長率、Piotroski F-Score、Beneish M-Score、Altman Z-Score、Greenblatt Earnings Yield、Yacktman Forward Rate、Greenblatt ROC、Days Inventory、Peter Lynch Fair Value、Median PS Value、FCFF、FCFE。
 - 新增 44 個基本面因子：EP／BP／SP／OCFP／NCFP、速動／現金／現金流償債比率、應收與固定資產周轉、現金流質量、成長、每股指標、Ohlson O-Score、Graham G-Score、治理因子與股利保障倍數。
-- 新增 67 個宏觀指標，並新增 38 個技術指標的訊號解讀。
+- 新增 67 個宏觀指標、110 個行業指標與 38 個技術指標的訊號解讀（含圖示與歷史案例）。
 - DCF 更名為企業價值（FCFF）計算，新增 DCF 股權價值與每股價值橋接；計算器強制 `r > g`。
 - `quality` 指標類型與比較函數 `gt`/`gte`/`lt`/`lte`/`eq`/`neq`。
 - 技術分析獨立模組，包含趨勢、動量、波動率與成交量指標。
