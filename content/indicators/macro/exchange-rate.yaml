@@ -44,6 +44,7 @@ formula:
     sources.
   lhs_zh: Exchange_rate
   lhs_en: Exchange_rate
+  display: Exchange_rate = currency1 / currency2
 output:
   unit: ratio
   precision: 4

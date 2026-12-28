@@ -152,7 +152,8 @@
         "edge_cases_zh": "貨幣 2 金額不可為零；比較不同報價慣例時應確認是直接報價還是間接報價。",
         "edge_cases_en": "Currency 2 amount must not be zero; confirm whether the quote convention is direct or indirect when comparing sources.",
         "lhs_zh": "Exchange_rate",
-        "lhs_en": "Exchange_rate"
+        "lhs_en": "Exchange_rate",
+        "display": "Exchange_rate = currency1 / currency2"
       },
       "output": {
         "unit": "ratio",
@@ -597,7 +598,8 @@
         "edge_cases_zh": "名義利率與通脹率需採用同一期間；負實際利率代表名義利率低於通脹率。",
         "edge_cases_en": "Match the periods for the nominal rate and inflation; a negative real rate means the nominal rate is below inflation.",
         "lhs_zh": "Real policy rate",
-        "lhs_en": "Real policy rate"
+        "lhs_en": "Real policy rate",
+        "display": "Real policy rate = policy_rate - inflation_rate"
       },
       "output": {
         "unit": "percent",

@@ -44,6 +44,7 @@ formula:
     inflation.
   lhs_zh: Real policy rate
   lhs_en: Real policy rate
+  display: Real policy rate = policy_rate - inflation_rate
 output:
   unit: percent
   precision: 2

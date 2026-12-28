@@ -46,7 +46,7 @@
     var expression = formula.expression || '';
     var pretty = FM.utils.formula.prettifyExpression(expression);
     var lhs = lhsOf(indicator, language);
-    var displayExpression = lhs ? lhs + ' = ' + pretty : pretty;
+    var displayExpression = formula.display || (lhs ? lhs + ' = ' + pretty : pretty);
     var copyExpression = lhs ? lhs + ' = ' + expression : expression;
     var latex = formula.latex || '';
     var logic = language === 'en' ? formula.logic_desc_en : formula.logic_desc_zh;
