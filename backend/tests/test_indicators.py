@@ -15,8 +15,8 @@ def test_catalogue_count() -> None:
     response = client().get("/api/v1/indicators")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["total"] == 124
-    assert len(payload["items"]) == 124
+    assert payload["total"] == 168
+    assert len(payload["items"]) == 168
     assert payload["items"][0]["id"] == "macro-cpi"
 
 
@@ -33,15 +33,15 @@ def test_technical_and_type_filters() -> None:
 
     valuation = client().get("/api/v1/indicators", params={"category": "valuation"})
     assert valuation.status_code == 200
-    assert valuation.json()["total"] == 21
+    assert valuation.json()["total"] == 26
 
     general = client().get("/api/v1/indicators", params={"category": "general"})
     assert general.status_code == 200
-    assert general.json()["total"] == 19
+    assert general.json()["total"] == 58
 
     quality = client().get("/api/v1/indicators", params={"type": "quality"})
     assert quality.status_code == 200
-    assert quality.json()["total"] == 2
+    assert quality.json()["total"] == 3
 
     m1m2 = client().get("/api/v1/indicators/macro-m1-m2-scissors").json()["item"]
     assert [term["term"] for term in m1m2["key_terms"]] == ["M1", "M2"]
@@ -53,6 +53,14 @@ def test_technical_and_type_filters() -> None:
     composite = client().get("/api/v1/indicators", params={"type": "composite"})
     assert composite.status_code == 200
     assert composite.json()["total"] == 7
+
+    per_share = client().get("/api/v1/indicators", params={"type": "per_share"})
+    assert per_share.status_code == 200
+    assert per_share.json()["total"] == 8
+
+    governance = client().get("/api/v1/indicators", params={"type": "governance"})
+    assert governance.status_code == 200
+    assert governance.json()["total"] == 1
 
 
 def test_sector_and_valuation_filters() -> None:
@@ -98,6 +106,10 @@ def test_detail_and_missing_detail() -> None:
     assert gdp["title_zh"] == "GDP · 國內生產總值"
     policy = client().get("/api/v1/indicators/macro-policy-rate").json()["item"]
     assert policy["title_en"] == "Real policy rate"
+    assert policy["formula"]["lhs_zh"] == "Real policy rate"
+    exchange = client().get("/api/v1/indicators/macro-exchange-rate").json()["item"]
+    assert exchange["formula"]["expression"] == "currency1 / currency2"
+    assert exchange["formula"]["lhs_zh"] == "Exchange_rate"
     debt = client().get("/api/v1/indicators/general-debt-to-asset").json()["item"]
     assert len(debt["industry_thresholds"]) == 6
     assert any(row["industry_en"] == "Banking" for row in debt["industry_thresholds"])

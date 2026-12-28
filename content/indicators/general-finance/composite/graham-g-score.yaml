@@ -1,0 +1,150 @@
+id: general-graham-g-score
+slug: graham-g-score
+name_zh: Graham G-Score · 價值品質評分
+name_en: Graham G-Score
+abbr: Graham G-Score
+title_zh: Graham G-Score · 價值品質評分
+title_en: Graham G-Score
+subtitle_zh: 季度 · 八項價值品質條件
+subtitle_en: Quarterly · eight value-quality criteria
+category: general
+sector_tags: []
+indicator_types:
+- quality
+frequency: quarterly
+definition_zh: Graham G-Score 以八項價值品質條件評分：五年盈利、五年派息、EPS 增長、負債權益比低於 1、流動比率高於 2、每股淨資產為正、PE 低於 15、PB 低於 1.5。
+definition_en: 'Graham G-Score scores eight value-quality criteria: five-year positive earnings, five-year dividends, positive
+  EPS growth, debt-to-equity below 1, current ratio above 2, positive book value per share, P/E below 15, and P/B below 1.5.'
+inputs:
+- key: positive_earnings_years
+  label_zh: 盈利為正年數
+  label_en: Years with positive earnings
+  unit: number
+  placeholder_zh: 例如 5
+  placeholder_en: e.g. 5
+  required: true
+  step: any
+  input_mode: decimal
+- key: period_years
+  label_zh: 觀察年數
+  label_en: Observation years
+  unit: number
+  placeholder_zh: 例如 5
+  placeholder_en: e.g. 5
+  required: true
+  step: any
+  input_mode: decimal
+- key: dividend_years
+  label_zh: 派息年數
+  label_en: Years with dividends
+  unit: number
+  placeholder_zh: 例如 5
+  placeholder_en: e.g. 5
+  required: true
+  step: any
+  input_mode: decimal
+- key: eps_growth_pct
+  label_zh: EPS 增長率
+  label_en: EPS growth
+  unit: percent
+  placeholder_zh: 例如 8
+  placeholder_en: e.g. 8
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: debt_to_equity
+  label_zh: 負債權益比
+  label_en: Debt-to-equity
+  unit: times
+  placeholder_zh: 例如 0.8
+  placeholder_en: e.g. 0.8
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: current_ratio
+  label_zh: 流動比率
+  label_en: Current ratio
+  unit: times
+  placeholder_zh: 例如 2.2
+  placeholder_en: e.g. 2.2
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: book_value_per_share
+  label_zh: 每股淨資產
+  label_en: Book value per share
+  unit: currency
+  placeholder_zh: 例如 20
+  placeholder_en: e.g. 20
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: pe
+  label_zh: 市盈率
+  label_en: P/E
+  unit: times
+  placeholder_zh: 例如 12
+  placeholder_en: e.g. 12
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: pb
+  label_zh: 市淨率
+  label_en: P/B
+  unit: times
+  placeholder_zh: 例如 1.2
+  placeholder_en: e.g. 1.2
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: eq(positive_earnings_years, period_years) + eq(dividend_years, period_years) + gt(eps_growth_pct, 0) + lt(debt_to_equity,
+    1) + gt(current_ratio, 2) + gt(book_value_per_share, 0) + lt(pe, 15) + lt(pb, 1.5)
+  latex: eq(positive\_earnings\_years, period\_years) + eq(dividend\_years, period\_years) + gt(eps\_growth\_pct, 0) + lt(debt\_to\_equity,
+    1) + gt(current\_ratio, 2) + gt(book\_value\_per\_share, 0) + lt(pe, 15) + lt(pb, 1.5)
+  logic_desc_zh: 符合條件得 1 分，否則 0 分，共 8 分。
+  logic_desc_en: Each met condition adds 1 and each missed condition adds 0, for a maximum of 8.
+  edge_cases_zh: 這是透明化的價值品質評分，不是單一官方模型；觀察年數與門檻可按需要使用不同版本。
+  edge_cases_en: This is a transparent value-quality score rather than a single official model; period and thresholds can
+    be adapted.
+output:
+  unit: number
+  precision: 0
+  suffix_zh: 分
+  suffix_en: pts
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - Graham
+  - 質量
+  - 價值
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-piotroski-f-score
+  - valuation-graham-value
+interpretation:
+  standard_zh: 分數越高代表同時符合更多格雷厄姆式價值與品質條件；8 分為全數符合。
+  standard_en: A higher score means more Graham-style value and quality conditions are met; 8 means all are met.
+  short_term_zh: 分數改善短期可能支持價值+質量交叉策略。
+  short_term_en: A rising score can support value-plus-quality screen strategies short term.
+  long_term_zh: 長期需配合盈利質量與負債結構；高分不保證未來回報。
+  long_term_en: Long-run analysis needs earnings quality and debt structure; a high score does not guarantee future returns.
+version: '1.0'
+status: active
+key_terms:
+- term: Graham G-Score
+  label_zh: 格雷厄姆價值品質評分
+  label_en: Graham G-Score
+  definition_zh: Graham G-Score 以八項價值品質條件評分：五年盈利、五年派息、EPS 增長、負債權益比低於 1、流動比率高於 2、每股淨資產為正、PE 低於 15、PB 低於 1.5。
+  definition_en: 'Graham G-Score scores eight value-quality criteria: five-year positive earnings, five-year dividends, positive
+    EPS growth, debt-to-equity below 1, current ratio above 2, positive book value per share, P/E below 15, and P/B below
+    1.5.'

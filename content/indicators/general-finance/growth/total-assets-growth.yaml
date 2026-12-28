@@ -1,0 +1,78 @@
+id: general-total-assets-growth
+slug: total-assets-growth
+name_zh: 總資產增速 · Total assets growth
+name_en: Total assets growth
+abbr: Total assets growth
+title_zh: 總資產增速 · Total assets growth
+title_en: Total assets growth
+subtitle_zh: 季度 · 資產擴張速度
+subtitle_en: Quarterly · asset expansion
+category: general
+sector_tags: []
+indicator_types:
+- growth
+frequency: quarterly
+definition_zh: 總資產增速衡量資產規模的同比擴張，用於判斷增長是否依賴資產擴張。
+definition_en: Total assets growth measures year-over-year asset expansion to judge whether growth relies on capital deployment.
+inputs:
+- key: total_assets_current
+  label_zh: 本期總資產
+  label_en: Current total assets
+  unit: currency
+  placeholder_zh: 例如 1,200
+  placeholder_en: e.g. 1,200
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_assets_prior
+  label_zh: 上期總資產
+  label_en: Prior total assets
+  unit: currency
+  placeholder_zh: 例如 1,000
+  placeholder_en: e.g. 1,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (total_assets_current / total_assets_prior - 1) * 100
+  latex: (total\_assets\_current  \div  total\_assets\_prior - 1)  \times  100
+  logic_desc_zh: 以本期總資產除以上期，減一後乘以 100。
+  logic_desc_en: Divide current by prior total assets, subtract one, and multiply by 100.
+  edge_cases_zh: 上期總資產不可為零。
+  edge_cases_en: Prior total assets must not be zero.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 總資產增速
+  - 擴張
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-asset-turnover
+  - general-roe-growth
+interpretation:
+  standard_zh: 適度擴張支持增長，但高於營收增速可能代表 ROIC 被稀釋；需配合回報率。
+  standard_en: Moderate expansion supports growth, but growth above revenue can dilute ROIC; pair with returns.
+  short_term_zh: 資產擴張加速短期可能推高折舊與融資需求；放緩則減輕。
+  short_term_en: Faster asset expansion can raise depreciation and financing needs short term; slowing eases them.
+  long_term_zh: 長期需看新增資產的回報；高資產增速不等於高價值。
+  long_term_en: Long-run analysis needs returns on new assets; high asset growth does not equal value creation.
+version: '1.0'
+status: active
+key_terms:
+- term: Total assets growth
+  label_zh: 總資產增速
+  label_en: Total assets growth
+  definition_zh: 總資產增速衡量資產規模的同比擴張，用於判斷增長是否依賴資產擴張。
+  definition_en: Total assets growth measures year-over-year asset expansion to judge whether growth relies on capital deployment.

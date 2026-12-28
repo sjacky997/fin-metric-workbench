@@ -1,0 +1,80 @@
+id: general-fcf-to-net-income
+slug: fcf-to-net-income
+name_zh: 自由現金流／淨利潤 · FCF/NP
+name_en: FCF / Net income
+abbr: FCF/NP
+title_zh: 自由現金流／淨利潤 · FCF/NP
+title_en: FCF / Net income
+subtitle_zh: 季度 · 資本支出後的現金轉化
+subtitle_en: Quarterly · cash conversion after capital spending
+category: general
+sector_tags: []
+indicator_types:
+- cashflow
+frequency: quarterly
+definition_zh: FCF/NP 以自由現金流除以淨利潤，剔除資本支出後衡量現金轉化率。
+definition_en: FCF/NP divides free cash flow by net income to measure cash conversion after capital spending.
+inputs:
+- key: free_cash_flow
+  label_zh: 自由現金流
+  label_en: Free cash flow
+  unit: currency
+  placeholder_zh: 例如 80
+  placeholder_en: e.g. 80
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: net_income
+  label_zh: 淨利潤
+  label_en: Net income
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: free_cash_flow / net_income
+  latex: free\_cash\_flow  \div  net\_income
+  logic_desc_zh: 以自由現金流除以淨利潤。
+  logic_desc_en: Divide free cash flow by net income.
+  edge_cases_zh: 淨利潤不可為零；高資本開支會壓低比率。
+  edge_cases_en: Net income must not be zero; high capital spending lowers the ratio.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - FCF/NP
+  - 自由現金流
+  - 利潤含金量
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-free-cashflow
+  - general-ocf-to-net-income
+interpretation:
+  standard_zh: 高於 1 代表現金轉化較好；低於 1 需看擴張性資本開支。
+  standard_en: Above 1 indicates better cash conversion; below 1 needs reading with growth capital spending.
+  short_term_zh: 比率下降短期可能代表資本開支增加；上升則改善。
+  short_term_en: A falling ratio can mean higher capital spending; a rise improves conversion.
+  long_term_zh: 長期需區分維持性與成長性資本開支；高增長公司可能暫時偏低。
+  long_term_en: Long-run analysis must separate maintenance and growth capital spending; high-growth companies can be temporarily
+    low.
+version: '1.0'
+status: active
+key_terms:
+- term: FCF/NP
+  label_zh: 自由現金流／淨利潤
+  label_en: Free cash flow to net income
+  definition_zh: FCF/NP 以自由現金流除以淨利潤，剔除資本支出後衡量現金轉化率。
+  definition_en: FCF/NP divides free cash flow by net income to measure cash conversion after capital spending.

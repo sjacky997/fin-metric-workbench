@@ -2,7 +2,7 @@
   'use strict';
   global.FM_FALLBACK_DATA = {
   "meta": {
-    "indicator_count": 124,
+    "indicator_count": 168,
     "case_count": 3
   },
   "indicators": [
@@ -118,13 +118,13 @@
         "macro"
       ],
       "frequency": "daily",
-      "definition_zh": "以人民幣金額除以美元金額，得到每一美元可兌換的人民幣數量。",
-      "definition_en": "Divide the CNY amount by the USD amount to obtain the number of yuan per US dollar.",
+      "definition_zh": "以貨幣 1 金額除以貨幣 2 金額，得到 CNY/USD 即期匯率；數值代表每一單位貨幣 2 可兌換的貨幣 1 數量。",
+      "definition_en": "Divide currency 1 amount by currency 2 amount to obtain the CNY/USD spot rate; the value is the number of currency 1 units per currency 2 unit.",
       "inputs": [
         {
-          "key": "cny_amount",
-          "label_zh": "人民幣金額",
-          "label_en": "CNY amount",
+          "key": "currency1",
+          "label_zh": "貨幣 1 金額（CNY）",
+          "label_en": "Currency 1 amount (CNY)",
           "unit": "currency",
           "placeholder_zh": "例如 1,000,000",
           "placeholder_en": "e.g. 1,000,000",
@@ -133,9 +133,9 @@
           "input_mode": "decimal"
         },
         {
-          "key": "usd_amount",
-          "label_zh": "美元金額",
-          "label_en": "USD amount",
+          "key": "currency2",
+          "label_zh": "貨幣 2 金額（USD）",
+          "label_en": "Currency 2 amount (USD)",
           "unit": "currency",
           "placeholder_zh": "例如 1,000,000",
           "placeholder_en": "e.g. 1,000,000",
@@ -145,12 +145,14 @@
         }
       ],
       "formula": {
-        "expression": "cny_amount / usd_amount",
-        "latex": "\\text{cny\\_amount} \\div \\text{usd\\_amount}",
-        "logic_desc_zh": "以同一時點的人民幣金額除以美元金額，得到 CNY/USD 報價。",
-        "logic_desc_en": "Divide the CNY amount by the USD amount at the same observation time to obtain the CNY/USD quote.",
-        "edge_cases_zh": "美元金額不可為零；比較不同報價慣例時應確認是直接報價還是間接報價。",
-        "edge_cases_en": "The USD amount must not be zero; confirm whether the quote convention is direct or indirect when comparing sources."
+        "expression": "currency1 / currency2",
+        "latex": "\\text{currency1} \\div \\text{currency2}",
+        "logic_desc_zh": "以同一時點的貨幣 1 金額除以貨幣 2 金額，得到 Exchange_rate 報價。",
+        "logic_desc_en": "Divide currency 1 amount by currency 2 amount at the same observation time to obtain the Exchange_rate quote.",
+        "edge_cases_zh": "貨幣 2 金額不可為零；比較不同報價慣例時應確認是直接報價還是間接報價。",
+        "edge_cases_en": "Currency 2 amount must not be zero; confirm whether the quote convention is direct or indirect when comparing sources.",
+        "lhs_zh": "Exchange_rate",
+        "lhs_en": "Exchange_rate"
       },
       "output": {
         "unit": "ratio",
@@ -594,7 +596,7 @@
         "logic_desc_en": "Subtract inflation from the nominal policy rate to obtain the real policy rate; both inputs are in percentage points.",
         "edge_cases_zh": "名義利率與通脹率需採用同一期間；負實際利率代表名義利率低於通脹率。",
         "edge_cases_en": "Match the periods for the nominal rate and inflation; a negative real rate means the nominal rate is below inflation.",
-        "lhs_zh": "實際政策利率",
+        "lhs_zh": "Real policy rate",
         "lhs_en": "Real policy rate"
       },
       "output": {
@@ -832,6 +834,212 @@
           "label_en": "Term spread",
           "definition_zh": "長短期利率之間的差距。",
           "definition_en": "The gap between long- and short-term yields."
+        }
+      ]
+    },
+    {
+      "id": "general-accruals-ratio",
+      "slug": "accruals-ratio",
+      "name_zh": "應計利潤比率 · Accruals ratio",
+      "name_en": "Accruals ratio",
+      "abbr": "Accruals ratio",
+      "title_zh": "應計利潤比率 · Accruals ratio",
+      "title_en": "Accruals ratio",
+      "subtitle_zh": "季度 · 盈餘質量",
+      "subtitle_en": "Quarterly · earnings quality",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "cashflow"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "應計利潤比率以淨利潤減經營現金流，再除以總資產，衡量應計項目佔比。",
+      "definition_en": "The accruals ratio subtracts operating cash flow from net income and divides by total assets to measure accruals.",
+      "inputs": [
+        {
+          "key": "net_income",
+          "label_zh": "淨利潤",
+          "label_en": "Net income",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "operating_cash_flow",
+          "label_zh": "經營現金流",
+          "label_en": "Operating cash flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 80",
+          "placeholder_en": "e.g. 80",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_assets",
+          "label_zh": "總資產",
+          "label_en": "Total assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000",
+          "placeholder_en": "e.g. 1,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(net_income - operating_cash_flow) / total_assets * 100",
+        "latex": "(net\\_income - operating\\_cash\\_flow)  \\div  total\\_assets  \\times  100",
+        "logic_desc_zh": "以淨利潤減經營現金流，除以總資產，再乘以 100。",
+        "logic_desc_en": "Subtract operating cash flow from net income, divide by total assets, and multiply by 100.",
+        "edge_cases_zh": "總資產不可為零；需使用同一期間。",
+        "edge_cases_en": "Total assets must not be zero; use the same period."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "應計比率",
+          "盈餘質量"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-ocf-to-net-income",
+          "general-beneish-m-score"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "比率越高代表盈利越依賴應計項目；低或負值通常代表現金支撐較強。",
+        "standard_en": "A higher ratio means earnings rely more on accruals; low or negative values usually mean stronger cash support.",
+        "short_term_zh": "應計比率上升短期可能預警盈餘質量下降；下降則改善。",
+        "short_term_en": "Rising accruals can quickly warn of lower earnings quality; a decline improves it.",
+        "long_term_zh": "長期需看應計項目可持續性；高應計與低現金流組合是價值陷阱信號。",
+        "long_term_en": "Long-run analysis needs accrual sustainability; high accruals with low cash flow are a value-trap signal."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Accruals ratio",
+          "label_zh": "應計利潤比率",
+          "label_en": "Accruals ratio",
+          "definition_zh": "應計利潤比率以淨利潤減經營現金流，再除以總資產，衡量應計項目佔比。",
+          "definition_en": "The accruals ratio subtracts operating cash flow from net income and divides by total assets to measure accruals."
+        }
+      ]
+    },
+    {
+      "id": "general-adjusted-eps",
+      "slug": "adjusted-eps",
+      "name_zh": "扣非每股收益 · Adjusted EPS",
+      "name_en": "Adjusted EPS",
+      "abbr": "Adjusted EPS",
+      "title_zh": "扣非每股收益 · Adjusted EPS",
+      "title_en": "Adjusted EPS",
+      "subtitle_zh": "季度 · 剔除一次性損益",
+      "subtitle_en": "Quarterly · excluding one-off items",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "per_share"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "扣非每股收益以扣除非經常性損益後的淨利潤除以股數，檢驗核心盈利。",
+      "definition_en": "Adjusted EPS divides net income excluding non-recurring items by shares to test core earnings.",
+      "inputs": [
+        {
+          "key": "adjusted_net_income",
+          "label_zh": "扣非淨利潤",
+          "label_en": "Adjusted net income",
+          "unit": "currency",
+          "placeholder_zh": "例如 90,000,000",
+          "placeholder_en": "e.g. 90,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "weighted_average_shares",
+          "label_zh": "加權平均股數",
+          "label_en": "Weighted average shares",
+          "unit": "number",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "adjusted_net_income / weighted_average_shares",
+        "latex": "adjusted\\_net\\_income  \\div  weighted\\_average\\_shares",
+        "logic_desc_zh": "以扣非淨利潤除以加權平均股數。",
+        "logic_desc_en": "Divide adjusted net income by weighted average shares.",
+        "edge_cases_zh": "加權股數不可為零；扣非口徑需一致。",
+        "edge_cases_en": "Weighted shares must not be zero; the adjustment basis must be consistent."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "扣非EPS",
+          "核心盈利"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-basic-eps",
+          "general-diluted-eps"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "扣非 EPS 持續低於基本 EPS，代表一次性收益佔比高，盈利質量需打折。",
+        "standard_en": "Adjusted EPS persistently below basic EPS means one-off gains are significant and earnings quality deserves a discount.",
+        "short_term_zh": "核心 EPS 改善短期可能支持盈利質量；下降則相反。",
+        "short_term_en": "Improving core EPS can support earnings quality; a decline works in reverse.",
+        "long_term_zh": "長期需看扣非與基本差距；差距擴大代表依賴非經常性項目。",
+        "long_term_en": "Long-run analysis needs the gap between adjusted and basic EPS; a widening gap means reliance on non-recurring items."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Adjusted EPS",
+          "label_zh": "扣非每股收益",
+          "label_en": "Adjusted earnings per share",
+          "definition_zh": "扣非每股收益以扣除非經常性損益後的淨利潤除以股數，檢驗核心盈利。",
+          "definition_en": "Adjusted EPS divides net income excluding non-recurring items by shares to test core earnings."
         }
       ]
     },
@@ -1129,6 +1337,201 @@
       ]
     },
     {
+      "id": "general-asset-turnover-change",
+      "slug": "asset-turnover-change",
+      "name_zh": "資產周轉率變動 · ATO change",
+      "name_en": "ATO change · Asset turnover change",
+      "abbr": "ATO change",
+      "title_zh": "資產周轉率變動 · ATO change",
+      "title_en": "ATO change · Asset turnover change",
+      "subtitle_zh": "季度 · 周轉率邊際改善",
+      "subtitle_en": "Quarterly · marginal change in turnover",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "ATO 變動以本期資產周轉率減上期值，觀察周轉效率的邊際改善或惡化。",
+      "definition_en": "ATO change subtracts prior asset turnover from the current value to observe marginal improvement or deterioration.",
+      "inputs": [
+        {
+          "key": "asset_turnover_current",
+          "label_zh": "本期資產周轉率",
+          "label_en": "Current asset turnover",
+          "unit": "times",
+          "placeholder_zh": "例如 0.85",
+          "placeholder_en": "e.g. 0.85",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "asset_turnover_prior",
+          "label_zh": "上期資產周轉率",
+          "label_en": "Prior asset turnover",
+          "unit": "times",
+          "placeholder_zh": "例如 0.80",
+          "placeholder_en": "e.g. 0.80",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "asset_turnover_current - asset_turnover_prior",
+        "latex": "asset\\_turnover\\_current - asset\\_turnover\\_prior",
+        "logic_desc_zh": "以本期資產周轉率減上期值。",
+        "logic_desc_en": "Subtract prior asset turnover from the current value.",
+        "edge_cases_zh": "兩期口徑需一致；正值代表改善。",
+        "edge_cases_en": "Both periods must use the same basis; positive means improvement."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "ATO",
+          "周轉率變動"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-asset-turnover",
+          "general-growth-acceleration"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "正值代表周轉加速，負值代表減慢；需與營收與資產變化一起看。",
+        "standard_en": "Positive means accelerating turnover and negative slowing; read with revenue and asset changes.",
+        "short_term_zh": "改善短期可能領先盈利改善；惡化則相反。",
+        "short_term_en": "Improvement can lead earnings improvement; deterioration works the opposite way.",
+        "long_term_zh": "長期需看持續性；單季變動可能受季節性影響。",
+        "long_term_en": "Long-run analysis needs persistence; single-quarter changes can be seasonal."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "ATO change",
+          "label_zh": "資產周轉率變動",
+          "label_en": "Asset turnover change",
+          "definition_zh": "ATO 變動以本期資產周轉率減上期值，觀察周轉效率的邊際改善或惡化。",
+          "definition_en": "ATO change subtracts prior asset turnover from the current value to observe marginal improvement or deterioration."
+        }
+      ]
+    },
+    {
+      "id": "general-basic-eps",
+      "slug": "basic-eps",
+      "name_zh": "基本每股收益 · Basic EPS",
+      "name_en": "Basic EPS",
+      "abbr": "Basic EPS",
+      "title_zh": "基本每股收益 · Basic EPS",
+      "title_en": "Basic EPS",
+      "subtitle_zh": "季度 · 歸母淨利潤／加權股數",
+      "subtitle_en": "Quarterly · net income / weighted shares",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "per_share"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "基本每股收益以歸母淨利潤除以加權平均普通股數。",
+      "definition_en": "Basic EPS divides net income attributable to owners by weighted average ordinary shares.",
+      "inputs": [
+        {
+          "key": "net_income_attributable",
+          "label_zh": "歸母淨利潤",
+          "label_en": "Net income attributable to owners",
+          "unit": "currency",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "weighted_average_shares",
+          "label_zh": "加權平均普通股數",
+          "label_en": "Weighted average ordinary shares",
+          "unit": "number",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "net_income_attributable / weighted_average_shares",
+        "latex": "net\\_income\\_attributable  \\div  weighted\\_average\\_shares",
+        "logic_desc_zh": "以歸母淨利潤除以加權平均普通股數。",
+        "logic_desc_en": "Divide attributable net income by weighted average ordinary shares.",
+        "edge_cases_zh": "加權股數不可為零；需使用同一期間。",
+        "edge_cases_en": "Weighted shares must not be zero; use the same period."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "EPS",
+          "每股"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-pe",
+          "general-diluted-eps"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一高低標準；需與股價、增長與股本變化一起看。",
+        "standard_en": "No universal threshold; read with share price, growth, and share count.",
+        "short_term_zh": "EPS 超預期短期可能支持股價；低於預期則相反。",
+        "short_term_en": "An EPS beat can support the share price; a miss works in reverse.",
+        "long_term_zh": "長期需看每股盈利增長是否被股本稀釋。",
+        "long_term_en": "Long-run analysis needs EPS growth and share dilution."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Basic EPS",
+          "label_zh": "基本每股收益",
+          "label_en": "Basic earnings per share",
+          "definition_zh": "基本每股收益以歸母淨利潤除以加權平均普通股數。",
+          "definition_en": "Basic EPS divides net income attributable to owners by weighted average ordinary shares."
+        }
+      ]
+    },
+    {
       "id": "general-beneish-m-score",
       "slug": "beneish-m-score",
       "name_zh": "Beneish M-Score · 盈利操縱風險",
@@ -1290,6 +1693,688 @@
           "label_en": "Beneish M-Score",
           "definition_zh": "八變數盈利操縱風險分數，越高越需留意。",
           "definition_en": "An eight-variable earnings-manipulation risk score; higher needs more attention."
+        }
+      ]
+    },
+    {
+      "id": "general-book-value-per-share",
+      "slug": "book-value-per-share",
+      "name_zh": "每股淨資產 · BPS",
+      "name_en": "BPS · Book value per share",
+      "abbr": "BPS",
+      "title_zh": "每股淨資產 · BPS",
+      "title_en": "BPS · Book value per share",
+      "subtitle_zh": "季度 · 每股帳面價值",
+      "subtitle_en": "Quarterly · book value per share",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "per_share"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "每股淨資產以歸母股東權益除以總股數，是市淨率的分母。",
+      "definition_en": "Book value per share divides equity attributable to owners by total shares and is the denominator of P/B.",
+      "inputs": [
+        {
+          "key": "equity_attributable",
+          "label_zh": "歸母股東權益",
+          "label_en": "Equity attributable to owners",
+          "unit": "currency",
+          "placeholder_zh": "例如 500,000,000",
+          "placeholder_en": "e.g. 500,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_shares",
+          "label_zh": "總股數",
+          "label_en": "Total shares",
+          "unit": "number",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "equity_attributable / total_shares",
+        "latex": "equity\\_attributable  \\div  total\\_shares",
+        "logic_desc_zh": "以歸母股東權益除以總股數。",
+        "logic_desc_en": "Divide attributable equity by total shares.",
+        "edge_cases_zh": "總股數不可為零；需使用同一時點。",
+        "edge_cases_en": "Total shares must not be zero; use the same date."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "BPS",
+          "每股淨資產"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-pb",
+          "valuation-graham-value"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "BPS 越高代表帳面價值越厚；需與 ROE 與資產質量一起看。",
+        "standard_en": "A higher BPS means thicker book value; combine with ROE and asset quality.",
+        "short_term_zh": "BPS 上升短期可能支持 PB 估值；下降則相反。",
+        "short_term_en": "Rising BPS can support P/B valuation; a decline works in reverse.",
+        "long_term_zh": "長期需看留存收益與股本變化；高 BPS 不代表高回報。",
+        "long_term_en": "Long-run analysis needs retained earnings and share count; high BPS does not imply high returns."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "BPS",
+          "label_zh": "每股淨資產",
+          "label_en": "Book value per share",
+          "definition_zh": "每股淨資產以歸母股東權益除以總股數，是市淨率的分母。",
+          "definition_en": "Book value per share divides equity attributable to owners by total shares and is the denominator of P/B."
+        }
+      ]
+    },
+    {
+      "id": "general-capex-to-depreciation",
+      "slug": "capex-to-depreciation",
+      "name_zh": "資本支出／折舊攤銷 · Capex/D&A",
+      "name_en": "Capex / D&A",
+      "abbr": "Capex/D&A",
+      "title_zh": "資本支出／折舊攤銷 · Capex/D&A",
+      "title_en": "Capex / D&A",
+      "subtitle_zh": "季度 · 擴張與維持性資本開支",
+      "subtitle_en": "Quarterly · expansion vs maintenance spending",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "cashflow"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "Capex/D&A 以資本支出除以折舊攤銷；低於 1 偏向維持，高於 1 偏向擴張。",
+      "definition_en": "Capex/D&A divides capital expenditure by depreciation and amortisation; below 1 leans maintenance and above 1 expansion.",
+      "inputs": [
+        {
+          "key": "capital_expenditure",
+          "label_zh": "資本支出",
+          "label_en": "Capital expenditure",
+          "unit": "currency",
+          "placeholder_zh": "例如 80",
+          "placeholder_en": "e.g. 80",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "depreciation_amortization",
+          "label_zh": "折舊與攤銷",
+          "label_en": "Depreciation and amortisation",
+          "unit": "currency",
+          "placeholder_zh": "例如 50",
+          "placeholder_en": "e.g. 50",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "capital_expenditure / depreciation_amortization",
+        "latex": "capital\\_expenditure  \\div  depreciation\\_amortization",
+        "logic_desc_zh": "以資本支出除以折舊攤銷。",
+        "logic_desc_en": "Divide capital expenditure by depreciation and amortisation.",
+        "edge_cases_zh": "折舊攤銷不可為零；需區分擴張與維持性支出。",
+        "edge_cases_en": "Depreciation and amortisation must not be zero; separate expansion and maintenance spending."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "Capex/D&A",
+          "資本開支"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-free-cashflow",
+          "general-fixed-assets-turnover"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "低於 1 代表僅維持產能，高於 1 代表擴張；沒有統一好壞。",
+        "standard_en": "Below 1 suggests maintenance and above 1 expansion; neither is universally good.",
+        "short_term_zh": "比率上升短期可能壓低 FCF；下降可能代表投資收縮。",
+        "short_term_en": "A rising ratio can lower FCF short term; a decline can indicate investment contraction.",
+        "long_term_zh": "長期需看增長回報與產能；高 Capex 不一定創造價值。",
+        "long_term_en": "Long-run analysis needs growth returns and capacity; high capex need not create value."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Capex/D&A",
+          "label_zh": "資本支出／折舊攤銷",
+          "label_en": "Capital expenditure to depreciation and amortisation",
+          "definition_zh": "Capex/D&A 以資本支出除以折舊攤銷；低於 1 偏向維持，高於 1 偏向擴張。",
+          "definition_en": "Capex/D&A divides capital expenditure by depreciation and amortisation; below 1 leans maintenance and above 1 expansion."
+        }
+      ]
+    },
+    {
+      "id": "general-cash-flow-current-liabilities",
+      "slug": "cash-flow-current-liabilities",
+      "name_zh": "現金流動負債比率 · CCR",
+      "name_en": "CCR · Cash flow to current liabilities",
+      "abbr": "CCR",
+      "title_zh": "現金流動負債比率 · CCR",
+      "title_en": "CCR · Cash flow to current liabilities",
+      "subtitle_zh": "季度 · 現金流覆蓋短期債務",
+      "subtitle_en": "Quarterly · cash flow coverage of current liabilities",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "solvency"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "CCR 以經營淨現金流除以流動負債，衡量以現金流而非流動資產償付短期負債的能力。",
+      "definition_en": "CCR divides operating cash flow by current liabilities to measure short-term debt service with cash flow rather than current assets.",
+      "inputs": [
+        {
+          "key": "operating_cash_flow",
+          "label_zh": "經營現金流",
+          "label_en": "Operating cash flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 60",
+          "placeholder_en": "e.g. 60",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "current_liabilities",
+          "label_zh": "流動負債",
+          "label_en": "Current liabilities",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "operating_cash_flow / current_liabilities",
+        "latex": "operating\\_cash\\_flow  \\div  current\\_liabilities",
+        "logic_desc_zh": "以經營現金流除以流動負債。",
+        "logic_desc_en": "Divide operating cash flow by current liabilities.",
+        "edge_cases_zh": "流動負債不可為零；經營現金流可為負。",
+        "edge_cases_en": "Current liabilities must not be zero; operating cash flow can be negative."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "ring",
+        "tags": [
+          "CCR",
+          "現金流",
+          "流動負債"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-operating-cashflow",
+          "general-quick-ratio"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "大於 1 代表一年經營現金流可覆蓋流動負債；0.5–1 為中等；低於 0.5 需留意。",
+        "standard_en": "Above 1 means operating cash flow covers current liabilities in a year; 0.5–1 is moderate; below 0.5 needs attention.",
+        "short_term_zh": "CCR 上升短期代表償債現金流改善；下降則壓力增加。",
+        "short_term_en": "A rising CCR means improving cash-flow debt service; a decline increases pressure.",
+        "long_term_zh": "長期需看現金流穩定與季節性；高比率也可能代表負債管理保守。",
+        "long_term_en": "Long-run analysis needs cash-flow stability and seasonality; a high ratio can also mean conservative debt management."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "CCR",
+          "label_zh": "現金流動負債比率",
+          "label_en": "Cash flow to current liabilities",
+          "definition_zh": "CCR 以經營淨現金流除以流動負債，衡量以現金流而非流動資產償付短期負債的能力。",
+          "definition_en": "CCR divides operating cash flow by current liabilities to measure short-term debt service with cash flow rather than current assets."
+        }
+      ]
+    },
+    {
+      "id": "general-cash-flow-total-debt",
+      "slug": "cash-flow-total-debt",
+      "name_zh": "經營現金流／總債務 · CFO/Total debt",
+      "name_en": "CFO / Total debt",
+      "abbr": "CFO/Total debt",
+      "title_zh": "經營現金流／總債務 · CFO/Total debt",
+      "title_en": "CFO / Total debt",
+      "subtitle_zh": "季度 · 現金流覆蓋總債務",
+      "subtitle_en": "Quarterly · cash flow coverage of total debt",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "solvency"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "經營現金流／總債務以現金流衡量債務覆蓋，比利息保障倍數更嚴格。",
+      "definition_en": "Operating cash flow to total debt measures debt coverage with cash flow and is stricter than interest coverage.",
+      "inputs": [
+        {
+          "key": "operating_cash_flow",
+          "label_zh": "經營現金流",
+          "label_en": "Operating cash flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 80",
+          "placeholder_en": "e.g. 80",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_debt",
+          "label_zh": "總債務",
+          "label_en": "Total debt",
+          "unit": "currency",
+          "placeholder_zh": "例如 300",
+          "placeholder_en": "e.g. 300",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "operating_cash_flow / total_debt",
+        "latex": "operating\\_cash\\_flow  \\div  total\\_debt",
+        "logic_desc_zh": "以經營現金流除以總債務。",
+        "logic_desc_en": "Divide operating cash flow by total debt.",
+        "edge_cases_zh": "總債務不可為零；經營現金流可為負。",
+        "edge_cases_en": "Total debt must not be zero; operating cash flow can be negative."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "CFO/Total debt",
+          "現金流",
+          "債務覆蓋"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-operating-cashflow",
+          "general-total-debt-ebitda"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以 0.2 以上為較健康、0.1–0.2 為中等、低於 0.1 為壓力較高；行業差異大。",
+        "standard_en": "Above 0.2 is generally healthier, 0.1–0.2 moderate, and below 0.1 higher pressure; industry differences are large.",
+        "short_term_zh": "比率上升短期代表現金流覆蓋改善；下降則壓力增加。",
+        "short_term_en": "A rising ratio means improving cash-flow coverage; a decline increases pressure.",
+        "long_term_zh": "長期需看現金流穩定與資本開支；高比率也可能代表低槓桿。",
+        "long_term_en": "Long-run analysis needs cash-flow stability and capital spending; a high ratio may also mean low leverage."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "CFO/Total debt",
+          "label_zh": "經營現金流／總債務",
+          "label_en": "Operating cash flow to total debt",
+          "definition_zh": "經營現金流／總債務以現金流衡量債務覆蓋，比利息保障倍數更嚴格。",
+          "definition_en": "Operating cash flow to total debt measures debt coverage with cash flow and is stricter than interest coverage."
+        }
+      ]
+    },
+    {
+      "id": "general-cash-flow-volatility",
+      "slug": "cash-flow-volatility",
+      "name_zh": "現金流波動率 · Cash flow volatility",
+      "name_en": "Cash flow volatility",
+      "abbr": "Cash flow volatility",
+      "title_zh": "現金流波動率 · Cash flow volatility",
+      "title_en": "Cash flow volatility",
+      "subtitle_zh": "季度 · 多年現金流穩定性",
+      "subtitle_en": "Quarterly · multi-year cash-flow stability",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "cashflow"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "現金流波動率以經營現金流標準差除以平均經營現金流，衡量多年現金流穩定性。",
+      "definition_en": "Cash flow volatility divides operating cash flow standard deviation by average operating cash flow to measure multi-year stability.",
+      "inputs": [
+        {
+          "key": "cash_flow_standard_deviation",
+          "label_zh": "經營現金流標準差",
+          "label_en": "Operating cash flow standard deviation",
+          "unit": "currency",
+          "placeholder_zh": "例如 15",
+          "placeholder_en": "e.g. 15",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "average_cash_flow",
+          "label_zh": "平均經營現金流",
+          "label_en": "Average operating cash flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "cash_flow_standard_deviation / average_cash_flow",
+        "latex": "cash\\_flow\\_standard\\_deviation  \\div  average\\_cash\\_flow",
+        "logic_desc_zh": "以經營現金流標準差除以平均經營現金流。",
+        "logic_desc_en": "Divide operating cash flow standard deviation by average operating cash flow.",
+        "edge_cases_zh": "平均經營現金流不可為零或負值；需使用同一多年窗口。",
+        "edge_cases_en": "Average operating cash flow must not be zero or negative; use the same multi-year window."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "現金流波動",
+          "穩定性"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-operating-cashflow",
+          "general-ocf-to-net-income"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "越低代表現金流越穩定；高 ROIC 但高波動的公司護城河需要打折。",
+        "standard_en": "Lower means more stable cash flow; high ROIC with high volatility deserves a durability discount.",
+        "short_term_zh": "波動率上升短期可能增加風險溢價；下降則改善。",
+        "short_term_en": "Rising volatility can increase the risk premium short term; a decline improves it.",
+        "long_term_zh": "長期需看商業模式與周期；高波動行業的穩定公司更稀缺。",
+        "long_term_en": "Long-run analysis needs business model and cycle; stable companies are scarcer in volatile industries."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Cash flow volatility",
+          "label_zh": "現金流波動率",
+          "label_en": "Cash flow volatility",
+          "definition_zh": "現金流波動率以經營現金流標準差除以平均經營現金流，衡量多年現金流穩定性。",
+          "definition_en": "Cash flow volatility divides operating cash flow standard deviation by average operating cash flow to measure multi-year stability."
+        }
+      ]
+    },
+    {
+      "id": "general-cash-ratio",
+      "slug": "cash-ratio",
+      "name_zh": "現金比率 · Cash ratio",
+      "name_en": "Cash ratio",
+      "abbr": "Cash ratio",
+      "title_zh": "現金比率 · Cash ratio",
+      "title_en": "Cash ratio",
+      "subtitle_zh": "季度 · 最保守的短期流動性",
+      "subtitle_en": "Quarterly · most conservative short-term liquidity",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "solvency"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "現金比率以現金及等價物除以流動負債，是最保守的短期流動性指標。",
+      "definition_en": "The cash ratio divides cash and equivalents by current liabilities, the most conservative short-term liquidity measure.",
+      "inputs": [
+        {
+          "key": "cash_and_equivalents",
+          "label_zh": "現金及等價物",
+          "label_en": "Cash and equivalents",
+          "unit": "currency",
+          "placeholder_zh": "例如 80",
+          "placeholder_en": "e.g. 80",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "current_liabilities",
+          "label_zh": "流動負債",
+          "label_en": "Current liabilities",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "cash_and_equivalents / current_liabilities",
+        "latex": "cash\\_and\\_equivalents  \\div  current\\_liabilities",
+        "logic_desc_zh": "以現金及等價物除以流動負債。",
+        "logic_desc_en": "Divide cash and equivalents by current liabilities.",
+        "edge_cases_zh": "流動負債不可為零；現金定義需包含受限現金與否。",
+        "edge_cases_en": "Current liabilities must not be zero; the cash definition should state whether restricted cash is included."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "ring",
+        "tags": [
+          "現金比率",
+          "流動性"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-quick-ratio",
+          "general-current-ratio"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以 0.2–0.5 為常見緩衝，低於 0.1 較依賴再融資；科技公司可能更高。",
+        "standard_en": "0.2–0.5 is a common buffer and below 0.1 relies more on refinancing; technology companies can be higher.",
+        "short_term_zh": "現金比率下降短期可能增加流動性風險；上升則提高安全墊。",
+        "short_term_en": "A falling cash ratio can raise short-term liquidity risk; a rise increases the buffer.",
+        "long_term_zh": "長期需看現金流與債務結構；過高現金可能拖累回報。",
+        "long_term_en": "Long-run analysis needs cash flow and debt structure; excess cash may drag returns."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Cash ratio",
+          "label_zh": "現金比率",
+          "label_en": "Cash ratio",
+          "definition_zh": "現金比率以現金及等價物除以流動負債，是最保守的短期流動性指標。",
+          "definition_en": "The cash ratio divides cash and equivalents by current liabilities, the most conservative short-term liquidity measure."
+        }
+      ]
+    },
+    {
+      "id": "general-current-assets-turnover",
+      "slug": "current-assets-turnover",
+      "name_zh": "流動資產周轉率 · Current asset turnover",
+      "name_en": "Current asset turnover",
+      "abbr": "Current asset turnover",
+      "title_zh": "流動資產周轉率 · Current asset turnover",
+      "title_en": "Current asset turnover",
+      "subtitle_zh": "季度 · 流動資產運用效率",
+      "subtitle_en": "Quarterly · current asset utilisation",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "流動資產周轉率以營業收入除以平均流動資產，衡量流動資產的運用效率。",
+      "definition_en": "Current asset turnover divides revenue by average current assets to measure current asset utilisation.",
+      "inputs": [
+        {
+          "key": "revenue",
+          "label_zh": "營業收入",
+          "label_en": "Revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000",
+          "placeholder_en": "e.g. 1,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "average_current_assets",
+          "label_zh": "平均流動資產",
+          "label_en": "Average current assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 500",
+          "placeholder_en": "e.g. 500",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "revenue / average_current_assets",
+        "latex": "revenue  \\div  average\\_current\\_assets",
+        "logic_desc_zh": "以營業收入除以平均流動資產。",
+        "logic_desc_en": "Divide revenue by average current assets.",
+        "edge_cases_zh": "平均流動資產不可為零；需使用同一期間。",
+        "edge_cases_en": "Average current assets must not be zero; use the same period."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "流動資產周轉",
+          "營運效率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-asset-turnover",
+          "general-current-ratio"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "越高代表流動資產使用效率越高；行業差異大。",
+        "standard_en": "Higher means more efficient use of current assets; industry differences are large.",
+        "short_term_zh": "周轉率下降短期可能佔用現金；上升則改善。",
+        "short_term_en": "A falling turnover can tie up cash short term; a rise improves it.",
+        "long_term_zh": "長期需看現金與存貨結構；過高可能代表流動資產不足。",
+        "long_term_en": "Long-run analysis needs cash and inventory mix; too high can mean insufficient current assets."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Current asset turnover",
+          "label_zh": "流動資產周轉率",
+          "label_en": "Current asset turnover",
+          "definition_zh": "流動資產周轉率以營業收入除以平均流動資產，衡量流動資產的運用效率。",
+          "definition_en": "Current asset turnover divides revenue by average current assets to measure current asset utilisation."
         }
       ]
     },
@@ -1594,6 +2679,105 @@
       ]
     },
     {
+      "id": "general-days-sales-outstanding",
+      "slug": "days-sales-outstanding",
+      "name_zh": "應收賬款周轉天數 · DSO",
+      "name_en": "DSO · Days sales outstanding",
+      "abbr": "DSO",
+      "title_zh": "應收賬款周轉天數 · DSO",
+      "title_en": "DSO · Days sales outstanding",
+      "subtitle_zh": "季度 · 應收回款天數",
+      "subtitle_en": "Quarterly · receivables collection days",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "DSO 以平均應收賬款除以營業收入再乘以 360，衡量平均回款天數。",
+      "definition_en": "DSO divides average receivables by revenue and multiplies by 360 to measure average collection days.",
+      "inputs": [
+        {
+          "key": "average_receivables",
+          "label_zh": "平均應收賬款",
+          "label_en": "Average receivables",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "revenue",
+          "label_zh": "營業收入",
+          "label_en": "Revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000",
+          "placeholder_en": "e.g. 1,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "average_receivables / revenue * 360",
+        "latex": "average\\_receivables  \\div  revenue  \\times  360",
+        "logic_desc_zh": "以平均應收賬款除以營業收入，再乘以 360。",
+        "logic_desc_en": "Divide average receivables by revenue and multiply by 360.",
+        "edge_cases_zh": "營業收入不可為零；年度天數可按 365 調整。",
+        "edge_cases_en": "Revenue must not be zero; the day count can be adjusted to 365."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "天",
+        "suffix_en": "days"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "DSO",
+          "應收天數"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-receivables-turnover",
+          "general-operating-cycle"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以 30 天以下為快、30–60 天為正常、60 天以上為較慢；行業差異大。",
+        "standard_en": "Below 30 days is fast, 30–60 normal, and above 60 slower; industry differences are large.",
+        "short_term_zh": "DSO 上升短期佔用現金；下降則改善現金流。",
+        "short_term_en": "Rising DSO ties up cash short term; a decline improves cash flow.",
+        "long_term_zh": "長期需看賬齡與客戶集中度；DSO 惡化可能預警壞賬。",
+        "long_term_en": "Long-run analysis needs ageing and customer concentration; worsening DSO can warn of bad debts."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "DSO",
+          "label_zh": "應收賬款周轉天數",
+          "label_en": "Days sales outstanding",
+          "definition_zh": "DSO 以平均應收賬款除以營業收入再乘以 360，衡量平均回款天數。",
+          "definition_en": "DSO divides average receivables by revenue and multiplies by 360 to measure average collection days."
+        }
+      ]
+    },
+    {
       "id": "general-debt-to-asset",
       "slug": "debt-to-asset",
       "name_zh": "資產負債率 · Debt-to-asset ratio",
@@ -1733,6 +2917,688 @@
       ]
     },
     {
+      "id": "general-debt-to-equity",
+      "slug": "debt-to-equity",
+      "name_zh": "產權比率 · Debt-to-equity",
+      "name_en": "DTE · Debt-to-equity",
+      "abbr": "DTE",
+      "title_zh": "產權比率 · Debt-to-equity",
+      "title_en": "DTE · Debt-to-equity",
+      "subtitle_zh": "季度 · 負債相對股東權益",
+      "subtitle_en": "Quarterly · liabilities relative to equity",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "solvency"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "產權比率以總負債除以歸母股東權益，從權益角度衡量槓桿，與資產負債率互為鏡像。",
+      "definition_en": "Debt-to-equity divides total liabilities by equity attributable to owners, measuring leverage from the equity side and mirroring debt-to-assets.",
+      "inputs": [
+        {
+          "key": "total_liabilities",
+          "label_zh": "總負債",
+          "label_en": "Total liabilities",
+          "unit": "currency",
+          "placeholder_zh": "例如 300",
+          "placeholder_en": "e.g. 300",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "equity",
+          "label_zh": "歸母股東權益",
+          "label_en": "Equity attributable to owners",
+          "unit": "currency",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "total_liabilities / equity",
+        "latex": "total\\_liabilities  \\div  equity",
+        "logic_desc_zh": "以總負債除以歸母股東權益。",
+        "logic_desc_en": "Divide total liabilities by equity attributable to owners.",
+        "edge_cases_zh": "股東權益不可為零或負值；負權益時比率失去比較意義。",
+        "edge_cases_en": "Equity must not be zero or negative; the ratio becomes hard to compare with negative equity."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "DTE",
+          "產權比率",
+          "槓桿"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-debt-to-asset",
+          "general-interest-bearing-debt-ratio"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以 1 以下為保守、1–2 為中等、2 以上為較高；銀行與公用事業可更高。",
+        "standard_en": "Below 1 is generally conservative, 1–2 moderate, and above 2 higher; banks and utilities can be higher.",
+        "short_term_zh": "DTE 上升短期提高財務風險；下降則改善。",
+        "short_term_en": "Rising DTE increases short-term financial risk; a decline improves it.",
+        "long_term_zh": "長期需看債務成本與現金流；高 DTE 在利率上升時更脆弱。",
+        "long_term_en": "Long-run analysis needs debt expense and cash flow; high DTE is more fragile when rates rise."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "DTE",
+          "label_zh": "產權比率",
+          "label_en": "Debt-to-equity",
+          "definition_zh": "產權比率以總負債除以歸母股東權益，從權益角度衡量槓桿，與資產負債率互為鏡像。",
+          "definition_en": "Debt-to-equity divides total liabilities by equity attributable to owners, measuring leverage from the equity side and mirroring debt-to-assets."
+        }
+      ]
+    },
+    {
+      "id": "general-diluted-eps",
+      "slug": "diluted-eps",
+      "name_zh": "稀釋每股收益 · Diluted EPS",
+      "name_en": "Diluted EPS",
+      "abbr": "Diluted EPS",
+      "title_zh": "稀釋每股收益 · Diluted EPS",
+      "title_en": "Diluted EPS",
+      "subtitle_zh": "季度 · 考慮潛在稀釋",
+      "subtitle_en": "Quarterly · after potential dilution",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "per_share"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "稀釋每股收益以稀釋後淨利潤除以稀釋後股數，考慮可轉債與期權等潛在稀釋。",
+      "definition_en": "Diluted EPS divides diluted net income by diluted shares, accounting for potential dilution from convertibles and options.",
+      "inputs": [
+        {
+          "key": "diluted_net_income",
+          "label_zh": "稀釋後淨利潤",
+          "label_en": "Diluted net income",
+          "unit": "currency",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "diluted_shares",
+          "label_zh": "稀釋後股數",
+          "label_en": "Diluted shares",
+          "unit": "number",
+          "placeholder_zh": "例如 110,000,000",
+          "placeholder_en": "e.g. 110,000,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "diluted_net_income / diluted_shares",
+        "latex": "diluted\\_net\\_income  \\div  diluted\\_shares",
+        "logic_desc_zh": "以稀釋後淨利潤除以稀釋後股數。",
+        "logic_desc_en": "Divide diluted net income by diluted shares.",
+        "edge_cases_zh": "稀釋後股數不可為零；需使用同一期間。",
+        "edge_cases_en": "Diluted shares must not be zero; use the same period."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "稀釋EPS",
+          "每股"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-basic-eps",
+          "general-adjusted-eps"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "稀釋 EPS 通常低於或等於基本 EPS；差距越大代表潛在稀釋越高。",
+        "standard_en": "Diluted EPS is usually at or below basic EPS; a larger gap means more potential dilution.",
+        "short_term_zh": "稀釋幅度擴大短期可能壓抑每股價值；收窄則改善。",
+        "short_term_en": "Rising dilution can weigh on per-share value short term; narrowing improves it.",
+        "long_term_zh": "長期需看可轉債與期權結構；稀釋可能延後但不會消失。",
+        "long_term_en": "Long-run analysis needs convertible and option structure; dilution can be deferred but not eliminated."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Diluted EPS",
+          "label_zh": "稀釋每股收益",
+          "label_en": "Diluted earnings per share",
+          "definition_zh": "稀釋每股收益以稀釋後淨利潤除以稀釋後股數，考慮可轉債與期權等潛在稀釋。",
+          "definition_en": "Diluted EPS divides diluted net income by diluted shares, accounting for potential dilution from convertibles and options."
+        }
+      ]
+    },
+    {
+      "id": "general-dividend-coverage",
+      "slug": "dividend-coverage",
+      "name_zh": "股利保障倍數 · Dividend coverage",
+      "name_en": "Dividend coverage",
+      "abbr": "Dividend coverage",
+      "title_zh": "股利保障倍數 · Dividend coverage",
+      "title_en": "Dividend coverage",
+      "subtitle_zh": "年度 · 利潤對股利的覆蓋",
+      "subtitle_en": "Annual · earnings coverage of dividends",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "solvency"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "股利保障倍數以淨利潤除以現金股利總額，衡量利潤對股利的覆蓋程度，避免借錢派息。",
+      "definition_en": "Dividend coverage divides net income by total cash dividends to measure earnings coverage and detect debt-funded dividends.",
+      "inputs": [
+        {
+          "key": "net_income",
+          "label_zh": "淨利潤",
+          "label_en": "Net income",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "dividends_paid",
+          "label_zh": "現金股利總額",
+          "label_en": "Total cash dividends",
+          "unit": "currency",
+          "placeholder_zh": "例如 50",
+          "placeholder_en": "e.g. 50",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "net_income / dividends_paid",
+        "latex": "net\\_income  \\div  dividends\\_paid",
+        "logic_desc_zh": "以淨利潤除以現金股利總額。",
+        "logic_desc_en": "Divide net income by total cash dividends.",
+        "edge_cases_zh": "股利不可為零；虧損公司需改看現金流與負債。",
+        "edge_cases_en": "Dividends must not be zero; for loss-making companies, examine cash flow and debt."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "股利保障",
+          "派息"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-dividend-payout-ratio"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以 2 倍以上為較安全、1.5–2 倍為中等、低於 1 倍為不足；行業與周期需一起看。",
+        "standard_en": "Above 2× is generally safer, 1.5–2× moderate, and below 1× insufficient; consider industry and cycle.",
+        "short_term_zh": "保障倍數下降短期可能引發減息疑慮；上升則改善。",
+        "short_term_en": "Falling coverage can raise dividend-cut concerns short term; a rise improves it.",
+        "long_term_zh": "長期需看盈利與現金流穩定性；高負債下的高股利不可持續。",
+        "long_term_en": "Long-run analysis needs earnings and cash-flow stability; high dividends with high debt are unsustainable."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Dividend coverage",
+          "label_zh": "股利保障倍數",
+          "label_en": "Dividend coverage",
+          "definition_zh": "股利保障倍數以淨利潤除以現金股利總額，衡量利潤對股利的覆蓋程度，避免借錢派息。",
+          "definition_en": "Dividend coverage divides net income by total cash dividends to measure earnings coverage and detect debt-funded dividends."
+        }
+      ]
+    },
+    {
+      "id": "general-dividend-payout-ratio",
+      "slug": "dividend-payout-ratio",
+      "name_zh": "股利支付率 · Payout ratio",
+      "name_en": "Dividend payout ratio",
+      "abbr": "Payout ratio",
+      "title_zh": "股利支付率 · Payout ratio",
+      "title_en": "Dividend payout ratio",
+      "subtitle_zh": "年度 · 利潤分配比例",
+      "subtitle_en": "Annual · share of earnings distributed",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "per_share"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "股利支付率以現金股利總額除以淨利潤，衡量利潤分配比例。",
+      "definition_en": "The dividend payout ratio divides total cash dividends by net income to measure distribution.",
+      "inputs": [
+        {
+          "key": "dividends_paid",
+          "label_zh": "現金股利總額",
+          "label_en": "Total cash dividends",
+          "unit": "currency",
+          "placeholder_zh": "例如 50,000,000",
+          "placeholder_en": "e.g. 50,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "net_income",
+          "label_zh": "淨利潤",
+          "label_en": "Net income",
+          "unit": "currency",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "dividends_paid / net_income * 100",
+        "latex": "dividends\\_paid  \\div  net\\_income  \\times  100",
+        "logic_desc_zh": "以現金股利總額除以淨利潤，再乘以 100。",
+        "logic_desc_en": "Divide total cash dividends by net income and multiply by 100.",
+        "edge_cases_zh": "淨利潤不可為零；虧損公司派息需另看現金流。",
+        "edge_cases_en": "Net income must not be zero; for loss-making companies, examine cash flow separately."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "派息率",
+          "股利"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-dividend-per-share",
+          "general-dividend-coverage"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以 30%–60% 為常見區間；高於 80% 需留意可持續性，低於 20% 代表留存較多。",
+        "standard_en": "30%–60% is a common range; above 80% needs sustainability checks, and below 20% means more retention.",
+        "short_term_zh": "派息率提高短期可能支持股息預期；過高也可能減少再投資。",
+        "short_term_en": "A higher payout can support dividend expectations; too high may reduce reinvestment.",
+        "long_term_zh": "長期需看盈利與資本開支；高派息率加上高負債風險較大。",
+        "long_term_en": "Long-run analysis needs earnings and capital spending; high payout with high debt is riskier."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Payout ratio",
+          "label_zh": "股利支付率",
+          "label_en": "Dividend payout ratio",
+          "definition_zh": "股利支付率以現金股利總額除以淨利潤，衡量利潤分配比例。",
+          "definition_en": "The dividend payout ratio divides total cash dividends by net income to measure distribution."
+        }
+      ]
+    },
+    {
+      "id": "general-dividend-per-share",
+      "slug": "dividend-per-share",
+      "name_zh": "每股股利 · DPS",
+      "name_en": "DPS · Dividend per share",
+      "abbr": "DPS",
+      "title_zh": "每股股利 · DPS",
+      "title_en": "DPS · Dividend per share",
+      "subtitle_zh": "年度 · 每股現金分紅",
+      "subtitle_en": "Annual · cash dividend per share",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "per_share"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "每股股利以現金股利總額除以總股數。",
+      "definition_en": "Dividend per share divides total cash dividends by total shares.",
+      "inputs": [
+        {
+          "key": "dividends_paid",
+          "label_zh": "現金股利總額",
+          "label_en": "Total cash dividends",
+          "unit": "currency",
+          "placeholder_zh": "例如 50,000,000",
+          "placeholder_en": "e.g. 50,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_shares",
+          "label_zh": "總股數",
+          "label_en": "Total shares",
+          "unit": "number",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "dividends_paid / total_shares",
+        "latex": "dividends\\_paid  \\div  total\\_shares",
+        "logic_desc_zh": "以現金股利總額除以總股數。",
+        "logic_desc_en": "Divide total cash dividends by total shares.",
+        "edge_cases_zh": "總股數不可為零；需注意特別股息。",
+        "edge_cases_en": "Total shares must not be zero; watch special dividends."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "DPS",
+          "股利"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-dividend-yield",
+          "general-dividend-payout-ratio"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一高低標準；需與盈利、現金流與派息率一起看。",
+        "standard_en": "No universal threshold; read with earnings, cash flow, and payout ratio.",
+        "short_term_zh": "DPS 提高短期可能支持股息率；減少則相反。",
+        "short_term_en": "Higher DPS can support dividend yield short term; a cut works in reverse.",
+        "long_term_zh": "長期需看派息可持續性；借債派息不可持續。",
+        "long_term_en": "Long-run analysis needs payout sustainability; debt-funded dividends are not sustainable."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "DPS",
+          "label_zh": "每股股利",
+          "label_en": "Dividend per share",
+          "definition_zh": "每股股利以現金股利總額除以總股數。",
+          "definition_en": "Dividend per share divides total cash dividends by total shares."
+        }
+      ]
+    },
+    {
+      "id": "general-fcf-to-net-income",
+      "slug": "fcf-to-net-income",
+      "name_zh": "自由現金流／淨利潤 · FCF/NP",
+      "name_en": "FCF / Net income",
+      "abbr": "FCF/NP",
+      "title_zh": "自由現金流／淨利潤 · FCF/NP",
+      "title_en": "FCF / Net income",
+      "subtitle_zh": "季度 · 資本支出後的現金轉化",
+      "subtitle_en": "Quarterly · cash conversion after capital spending",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "cashflow"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "FCF/NP 以自由現金流除以淨利潤，剔除資本支出後衡量現金轉化率。",
+      "definition_en": "FCF/NP divides free cash flow by net income to measure cash conversion after capital spending.",
+      "inputs": [
+        {
+          "key": "free_cash_flow",
+          "label_zh": "自由現金流",
+          "label_en": "Free cash flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 80",
+          "placeholder_en": "e.g. 80",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "net_income",
+          "label_zh": "淨利潤",
+          "label_en": "Net income",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "free_cash_flow / net_income",
+        "latex": "free\\_cash\\_flow  \\div  net\\_income",
+        "logic_desc_zh": "以自由現金流除以淨利潤。",
+        "logic_desc_en": "Divide free cash flow by net income.",
+        "edge_cases_zh": "淨利潤不可為零；高資本開支會壓低比率。",
+        "edge_cases_en": "Net income must not be zero; high capital spending lowers the ratio."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "FCF/NP",
+          "自由現金流",
+          "利潤含金量"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-free-cashflow",
+          "general-ocf-to-net-income"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "高於 1 代表現金轉化較好；低於 1 需看擴張性資本開支。",
+        "standard_en": "Above 1 indicates better cash conversion; below 1 needs reading with growth capital spending.",
+        "short_term_zh": "比率下降短期可能代表資本開支增加；上升則改善。",
+        "short_term_en": "A falling ratio can mean higher capital spending; a rise improves conversion.",
+        "long_term_zh": "長期需區分維持性與成長性資本開支；高增長公司可能暫時偏低。",
+        "long_term_en": "Long-run analysis must separate maintenance and growth capital spending; high-growth companies can be temporarily low."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "FCF/NP",
+          "label_zh": "自由現金流／淨利潤",
+          "label_en": "Free cash flow to net income",
+          "definition_zh": "FCF/NP 以自由現金流除以淨利潤，剔除資本支出後衡量現金轉化率。",
+          "definition_en": "FCF/NP divides free cash flow by net income to measure cash conversion after capital spending."
+        }
+      ]
+    },
+    {
+      "id": "general-fixed-assets-turnover",
+      "slug": "fixed-assets-turnover",
+      "name_zh": "固定資產周轉率 · Fixed asset turnover",
+      "name_en": "Fixed asset turnover",
+      "abbr": "Fixed asset turnover",
+      "title_zh": "固定資產周轉率 · Fixed asset turnover",
+      "title_en": "Fixed asset turnover",
+      "subtitle_zh": "季度 · 產能利用效率",
+      "subtitle_en": "Quarterly · capacity utilisation efficiency",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "固定資產周轉率以營業收入除以平均固定資產，用於觀察重資產行業的產能利用效率。",
+      "definition_en": "Fixed asset turnover divides revenue by average fixed assets to gauge capacity utilisation in asset-heavy industries.",
+      "inputs": [
+        {
+          "key": "revenue",
+          "label_zh": "營業收入",
+          "label_en": "Revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000",
+          "placeholder_en": "e.g. 1,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "average_fixed_assets",
+          "label_zh": "平均固定資產",
+          "label_en": "Average fixed assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 700",
+          "placeholder_en": "e.g. 700",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "revenue / average_fixed_assets",
+        "latex": "revenue  \\div  average\\_fixed\\_assets",
+        "logic_desc_zh": "以營業收入除以平均固定資產。",
+        "logic_desc_en": "Divide revenue by average fixed assets.",
+        "edge_cases_zh": "平均固定資產不可為零；需使用同一期間。",
+        "edge_cases_en": "Average fixed assets must not be zero; use the same period."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "固定資產周轉",
+          "產能"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-asset-turnover",
+          "general-current-assets-turnover"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "越高代表固定資產產出越高；行業差異大。",
+        "standard_en": "Higher means more revenue per unit of fixed assets; industry differences are large.",
+        "short_term_zh": "周轉率下降短期可能反映產能閒置；上升代表利用改善。",
+        "short_term_en": "A falling turnover can reflect idle capacity; a rise means better utilisation.",
+        "long_term_zh": "長期需看資本開支與折舊政策；過高可能代表設備老化。",
+        "long_term_en": "Long-run analysis needs capital spending and depreciation policy; too high can indicate ageing assets."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Fixed asset turnover",
+          "label_zh": "固定資產周轉率",
+          "label_en": "Fixed asset turnover",
+          "definition_zh": "固定資產周轉率以營業收入除以平均固定資產，用於觀察重資產行業的產能利用效率。",
+          "definition_en": "Fixed asset turnover divides revenue by average fixed assets to gauge capacity utilisation in asset-heavy industries."
+        }
+      ]
+    },
+    {
       "id": "general-free-cashflow",
       "slug": "free-cashflow",
       "name_zh": "自由現金流 · Free cash flow",
@@ -1828,6 +3694,315 @@
           "label_en": "Free cash flow",
           "definition_zh": "經營現金流扣除資本開支後的餘額。",
           "definition_en": "Cash flow from operations less capital expenditure."
+        }
+      ]
+    },
+    {
+      "id": "general-governance-factor",
+      "slug": "governance-factor",
+      "name_zh": "公司治理因子 · Governance factor",
+      "name_en": "Governance factor",
+      "abbr": "Governance factor",
+      "title_zh": "公司治理因子 · Governance factor",
+      "title_en": "Governance factor",
+      "subtitle_zh": "季度 · 五項治理子分數等權",
+      "subtitle_en": "Quarterly · equal-weighted governance sub-scores",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "governance"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "公司治理因子將流通股占比、薪酬、管理層持股、處罰記錄與股權激勵五項方向調整後等權平均。",
+      "definition_en": "The governance factor equally weights direction-adjusted scores for free float, compensation, management ownership, penalties, and equity incentives.",
+      "inputs": [
+        {
+          "key": "float_score",
+          "label_zh": "流通股占比分數",
+          "label_en": "Free-float score",
+          "unit": "number",
+          "placeholder_zh": "例如 80",
+          "placeholder_en": "e.g. 80",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "compensation_score",
+          "label_zh": "薪酬激勵分數",
+          "label_en": "Compensation alignment score",
+          "unit": "number",
+          "placeholder_zh": "例如 75",
+          "placeholder_en": "e.g. 75",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "ownership_score",
+          "label_zh": "管理層持股分數",
+          "label_en": "Management ownership score",
+          "unit": "number",
+          "placeholder_zh": "例如 70",
+          "placeholder_en": "e.g. 70",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "penalty_score",
+          "label_zh": "合規處罰分數",
+          "label_en": "Compliance penalty score",
+          "unit": "number",
+          "placeholder_zh": "例如 90",
+          "placeholder_en": "e.g. 90",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "incentive_score",
+          "label_zh": "股權激勵分數",
+          "label_en": "Equity incentive score",
+          "unit": "number",
+          "placeholder_zh": "例如 80",
+          "placeholder_en": "e.g. 80",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(float_score + compensation_score + ownership_score + penalty_score + incentive_score) / 5",
+        "latex": "(float\\_score + compensation\\_score + ownership\\_score + penalty\\_score + incentive\\_score)  \\div  5",
+        "logic_desc_zh": "五項子分數相加後除以 5。",
+        "logic_desc_en": "Add the five sub-scores and divide by 5.",
+        "edge_cases_zh": "子分數需先方向調整（處罰分數越高越好）；各項建議使用同一期間。",
+        "edge_cases_en": "Sub-scores must be direction-adjusted (higher is better for penalties) and use the same period."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "分",
+        "suffix_en": "pts"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "grid",
+        "tags": [
+          "公司治理",
+          "治理因子"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-piotroski-f-score",
+          "general-beneish-m-score"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "分數越高代表治理品質越好；沒有統一門檻，適合與財務質量交叉比較。",
+        "standard_en": "Higher scores mean better governance; no universal cutoff, best used with financial quality.",
+        "short_term_zh": "治理分數改善短期可能降低治理折價；惡化則提高。",
+        "short_term_en": "Improving governance scores can reduce a governance discount short term; worsening raises it.",
+        "long_term_zh": "長期治理與資本成本、尾部風險相關；分數需定期更新。",
+        "long_term_en": "Long-run governance relates to capital expense and tail risk; scores need regular updates."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Governance factor",
+          "label_zh": "公司治理因子",
+          "label_en": "Corporate governance factor",
+          "definition_zh": "公司治理因子將流通股占比、薪酬、管理層持股、處罰記錄與股權激勵五項方向調整後等權平均。",
+          "definition_en": "The governance factor equally weights direction-adjusted scores for free float, compensation, management ownership, penalties, and equity incentives."
+        }
+      ]
+    },
+    {
+      "id": "general-graham-g-score",
+      "slug": "graham-g-score",
+      "name_zh": "Graham G-Score · 價值品質評分",
+      "name_en": "Graham G-Score",
+      "abbr": "Graham G-Score",
+      "title_zh": "Graham G-Score · 價值品質評分",
+      "title_en": "Graham G-Score",
+      "subtitle_zh": "季度 · 八項價值品質條件",
+      "subtitle_en": "Quarterly · eight value-quality criteria",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "quality"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "Graham G-Score 以八項價值品質條件評分：五年盈利、五年派息、EPS 增長、負債權益比低於 1、流動比率高於 2、每股淨資產為正、PE 低於 15、PB 低於 1.5。",
+      "definition_en": "Graham G-Score scores eight value-quality criteria: five-year positive earnings, five-year dividends, positive EPS growth, debt-to-equity below 1, current ratio above 2, positive book value per share, P/E below 15, and P/B below 1.5.",
+      "inputs": [
+        {
+          "key": "positive_earnings_years",
+          "label_zh": "盈利為正年數",
+          "label_en": "Years with positive earnings",
+          "unit": "number",
+          "placeholder_zh": "例如 5",
+          "placeholder_en": "e.g. 5",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "period_years",
+          "label_zh": "觀察年數",
+          "label_en": "Observation years",
+          "unit": "number",
+          "placeholder_zh": "例如 5",
+          "placeholder_en": "e.g. 5",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "dividend_years",
+          "label_zh": "派息年數",
+          "label_en": "Years with dividends",
+          "unit": "number",
+          "placeholder_zh": "例如 5",
+          "placeholder_en": "e.g. 5",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "eps_growth_pct",
+          "label_zh": "EPS 增長率",
+          "label_en": "EPS growth",
+          "unit": "percent",
+          "placeholder_zh": "例如 8",
+          "placeholder_en": "e.g. 8",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "debt_to_equity",
+          "label_zh": "負債權益比",
+          "label_en": "Debt-to-equity",
+          "unit": "times",
+          "placeholder_zh": "例如 0.8",
+          "placeholder_en": "e.g. 0.8",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "current_ratio",
+          "label_zh": "流動比率",
+          "label_en": "Current ratio",
+          "unit": "times",
+          "placeholder_zh": "例如 2.2",
+          "placeholder_en": "e.g. 2.2",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "book_value_per_share",
+          "label_zh": "每股淨資產",
+          "label_en": "Book value per share",
+          "unit": "currency",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "pe",
+          "label_zh": "市盈率",
+          "label_en": "P/E",
+          "unit": "times",
+          "placeholder_zh": "例如 12",
+          "placeholder_en": "e.g. 12",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "pb",
+          "label_zh": "市淨率",
+          "label_en": "P/B",
+          "unit": "times",
+          "placeholder_zh": "例如 1.2",
+          "placeholder_en": "e.g. 1.2",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "eq(positive_earnings_years, period_years) + eq(dividend_years, period_years) + gt(eps_growth_pct, 0) + lt(debt_to_equity, 1) + gt(current_ratio, 2) + gt(book_value_per_share, 0) + lt(pe, 15) + lt(pb, 1.5)",
+        "latex": "eq(positive\\_earnings\\_years, period\\_years) + eq(dividend\\_years, period\\_years) + gt(eps\\_growth\\_pct, 0) + lt(debt\\_to\\_equity, 1) + gt(current\\_ratio, 2) + gt(book\\_value\\_per\\_share, 0) + lt(pe, 15) + lt(pb, 1.5)",
+        "logic_desc_zh": "符合條件得 1 分，否則 0 分，共 8 分。",
+        "logic_desc_en": "Each met condition adds 1 and each missed condition adds 0, for a maximum of 8.",
+        "edge_cases_zh": "這是透明化的價值品質評分，不是單一官方模型；觀察年數與門檻可按需要使用不同版本。",
+        "edge_cases_en": "This is a transparent value-quality score rather than a single official model; period and thresholds can be adapted."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0,
+        "suffix_zh": "分",
+        "suffix_en": "pts"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "Graham",
+          "質量",
+          "價值"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-piotroski-f-score",
+          "valuation-graham-value"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "分數越高代表同時符合更多格雷厄姆式價值與品質條件；8 分為全數符合。",
+        "standard_en": "A higher score means more Graham-style value and quality conditions are met; 8 means all are met.",
+        "short_term_zh": "分數改善短期可能支持價值+質量交叉策略。",
+        "short_term_en": "A rising score can support value-plus-quality screen strategies short term.",
+        "long_term_zh": "長期需配合盈利質量與負債結構；高分不保證未來回報。",
+        "long_term_en": "Long-run analysis needs earnings quality and debt structure; a high score does not guarantee future returns."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Graham G-Score",
+          "label_zh": "格雷厄姆價值品質評分",
+          "label_en": "Graham G-Score",
+          "definition_zh": "Graham G-Score 以八項價值品質條件評分：五年盈利、五年派息、EPS 增長、負債權益比低於 1、流動比率高於 2、每股淨資產為正、PE 低於 15、PB 低於 1.5。",
+          "definition_en": "Graham G-Score scores eight value-quality criteria: five-year positive earnings, five-year dividends, positive EPS growth, debt-to-equity below 1, current ratio above 2, positive book value per share, P/E below 15, and P/B below 1.5."
         }
       ]
     },
@@ -1976,6 +4151,202 @@
           "range_en": "70%–85%",
           "note_zh": "軟件與訂閱收入通常有較高毛利。",
           "note_en": "Software and subscription revenue often carries higher gross margin."
+        }
+      ]
+    },
+    {
+      "id": "general-growth-acceleration",
+      "slug": "growth-acceleration",
+      "name_zh": "業績增速加速度 · Growth acceleration",
+      "name_en": "Growth acceleration",
+      "abbr": "Growth acceleration",
+      "title_zh": "業績增速加速度 · Growth acceleration",
+      "title_en": "Growth acceleration",
+      "subtitle_zh": "季度 · 增速的二階變化",
+      "subtitle_en": "Quarterly · second-order growth change",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "業績增速加速度以本期增速減上期增速，捕捉「增速在加快」的二階變化。",
+      "definition_en": "Growth acceleration subtracts prior growth from current growth to capture second-order acceleration.",
+      "inputs": [
+        {
+          "key": "current_growth",
+          "label_zh": "本期增速",
+          "label_en": "Current growth",
+          "unit": "percent",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_growth",
+          "label_zh": "上期增速",
+          "label_en": "Prior growth",
+          "unit": "percent",
+          "placeholder_zh": "例如 15",
+          "placeholder_en": "e.g. 15",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "current_growth - prior_growth",
+        "latex": "current\\_growth - prior\\_growth",
+        "logic_desc_zh": "以本期增速減上期增速。",
+        "logic_desc_en": "Subtract prior growth from current growth.",
+        "edge_cases_zh": "增速口徑需一致；負值代表趨緩。",
+        "edge_cases_en": "Growth definitions must match; negative means deceleration."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2,
+        "suffix_zh": "個百分點",
+        "suffix_en": "pp"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "成長加速度",
+          "趨勢"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-operating-profit-growth",
+          "general-revenue-growth"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "正值代表增速加快，負值代表趨緩；不能只看增速正負。",
+        "standard_en": "Positive means accelerating and negative decelerating; a positive growth rate alone is not enough.",
+        "short_term_zh": "加速度轉正短期可能帶來盈利上修；轉負則下修風險。",
+        "short_term_en": "Acceleration turning positive can trigger earnings upgrades; turning negative raises downgrade risk.",
+        "long_term_zh": "長期需看持續性；單季加速度可能受季節性與基期影響。",
+        "long_term_en": "Long-run analysis needs persistence; single-quarter acceleration is affected by seasonality and base effects."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Growth acceleration",
+          "label_zh": "業績增速加速度",
+          "label_en": "Growth acceleration",
+          "definition_zh": "業績增速加速度以本期增速減上期增速，捕捉「增速在加快」的二階變化。",
+          "definition_en": "Growth acceleration subtracts prior growth from current growth to capture second-order acceleration."
+        }
+      ]
+    },
+    {
+      "id": "general-interest-bearing-debt-ratio",
+      "slug": "interest-bearing-debt-ratio",
+      "name_zh": "有息負債率 · Interest-bearing debt ratio",
+      "name_en": "Interest-bearing debt ratio",
+      "abbr": "Interest-bearing debt ratio",
+      "title_zh": "有息負債率 · Interest-bearing debt ratio",
+      "title_en": "Interest-bearing debt ratio",
+      "subtitle_zh": "季度 · 有息債務相對總資產",
+      "subtitle_en": "Quarterly · interest-bearing debt relative to assets",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "solvency"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "有息負債率以有息債務除以總資產，剔除經營性負債，較能反映融資壓力。",
+      "definition_en": "The interest-bearing debt ratio divides interest-bearing debt by total assets, excluding operating liabilities to better reflect financing pressure.",
+      "inputs": [
+        {
+          "key": "interest_bearing_debt",
+          "label_zh": "有息債務",
+          "label_en": "Interest-bearing debt",
+          "unit": "currency",
+          "placeholder_zh": "例如 150",
+          "placeholder_en": "e.g. 150",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_assets",
+          "label_zh": "總資產",
+          "label_en": "Total assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 500",
+          "placeholder_en": "e.g. 500",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "interest_bearing_debt / total_assets * 100",
+        "latex": "interest\\_bearing\\_debt  \\div  total\\_assets  \\times  100",
+        "logic_desc_zh": "以有息債務除以總資產，再乘以 100。",
+        "logic_desc_en": "Divide interest-bearing debt by total assets and multiply by 100.",
+        "edge_cases_zh": "總資產不可為零；需確認租賃與可轉債是否計入。",
+        "edge_cases_en": "Total assets must not be zero; confirm whether leases and convertible bonds are included."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "有息負債率",
+          "財務槓桿"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-debt-to-asset",
+          "general-total-debt-ebitda"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以 20% 以下為較保守、20%–40% 為中等、40% 以上為較高；行業差異大。",
+        "standard_en": "Below 20% is generally conservative, 20%–40% moderate, and above 40% higher; industry differences are large.",
+        "short_term_zh": "比率上升短期提高融資壓力；下降則改善。",
+        "short_term_en": "A rising ratio increases short-term financing pressure; a decline improves it.",
+        "long_term_zh": "長期需看債務期限與利率；高比率在再融資時更敏感。",
+        "long_term_en": "Long-run analysis needs maturities and rates; high ratios are more sensitive to refinancing."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Interest-bearing debt ratio",
+          "label_zh": "有息負債率",
+          "label_en": "Interest-bearing debt ratio",
+          "definition_zh": "有息負債率以有息債務除以總資產，剔除經營性負債，較能反映融資壓力。",
+          "definition_en": "The interest-bearing debt ratio divides interest-bearing debt by total assets, excluding operating liabilities to better reflect financing pressure."
         }
       ]
     },
@@ -2276,6 +4647,103 @@
       ]
     },
     {
+      "id": "general-inventory-turnover-change",
+      "slug": "inventory-turnover-change",
+      "name_zh": "存貨周轉率變動 · INVTD",
+      "name_en": "INVTD · Inventory turnover change",
+      "abbr": "INVTD",
+      "title_zh": "存貨周轉率變動 · INVTD",
+      "title_en": "INVTD · Inventory turnover change",
+      "subtitle_zh": "季度 · 存貨效率邊際變化",
+      "subtitle_en": "Quarterly · marginal inventory efficiency change",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "INVTD 以本期存貨周轉率減上期值，觀察存貨效率的邊際變化。",
+      "definition_en": "INVTD subtracts prior inventory turnover from the current value to observe marginal inventory efficiency change.",
+      "inputs": [
+        {
+          "key": "inventory_turnover_current",
+          "label_zh": "本期存貨周轉率",
+          "label_en": "Current inventory turnover",
+          "unit": "times",
+          "placeholder_zh": "例如 6",
+          "placeholder_en": "e.g. 6",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "inventory_turnover_prior",
+          "label_zh": "上期存貨周轉率",
+          "label_en": "Prior inventory turnover",
+          "unit": "times",
+          "placeholder_zh": "例如 5.5",
+          "placeholder_en": "e.g. 5.5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "inventory_turnover_current - inventory_turnover_prior",
+        "latex": "inventory\\_turnover\\_current - inventory\\_turnover\\_prior",
+        "logic_desc_zh": "以本期存貨周轉率減上期值。",
+        "logic_desc_en": "Subtract prior inventory turnover from the current value.",
+        "edge_cases_zh": "兩期口徑需一致；正值代表改善。",
+        "edge_cases_en": "Both periods must use the same basis; positive means improvement."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "INVTD",
+          "存貨周轉"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-inventory-turnover",
+          "general-days-inventory"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "正值代表存貨效率改善，負值代表惡化。",
+        "standard_en": "Positive means improving inventory efficiency; negative means deterioration.",
+        "short_term_zh": "改善短期可能釋放現金；惡化可能佔用現金。",
+        "short_term_en": "Improvement can free cash; deterioration can tie up cash.",
+        "long_term_zh": "長期需看需求與存貨結構；存貨周轉改善不一定代表利潤改善。",
+        "long_term_en": "Long-run analysis needs demand and inventory mix; faster turnover need not improve profit."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "INVTD",
+          "label_zh": "存貨周轉率變動",
+          "label_en": "Inventory turnover change",
+          "definition_zh": "INVTD 以本期存貨周轉率減上期值，觀察存貨效率的邊際變化。",
+          "definition_en": "INVTD subtracts prior inventory turnover from the current value to observe marginal inventory efficiency change."
+        }
+      ]
+    },
+    {
       "id": "general-net-margin",
       "slug": "net-margin",
       "name_zh": "淨利率 · Net profit margin",
@@ -2415,6 +4883,116 @@
       ]
     },
     {
+      "id": "general-net-operating-cycle",
+      "slug": "net-operating-cycle",
+      "name_zh": "淨營業周期 · Net operating cycle",
+      "name_en": "Net operating cycle",
+      "abbr": "Net operating cycle",
+      "title_zh": "淨營業周期 · Net operating cycle",
+      "title_en": "Net operating cycle",
+      "subtitle_zh": "季度 · 扣除應付賬款後的周期",
+      "subtitle_en": "Quarterly · cycle after payables",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "淨營業周期以存貨天數加應收天數減應付天數；負值代表公司佔用供應商資金。",
+      "definition_en": "The net operating cycle adds inventory and receivables days and subtracts payables days; a negative value means the company uses supplier funds.",
+      "inputs": [
+        {
+          "key": "inventory_days",
+          "label_zh": "存貨周轉天數",
+          "label_en": "Days inventory",
+          "unit": "number",
+          "placeholder_zh": "例如 60",
+          "placeholder_en": "e.g. 60",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "receivables_days",
+          "label_zh": "應收周轉天數",
+          "label_en": "Days sales outstanding",
+          "unit": "number",
+          "placeholder_zh": "例如 40",
+          "placeholder_en": "e.g. 40",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "payables_days",
+          "label_zh": "應付周轉天數",
+          "label_en": "Days payables outstanding",
+          "unit": "number",
+          "placeholder_zh": "例如 50",
+          "placeholder_en": "e.g. 50",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "inventory_days + receivables_days - payables_days",
+        "latex": "inventory\\_days + receivables\\_days - payables\\_days",
+        "logic_desc_zh": "以存貨天數加應收天數，再減應付天數。",
+        "logic_desc_en": "Add inventory and receivables days, then subtract payables days.",
+        "edge_cases_zh": "三項需使用同一期間與同一營業收入基礎。",
+        "edge_cases_en": "All three must use the same period and revenue basis."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "天",
+        "suffix_en": "days"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "淨營業周期",
+          "現金轉換周期"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-operating-cycle",
+          "general-days-inventory"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "越短越好；負值可能是產業話語權的表現，但需注意過度佔用供應商。",
+        "standard_en": "Shorter is better; a negative value can signal bargaining power but may overuse suppliers.",
+        "short_term_zh": "周期縮短短期改善現金；延長則佔用現金。",
+        "short_term_en": "A shorter cycle frees cash short term; a longer one ties it up.",
+        "long_term_zh": "長期需看供應鏈關係與信用成本；過度壓縮應付可能傷害供應穩定。",
+        "long_term_en": "Long-run analysis needs supplier relations and financing expense; stretching payables can hurt supply stability."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Net operating cycle",
+          "label_zh": "淨營業周期",
+          "label_en": "Net operating cycle",
+          "definition_zh": "淨營業周期以存貨天數加應收天數減應付天數；負值代表公司佔用供應商資金。",
+          "definition_en": "The net operating cycle adds inventory and receivables days and subtracts payables days; a negative value means the company uses supplier funds."
+        }
+      ]
+    },
+    {
       "id": "general-net-profit-growth",
       "slug": "net-profit-growth",
       "name_zh": "淨利潤增長率 · Net profit growth",
@@ -2502,6 +5080,495 @@
         "long_term_zh": "長期盈利增長需與收入及現金流匹配；會計利潤與現金流的缺口值得留意。",
         "long_term_en": "Long-run profit growth should be read with revenue and cash flow; gaps between accounting profit and cash generation matter."
       }
+    },
+    {
+      "id": "general-ocf-per-share",
+      "slug": "ocf-per-share",
+      "name_zh": "每股經營現金流 · OCF/share",
+      "name_en": "OCF per share",
+      "abbr": "OCF/share",
+      "title_zh": "每股經營現金流 · OCF/share",
+      "title_en": "OCF per share",
+      "subtitle_zh": "季度 · 每股現金流支撐",
+      "subtitle_en": "Quarterly · cash-flow support per share",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "per_share"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "每股經營現金流以經營現金流除以總股數，與 EPS 對照可判斷每股盈利的現金支撐。",
+      "definition_en": "Operating cash flow per share divides operating cash flow by total shares and can be compared with EPS to check cash support.",
+      "inputs": [
+        {
+          "key": "operating_cash_flow",
+          "label_zh": "經營現金流",
+          "label_en": "Operating cash flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 120,000,000",
+          "placeholder_en": "e.g. 120,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_shares",
+          "label_zh": "總股數",
+          "label_en": "Total shares",
+          "unit": "number",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "operating_cash_flow / total_shares",
+        "latex": "operating\\_cash\\_flow  \\div  total\\_shares",
+        "logic_desc_zh": "以經營現金流除以總股數。",
+        "logic_desc_en": "Divide operating cash flow by total shares.",
+        "edge_cases_zh": "總股數不可為零。",
+        "edge_cases_en": "Total shares must not be zero."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "每股經營現金流",
+          "現金流"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-basic-eps",
+          "general-ocf-to-net-income"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "與 EPS 比較，若每股現金流持續高於 EPS，盈利含金量較好。",
+        "standard_en": "Compared with EPS, a persistently higher cash flow per share indicates better earnings cash conversion.",
+        "short_term_zh": "每股現金流改善短期可能支持派息與回購。",
+        "short_term_en": "Improving cash flow per share can support dividends and buybacks short term.",
+        "long_term_zh": "長期需看資本開支與股本變化；高每股現金流未必可持續。",
+        "long_term_en": "Long-run analysis needs capital spending and share count; high cash flow per share may not be sustainable."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "OCF/share",
+          "label_zh": "每股經營現金流",
+          "label_en": "Operating cash flow per share",
+          "definition_zh": "每股經營現金流以經營現金流除以總股數，與 EPS 對照可判斷每股盈利的現金支撐。",
+          "definition_en": "Operating cash flow per share divides operating cash flow by total shares and can be compared with EPS to check cash support."
+        }
+      ]
+    },
+    {
+      "id": "general-ocf-to-net-income",
+      "slug": "ocf-to-net-income",
+      "name_zh": "經營現金流／淨利潤 · OCF/NP",
+      "name_en": "OCF / Net income",
+      "abbr": "OCF/NP",
+      "title_zh": "經營現金流／淨利潤 · OCF/NP",
+      "title_en": "OCF / Net income",
+      "subtitle_zh": "季度 · 利潤含金量",
+      "subtitle_en": "Quarterly · earnings cash conversion",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "cashflow"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "OCF/NP 以經營現金流除以淨利潤，檢驗帳面利潤是否轉化為現金。",
+      "definition_en": "OCF/NP divides operating cash flow by net income to test whether accounting profit converts into cash.",
+      "inputs": [
+        {
+          "key": "operating_cash_flow",
+          "label_zh": "經營現金流",
+          "label_en": "Operating cash flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 120",
+          "placeholder_en": "e.g. 120",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "net_income",
+          "label_zh": "淨利潤",
+          "label_en": "Net income",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "operating_cash_flow / net_income",
+        "latex": "operating\\_cash\\_flow  \\div  net\\_income",
+        "logic_desc_zh": "以經營現金流除以淨利潤。",
+        "logic_desc_en": "Divide operating cash flow by net income.",
+        "edge_cases_zh": "淨利潤不可為零；虧損公司比率失去一般比較意義。",
+        "edge_cases_en": "Net income must not be zero; the ratio is not comparable for loss-making companies."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "OCF/NP",
+          "利潤含金量"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-operating-cashflow",
+          "general-accruals-ratio"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "持續高於 1 代表利潤含金量較高；長期低於 1 需留意應計項目與價值陷阱。",
+        "standard_en": "Persistently above 1 indicates higher earnings cash conversion; long periods below 1 need attention to accruals and value traps.",
+        "short_term_zh": "比率下降短期可能代表現金流落後盈利；上升則改善。",
+        "short_term_en": "A falling ratio can mean cash flow lags earnings; a rise improves quality.",
+        "long_term_zh": "長期需看商業模式與營運資本變化；高利潤但低現金流的公司風險較高。",
+        "long_term_en": "Long-run analysis needs business model and working-capital changes; high profit with weak cash flow is riskier."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "OCF/NP",
+          "label_zh": "經營現金流／淨利潤",
+          "label_en": "Operating cash flow to net income",
+          "definition_zh": "OCF/NP 以經營現金流除以淨利潤，檢驗帳面利潤是否轉化為現金。",
+          "definition_en": "OCF/NP divides operating cash flow by net income to test whether accounting profit converts into cash."
+        }
+      ]
+    },
+    {
+      "id": "general-ocf-to-revenue",
+      "slug": "ocf-to-revenue",
+      "name_zh": "經營現金流／營業收入 · OCF/Revenue",
+      "name_en": "OCF / Revenue",
+      "abbr": "OCF/Revenue",
+      "title_zh": "經營現金流／營業收入 · OCF/Revenue",
+      "title_en": "OCF / Revenue",
+      "subtitle_zh": "季度 · 現金流利潤率",
+      "subtitle_en": "Quarterly · cash-flow margin",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "cashflow"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "OCF/Revenue 以經營現金流除以營業收入，衡量現金流利潤率，較不易受應計項目影響。",
+      "definition_en": "OCF/Revenue divides operating cash flow by revenue to measure cash-flow margin, which is less affected by accruals.",
+      "inputs": [
+        {
+          "key": "operating_cash_flow",
+          "label_zh": "經營現金流",
+          "label_en": "Operating cash flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 120",
+          "placeholder_en": "e.g. 120",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "revenue",
+          "label_zh": "營業收入",
+          "label_en": "Revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000",
+          "placeholder_en": "e.g. 1,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "operating_cash_flow / revenue * 100",
+        "latex": "operating\\_cash\\_flow  \\div  revenue  \\times  100",
+        "logic_desc_zh": "以經營現金流除以營業收入，再乘以 100。",
+        "logic_desc_en": "Divide operating cash flow by revenue and multiply by 100.",
+        "edge_cases_zh": "營業收入不可為零；經營現金流可為負。",
+        "edge_cases_en": "Revenue must not be zero; operating cash flow can be negative."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "OCF/Revenue",
+          "現金流利潤率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-net-margin",
+          "general-ocf-to-net-income"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "越高代表現金流轉化越好；行業差異大。",
+        "standard_en": "Higher means better cash conversion; industry differences are large.",
+        "short_term_zh": "比率下降短期可能代表現金流壓力；上升則改善。",
+        "short_term_en": "A falling ratio can signal cash-flow pressure; a rise improves it.",
+        "long_term_zh": "長期需與淨利率比較；現金流利潤率持續低於淨利率代表應計項目較多。",
+        "long_term_en": "Compare with net margin; cash-flow margin persistently below net margin implies higher accruals."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "OCF/Revenue",
+          "label_zh": "經營現金流／營業收入",
+          "label_en": "Operating cash flow to revenue",
+          "definition_zh": "OCF/Revenue 以經營現金流除以營業收入，衡量現金流利潤率，較不易受應計項目影響。",
+          "definition_en": "OCF/Revenue divides operating cash flow by revenue to measure cash-flow margin, which is less affected by accruals."
+        }
+      ]
+    },
+    {
+      "id": "general-ohlson-o-score",
+      "slug": "ohlson-o-score",
+      "name_zh": "Ohlson O-Score · 破產風險",
+      "name_en": "Ohlson O-Score",
+      "abbr": "Ohlson O-Score",
+      "title_zh": "Ohlson O-Score · 破產風險",
+      "title_en": "Ohlson O-Score",
+      "subtitle_zh": "季度 · Logit 破產風險模型",
+      "subtitle_en": "Quarterly · logit bankruptcy-risk model",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "risk"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "Ohlson O-Score 以九個財務變數的 logistic 回歸（以 logit 表示）估算破產風險，與 Altman Z-Score 形成互補。",
+      "definition_en": "Ohlson O-Score estimates bankruptcy risk with a nine-variable logit model, complementing Altman Z-Score.",
+      "inputs": [
+        {
+          "key": "total_assets",
+          "label_zh": "總資產",
+          "label_en": "Total assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000",
+          "placeholder_en": "e.g. 1,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "gnp_price_index",
+          "label_zh": "GNP 物價指數",
+          "label_en": "GNP price-level index",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_liabilities",
+          "label_zh": "總負債",
+          "label_en": "Total liabilities",
+          "unit": "currency",
+          "placeholder_zh": "例如 400",
+          "placeholder_en": "e.g. 400",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "working_capital",
+          "label_zh": "營運資金",
+          "label_en": "Working capital",
+          "unit": "currency",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "current_liabilities",
+          "label_zh": "流動負債",
+          "label_en": "Current liabilities",
+          "unit": "currency",
+          "placeholder_zh": "例如 150",
+          "placeholder_en": "e.g. 150",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "current_assets",
+          "label_zh": "流動資產",
+          "label_en": "Current assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 350",
+          "placeholder_en": "e.g. 350",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "net_income",
+          "label_zh": "淨利潤",
+          "label_en": "Net income",
+          "unit": "currency",
+          "placeholder_zh": "例如 80",
+          "placeholder_en": "e.g. 80",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "funds_from_operations",
+          "label_zh": "經營資金",
+          "label_en": "Funds from operations",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "loss_dummy",
+          "label_zh": "虧損標記（0／1）",
+          "label_en": "Loss dummy (0/1)",
+          "unit": "number",
+          "placeholder_zh": "例如 0",
+          "placeholder_en": "e.g. 0",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "default_dummy",
+          "label_zh": "違約標記（0／1）",
+          "label_en": "Default dummy (0/1)",
+          "unit": "number",
+          "placeholder_zh": "例如 0",
+          "placeholder_en": "e.g. 0",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "change_in_net_income",
+          "label_zh": "淨利潤變動",
+          "label_en": "Change in net income",
+          "unit": "currency",
+          "placeholder_zh": "例如 10",
+          "placeholder_en": "e.g. 10",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "-1.32 - 0.407 * log10(total_assets / gnp_price_index) + 6.03 * total_liabilities / total_assets - 1.43 * working_capital / total_assets + 0.0757 * current_liabilities / current_assets - 2.37 * net_income / total_assets - 1.83 * funds_from_operations / total_liabilities + 0.285 * loss_dummy - 1.72 * default_dummy - 0.521 * change_in_net_income",
+        "latex": "-1.32 - 0.407  \\times  log10(total\\_assets  \\div  gnp\\_price\\_index) + 6.03  \\times  total\\_liabilities  \\div  total\\_assets - 1.43  \\times  working\\_capital  \\div  total\\_assets + 0.0757  \\times  current\\_liabilities  \\div  current\\_assets - 2.37  \\times  net\\_income  \\div  total\\_assets - 1.83  \\times  funds\\_from\\_operations  \\div  total\\_liabilities + 0.285  \\times  loss\\_dummy - 1.72  \\times  default\\_dummy - 0.521  \\times  change\\_in\\_net\\_income",
+        "logic_desc_zh": "將資產規模、槓桿、流動性、盈利、經營資金、虧損、違約與盈利變動代入原始模型。",
+        "logic_desc_en": "Plug assets, leverage, liquidity, profitability, operating funds, loss/default flags, and earnings change into the original model.",
+        "edge_cases_zh": "總資產、GNP 指數、總負債與流動資產不可為零；dummy 只可用 0 或 1；模型以 logit 表示，數值越高風險越高。",
+        "edge_cases_en": "Total assets, GNP index, total liabilities, and current assets must not be zero; dummies must be 0 or 1; higher logit means higher risk."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "Ohlson",
+          "破產風險",
+          "綜合評分"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-altman-z-score",
+          "general-beneish-m-score"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；可轉成機率 1/(1+e^−O) 後比較，或以同業分布排序。",
+        "standard_en": "No universal cutoff; convert to probability 1/(1+e^-O) or rank within peers.",
+        "short_term_zh": "O-Score 上升短期可能提高風險溢價；下降則改善。",
+        "short_term_en": "A rising O-Score can raise risk premium short term; a decline improves it.",
+        "long_term_zh": "長期需配合現金流與債務到期；模型不是違約的定論。",
+        "long_term_en": "Long-run analysis needs cash flow and maturities; the model is not a definitive default prediction."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Ohlson O-Score",
+          "label_zh": "Ohlson O-Score",
+          "label_en": "Ohlson O-Score",
+          "definition_zh": "Ohlson O-Score 以九個財務變數的 logistic 回歸（以 logit 表示）估算破產風險，與 Altman Z-Score 形成互補。",
+          "definition_en": "Ohlson O-Score estimates bankruptcy risk with a nine-variable logit model, complementing Altman Z-Score."
+        }
+      ]
     },
     {
       "id": "general-operating-cashflow",
@@ -2610,6 +5677,203 @@
           "label_en": "Cash flow from operations",
           "definition_zh": "企業日常經營產生的現金流。",
           "definition_en": "Cash generated by a company daily operations."
+        }
+      ]
+    },
+    {
+      "id": "general-operating-cycle",
+      "slug": "operating-cycle",
+      "name_zh": "營業周期 · Operating cycle",
+      "name_en": "Operating cycle",
+      "abbr": "Operating cycle",
+      "title_zh": "營業周期 · Operating cycle",
+      "title_en": "Operating cycle",
+      "subtitle_zh": "季度 · 存貨與應收合計天數",
+      "subtitle_en": "Quarterly · inventory plus receivables days",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "營業周期以存貨周轉天數加應收周轉天數，衡量從存貨到收回現金的天數。",
+      "definition_en": "The operating cycle adds days inventory and days sales outstanding to measure the time from inventory to cash collection.",
+      "inputs": [
+        {
+          "key": "inventory_days",
+          "label_zh": "存貨周轉天數",
+          "label_en": "Days inventory",
+          "unit": "number",
+          "placeholder_zh": "例如 60",
+          "placeholder_en": "e.g. 60",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "receivables_days",
+          "label_zh": "應收周轉天數",
+          "label_en": "Days sales outstanding",
+          "unit": "number",
+          "placeholder_zh": "例如 40",
+          "placeholder_en": "e.g. 40",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "inventory_days + receivables_days",
+        "latex": "inventory\\_days + receivables\\_days",
+        "logic_desc_zh": "以存貨周轉天數加應收周轉天數。",
+        "logic_desc_en": "Add days inventory and days sales outstanding.",
+        "edge_cases_zh": "兩項需使用同一期間與同一營業收入基礎。",
+        "edge_cases_en": "Both must use the same period and revenue basis."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "天",
+        "suffix_en": "days"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "營業周期",
+          "營運資本"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-days-inventory",
+          "general-days-sales-outstanding",
+          "general-net-operating-cycle"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "越短代表營運資本效率越好；行業差異大。",
+        "standard_en": "Shorter is more efficient; industry differences are large.",
+        "short_term_zh": "周期延長短期佔用現金；縮短則改善。",
+        "short_term_en": "A longer cycle ties up cash short term; a shorter one improves it.",
+        "long_term_zh": "長期需看應付與成長；周期延長可能反映需求或信用惡化。",
+        "long_term_en": "Long-run analysis needs payables and growth; a longer cycle may reflect weaker demand or payment terms."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Operating cycle",
+          "label_zh": "營業周期",
+          "label_en": "Operating cycle",
+          "definition_zh": "營業周期以存貨周轉天數加應收周轉天數，衡量從存貨到收回現金的天數。",
+          "definition_en": "The operating cycle adds days inventory and days sales outstanding to measure the time from inventory to cash collection."
+        }
+      ]
+    },
+    {
+      "id": "general-operating-profit-growth",
+      "slug": "operating-profit-growth",
+      "name_zh": "營業利潤增速 · Operating profit growth",
+      "name_en": "Operating profit growth",
+      "abbr": "Operating profit growth",
+      "title_zh": "營業利潤增速 · Operating profit growth",
+      "title_en": "Operating profit growth",
+      "subtitle_zh": "季度 · 核心經營成長",
+      "subtitle_en": "Quarterly · core operating growth",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "營業利潤增速衡量核心經營利潤的同比變化，剔除投資收益與營業外收支。",
+      "definition_en": "Operating profit growth measures the year-over-year change in core operating profit, excluding investment income and non-operating items.",
+      "inputs": [
+        {
+          "key": "operating_profit_current",
+          "label_zh": "本期營業利潤",
+          "label_en": "Current operating profit",
+          "unit": "currency",
+          "placeholder_zh": "例如 120",
+          "placeholder_en": "e.g. 120",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "operating_profit_prior",
+          "label_zh": "上期營業利潤",
+          "label_en": "Prior operating profit",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(operating_profit_current / operating_profit_prior - 1) * 100",
+        "latex": "(operating\\_profit\\_current  \\div  operating\\_profit\\_prior - 1)  \\times  100",
+        "logic_desc_zh": "以本期營業利潤除以上期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by prior operating profit, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期營業利潤不可為零；負值基期會使增速方向失真。",
+        "edge_cases_en": "Prior operating profit must not be zero; a negative base distorts growth."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "營業利潤",
+          "成長"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-net-profit-growth",
+          "general-revenue-growth"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一標準；與營收增速與利潤率一起看，高於營收增速代表經營槓桿改善。",
+        "standard_en": "No universal threshold; compare with revenue growth and margins; growth above revenue indicates improving operating leverage.",
+        "short_term_zh": "增速加快短期可能支持盈利預期；放緩則相反。",
+        "short_term_en": "Accelerating growth can support earnings expectations; slowing works in reverse.",
+        "long_term_zh": "長期需看可持續性與再投資；高增速可能來自低基期。",
+        "long_term_en": "Long-run analysis needs durability and reinvestment; high growth can come from a low base."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Operating profit growth",
+          "label_zh": "營業利潤增速",
+          "label_en": "Operating profit growth",
+          "definition_zh": "營業利潤增速衡量核心經營利潤的同比變化，剔除投資收益與營業外收支。",
+          "definition_en": "Operating profit growth measures the year-over-year change in core operating profit, excluding investment income and non-operating items."
         }
       ]
     },
@@ -2847,6 +6111,319 @@
       ]
     },
     {
+      "id": "general-quick-ratio",
+      "slug": "quick-ratio",
+      "name_zh": "速動比率 · Quick ratio",
+      "name_en": "Quick ratio",
+      "abbr": "Quick ratio",
+      "title_zh": "速動比率 · Quick ratio",
+      "title_en": "Quick ratio",
+      "subtitle_zh": "季度 · 剔除存貨的短期償債",
+      "subtitle_en": "Quarterly · short-term liquidity excluding inventory",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "solvency"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "速動比率以流動資產扣除存貨與預付款後除以流動負債，比流動比率更嚴格。",
+      "definition_en": "The quick ratio divides current assets less inventory and prepayments by current liabilities, a stricter measure than the current ratio.",
+      "inputs": [
+        {
+          "key": "current_assets",
+          "label_zh": "流動資產",
+          "label_en": "Current assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "inventory",
+          "label_zh": "存貨",
+          "label_en": "Inventory",
+          "unit": "currency",
+          "placeholder_zh": "例如 50",
+          "placeholder_en": "e.g. 50",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prepayments",
+          "label_zh": "預付款",
+          "label_en": "Prepayments",
+          "unit": "currency",
+          "placeholder_zh": "例如 10",
+          "placeholder_en": "e.g. 10",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "current_liabilities",
+          "label_zh": "流動負債",
+          "label_en": "Current liabilities",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_assets - inventory - prepayments) / current_liabilities",
+        "latex": "(current\\_assets - inventory - prepayments)  \\div  current\\_liabilities",
+        "logic_desc_zh": "以流動資產減存貨與預付款，再除以流動負債。",
+        "logic_desc_en": "Subtract inventory and prepayments from current assets, then divide by current liabilities.",
+        "edge_cases_zh": "流動負債不可為零；不同會計準則對預付款分類可能不同。",
+        "edge_cases_en": "Current liabilities must not be zero; prepayment classification can differ by accounting standard."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "ring",
+        "tags": [
+          "速動比率",
+          "流動性"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-current-ratio",
+          "general-cash-ratio"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以 1 以上為較充足、0.5–1 為有限緩衝、低於 0.5 為壓力較高；行業差異大。",
+        "standard_en": "Above 1 is generally comfortable, 0.5–1 limited buffer, and below 0.5 higher pressure; industry differences are large.",
+        "short_term_zh": "速動比率下降短期可能增加再融資壓力；上升則改善。",
+        "short_term_en": "A falling quick ratio can quickly increase refinancing pressure; a rise improves it.",
+        "long_term_zh": "長期需看現金流與債務到期；高比率也可能是現金使用效率低。",
+        "long_term_en": "Long-run analysis needs cash flow and debt maturities; a high ratio can also mean inefficient cash use."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Quick ratio",
+          "label_zh": "速動比率",
+          "label_en": "Quick ratio",
+          "definition_zh": "速動比率以流動資產扣除存貨與預付款後除以流動負債，比流動比率更嚴格。",
+          "definition_en": "The quick ratio divides current assets less inventory and prepayments by current liabilities, a stricter measure than the current ratio."
+        }
+      ]
+    },
+    {
+      "id": "general-receivables-turnover",
+      "slug": "receivables-turnover",
+      "name_zh": "應收賬款周轉率 · Receivables turnover",
+      "name_en": "Receivables turnover",
+      "abbr": "Receivables turnover",
+      "title_zh": "應收賬款周轉率 · Receivables turnover",
+      "title_en": "Receivables turnover",
+      "subtitle_zh": "季度 · 賒銷回款效率",
+      "subtitle_en": "Quarterly · receivables collection efficiency",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "應收賬款周轉率以營業收入除以平均應收賬款，衡量賒銷回款效率。",
+      "definition_en": "Receivables turnover divides revenue by average receivables to measure collection efficiency.",
+      "inputs": [
+        {
+          "key": "revenue",
+          "label_zh": "營業收入",
+          "label_en": "Revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000",
+          "placeholder_en": "e.g. 1,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "average_receivables",
+          "label_zh": "平均應收賬款",
+          "label_en": "Average receivables",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "revenue / average_receivables",
+        "latex": "revenue  \\div  average\\_receivables",
+        "logic_desc_zh": "以營業收入除以平均應收賬款。",
+        "logic_desc_en": "Divide revenue by average receivables.",
+        "edge_cases_zh": "平均應收賬款不可為零；需使用同一期間。",
+        "edge_cases_en": "Average receivables must not be zero; use the same period."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "應收周轉",
+          "營運效率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-days-sales-outstanding",
+          "general-revenue-growth"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "周轉率越高代表回款越快；行業差異大，需與信用政策比較。",
+        "standard_en": "A higher turnover means faster collection; industry differences are large and payment terms matter.",
+        "short_term_zh": "周轉率下降短期可能佔用現金；上升則改善。",
+        "short_term_en": "A falling turnover can tie up cash short term; a rise improves it.",
+        "long_term_zh": "長期需看賬齡與壞賬計提；高周轉可能來自放寬信用。",
+        "long_term_en": "Long-run analysis needs ageing and provisions; high turnover can come from looser payment terms."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Receivables turnover",
+          "label_zh": "應收賬款周轉率",
+          "label_en": "Receivables turnover",
+          "definition_zh": "應收賬款周轉率以營業收入除以平均應收賬款，衡量賒銷回款效率。",
+          "definition_en": "Receivables turnover divides revenue by average receivables to measure collection efficiency."
+        }
+      ]
+    },
+    {
+      "id": "general-receivables-turnover-change",
+      "slug": "receivables-turnover-change",
+      "name_zh": "應收周轉率變動 · RATD",
+      "name_en": "RATD · Receivables turnover change",
+      "abbr": "RATD",
+      "title_zh": "應收周轉率變動 · RATD",
+      "title_en": "RATD · Receivables turnover change",
+      "subtitle_zh": "季度 · 回款效率邊際變化",
+      "subtitle_en": "Quarterly · marginal collection efficiency change",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "operation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "RATD 以本期應收周轉率減上期值，觀察回款效率的邊際變化。",
+      "definition_en": "RATD subtracts prior receivables turnover from the current value to observe marginal collection efficiency change.",
+      "inputs": [
+        {
+          "key": "receivables_turnover_current",
+          "label_zh": "本期應收周轉率",
+          "label_en": "Current receivables turnover",
+          "unit": "times",
+          "placeholder_zh": "例如 8",
+          "placeholder_en": "e.g. 8",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "receivables_turnover_prior",
+          "label_zh": "上期應收周轉率",
+          "label_en": "Prior receivables turnover",
+          "unit": "times",
+          "placeholder_zh": "例如 7.5",
+          "placeholder_en": "e.g. 7.5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "receivables_turnover_current - receivables_turnover_prior",
+        "latex": "receivables\\_turnover\\_current - receivables\\_turnover\\_prior",
+        "logic_desc_zh": "以本期應收周轉率減上期值。",
+        "logic_desc_en": "Subtract prior receivables turnover from the current value.",
+        "edge_cases_zh": "兩期口徑需一致；正值代表改善。",
+        "edge_cases_en": "Both periods must use the same basis; positive means improvement."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "RATD",
+          "應收周轉"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-receivables-turnover",
+          "general-days-sales-outstanding"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "正值代表回款改善，負值代表惡化。",
+        "standard_en": "Positive means improving collection; negative means deterioration.",
+        "short_term_zh": "改善短期可能釋放現金；惡化可能增加壞賬風險。",
+        "short_term_en": "Improvement can release cash; deterioration can raise bad-debt risk.",
+        "long_term_zh": "長期需看客戶結構與信用政策；周轉改善可能來自收緊信用。",
+        "long_term_en": "Long-run analysis needs customer mix and payment terms; improvement can come from tighter terms."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "RATD",
+          "label_zh": "應收周轉率變動",
+          "label_en": "Receivables turnover change",
+          "definition_zh": "RATD 以本期應收周轉率減上期值，觀察回款效率的邊際變化。",
+          "definition_en": "RATD subtracts prior receivables turnover from the current value to observe marginal collection efficiency change."
+        }
+      ]
+    },
+    {
       "id": "general-revenue-growth",
       "slug": "revenue-growth",
       "name_zh": "營業收入增長率 · Revenue growth",
@@ -2934,6 +6511,104 @@
         "long_term_zh": "長期收入增長需看可持續性、併購與匯率影響；單季高增長未必代表長期趨勢。",
         "long_term_en": "Long-run revenue growth depends on durability, acquisitions, and currency effects; one strong quarter does not define a trend."
       }
+    },
+    {
+      "id": "general-revenue-per-share",
+      "slug": "revenue-per-share",
+      "name_zh": "每股營業收入 · Revenue per share",
+      "name_en": "Revenue per share",
+      "abbr": "Revenue/share",
+      "title_zh": "每股營業收入 · Revenue per share",
+      "title_en": "Revenue per share",
+      "subtitle_zh": "季度 · PS 估值基礎",
+      "subtitle_en": "Quarterly · basis for P/S",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "per_share"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "每股營業收入以營業收入除以總股數，是市銷率估值的基礎。",
+      "definition_en": "Revenue per share divides revenue by total shares and is the basis of P/S valuation.",
+      "inputs": [
+        {
+          "key": "revenue",
+          "label_zh": "營業收入",
+          "label_en": "Revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 800,000,000",
+          "placeholder_en": "e.g. 800,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_shares",
+          "label_zh": "總股數",
+          "label_en": "Total shares",
+          "unit": "number",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "revenue / total_shares",
+        "latex": "revenue  \\div  total\\_shares",
+        "logic_desc_zh": "以營業收入除以總股數。",
+        "logic_desc_en": "Divide revenue by total shares.",
+        "edge_cases_zh": "總股數不可為零。",
+        "edge_cases_en": "Total shares must not be zero."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "每股營收",
+          "收入"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-sp",
+          "valuation-ps"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "需與利潤率和市值比較；高收入不一定創造價值。",
+        "standard_en": "Compare with margins and market value; high revenue need not create value.",
+        "short_term_zh": "每股收入增長短期可能支持收入型估值；下降則相反。",
+        "short_term_en": "Rising revenue per share can support revenue-based valuation; a decline works in reverse.",
+        "long_term_zh": "長期需看收入質量與利潤率；收入增長可能被股本稀釋。",
+        "long_term_en": "Long-run analysis needs revenue quality and margins; growth can be diluted by share count."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Revenue/share",
+          "label_zh": "每股營業收入",
+          "label_en": "Revenue per share",
+          "definition_zh": "每股營業收入以營業收入除以總股數，是市銷率估值的基礎。",
+          "definition_en": "Revenue per share divides revenue by total shares and is the basis of P/S valuation."
+        }
+      ]
     },
     {
       "id": "general-roa",
@@ -3182,6 +6857,103 @@
       ]
     },
     {
+      "id": "general-roe-growth",
+      "slug": "roe-growth",
+      "name_zh": "ROE 增速 · ROE growth",
+      "name_en": "ROE growth",
+      "abbr": "ROE growth",
+      "title_zh": "ROE 增速 · ROE growth",
+      "title_en": "ROE growth",
+      "subtitle_zh": "季度 · 資本回報改善",
+      "subtitle_en": "Quarterly · improving return on equity",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "ROE 增速衡量資本回報效率的同比變化，是質量成長的核心變量。",
+      "definition_en": "ROE growth measures the year-over-year change in return on equity, a core quality-growth variable.",
+      "inputs": [
+        {
+          "key": "roe_current",
+          "label_zh": "本期 ROE",
+          "label_en": "Current ROE",
+          "unit": "percent",
+          "placeholder_zh": "例如 15",
+          "placeholder_en": "e.g. 15",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "roe_prior",
+          "label_zh": "上期 ROE",
+          "label_en": "Prior ROE",
+          "unit": "percent",
+          "placeholder_zh": "例如 12",
+          "placeholder_en": "e.g. 12",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(roe_current / roe_prior - 1) * 100",
+        "latex": "(roe\\_current  \\div  roe\\_prior - 1)  \\times  100",
+        "logic_desc_zh": "以本期 ROE 除以上期 ROE，減一後乘以 100。",
+        "logic_desc_en": "Divide current by prior ROE, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期 ROE 不可為零或負值；負值基期會使增速失真。",
+        "edge_cases_en": "Prior ROE must not be zero or negative; a negative base distorts growth."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "ROE 增速",
+          "質量成長"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-roe",
+          "general-dupond-analysis"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "正增長代表資本效率改善；負增長代表惡化。",
+        "standard_en": "Positive growth means improving capital efficiency; negative means deterioration.",
+        "short_term_zh": "ROE 增速轉正短期可能支持質量溢價；轉負則壓力上升。",
+        "short_term_en": "ROE growth turning positive can support a quality premium; turning negative raises pressure.",
+        "long_term_zh": "長期需看 ROE 可持續性與再投資；高增速可能來自槓桿上升。",
+        "long_term_en": "Long-run analysis needs ROE durability and reinvestment; high growth can come from higher leverage."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "ROE growth",
+          "label_zh": "ROE 增速",
+          "label_en": "ROE growth",
+          "definition_zh": "ROE 增速衡量資本回報效率的同比變化，是質量成長的核心變量。",
+          "definition_en": "ROE growth measures the year-over-year change in return on equity, a core quality-growth variable."
+        }
+      ]
+    },
+    {
       "id": "general-roic",
       "slug": "roic",
       "name_zh": "ROIC · 投入資本回報率",
@@ -3341,6 +7113,103 @@
       ]
     },
     {
+      "id": "general-single-quarter-revenue-growth",
+      "slug": "single-quarter-revenue-growth",
+      "name_zh": "單季營收增速 · Single-quarter revenue growth",
+      "name_en": "Single-quarter revenue growth",
+      "abbr": "Single-quarter revenue growth",
+      "title_zh": "單季營收增速 · Single-quarter revenue growth",
+      "title_en": "Single-quarter revenue growth",
+      "subtitle_zh": "季度 · 最新經營拐點",
+      "subtitle_en": "Quarterly · latest operating turning point",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "單季營收增速以本期單季營收除以去年同季，較 TTM 更靈敏地反映最新拐點。",
+      "definition_en": "Single-quarter revenue growth divides current-quarter revenue by the prior-year same quarter, more sensitive than TTM to the latest turning point.",
+      "inputs": [
+        {
+          "key": "revenue_current_quarter",
+          "label_zh": "本期單季營收",
+          "label_en": "Current quarter revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 300",
+          "placeholder_en": "e.g. 300",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "revenue_prior_year_quarter",
+          "label_zh": "去年同季營收",
+          "label_en": "Prior-year same-quarter revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 250",
+          "placeholder_en": "e.g. 250",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(revenue_current_quarter / revenue_prior_year_quarter - 1) * 100",
+        "latex": "(revenue\\_current\\_quarter  \\div  revenue\\_prior\\_year\\_quarter - 1)  \\times  100",
+        "logic_desc_zh": "以本期單季營收除以去年同季，減一後乘以 100。",
+        "logic_desc_en": "Divide current-quarter by prior-year same-quarter revenue, subtract one, and multiply by 100.",
+        "edge_cases_zh": "去年同季營收不可為零；需注意季節性。",
+        "edge_cases_en": "Prior-year same-quarter revenue must not be zero; watch seasonality."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "單季營收",
+          "成長"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-revenue-growth",
+          "general-growth-acceleration"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一標準；與 TTM 增速比較可判斷拐點。",
+        "standard_en": "No universal threshold; compare with TTM growth to identify turning points.",
+        "short_term_zh": "單季增速改善短期可能領先盈利預期；惡化則相反。",
+        "short_term_en": "Improving single-quarter growth can lead earnings expectations; worsening works in reverse.",
+        "long_term_zh": "長期需看季節性與可持續性；單季波動不應過度外推。",
+        "long_term_en": "Long-run analysis needs seasonality and durability; one quarter should not be overextrapolated."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Single-quarter revenue growth",
+          "label_zh": "單季營收增速",
+          "label_en": "Single-quarter revenue growth",
+          "definition_zh": "單季營收增速以本期單季營收除以去年同季，較 TTM 更靈敏地反映最新拐點。",
+          "definition_en": "Single-quarter revenue growth divides current-quarter revenue by the prior-year same quarter, more sensitive than TTM to the latest turning point."
+        }
+      ]
+    },
+    {
       "id": "general-sustainable-growth",
       "slug": "sustainable-growth",
       "name_zh": "永續增長率 · Sustainable growth rate",
@@ -3442,6 +7311,201 @@
           "label_en": "Retention ratio",
           "definition_zh": "淨利潤中保留在企業內的比例。",
           "definition_en": "The share of net income retained in the business."
+        }
+      ]
+    },
+    {
+      "id": "general-total-assets-growth",
+      "slug": "total-assets-growth",
+      "name_zh": "總資產增速 · Total assets growth",
+      "name_en": "Total assets growth",
+      "abbr": "Total assets growth",
+      "title_zh": "總資產增速 · Total assets growth",
+      "title_en": "Total assets growth",
+      "subtitle_zh": "季度 · 資產擴張速度",
+      "subtitle_en": "Quarterly · asset expansion",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "growth"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "總資產增速衡量資產規模的同比擴張，用於判斷增長是否依賴資產擴張。",
+      "definition_en": "Total assets growth measures year-over-year asset expansion to judge whether growth relies on capital deployment.",
+      "inputs": [
+        {
+          "key": "total_assets_current",
+          "label_zh": "本期總資產",
+          "label_en": "Current total assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,200",
+          "placeholder_en": "e.g. 1,200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_assets_prior",
+          "label_zh": "上期總資產",
+          "label_en": "Prior total assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000",
+          "placeholder_en": "e.g. 1,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(total_assets_current / total_assets_prior - 1) * 100",
+        "latex": "(total\\_assets\\_current  \\div  total\\_assets\\_prior - 1)  \\times  100",
+        "logic_desc_zh": "以本期總資產除以上期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by prior total assets, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期總資產不可為零。",
+        "edge_cases_en": "Prior total assets must not be zero."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "總資產增速",
+          "擴張"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-asset-turnover",
+          "general-roe-growth"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "適度擴張支持增長，但高於營收增速可能代表 ROIC 被稀釋；需配合回報率。",
+        "standard_en": "Moderate expansion supports growth, but growth above revenue can dilute ROIC; pair with returns.",
+        "short_term_zh": "資產擴張加速短期可能推高折舊與融資需求；放緩則減輕。",
+        "short_term_en": "Faster asset expansion can raise depreciation and financing needs short term; slowing eases them.",
+        "long_term_zh": "長期需看新增資產的回報；高資產增速不等於高價值。",
+        "long_term_en": "Long-run analysis needs returns on new assets; high asset growth does not equal value creation."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Total assets growth",
+          "label_zh": "總資產增速",
+          "label_en": "Total assets growth",
+          "definition_zh": "總資產增速衡量資產規模的同比擴張，用於判斷增長是否依賴資產擴張。",
+          "definition_en": "Total assets growth measures year-over-year asset expansion to judge whether growth relies on capital deployment."
+        }
+      ]
+    },
+    {
+      "id": "general-total-debt-ebitda",
+      "slug": "total-debt-ebitda",
+      "name_zh": "總負債／EBITDA · Debt/EBITDA",
+      "name_en": "Total debt / EBITDA",
+      "abbr": "Debt/EBITDA",
+      "title_zh": "總負債／EBITDA · Debt/EBITDA",
+      "title_en": "Total debt / EBITDA",
+      "subtitle_zh": "季度 · 債務相對經營盈利",
+      "subtitle_en": "Quarterly · debt relative to operating earnings",
+      "category": "general",
+      "sector_tags": [],
+      "indicator_types": [
+        "solvency"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "總債務／EBITDA 衡量以經營盈利覆蓋債務所需的年數，是槓桿的現金流量口徑。",
+      "definition_en": "Total debt to EBITDA measures how many years of operating earnings are needed to cover debt, a cash-flow view of leverage.",
+      "inputs": [
+        {
+          "key": "total_debt",
+          "label_zh": "總債務",
+          "label_en": "Total debt",
+          "unit": "currency",
+          "placeholder_zh": "例如 300",
+          "placeholder_en": "e.g. 300",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "ebitda",
+          "label_zh": "EBITDA",
+          "label_en": "EBITDA",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "total_debt / ebitda",
+        "latex": "total\\_debt  \\div  ebitda",
+        "logic_desc_zh": "以總債務除以 EBITDA。",
+        "logic_desc_en": "Divide total debt by EBITDA.",
+        "edge_cases_zh": "EBITDA 不可為零或負值；高負債與負 EBITDA 時不適用。",
+        "edge_cases_en": "EBITDA must not be zero or negative; not suitable with high debt and negative EBITDA."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "Debt/EBITDA",
+          "EBITDA",
+          "槓桿"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-debt-to-asset",
+          "general-interest-coverage"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以 3 倍以下為較保守、3–5 倍為中等、5 倍以上為較高；行業差異大。",
+        "standard_en": "Below 3× is generally conservative, 3–5× moderate, and above 5× higher; industry differences are large.",
+        "short_term_zh": "倍數上升短期增加償債壓力；下降則改善。",
+        "short_term_en": "A rising multiple increases short-term debt pressure; a decline improves it.",
+        "long_term_zh": "長期需看 EBITDA 穩定性與債務到期；周期性行業的高倍數風險更大。",
+        "long_term_en": "Long-run analysis needs EBITDA stability and debt maturities; high multiples are riskier in cyclical industries."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Debt/EBITDA",
+          "label_zh": "總負債／EBITDA",
+          "label_en": "Total debt to EBITDA",
+          "definition_zh": "總債務／EBITDA 衡量以經營盈利覆蓋債務所需的年數，是槓桿的現金流量口徑。",
+          "definition_en": "Total debt to EBITDA measures how many years of operating earnings are needed to cover debt, a cash-flow view of leverage."
         }
       ]
     },
@@ -5574,6 +9638,105 @@
       ]
     },
     {
+      "id": "valuation-bp",
+      "slug": "bp",
+      "name_zh": "BP · 市淨率倒數",
+      "name_en": "BP · Book-to-price",
+      "abbr": "BP",
+      "title_zh": "BP · 市淨率倒數",
+      "title_en": "BP · Book-to-price",
+      "subtitle_zh": "季度 · 淨資產相對市值",
+      "subtitle_en": "Quarterly · book value relative to market cap",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "BP 以淨資產除以市值，是市淨率的倒數，屬經典價值因子。",
+      "definition_en": "BP divides book value by market capitalisation; it is the inverse of P/B and a classic value factor.",
+      "inputs": [
+        {
+          "key": "book_value",
+          "label_zh": "淨資產",
+          "label_en": "Book value",
+          "unit": "currency",
+          "placeholder_zh": "例如 500,000,000",
+          "placeholder_en": "e.g. 500,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "market_cap",
+          "label_zh": "總市值",
+          "label_en": "Market capitalisation",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000,000,000",
+          "placeholder_en": "e.g. 1,000,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "book_value / market_cap * 100",
+        "latex": "book\\_value  \\div  market\\_cap  \\times  100",
+        "logic_desc_zh": "以淨資產除以總市值，再乘以 100。",
+        "logic_desc_en": "Divide book value by market capitalisation and multiply by 100.",
+        "edge_cases_zh": "市值不可為零；淨資產可為負，需與正淨資產公司分開排序。",
+        "edge_cases_en": "Market capitalisation must not be zero; book value can be negative and should be ranked separately."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "BP",
+          "估值",
+          "價值因子"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-pb",
+          "valuation-ep"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "BP 越高代表帳面價值相對市值越便宜；需與 ROE、資產質量與行業比較。",
+        "standard_en": "A higher BP means book value is cheaper relative to price; compare with ROE, asset quality, and industry.",
+        "short_term_zh": "BP 上升短期可能吸引價值資金；下降代表估值變貴或淨資產下降。",
+        "short_term_en": "A rising BP can attract value capital; a decline means richer valuation or lower book value.",
+        "long_term_zh": "長期 BP 需看資產是否真正可變現；高 BP 可能隱含資產減值風險。",
+        "long_term_en": "Long-run BP requires checking asset recoverability; high BP can hide impairment risk."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "BP",
+          "label_zh": "市淨率倒數",
+          "label_en": "Book-to-price",
+          "definition_zh": "BP 以淨資產除以市值，是市淨率的倒數，屬經典價值因子。",
+          "definition_en": "BP divides book value by market capitalisation; it is the inverse of P/B and a classic value factor."
+        }
+      ],
+      "valuation_group": "yield"
+    },
+    {
       "id": "valuation-dcf",
       "slug": "dcf",
       "name_zh": "DCF · 企業價值（FCFF）",
@@ -6037,7 +10200,9 @@
         "tags": [
           "股息",
           "收益率",
-          "現金回報"
+          "現金回報",
+          "DP",
+          "Dividend yield"
         ]
       },
       "relations": {
@@ -6331,6 +10496,105 @@
       ]
     },
     {
+      "id": "valuation-ep",
+      "slug": "ep",
+      "name_zh": "EP · 市盈率倒數",
+      "name_en": "EP · Earnings yield (inverse P/E)",
+      "abbr": "EP",
+      "title_zh": "EP · 市盈率倒數",
+      "title_en": "EP · Earnings yield (inverse P/E)",
+      "subtitle_zh": "季度 · 淨利潤相對市值",
+      "subtitle_en": "Quarterly · net income relative to market cap",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "EP 以淨利潤（TTM）除以總市值，是市盈率的倒數；數值越高代表相對盈利越便宜。",
+      "definition_en": "EP divides net income (TTM) by market capitalisation; it is the inverse of P/E, with higher values indicating cheaper earnings.",
+      "inputs": [
+        {
+          "key": "net_income_ttm",
+          "label_zh": "淨利潤（TTM）",
+          "label_en": "Net income (TTM)",
+          "unit": "currency",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "market_cap",
+          "label_zh": "總市值",
+          "label_en": "Market capitalisation",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000,000,000",
+          "placeholder_en": "e.g. 1,000,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "net_income_ttm / market_cap * 100",
+        "latex": "net\\_income\\_ttm  \\div  market\\_cap  \\times  100",
+        "logic_desc_zh": "以淨利潤（TTM）除以總市值，再乘以 100。",
+        "logic_desc_en": "Divide net income (TTM) by market capitalisation and multiply by 100.",
+        "edge_cases_zh": "市值不可為零；虧損公司 EP 為負，需與正盈利公司分開排序。",
+        "edge_cases_en": "Market capitalisation must not be zero; loss-making companies have negative EP and should be ranked separately."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "EP",
+          "估值",
+          "盈利收益率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-pe",
+          "valuation-earnings-yield"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "EP 越高越便宜，但沒有統一行業門檻；與自身歷史、同業及利率比較。",
+        "standard_en": "A higher EP is cheaper, but there is no universal industry threshold; compare with history, peers, and rates.",
+        "short_term_zh": "EP 上升短期可能吸引價值排序資金；下降代表估值變貴或盈利下修。",
+        "short_term_en": "A rising EP can attract value-screening capital; a decline means richer valuation or lower earnings.",
+        "long_term_zh": "長期 EP 需與盈利質量及再投資回報一起看；高 EP 可能是價值陷阱。",
+        "long_term_en": "Long-run EP needs earnings quality and reinvestment returns; high EP can be a value trap."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "EP",
+          "label_zh": "市盈率倒數",
+          "label_en": "Earnings yield (inverse P/E)",
+          "definition_zh": "EP 以淨利潤（TTM）除以總市值，是市盈率的倒數；數值越高代表相對盈利越便宜。",
+          "definition_en": "EP divides net income (TTM) by market capitalisation; it is the inverse of P/E, with higher values indicating cheaper earnings."
+        }
+      ],
+      "valuation_group": "yield"
+    },
+    {
       "id": "valuation-ev-ebitda",
       "slug": "ev-ebitda",
       "name_zh": "企業價值倍數 · EV/EBITDA",
@@ -6418,7 +10682,8 @@
         "tags": [
           "企業價值",
           "EBITDA",
-          "倍數"
+          "倍數",
+          "EV/EBITDA"
         ]
       },
       "relations": {
@@ -7347,6 +11612,105 @@
       ]
     },
     {
+      "id": "valuation-ncfp",
+      "slug": "ncfp",
+      "name_zh": "NCFP · 淨現金流／市值",
+      "name_en": "NCFP · Net cash flow to market cap",
+      "abbr": "NCFP",
+      "title_zh": "NCFP · 淨現金流／市值",
+      "title_en": "NCFP · Net cash flow to market cap",
+      "subtitle_zh": "季度 · 全部現金流估值口徑",
+      "subtitle_en": "Quarterly · total cash-flow valuation basis",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "NCFP 以淨現金流除以市值，覆蓋經營、投資與融資活動後的現金流估值視角。",
+      "definition_en": "NCFP divides net cash flow by market capitalisation, providing a valuation view across operating, investing, and financing cash flows.",
+      "inputs": [
+        {
+          "key": "net_cash_flow",
+          "label_zh": "淨現金流",
+          "label_en": "Net cash flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 80,000,000",
+          "placeholder_en": "e.g. 80,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "market_cap",
+          "label_zh": "總市值",
+          "label_en": "Market capitalisation",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000,000,000",
+          "placeholder_en": "e.g. 1,000,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "net_cash_flow / market_cap * 100",
+        "latex": "net\\_cash\\_flow  \\div  market\\_cap  \\times  100",
+        "logic_desc_zh": "以淨現金流除以總市值，再乘以 100。",
+        "logic_desc_en": "Divide net cash flow by market capitalisation and multiply by 100.",
+        "edge_cases_zh": "市值不可為零；淨現金流可為負，且融資現金流會放大波動。",
+        "edge_cases_en": "Market capitalisation must not be zero; net cash flow can be negative and financing flows amplify volatility."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "NCFP",
+          "估值",
+          "現金流"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-operating-cashflow",
+          "valuation-fcff"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "NCFP 越高代表現金流越充裕；需注意投資與融資活動的影響。",
+        "standard_en": "A higher NCFP means more cash flow; consider the effects of investing and financing activities.",
+        "short_term_zh": "NCFP 上升短期可能支持現金流估值；下降可能反映投資或融資支出增加。",
+        "short_term_en": "A rising NCFP can support cash-flow valuation; a decline can reflect higher investing or financing outflows.",
+        "long_term_zh": "長期 NCFP 不宜單獨使用，需與 OCFP、FCF 及資本結構一起看。",
+        "long_term_en": "Long-run NCFP should not be used alone; combine with OCFP, FCF, and capital structure."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "NCFP",
+          "label_zh": "淨現金流／市值",
+          "label_en": "Net cash flow to market cap",
+          "definition_zh": "NCFP 以淨現金流除以市值，覆蓋經營、投資與融資活動後的現金流估值視角。",
+          "definition_en": "NCFP divides net cash flow by market capitalisation, providing a valuation view across operating, investing, and financing cash flows."
+        }
+      ],
+      "valuation_group": "yield"
+    },
+    {
       "id": "valuation-nnwc",
       "slug": "nnwc",
       "name_zh": "NNWC · 每股淨淨流動資產",
@@ -7486,6 +11850,105 @@
           "definition_en": "Cash, short-term investments, receivables, and inventory less liabilities, divided by shares."
         }
       ]
+    },
+    {
+      "id": "valuation-ocfp",
+      "slug": "ocfp",
+      "name_zh": "OCFP · 經營現金流／市值",
+      "name_en": "OCFP · Operating cash flow to market cap",
+      "abbr": "OCFP",
+      "title_zh": "OCFP · 經營現金流／市值",
+      "title_en": "OCFP · Operating cash flow to market cap",
+      "subtitle_zh": "季度 · 現金流估值口徑",
+      "subtitle_en": "Quarterly · cash-flow valuation basis",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "OCFP 以經營現金流除以市值，衡量以現金流為錨的估值水平，較盈利難被會計政策扭曲。",
+      "definition_en": "OCFP divides operating cash flow by market capitalisation to measure cash-flow-based valuation, which is harder to distort through accounting policy than earnings.",
+      "inputs": [
+        {
+          "key": "operating_cash_flow",
+          "label_zh": "經營現金流",
+          "label_en": "Operating cash flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 120,000,000",
+          "placeholder_en": "e.g. 120,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "market_cap",
+          "label_zh": "總市值",
+          "label_en": "Market capitalisation",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000,000,000",
+          "placeholder_en": "e.g. 1,000,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "operating_cash_flow / market_cap * 100",
+        "latex": "operating\\_cash\\_flow  \\div  market\\_cap  \\times  100",
+        "logic_desc_zh": "以經營現金流除以總市值，再乘以 100。",
+        "logic_desc_en": "Divide operating cash flow by market capitalisation and multiply by 100.",
+        "edge_cases_zh": "市值不可為零；經營現金流可為負。",
+        "edge_cases_en": "Market capitalisation must not be zero; operating cash flow can be negative."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "OCFP",
+          "估值",
+          "現金流"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "general-operating-cashflow",
+          "general-ocf-to-net-income"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "OCFP 越高代表現金流回報越高；需與資本開支與現金流穩定性一起看。",
+        "standard_en": "A higher OCFP means a higher cash-flow return; consider capital spending and cash-flow stability.",
+        "short_term_zh": "OCFP 上升短期可能吸引現金流型資金；下降可能反映估值變貴或現金流轉弱。",
+        "short_term_en": "A rising OCFP can attract cash-flow-focused capital; a decline can reflect richer valuation or weaker cash flow.",
+        "long_term_zh": "長期 OCFP 需結合 FCF 與資本開支；高經營現金流但高資本開支可能不可持續。",
+        "long_term_en": "Long-run OCFP should combine FCF and capital spending; high operating cash flow with high capital spending may not be sustainable."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "OCFP",
+          "label_zh": "經營現金流／市值",
+          "label_en": "Operating cash flow to market cap",
+          "definition_zh": "OCFP 以經營現金流除以市值，衡量以現金流為錨的估值水平，較盈利難被會計政策扭曲。",
+          "definition_en": "OCFP divides operating cash flow by market capitalisation to measure cash-flow-based valuation, which is harder to distort through accounting policy than earnings."
+        }
+      ],
+      "valuation_group": "yield"
     },
     {
       "id": "valuation-pb",
@@ -7987,6 +12450,105 @@
           "definition_en": "Estimated fair value based on cash flows, assets, or earnings."
         }
       ]
+    },
+    {
+      "id": "valuation-sp",
+      "slug": "sp",
+      "name_zh": "SP · 市銷率倒數",
+      "name_en": "SP · Sales-to-price",
+      "abbr": "SP",
+      "title_zh": "SP · 市銷率倒數",
+      "title_en": "SP · Sales-to-price",
+      "subtitle_zh": "季度 · 收入相對市值",
+      "subtitle_en": "Quarterly · revenue relative to market cap",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "SP 以營業收入（TTM）除以市值，是市銷率的倒數，對虧損或微利企業仍可使用。",
+      "definition_en": "SP divides revenue (TTM) by market capitalisation; it is the inverse of P/S and remains usable for loss-making or low-margin companies.",
+      "inputs": [
+        {
+          "key": "revenue_ttm",
+          "label_zh": "營業收入（TTM）",
+          "label_en": "Revenue (TTM)",
+          "unit": "currency",
+          "placeholder_zh": "例如 800,000,000",
+          "placeholder_en": "e.g. 800,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "market_cap",
+          "label_zh": "總市值",
+          "label_en": "Market capitalisation",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000,000,000",
+          "placeholder_en": "e.g. 1,000,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "revenue_ttm / market_cap * 100",
+        "latex": "revenue\\_ttm  \\div  market\\_cap  \\times  100",
+        "logic_desc_zh": "以營業收入除以總市值，再乘以 100。",
+        "logic_desc_en": "Divide revenue by market capitalisation and multiply by 100.",
+        "edge_cases_zh": "市值不可為零；收入為負或零的企業不適用。",
+        "edge_cases_en": "Market capitalisation must not be zero; companies with negative or zero revenue are not suitable."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "CAS",
+          "IFRS",
+          "US GAAP"
+        ],
+        "adjustment_zh": "不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。",
+        "adjustment_en": "Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis and period before comparing companies."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "SP",
+          "估值",
+          "收入因子"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-ps",
+          "valuation-pe"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "SP 越高代表每一元市值的收入越多；需配合利潤率，否則高收入未必有價值。",
+        "standard_en": "A higher SP means more revenue per unit of market value; pair with margins, since high revenue alone need not create value.",
+        "short_term_zh": "SP 上升短期可能帶動收入型估值；下降代表估值變貴或收入下修。",
+        "short_term_en": "A rising SP can support revenue-based valuation; a decline means richer valuation or lower revenue.",
+        "long_term_zh": "長期 SP 需配合利潤率與現金流；低收入利潤的公司可能高 SP 但低價值。",
+        "long_term_en": "Long-run SP needs margins and cash flow; low-margin companies can have high SP without much value."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "SP",
+          "label_zh": "市銷率倒數",
+          "label_en": "Sales-to-price",
+          "definition_zh": "SP 以營業收入（TTM）除以市值，是市銷率的倒數，對虧損或微利企業仍可使用。",
+          "definition_en": "SP divides revenue (TTM) by market capitalisation; it is the inverse of P/S and remains usable for loss-making or low-margin companies."
+        }
+      ],
+      "valuation_group": "yield"
     },
     {
       "id": "valuation-wacc",

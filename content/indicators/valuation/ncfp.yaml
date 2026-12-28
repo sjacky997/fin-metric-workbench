@@ -1,0 +1,82 @@
+id: valuation-ncfp
+slug: ncfp
+name_zh: NCFP · 淨現金流／市值
+name_en: NCFP · Net cash flow to market cap
+abbr: NCFP
+title_zh: NCFP · 淨現金流／市值
+title_en: NCFP · Net cash flow to market cap
+subtitle_zh: 季度 · 全部現金流估值口徑
+subtitle_en: Quarterly · total cash-flow valuation basis
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: NCFP 以淨現金流除以市值，覆蓋經營、投資與融資活動後的現金流估值視角。
+definition_en: NCFP divides net cash flow by market capitalisation, providing a valuation view across operating, investing,
+  and financing cash flows.
+inputs:
+- key: net_cash_flow
+  label_zh: 淨現金流
+  label_en: Net cash flow
+  unit: currency
+  placeholder_zh: 例如 80,000,000
+  placeholder_en: e.g. 80,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: market_cap
+  label_zh: 總市值
+  label_en: Market capitalisation
+  unit: currency
+  placeholder_zh: 例如 1,000,000,000
+  placeholder_en: e.g. 1,000,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: net_cash_flow / market_cap * 100
+  latex: net\_cash\_flow  \div  market\_cap  \times  100
+  logic_desc_zh: 以淨現金流除以總市值，再乘以 100。
+  logic_desc_en: Divide net cash flow by market capitalisation and multiply by 100.
+  edge_cases_zh: 市值不可為零；淨現金流可為負，且融資現金流會放大波動。
+  edge_cases_en: Market capitalisation must not be zero; net cash flow can be negative and financing flows amplify volatility.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - NCFP
+  - 估值
+  - 現金流
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-operating-cashflow
+  - valuation-fcff
+interpretation:
+  standard_zh: NCFP 越高代表現金流越充裕；需注意投資與融資活動的影響。
+  standard_en: A higher NCFP means more cash flow; consider the effects of investing and financing activities.
+  short_term_zh: NCFP 上升短期可能支持現金流估值；下降可能反映投資或融資支出增加。
+  short_term_en: A rising NCFP can support cash-flow valuation; a decline can reflect higher investing or financing outflows.
+  long_term_zh: 長期 NCFP 不宜單獨使用，需與 OCFP、FCF 及資本結構一起看。
+  long_term_en: Long-run NCFP should not be used alone; combine with OCFP, FCF, and capital structure.
+version: '1.0'
+status: active
+key_terms:
+- term: NCFP
+  label_zh: 淨現金流／市值
+  label_en: Net cash flow to market cap
+  definition_zh: NCFP 以淨現金流除以市值，覆蓋經營、投資與融資活動後的現金流估值視角。
+  definition_en: NCFP divides net cash flow by market capitalisation, providing a valuation view across operating, investing,
+    and financing cash flows.
+valuation_group: yield

@@ -1,0 +1,80 @@
+id: general-cash-flow-total-debt
+slug: cash-flow-total-debt
+name_zh: 經營現金流／總債務 · CFO/Total debt
+name_en: CFO / Total debt
+abbr: CFO/Total debt
+title_zh: 經營現金流／總債務 · CFO/Total debt
+title_en: CFO / Total debt
+subtitle_zh: 季度 · 現金流覆蓋總債務
+subtitle_en: Quarterly · cash flow coverage of total debt
+category: general
+sector_tags: []
+indicator_types:
+- solvency
+frequency: quarterly
+definition_zh: 經營現金流／總債務以現金流衡量債務覆蓋，比利息保障倍數更嚴格。
+definition_en: Operating cash flow to total debt measures debt coverage with cash flow and is stricter than interest coverage.
+inputs:
+- key: operating_cash_flow
+  label_zh: 經營現金流
+  label_en: Operating cash flow
+  unit: currency
+  placeholder_zh: 例如 80
+  placeholder_en: e.g. 80
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_debt
+  label_zh: 總債務
+  label_en: Total debt
+  unit: currency
+  placeholder_zh: 例如 300
+  placeholder_en: e.g. 300
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: operating_cash_flow / total_debt
+  latex: operating\_cash\_flow  \div  total\_debt
+  logic_desc_zh: 以經營現金流除以總債務。
+  logic_desc_en: Divide operating cash flow by total debt.
+  edge_cases_zh: 總債務不可為零；經營現金流可為負。
+  edge_cases_en: Total debt must not be zero; operating cash flow can be negative.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - CFO/Total debt
+  - 現金流
+  - 債務覆蓋
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-operating-cashflow
+  - general-total-debt-ebitda
+interpretation:
+  standard_zh: 一般以 0.2 以上為較健康、0.1–0.2 為中等、低於 0.1 為壓力較高；行業差異大。
+  standard_en: Above 0.2 is generally healthier, 0.1–0.2 moderate, and below 0.1 higher pressure; industry differences are
+    large.
+  short_term_zh: 比率上升短期代表現金流覆蓋改善；下降則壓力增加。
+  short_term_en: A rising ratio means improving cash-flow coverage; a decline increases pressure.
+  long_term_zh: 長期需看現金流穩定與資本開支；高比率也可能代表低槓桿。
+  long_term_en: Long-run analysis needs cash-flow stability and capital spending; a high ratio may also mean low leverage.
+version: '1.0'
+status: active
+key_terms:
+- term: CFO/Total debt
+  label_zh: 經營現金流／總債務
+  label_en: Operating cash flow to total debt
+  definition_zh: 經營現金流／總債務以現金流衡量債務覆蓋，比利息保障倍數更嚴格。
+  definition_en: Operating cash flow to total debt measures debt coverage with cash flow and is stricter than interest coverage.

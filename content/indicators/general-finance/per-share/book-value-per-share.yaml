@@ -1,0 +1,79 @@
+id: general-book-value-per-share
+slug: book-value-per-share
+name_zh: 每股淨資產 · BPS
+name_en: BPS · Book value per share
+abbr: BPS
+title_zh: 每股淨資產 · BPS
+title_en: BPS · Book value per share
+subtitle_zh: 季度 · 每股帳面價值
+subtitle_en: Quarterly · book value per share
+category: general
+sector_tags: []
+indicator_types:
+- per_share
+frequency: quarterly
+definition_zh: 每股淨資產以歸母股東權益除以總股數，是市淨率的分母。
+definition_en: Book value per share divides equity attributable to owners by total shares and is the denominator of P/B.
+inputs:
+- key: equity_attributable
+  label_zh: 歸母股東權益
+  label_en: Equity attributable to owners
+  unit: currency
+  placeholder_zh: 例如 500,000,000
+  placeholder_en: e.g. 500,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_shares
+  label_zh: 總股數
+  label_en: Total shares
+  unit: number
+  placeholder_zh: 例如 100,000,000
+  placeholder_en: e.g. 100,000,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: equity_attributable / total_shares
+  latex: equity\_attributable  \div  total\_shares
+  logic_desc_zh: 以歸母股東權益除以總股數。
+  logic_desc_en: Divide attributable equity by total shares.
+  edge_cases_zh: 總股數不可為零；需使用同一時點。
+  edge_cases_en: Total shares must not be zero; use the same date.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - BPS
+  - 每股淨資產
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-pb
+  - valuation-graham-value
+interpretation:
+  standard_zh: BPS 越高代表帳面價值越厚；需與 ROE 與資產質量一起看。
+  standard_en: A higher BPS means thicker book value; combine with ROE and asset quality.
+  short_term_zh: BPS 上升短期可能支持 PB 估值；下降則相反。
+  short_term_en: Rising BPS can support P/B valuation; a decline works in reverse.
+  long_term_zh: 長期需看留存收益與股本變化；高 BPS 不代表高回報。
+  long_term_en: Long-run analysis needs retained earnings and share count; high BPS does not imply high returns.
+version: '1.0'
+status: active
+key_terms:
+- term: BPS
+  label_zh: 每股淨資產
+  label_en: Book value per share
+  definition_zh: 每股淨資產以歸母股東權益除以總股數，是市淨率的分母。
+  definition_en: Book value per share divides equity attributable to owners by total shares and is the denominator of P/B.

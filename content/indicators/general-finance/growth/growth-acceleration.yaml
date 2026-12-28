@@ -1,0 +1,80 @@
+id: general-growth-acceleration
+slug: growth-acceleration
+name_zh: 業績增速加速度 · Growth acceleration
+name_en: Growth acceleration
+abbr: Growth acceleration
+title_zh: 業績增速加速度 · Growth acceleration
+title_en: Growth acceleration
+subtitle_zh: 季度 · 增速的二階變化
+subtitle_en: Quarterly · second-order growth change
+category: general
+sector_tags: []
+indicator_types:
+- growth
+frequency: quarterly
+definition_zh: 業績增速加速度以本期增速減上期增速，捕捉「增速在加快」的二階變化。
+definition_en: Growth acceleration subtracts prior growth from current growth to capture second-order acceleration.
+inputs:
+- key: current_growth
+  label_zh: 本期增速
+  label_en: Current growth
+  unit: percent
+  placeholder_zh: 例如 20
+  placeholder_en: e.g. 20
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: prior_growth
+  label_zh: 上期增速
+  label_en: Prior growth
+  unit: percent
+  placeholder_zh: 例如 15
+  placeholder_en: e.g. 15
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: current_growth - prior_growth
+  latex: current\_growth - prior\_growth
+  logic_desc_zh: 以本期增速減上期增速。
+  logic_desc_en: Subtract prior growth from current growth.
+  edge_cases_zh: 增速口徑需一致；負值代表趨緩。
+  edge_cases_en: Growth definitions must match; negative means deceleration.
+output:
+  unit: number
+  precision: 2
+  suffix_zh: 個百分點
+  suffix_en: pp
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 成長加速度
+  - 趨勢
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-operating-profit-growth
+  - general-revenue-growth
+interpretation:
+  standard_zh: 正值代表增速加快，負值代表趨緩；不能只看增速正負。
+  standard_en: Positive means accelerating and negative decelerating; a positive growth rate alone is not enough.
+  short_term_zh: 加速度轉正短期可能帶來盈利上修；轉負則下修風險。
+  short_term_en: Acceleration turning positive can trigger earnings upgrades; turning negative raises downgrade risk.
+  long_term_zh: 長期需看持續性；單季加速度可能受季節性與基期影響。
+  long_term_en: Long-run analysis needs persistence; single-quarter acceleration is affected by seasonality and base effects.
+version: '1.0'
+status: active
+key_terms:
+- term: Growth acceleration
+  label_zh: 業績增速加速度
+  label_en: Growth acceleration
+  definition_zh: 業績增速加速度以本期增速減上期增速，捕捉「增速在加快」的二階變化。
+  definition_en: Growth acceleration subtracts prior growth from current growth to capture second-order acceleration.

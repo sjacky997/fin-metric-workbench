@@ -1,0 +1,79 @@
+id: general-ocf-to-net-income
+slug: ocf-to-net-income
+name_zh: 經營現金流／淨利潤 · OCF/NP
+name_en: OCF / Net income
+abbr: OCF/NP
+title_zh: 經營現金流／淨利潤 · OCF/NP
+title_en: OCF / Net income
+subtitle_zh: 季度 · 利潤含金量
+subtitle_en: Quarterly · earnings cash conversion
+category: general
+sector_tags: []
+indicator_types:
+- cashflow
+frequency: quarterly
+definition_zh: OCF/NP 以經營現金流除以淨利潤，檢驗帳面利潤是否轉化為現金。
+definition_en: OCF/NP divides operating cash flow by net income to test whether accounting profit converts into cash.
+inputs:
+- key: operating_cash_flow
+  label_zh: 經營現金流
+  label_en: Operating cash flow
+  unit: currency
+  placeholder_zh: 例如 120
+  placeholder_en: e.g. 120
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: net_income
+  label_zh: 淨利潤
+  label_en: Net income
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: operating_cash_flow / net_income
+  latex: operating\_cash\_flow  \div  net\_income
+  logic_desc_zh: 以經營現金流除以淨利潤。
+  logic_desc_en: Divide operating cash flow by net income.
+  edge_cases_zh: 淨利潤不可為零；虧損公司比率失去一般比較意義。
+  edge_cases_en: Net income must not be zero; the ratio is not comparable for loss-making companies.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - OCF/NP
+  - 利潤含金量
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-operating-cashflow
+  - general-accruals-ratio
+interpretation:
+  standard_zh: 持續高於 1 代表利潤含金量較高；長期低於 1 需留意應計項目與價值陷阱。
+  standard_en: Persistently above 1 indicates higher earnings cash conversion; long periods below 1 need attention to accruals
+    and value traps.
+  short_term_zh: 比率下降短期可能代表現金流落後盈利；上升則改善。
+  short_term_en: A falling ratio can mean cash flow lags earnings; a rise improves quality.
+  long_term_zh: 長期需看商業模式與營運資本變化；高利潤但低現金流的公司風險較高。
+  long_term_en: Long-run analysis needs business model and working-capital changes; high profit with weak cash flow is riskier.
+version: '1.0'
+status: active
+key_terms:
+- term: OCF/NP
+  label_zh: 經營現金流／淨利潤
+  label_en: Operating cash flow to net income
+  definition_zh: OCF/NP 以經營現金流除以淨利潤，檢驗帳面利潤是否轉化為現金。
+  definition_en: OCF/NP divides operating cash flow by net income to test whether accounting profit converts into cash.

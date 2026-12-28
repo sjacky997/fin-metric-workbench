@@ -1,0 +1,87 @@
+id: general-accruals-ratio
+slug: accruals-ratio
+name_zh: 應計利潤比率 · Accruals ratio
+name_en: Accruals ratio
+abbr: Accruals ratio
+title_zh: 應計利潤比率 · Accruals ratio
+title_en: Accruals ratio
+subtitle_zh: 季度 · 盈餘質量
+subtitle_en: Quarterly · earnings quality
+category: general
+sector_tags: []
+indicator_types:
+- cashflow
+frequency: quarterly
+definition_zh: 應計利潤比率以淨利潤減經營現金流，再除以總資產，衡量應計項目佔比。
+definition_en: The accruals ratio subtracts operating cash flow from net income and divides by total assets to measure accruals.
+inputs:
+- key: net_income
+  label_zh: 淨利潤
+  label_en: Net income
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: operating_cash_flow
+  label_zh: 經營現金流
+  label_en: Operating cash flow
+  unit: currency
+  placeholder_zh: 例如 80
+  placeholder_en: e.g. 80
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_assets
+  label_zh: 總資產
+  label_en: Total assets
+  unit: currency
+  placeholder_zh: 例如 1,000
+  placeholder_en: e.g. 1,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (net_income - operating_cash_flow) / total_assets * 100
+  latex: (net\_income - operating\_cash\_flow)  \div  total\_assets  \times  100
+  logic_desc_zh: 以淨利潤減經營現金流，除以總資產，再乘以 100。
+  logic_desc_en: Subtract operating cash flow from net income, divide by total assets, and multiply by 100.
+  edge_cases_zh: 總資產不可為零；需使用同一期間。
+  edge_cases_en: Total assets must not be zero; use the same period.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 應計比率
+  - 盈餘質量
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-ocf-to-net-income
+  - general-beneish-m-score
+interpretation:
+  standard_zh: 比率越高代表盈利越依賴應計項目；低或負值通常代表現金支撐較強。
+  standard_en: A higher ratio means earnings rely more on accruals; low or negative values usually mean stronger cash support.
+  short_term_zh: 應計比率上升短期可能預警盈餘質量下降；下降則改善。
+  short_term_en: Rising accruals can quickly warn of lower earnings quality; a decline improves it.
+  long_term_zh: 長期需看應計項目可持續性；高應計與低現金流組合是價值陷阱信號。
+  long_term_en: Long-run analysis needs accrual sustainability; high accruals with low cash flow are a value-trap signal.
+version: '1.0'
+status: active
+key_terms:
+- term: Accruals ratio
+  label_zh: 應計利潤比率
+  label_en: Accruals ratio
+  definition_zh: 應計利潤比率以淨利潤減經營現金流，再除以總資產，衡量應計項目佔比。
+  definition_en: The accruals ratio subtracts operating cash flow from net income and divides by total assets to measure accruals.

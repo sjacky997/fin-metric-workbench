@@ -1,0 +1,79 @@
+id: general-dividend-per-share
+slug: dividend-per-share
+name_zh: 每股股利 · DPS
+name_en: DPS · Dividend per share
+abbr: DPS
+title_zh: 每股股利 · DPS
+title_en: DPS · Dividend per share
+subtitle_zh: 年度 · 每股現金分紅
+subtitle_en: Annual · cash dividend per share
+category: general
+sector_tags: []
+indicator_types:
+- per_share
+frequency: quarterly
+definition_zh: 每股股利以現金股利總額除以總股數。
+definition_en: Dividend per share divides total cash dividends by total shares.
+inputs:
+- key: dividends_paid
+  label_zh: 現金股利總額
+  label_en: Total cash dividends
+  unit: currency
+  placeholder_zh: 例如 50,000,000
+  placeholder_en: e.g. 50,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_shares
+  label_zh: 總股數
+  label_en: Total shares
+  unit: number
+  placeholder_zh: 例如 100,000,000
+  placeholder_en: e.g. 100,000,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: dividends_paid / total_shares
+  latex: dividends\_paid  \div  total\_shares
+  logic_desc_zh: 以現金股利總額除以總股數。
+  logic_desc_en: Divide total cash dividends by total shares.
+  edge_cases_zh: 總股數不可為零；需注意特別股息。
+  edge_cases_en: Total shares must not be zero; watch special dividends.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - DPS
+  - 股利
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-dividend-yield
+  - general-dividend-payout-ratio
+interpretation:
+  standard_zh: 沒有統一高低標準；需與盈利、現金流與派息率一起看。
+  standard_en: No universal threshold; read with earnings, cash flow, and payout ratio.
+  short_term_zh: DPS 提高短期可能支持股息率；減少則相反。
+  short_term_en: Higher DPS can support dividend yield short term; a cut works in reverse.
+  long_term_zh: 長期需看派息可持續性；借債派息不可持續。
+  long_term_en: Long-run analysis needs payout sustainability; debt-funded dividends are not sustainable.
+version: '1.0'
+status: active
+key_terms:
+- term: DPS
+  label_zh: 每股股利
+  label_en: Dividend per share
+  definition_zh: 每股股利以現金股利總額除以總股數。
+  definition_en: Dividend per share divides total cash dividends by total shares.

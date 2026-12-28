@@ -1,0 +1,80 @@
+id: valuation-bp
+slug: bp
+name_zh: BP · 市淨率倒數
+name_en: BP · Book-to-price
+abbr: BP
+title_zh: BP · 市淨率倒數
+title_en: BP · Book-to-price
+subtitle_zh: 季度 · 淨資產相對市值
+subtitle_en: Quarterly · book value relative to market cap
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: BP 以淨資產除以市值，是市淨率的倒數，屬經典價值因子。
+definition_en: BP divides book value by market capitalisation; it is the inverse of P/B and a classic value factor.
+inputs:
+- key: book_value
+  label_zh: 淨資產
+  label_en: Book value
+  unit: currency
+  placeholder_zh: 例如 500,000,000
+  placeholder_en: e.g. 500,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: market_cap
+  label_zh: 總市值
+  label_en: Market capitalisation
+  unit: currency
+  placeholder_zh: 例如 1,000,000,000
+  placeholder_en: e.g. 1,000,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: book_value / market_cap * 100
+  latex: book\_value  \div  market\_cap  \times  100
+  logic_desc_zh: 以淨資產除以總市值，再乘以 100。
+  logic_desc_en: Divide book value by market capitalisation and multiply by 100.
+  edge_cases_zh: 市值不可為零；淨資產可為負，需與正淨資產公司分開排序。
+  edge_cases_en: Market capitalisation must not be zero; book value can be negative and should be ranked separately.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - BP
+  - 估值
+  - 價值因子
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-pb
+  - valuation-ep
+interpretation:
+  standard_zh: BP 越高代表帳面價值相對市值越便宜；需與 ROE、資產質量與行業比較。
+  standard_en: A higher BP means book value is cheaper relative to price; compare with ROE, asset quality, and industry.
+  short_term_zh: BP 上升短期可能吸引價值資金；下降代表估值變貴或淨資產下降。
+  short_term_en: A rising BP can attract value capital; a decline means richer valuation or lower book value.
+  long_term_zh: 長期 BP 需看資產是否真正可變現；高 BP 可能隱含資產減值風險。
+  long_term_en: Long-run BP requires checking asset recoverability; high BP can hide impairment risk.
+version: '1.0'
+status: active
+key_terms:
+- term: BP
+  label_zh: 市淨率倒數
+  label_en: Book-to-price
+  definition_zh: BP 以淨資產除以市值，是市淨率的倒數，屬經典價值因子。
+  definition_en: BP divides book value by market capitalisation; it is the inverse of P/B and a classic value factor.
+valuation_group: yield

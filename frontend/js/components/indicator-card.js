@@ -237,13 +237,15 @@
     var typeId = FM.config.indicatorTypes.inferType(item);
     var type = FM.config.indicatorTypes.typeLabel(typeId, language);
     var href = indicatorUrl(item, options);
+    var abbr = item.abbr || '';
+    var showAbbr = abbr.length <= 12;
     var linkLabel = language === 'en'
       ? (view() === 'encyclopedia' ? 'Encyclopedia →' : 'Open →')
       : (view() === 'encyclopedia' ? '百科 →' : '打開 →');
     return '' +
       '<article class="indicator-row" data-id="' + esc(item.id) + '">' +
         '<div class="indicator-row__main">' +
-          '<span class="indicator-row__abbr">' + esc(item.abbr || '') + '</span>' +
+          (showAbbr ? '<span class="indicator-row__abbr">' + esc(abbr) + '</span>' : '') +
           '<div class="indicator-row__text">' +
             '<h3 class="indicator-row__title"><a href="' + esc(href) + '">' + esc(title) + '</a></h3>' +
             '<p class="indicator-row__subtitle">' + esc(subtitle || '') + '</p>' +

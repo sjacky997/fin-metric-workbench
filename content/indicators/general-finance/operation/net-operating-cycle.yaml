@@ -1,0 +1,91 @@
+id: general-net-operating-cycle
+slug: net-operating-cycle
+name_zh: 淨營業周期 · Net operating cycle
+name_en: Net operating cycle
+abbr: Net operating cycle
+title_zh: 淨營業周期 · Net operating cycle
+title_en: Net operating cycle
+subtitle_zh: 季度 · 扣除應付賬款後的周期
+subtitle_en: Quarterly · cycle after payables
+category: general
+sector_tags: []
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 淨營業周期以存貨天數加應收天數減應付天數；負值代表公司佔用供應商資金。
+definition_en: The net operating cycle adds inventory and receivables days and subtracts payables days; a negative value means
+  the company uses supplier funds.
+inputs:
+- key: inventory_days
+  label_zh: 存貨周轉天數
+  label_en: Days inventory
+  unit: number
+  placeholder_zh: 例如 60
+  placeholder_en: e.g. 60
+  required: true
+  step: any
+  input_mode: decimal
+- key: receivables_days
+  label_zh: 應收周轉天數
+  label_en: Days sales outstanding
+  unit: number
+  placeholder_zh: 例如 40
+  placeholder_en: e.g. 40
+  required: true
+  step: any
+  input_mode: decimal
+- key: payables_days
+  label_zh: 應付周轉天數
+  label_en: Days payables outstanding
+  unit: number
+  placeholder_zh: 例如 50
+  placeholder_en: e.g. 50
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: inventory_days + receivables_days - payables_days
+  latex: inventory\_days + receivables\_days - payables\_days
+  logic_desc_zh: 以存貨天數加應收天數，再減應付天數。
+  logic_desc_en: Add inventory and receivables days, then subtract payables days.
+  edge_cases_zh: 三項需使用同一期間與同一營業收入基礎。
+  edge_cases_en: All three must use the same period and revenue basis.
+output:
+  unit: number
+  precision: 1
+  suffix_zh: 天
+  suffix_en: days
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 淨營業周期
+  - 現金轉換周期
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-operating-cycle
+  - general-days-inventory
+interpretation:
+  standard_zh: 越短越好；負值可能是產業話語權的表現，但需注意過度佔用供應商。
+  standard_en: Shorter is better; a negative value can signal bargaining power but may overuse suppliers.
+  short_term_zh: 周期縮短短期改善現金；延長則佔用現金。
+  short_term_en: A shorter cycle frees cash short term; a longer one ties it up.
+  long_term_zh: 長期需看供應鏈關係與信用成本；過度壓縮應付可能傷害供應穩定。
+  long_term_en: Long-run analysis needs supplier relations and financing expense; stretching payables can hurt supply stability.
+version: '1.0'
+status: active
+key_terms:
+- term: Net operating cycle
+  label_zh: 淨營業周期
+  label_en: Net operating cycle
+  definition_zh: 淨營業周期以存貨天數加應收天數減應付天數；負值代表公司佔用供應商資金。
+  definition_en: The net operating cycle adds inventory and receivables days and subtracts payables days; a negative value
+    means the company uses supplier funds.

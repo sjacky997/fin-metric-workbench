@@ -74,6 +74,7 @@ ui:
   - 企業價值
   - EBITDA
   - 倍數
+  - EV/EBITDA
 relations:
   macro_factors: []
   related_indicators:

@@ -1,0 +1,78 @@
+id: general-receivables-turnover
+slug: receivables-turnover
+name_zh: 應收賬款周轉率 · Receivables turnover
+name_en: Receivables turnover
+abbr: Receivables turnover
+title_zh: 應收賬款周轉率 · Receivables turnover
+title_en: Receivables turnover
+subtitle_zh: 季度 · 賒銷回款效率
+subtitle_en: Quarterly · receivables collection efficiency
+category: general
+sector_tags: []
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 應收賬款周轉率以營業收入除以平均應收賬款，衡量賒銷回款效率。
+definition_en: Receivables turnover divides revenue by average receivables to measure collection efficiency.
+inputs:
+- key: revenue
+  label_zh: 營業收入
+  label_en: Revenue
+  unit: currency
+  placeholder_zh: 例如 1,000
+  placeholder_en: e.g. 1,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: average_receivables
+  label_zh: 平均應收賬款
+  label_en: Average receivables
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: revenue / average_receivables
+  latex: revenue  \div  average\_receivables
+  logic_desc_zh: 以營業收入除以平均應收賬款。
+  logic_desc_en: Divide revenue by average receivables.
+  edge_cases_zh: 平均應收賬款不可為零；需使用同一期間。
+  edge_cases_en: Average receivables must not be zero; use the same period.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 應收周轉
+  - 營運效率
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-days-sales-outstanding
+  - general-revenue-growth
+interpretation:
+  standard_zh: 周轉率越高代表回款越快；行業差異大，需與信用政策比較。
+  standard_en: A higher turnover means faster collection; industry differences are large and payment terms matter.
+  short_term_zh: 周轉率下降短期可能佔用現金；上升則改善。
+  short_term_en: A falling turnover can tie up cash short term; a rise improves it.
+  long_term_zh: 長期需看賬齡與壞賬計提；高周轉可能來自放寬信用。
+  long_term_en: Long-run analysis needs ageing and provisions; high turnover can come from looser payment terms.
+version: '1.0'
+status: active
+key_terms:
+- term: Receivables turnover
+  label_zh: 應收賬款周轉率
+  label_en: Receivables turnover
+  definition_zh: 應收賬款周轉率以營業收入除以平均應收賬款，衡量賒銷回款效率。
+  definition_en: Receivables turnover divides revenue by average receivables to measure collection efficiency.

@@ -1,0 +1,80 @@
+id: general-receivables-turnover-change
+slug: receivables-turnover-change
+name_zh: 應收周轉率變動 · RATD
+name_en: RATD · Receivables turnover change
+abbr: RATD
+title_zh: 應收周轉率變動 · RATD
+title_en: RATD · Receivables turnover change
+subtitle_zh: 季度 · 回款效率邊際變化
+subtitle_en: Quarterly · marginal collection efficiency change
+category: general
+sector_tags: []
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: RATD 以本期應收周轉率減上期值，觀察回款效率的邊際變化。
+definition_en: RATD subtracts prior receivables turnover from the current value to observe marginal collection efficiency
+  change.
+inputs:
+- key: receivables_turnover_current
+  label_zh: 本期應收周轉率
+  label_en: Current receivables turnover
+  unit: times
+  placeholder_zh: 例如 8
+  placeholder_en: e.g. 8
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: receivables_turnover_prior
+  label_zh: 上期應收周轉率
+  label_en: Prior receivables turnover
+  unit: times
+  placeholder_zh: 例如 7.5
+  placeholder_en: e.g. 7.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: receivables_turnover_current - receivables_turnover_prior
+  latex: receivables\_turnover\_current - receivables\_turnover\_prior
+  logic_desc_zh: 以本期應收周轉率減上期值。
+  logic_desc_en: Subtract prior receivables turnover from the current value.
+  edge_cases_zh: 兩期口徑需一致；正值代表改善。
+  edge_cases_en: Both periods must use the same basis; positive means improvement.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - RATD
+  - 應收周轉
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-receivables-turnover
+  - general-days-sales-outstanding
+interpretation:
+  standard_zh: 正值代表回款改善，負值代表惡化。
+  standard_en: Positive means improving collection; negative means deterioration.
+  short_term_zh: 改善短期可能釋放現金；惡化可能增加壞賬風險。
+  short_term_en: Improvement can release cash; deterioration can raise bad-debt risk.
+  long_term_zh: 長期需看客戶結構與信用政策；周轉改善可能來自收緊信用。
+  long_term_en: Long-run analysis needs customer mix and payment terms; improvement can come from tighter terms.
+version: '1.0'
+status: active
+key_terms:
+- term: RATD
+  label_zh: 應收周轉率變動
+  label_en: Receivables turnover change
+  definition_zh: RATD 以本期應收周轉率減上期值，觀察回款效率的邊際變化。
+  definition_en: RATD subtracts prior receivables turnover from the current value to observe marginal collection efficiency
+    change.

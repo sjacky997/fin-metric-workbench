@@ -1,0 +1,81 @@
+id: general-ocf-per-share
+slug: ocf-per-share
+name_zh: 每股經營現金流 · OCF/share
+name_en: OCF per share
+abbr: OCF/share
+title_zh: 每股經營現金流 · OCF/share
+title_en: OCF per share
+subtitle_zh: 季度 · 每股現金流支撐
+subtitle_en: Quarterly · cash-flow support per share
+category: general
+sector_tags: []
+indicator_types:
+- per_share
+frequency: quarterly
+definition_zh: 每股經營現金流以經營現金流除以總股數，與 EPS 對照可判斷每股盈利的現金支撐。
+definition_en: Operating cash flow per share divides operating cash flow by total shares and can be compared with EPS to check
+  cash support.
+inputs:
+- key: operating_cash_flow
+  label_zh: 經營現金流
+  label_en: Operating cash flow
+  unit: currency
+  placeholder_zh: 例如 120,000,000
+  placeholder_en: e.g. 120,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_shares
+  label_zh: 總股數
+  label_en: Total shares
+  unit: number
+  placeholder_zh: 例如 100,000,000
+  placeholder_en: e.g. 100,000,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: operating_cash_flow / total_shares
+  latex: operating\_cash\_flow  \div  total\_shares
+  logic_desc_zh: 以經營現金流除以總股數。
+  logic_desc_en: Divide operating cash flow by total shares.
+  edge_cases_zh: 總股數不可為零。
+  edge_cases_en: Total shares must not be zero.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 每股經營現金流
+  - 現金流
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-basic-eps
+  - general-ocf-to-net-income
+interpretation:
+  standard_zh: 與 EPS 比較，若每股現金流持續高於 EPS，盈利含金量較好。
+  standard_en: Compared with EPS, a persistently higher cash flow per share indicates better earnings cash conversion.
+  short_term_zh: 每股現金流改善短期可能支持派息與回購。
+  short_term_en: Improving cash flow per share can support dividends and buybacks short term.
+  long_term_zh: 長期需看資本開支與股本變化；高每股現金流未必可持續。
+  long_term_en: Long-run analysis needs capital spending and share count; high cash flow per share may not be sustainable.
+version: '1.0'
+status: active
+key_terms:
+- term: OCF/share
+  label_zh: 每股經營現金流
+  label_en: Operating cash flow per share
+  definition_zh: 每股經營現金流以經營現金流除以總股數，與 EPS 對照可判斷每股盈利的現金支撐。
+  definition_en: Operating cash flow per share divides operating cash flow by total shares and can be compared with EPS to
+    check cash support.

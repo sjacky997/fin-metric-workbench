@@ -1,0 +1,83 @@
+id: general-operating-cycle
+slug: operating-cycle
+name_zh: 營業周期 · Operating cycle
+name_en: Operating cycle
+abbr: Operating cycle
+title_zh: 營業周期 · Operating cycle
+title_en: Operating cycle
+subtitle_zh: 季度 · 存貨與應收合計天數
+subtitle_en: Quarterly · inventory plus receivables days
+category: general
+sector_tags: []
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 營業周期以存貨周轉天數加應收周轉天數，衡量從存貨到收回現金的天數。
+definition_en: The operating cycle adds days inventory and days sales outstanding to measure the time from inventory to cash
+  collection.
+inputs:
+- key: inventory_days
+  label_zh: 存貨周轉天數
+  label_en: Days inventory
+  unit: number
+  placeholder_zh: 例如 60
+  placeholder_en: e.g. 60
+  required: true
+  step: any
+  input_mode: decimal
+- key: receivables_days
+  label_zh: 應收周轉天數
+  label_en: Days sales outstanding
+  unit: number
+  placeholder_zh: 例如 40
+  placeholder_en: e.g. 40
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: inventory_days + receivables_days
+  latex: inventory\_days + receivables\_days
+  logic_desc_zh: 以存貨周轉天數加應收周轉天數。
+  logic_desc_en: Add days inventory and days sales outstanding.
+  edge_cases_zh: 兩項需使用同一期間與同一營業收入基礎。
+  edge_cases_en: Both must use the same period and revenue basis.
+output:
+  unit: number
+  precision: 1
+  suffix_zh: 天
+  suffix_en: days
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 營業周期
+  - 營運資本
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-days-inventory
+  - general-days-sales-outstanding
+  - general-net-operating-cycle
+interpretation:
+  standard_zh: 越短代表營運資本效率越好；行業差異大。
+  standard_en: Shorter is more efficient; industry differences are large.
+  short_term_zh: 周期延長短期佔用現金；縮短則改善。
+  short_term_en: A longer cycle ties up cash short term; a shorter one improves it.
+  long_term_zh: 長期需看應付與成長；周期延長可能反映需求或信用惡化。
+  long_term_en: Long-run analysis needs payables and growth; a longer cycle may reflect weaker demand or payment terms.
+version: '1.0'
+status: active
+key_terms:
+- term: Operating cycle
+  label_zh: 營業周期
+  label_en: Operating cycle
+  definition_zh: 營業周期以存貨周轉天數加應收周轉天數，衡量從存貨到收回現金的天數。
+  definition_en: The operating cycle adds days inventory and days sales outstanding to measure the time from inventory to
+    cash collection.

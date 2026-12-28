@@ -1,0 +1,79 @@
+id: general-revenue-per-share
+slug: revenue-per-share
+name_zh: 每股營業收入 · Revenue per share
+name_en: Revenue per share
+abbr: Revenue/share
+title_zh: 每股營業收入 · Revenue per share
+title_en: Revenue per share
+subtitle_zh: 季度 · PS 估值基礎
+subtitle_en: Quarterly · basis for P/S
+category: general
+sector_tags: []
+indicator_types:
+- per_share
+frequency: quarterly
+definition_zh: 每股營業收入以營業收入除以總股數，是市銷率估值的基礎。
+definition_en: Revenue per share divides revenue by total shares and is the basis of P/S valuation.
+inputs:
+- key: revenue
+  label_zh: 營業收入
+  label_en: Revenue
+  unit: currency
+  placeholder_zh: 例如 800,000,000
+  placeholder_en: e.g. 800,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_shares
+  label_zh: 總股數
+  label_en: Total shares
+  unit: number
+  placeholder_zh: 例如 100,000,000
+  placeholder_en: e.g. 100,000,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: revenue / total_shares
+  latex: revenue  \div  total\_shares
+  logic_desc_zh: 以營業收入除以總股數。
+  logic_desc_en: Divide revenue by total shares.
+  edge_cases_zh: 總股數不可為零。
+  edge_cases_en: Total shares must not be zero.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 每股營收
+  - 收入
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-sp
+  - valuation-ps
+interpretation:
+  standard_zh: 需與利潤率和市值比較；高收入不一定創造價值。
+  standard_en: Compare with margins and market value; high revenue need not create value.
+  short_term_zh: 每股收入增長短期可能支持收入型估值；下降則相反。
+  short_term_en: Rising revenue per share can support revenue-based valuation; a decline works in reverse.
+  long_term_zh: 長期需看收入質量與利潤率；收入增長可能被股本稀釋。
+  long_term_en: Long-run analysis needs revenue quality and margins; growth can be diluted by share count.
+version: '1.0'
+status: active
+key_terms:
+- term: Revenue/share
+  label_zh: 每股營業收入
+  label_en: Revenue per share
+  definition_zh: 每股營業收入以營業收入除以總股數，是市銷率估值的基礎。
+  definition_en: Revenue per share divides revenue by total shares and is the basis of P/S valuation.

@@ -1,0 +1,79 @@
+id: general-inventory-turnover-change
+slug: inventory-turnover-change
+name_zh: 存貨周轉率變動 · INVTD
+name_en: INVTD · Inventory turnover change
+abbr: INVTD
+title_zh: 存貨周轉率變動 · INVTD
+title_en: INVTD · Inventory turnover change
+subtitle_zh: 季度 · 存貨效率邊際變化
+subtitle_en: Quarterly · marginal inventory efficiency change
+category: general
+sector_tags: []
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: INVTD 以本期存貨周轉率減上期值，觀察存貨效率的邊際變化。
+definition_en: INVTD subtracts prior inventory turnover from the current value to observe marginal inventory efficiency change.
+inputs:
+- key: inventory_turnover_current
+  label_zh: 本期存貨周轉率
+  label_en: Current inventory turnover
+  unit: times
+  placeholder_zh: 例如 6
+  placeholder_en: e.g. 6
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: inventory_turnover_prior
+  label_zh: 上期存貨周轉率
+  label_en: Prior inventory turnover
+  unit: times
+  placeholder_zh: 例如 5.5
+  placeholder_en: e.g. 5.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: inventory_turnover_current - inventory_turnover_prior
+  latex: inventory\_turnover\_current - inventory\_turnover\_prior
+  logic_desc_zh: 以本期存貨周轉率減上期值。
+  logic_desc_en: Subtract prior inventory turnover from the current value.
+  edge_cases_zh: 兩期口徑需一致；正值代表改善。
+  edge_cases_en: Both periods must use the same basis; positive means improvement.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - INVTD
+  - 存貨周轉
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-inventory-turnover
+  - general-days-inventory
+interpretation:
+  standard_zh: 正值代表存貨效率改善，負值代表惡化。
+  standard_en: Positive means improving inventory efficiency; negative means deterioration.
+  short_term_zh: 改善短期可能釋放現金；惡化可能佔用現金。
+  short_term_en: Improvement can free cash; deterioration can tie up cash.
+  long_term_zh: 長期需看需求與存貨結構；存貨周轉改善不一定代表利潤改善。
+  long_term_en: Long-run analysis needs demand and inventory mix; faster turnover need not improve profit.
+version: '1.0'
+status: active
+key_terms:
+- term: INVTD
+  label_zh: 存貨周轉率變動
+  label_en: Inventory turnover change
+  definition_zh: INVTD 以本期存貨周轉率減上期值，觀察存貨效率的邊際變化。
+  definition_en: INVTD subtracts prior inventory turnover from the current value to observe marginal inventory efficiency
+    change.

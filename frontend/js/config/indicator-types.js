@@ -17,7 +17,9 @@
     { id: 'momentum', label_zh: '動量', label_en: 'Momentum' },
     { id: 'volatility', label_zh: '波動率', label_en: 'Volatility' },
     { id: 'volume', label_zh: '成交量', label_en: 'Volume' },
-    { id: 'composite', label_zh: '綜合', label_en: 'Composite' }
+    { id: 'composite', label_zh: '綜合', label_en: 'Composite' },
+    { id: 'per_share', label_zh: '每股', label_en: 'Per share' },
+    { id: 'governance', label_zh: '公司治理', label_en: 'Governance' }
   ];
 
   var frequencies = [

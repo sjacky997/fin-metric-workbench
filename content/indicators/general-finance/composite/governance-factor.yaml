@@ -1,0 +1,109 @@
+id: general-governance-factor
+slug: governance-factor
+name_zh: 公司治理因子 · Governance factor
+name_en: Governance factor
+abbr: Governance factor
+title_zh: 公司治理因子 · Governance factor
+title_en: Governance factor
+subtitle_zh: 季度 · 五項治理子分數等權
+subtitle_en: Quarterly · equal-weighted governance sub-scores
+category: general
+sector_tags: []
+indicator_types:
+- governance
+frequency: quarterly
+definition_zh: 公司治理因子將流通股占比、薪酬、管理層持股、處罰記錄與股權激勵五項方向調整後等權平均。
+definition_en: The governance factor equally weights direction-adjusted scores for free float, compensation, management ownership,
+  penalties, and equity incentives.
+inputs:
+- key: float_score
+  label_zh: 流通股占比分數
+  label_en: Free-float score
+  unit: number
+  placeholder_zh: 例如 80
+  placeholder_en: e.g. 80
+  required: true
+  step: any
+  input_mode: decimal
+- key: compensation_score
+  label_zh: 薪酬激勵分數
+  label_en: Compensation alignment score
+  unit: number
+  placeholder_zh: 例如 75
+  placeholder_en: e.g. 75
+  required: true
+  step: any
+  input_mode: decimal
+- key: ownership_score
+  label_zh: 管理層持股分數
+  label_en: Management ownership score
+  unit: number
+  placeholder_zh: 例如 70
+  placeholder_en: e.g. 70
+  required: true
+  step: any
+  input_mode: decimal
+- key: penalty_score
+  label_zh: 合規處罰分數
+  label_en: Compliance penalty score
+  unit: number
+  placeholder_zh: 例如 90
+  placeholder_en: e.g. 90
+  required: true
+  step: any
+  input_mode: decimal
+- key: incentive_score
+  label_zh: 股權激勵分數
+  label_en: Equity incentive score
+  unit: number
+  placeholder_zh: 例如 80
+  placeholder_en: e.g. 80
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: (float_score + compensation_score + ownership_score + penalty_score + incentive_score) / 5
+  latex: (float\_score + compensation\_score + ownership\_score + penalty\_score + incentive\_score)  \div  5
+  logic_desc_zh: 五項子分數相加後除以 5。
+  logic_desc_en: Add the five sub-scores and divide by 5.
+  edge_cases_zh: 子分數需先方向調整（處罰分數越高越好）；各項建議使用同一期間。
+  edge_cases_en: Sub-scores must be direction-adjusted (higher is better for penalties) and use the same period.
+output:
+  unit: number
+  precision: 1
+  suffix_zh: 分
+  suffix_en: pts
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 公司治理
+  - 治理因子
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-piotroski-f-score
+  - general-beneish-m-score
+interpretation:
+  standard_zh: 分數越高代表治理品質越好；沒有統一門檻，適合與財務質量交叉比較。
+  standard_en: Higher scores mean better governance; no universal cutoff, best used with financial quality.
+  short_term_zh: 治理分數改善短期可能降低治理折價；惡化則提高。
+  short_term_en: Improving governance scores can reduce a governance discount short term; worsening raises it.
+  long_term_zh: 長期治理與資本成本、尾部風險相關；分數需定期更新。
+  long_term_en: Long-run governance relates to capital expense and tail risk; scores need regular updates.
+version: '1.0'
+status: active
+key_terms:
+- term: Governance factor
+  label_zh: 公司治理因子
+  label_en: Corporate governance factor
+  definition_zh: 公司治理因子將流通股占比、薪酬、管理層持股、處罰記錄與股權激勵五項方向調整後等權平均。
+  definition_en: The governance factor equally weights direction-adjusted scores for free float, compensation, management
+    ownership, penalties, and equity incentives.

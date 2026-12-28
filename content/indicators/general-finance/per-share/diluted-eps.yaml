@@ -1,0 +1,81 @@
+id: general-diluted-eps
+slug: diluted-eps
+name_zh: 稀釋每股收益 · Diluted EPS
+name_en: Diluted EPS
+abbr: Diluted EPS
+title_zh: 稀釋每股收益 · Diluted EPS
+title_en: Diluted EPS
+subtitle_zh: 季度 · 考慮潛在稀釋
+subtitle_en: Quarterly · after potential dilution
+category: general
+sector_tags: []
+indicator_types:
+- per_share
+frequency: quarterly
+definition_zh: 稀釋每股收益以稀釋後淨利潤除以稀釋後股數，考慮可轉債與期權等潛在稀釋。
+definition_en: Diluted EPS divides diluted net income by diluted shares, accounting for potential dilution from convertibles
+  and options.
+inputs:
+- key: diluted_net_income
+  label_zh: 稀釋後淨利潤
+  label_en: Diluted net income
+  unit: currency
+  placeholder_zh: 例如 100,000,000
+  placeholder_en: e.g. 100,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: diluted_shares
+  label_zh: 稀釋後股數
+  label_en: Diluted shares
+  unit: number
+  placeholder_zh: 例如 110,000,000
+  placeholder_en: e.g. 110,000,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: diluted_net_income / diluted_shares
+  latex: diluted\_net\_income  \div  diluted\_shares
+  logic_desc_zh: 以稀釋後淨利潤除以稀釋後股數。
+  logic_desc_en: Divide diluted net income by diluted shares.
+  edge_cases_zh: 稀釋後股數不可為零；需使用同一期間。
+  edge_cases_en: Diluted shares must not be zero; use the same period.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 稀釋EPS
+  - 每股
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-basic-eps
+  - general-adjusted-eps
+interpretation:
+  standard_zh: 稀釋 EPS 通常低於或等於基本 EPS；差距越大代表潛在稀釋越高。
+  standard_en: Diluted EPS is usually at or below basic EPS; a larger gap means more potential dilution.
+  short_term_zh: 稀釋幅度擴大短期可能壓抑每股價值；收窄則改善。
+  short_term_en: Rising dilution can weigh on per-share value short term; narrowing improves it.
+  long_term_zh: 長期需看可轉債與期權結構；稀釋可能延後但不會消失。
+  long_term_en: Long-run analysis needs convertible and option structure; dilution can be deferred but not eliminated.
+version: '1.0'
+status: active
+key_terms:
+- term: Diluted EPS
+  label_zh: 稀釋每股收益
+  label_en: Diluted earnings per share
+  definition_zh: 稀釋每股收益以稀釋後淨利潤除以稀釋後股數，考慮可轉債與期權等潛在稀釋。
+  definition_en: Diluted EPS divides diluted net income by diluted shares, accounting for potential dilution from convertibles
+    and options.

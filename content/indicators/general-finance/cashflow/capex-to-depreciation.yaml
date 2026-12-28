@@ -1,0 +1,80 @@
+id: general-capex-to-depreciation
+slug: capex-to-depreciation
+name_zh: 資本支出／折舊攤銷 · Capex/D&A
+name_en: Capex / D&A
+abbr: Capex/D&A
+title_zh: 資本支出／折舊攤銷 · Capex/D&A
+title_en: Capex / D&A
+subtitle_zh: 季度 · 擴張與維持性資本開支
+subtitle_en: Quarterly · expansion vs maintenance spending
+category: general
+sector_tags: []
+indicator_types:
+- cashflow
+frequency: quarterly
+definition_zh: Capex/D&A 以資本支出除以折舊攤銷；低於 1 偏向維持，高於 1 偏向擴張。
+definition_en: Capex/D&A divides capital expenditure by depreciation and amortisation; below 1 leans maintenance and above
+  1 expansion.
+inputs:
+- key: capital_expenditure
+  label_zh: 資本支出
+  label_en: Capital expenditure
+  unit: currency
+  placeholder_zh: 例如 80
+  placeholder_en: e.g. 80
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: depreciation_amortization
+  label_zh: 折舊與攤銷
+  label_en: Depreciation and amortisation
+  unit: currency
+  placeholder_zh: 例如 50
+  placeholder_en: e.g. 50
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: capital_expenditure / depreciation_amortization
+  latex: capital\_expenditure  \div  depreciation\_amortization
+  logic_desc_zh: 以資本支出除以折舊攤銷。
+  logic_desc_en: Divide capital expenditure by depreciation and amortisation.
+  edge_cases_zh: 折舊攤銷不可為零；需區分擴張與維持性支出。
+  edge_cases_en: Depreciation and amortisation must not be zero; separate expansion and maintenance spending.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - Capex/D&A
+  - 資本開支
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-free-cashflow
+  - general-fixed-assets-turnover
+interpretation:
+  standard_zh: 低於 1 代表僅維持產能，高於 1 代表擴張；沒有統一好壞。
+  standard_en: Below 1 suggests maintenance and above 1 expansion; neither is universally good.
+  short_term_zh: 比率上升短期可能壓低 FCF；下降可能代表投資收縮。
+  short_term_en: A rising ratio can lower FCF short term; a decline can indicate investment contraction.
+  long_term_zh: 長期需看增長回報與產能；高 Capex 不一定創造價值。
+  long_term_en: Long-run analysis needs growth returns and capacity; high capex need not create value.
+version: '1.0'
+status: active
+key_terms:
+- term: Capex/D&A
+  label_zh: 資本支出／折舊攤銷
+  label_en: Capital expenditure to depreciation and amortisation
+  definition_zh: Capex/D&A 以資本支出除以折舊攤銷；低於 1 偏向維持，高於 1 偏向擴張。
+  definition_en: Capex/D&A divides capital expenditure by depreciation and amortisation; below 1 leans maintenance and above
+    1 expansion.

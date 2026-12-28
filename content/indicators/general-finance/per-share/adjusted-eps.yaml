@@ -1,0 +1,81 @@
+id: general-adjusted-eps
+slug: adjusted-eps
+name_zh: 扣非每股收益 · Adjusted EPS
+name_en: Adjusted EPS
+abbr: Adjusted EPS
+title_zh: 扣非每股收益 · Adjusted EPS
+title_en: Adjusted EPS
+subtitle_zh: 季度 · 剔除一次性損益
+subtitle_en: Quarterly · excluding one-off items
+category: general
+sector_tags: []
+indicator_types:
+- per_share
+frequency: quarterly
+definition_zh: 扣非每股收益以扣除非經常性損益後的淨利潤除以股數，檢驗核心盈利。
+definition_en: Adjusted EPS divides net income excluding non-recurring items by shares to test core earnings.
+inputs:
+- key: adjusted_net_income
+  label_zh: 扣非淨利潤
+  label_en: Adjusted net income
+  unit: currency
+  placeholder_zh: 例如 90,000,000
+  placeholder_en: e.g. 90,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: weighted_average_shares
+  label_zh: 加權平均股數
+  label_en: Weighted average shares
+  unit: number
+  placeholder_zh: 例如 100,000,000
+  placeholder_en: e.g. 100,000,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: adjusted_net_income / weighted_average_shares
+  latex: adjusted\_net\_income  \div  weighted\_average\_shares
+  logic_desc_zh: 以扣非淨利潤除以加權平均股數。
+  logic_desc_en: Divide adjusted net income by weighted average shares.
+  edge_cases_zh: 加權股數不可為零；扣非口徑需一致。
+  edge_cases_en: Weighted shares must not be zero; the adjustment basis must be consistent.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 扣非EPS
+  - 核心盈利
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-basic-eps
+  - general-diluted-eps
+interpretation:
+  standard_zh: 扣非 EPS 持續低於基本 EPS，代表一次性收益佔比高，盈利質量需打折。
+  standard_en: Adjusted EPS persistently below basic EPS means one-off gains are significant and earnings quality deserves
+    a discount.
+  short_term_zh: 核心 EPS 改善短期可能支持盈利質量；下降則相反。
+  short_term_en: Improving core EPS can support earnings quality; a decline works in reverse.
+  long_term_zh: 長期需看扣非與基本差距；差距擴大代表依賴非經常性項目。
+  long_term_en: Long-run analysis needs the gap between adjusted and basic EPS; a widening gap means reliance on non-recurring
+    items.
+version: '1.0'
+status: active
+key_terms:
+- term: Adjusted EPS
+  label_zh: 扣非每股收益
+  label_en: Adjusted earnings per share
+  definition_zh: 扣非每股收益以扣除非經常性損益後的淨利潤除以股數，檢驗核心盈利。
+  definition_en: Adjusted EPS divides net income excluding non-recurring items by shares to test core earnings.

@@ -1,0 +1,99 @@
+id: general-quick-ratio
+slug: quick-ratio
+name_zh: 速動比率 · Quick ratio
+name_en: Quick ratio
+abbr: Quick ratio
+title_zh: 速動比率 · Quick ratio
+title_en: Quick ratio
+subtitle_zh: 季度 · 剔除存貨的短期償債
+subtitle_en: Quarterly · short-term liquidity excluding inventory
+category: general
+sector_tags: []
+indicator_types:
+- solvency
+frequency: quarterly
+definition_zh: 速動比率以流動資產扣除存貨與預付款後除以流動負債，比流動比率更嚴格。
+definition_en: The quick ratio divides current assets less inventory and prepayments by current liabilities, a stricter measure
+  than the current ratio.
+inputs:
+- key: current_assets
+  label_zh: 流動資產
+  label_en: Current assets
+  unit: currency
+  placeholder_zh: 例如 200
+  placeholder_en: e.g. 200
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: inventory
+  label_zh: 存貨
+  label_en: Inventory
+  unit: currency
+  placeholder_zh: 例如 50
+  placeholder_en: e.g. 50
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: prepayments
+  label_zh: 預付款
+  label_en: Prepayments
+  unit: currency
+  placeholder_zh: 例如 10
+  placeholder_en: e.g. 10
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: current_liabilities
+  label_zh: 流動負債
+  label_en: Current liabilities
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (current_assets - inventory - prepayments) / current_liabilities
+  latex: (current\_assets - inventory - prepayments)  \div  current\_liabilities
+  logic_desc_zh: 以流動資產減存貨與預付款，再除以流動負債。
+  logic_desc_en: Subtract inventory and prepayments from current assets, then divide by current liabilities.
+  edge_cases_zh: 流動負債不可為零；不同會計準則對預付款分類可能不同。
+  edge_cases_en: Current liabilities must not be zero; prepayment classification can differ by accounting standard.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: ring
+  tags:
+  - 速動比率
+  - 流動性
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-current-ratio
+  - general-cash-ratio
+interpretation:
+  standard_zh: 一般以 1 以上為較充足、0.5–1 為有限緩衝、低於 0.5 為壓力較高；行業差異大。
+  standard_en: Above 1 is generally comfortable, 0.5–1 limited buffer, and below 0.5 higher pressure; industry differences
+    are large.
+  short_term_zh: 速動比率下降短期可能增加再融資壓力；上升則改善。
+  short_term_en: A falling quick ratio can quickly increase refinancing pressure; a rise improves it.
+  long_term_zh: 長期需看現金流與債務到期；高比率也可能是現金使用效率低。
+  long_term_en: Long-run analysis needs cash flow and debt maturities; a high ratio can also mean inefficient cash use.
+version: '1.0'
+status: active
+key_terms:
+- term: Quick ratio
+  label_zh: 速動比率
+  label_en: Quick ratio
+  definition_zh: 速動比率以流動資產扣除存貨與預付款後除以流動負債，比流動比率更嚴格。
+  definition_en: The quick ratio divides current assets less inventory and prepayments by current liabilities, a stricter
+    measure than the current ratio.

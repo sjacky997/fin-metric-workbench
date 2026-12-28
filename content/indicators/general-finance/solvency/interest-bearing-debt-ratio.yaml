@@ -1,0 +1,80 @@
+id: general-interest-bearing-debt-ratio
+slug: interest-bearing-debt-ratio
+name_zh: 有息負債率 · Interest-bearing debt ratio
+name_en: Interest-bearing debt ratio
+abbr: Interest-bearing debt ratio
+title_zh: 有息負債率 · Interest-bearing debt ratio
+title_en: Interest-bearing debt ratio
+subtitle_zh: 季度 · 有息債務相對總資產
+subtitle_en: Quarterly · interest-bearing debt relative to assets
+category: general
+sector_tags: []
+indicator_types:
+- solvency
+frequency: quarterly
+definition_zh: 有息負債率以有息債務除以總資產，剔除經營性負債，較能反映融資壓力。
+definition_en: The interest-bearing debt ratio divides interest-bearing debt by total assets, excluding operating liabilities
+  to better reflect financing pressure.
+inputs:
+- key: interest_bearing_debt
+  label_zh: 有息債務
+  label_en: Interest-bearing debt
+  unit: currency
+  placeholder_zh: 例如 150
+  placeholder_en: e.g. 150
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_assets
+  label_zh: 總資產
+  label_en: Total assets
+  unit: currency
+  placeholder_zh: 例如 500
+  placeholder_en: e.g. 500
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: interest_bearing_debt / total_assets * 100
+  latex: interest\_bearing\_debt  \div  total\_assets  \times  100
+  logic_desc_zh: 以有息債務除以總資產，再乘以 100。
+  logic_desc_en: Divide interest-bearing debt by total assets and multiply by 100.
+  edge_cases_zh: 總資產不可為零；需確認租賃與可轉債是否計入。
+  edge_cases_en: Total assets must not be zero; confirm whether leases and convertible bonds are included.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 有息負債率
+  - 財務槓桿
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-debt-to-asset
+  - general-total-debt-ebitda
+interpretation:
+  standard_zh: 一般以 20% 以下為較保守、20%–40% 為中等、40% 以上為較高；行業差異大。
+  standard_en: Below 20% is generally conservative, 20%–40% moderate, and above 40% higher; industry differences are large.
+  short_term_zh: 比率上升短期提高融資壓力；下降則改善。
+  short_term_en: A rising ratio increases short-term financing pressure; a decline improves it.
+  long_term_zh: 長期需看債務期限與利率；高比率在再融資時更敏感。
+  long_term_en: Long-run analysis needs maturities and rates; high ratios are more sensitive to refinancing.
+version: '1.0'
+status: active
+key_terms:
+- term: Interest-bearing debt ratio
+  label_zh: 有息負債率
+  label_en: Interest-bearing debt ratio
+  definition_zh: 有息負債率以有息債務除以總資產，剔除經營性負債，較能反映融資壓力。
+  definition_en: The interest-bearing debt ratio divides interest-bearing debt by total assets, excluding operating liabilities
+    to better reflect financing pressure.

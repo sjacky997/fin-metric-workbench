@@ -1,0 +1,80 @@
+id: general-cash-ratio
+slug: cash-ratio
+name_zh: 現金比率 · Cash ratio
+name_en: Cash ratio
+abbr: Cash ratio
+title_zh: 現金比率 · Cash ratio
+title_en: Cash ratio
+subtitle_zh: 季度 · 最保守的短期流動性
+subtitle_en: Quarterly · most conservative short-term liquidity
+category: general
+sector_tags: []
+indicator_types:
+- solvency
+frequency: quarterly
+definition_zh: 現金比率以現金及等價物除以流動負債，是最保守的短期流動性指標。
+definition_en: The cash ratio divides cash and equivalents by current liabilities, the most conservative short-term liquidity
+  measure.
+inputs:
+- key: cash_and_equivalents
+  label_zh: 現金及等價物
+  label_en: Cash and equivalents
+  unit: currency
+  placeholder_zh: 例如 80
+  placeholder_en: e.g. 80
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: current_liabilities
+  label_zh: 流動負債
+  label_en: Current liabilities
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: cash_and_equivalents / current_liabilities
+  latex: cash\_and\_equivalents  \div  current\_liabilities
+  logic_desc_zh: 以現金及等價物除以流動負債。
+  logic_desc_en: Divide cash and equivalents by current liabilities.
+  edge_cases_zh: 流動負債不可為零；現金定義需包含受限現金與否。
+  edge_cases_en: Current liabilities must not be zero; the cash definition should state whether restricted cash is included.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: ring
+  tags:
+  - 現金比率
+  - 流動性
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-quick-ratio
+  - general-current-ratio
+interpretation:
+  standard_zh: 一般以 0.2–0.5 為常見緩衝，低於 0.1 較依賴再融資；科技公司可能更高。
+  standard_en: 0.2–0.5 is a common buffer and below 0.1 relies more on refinancing; technology companies can be higher.
+  short_term_zh: 現金比率下降短期可能增加流動性風險；上升則提高安全墊。
+  short_term_en: A falling cash ratio can raise short-term liquidity risk; a rise increases the buffer.
+  long_term_zh: 長期需看現金流與債務結構；過高現金可能拖累回報。
+  long_term_en: Long-run analysis needs cash flow and debt structure; excess cash may drag returns.
+version: '1.0'
+status: active
+key_terms:
+- term: Cash ratio
+  label_zh: 現金比率
+  label_en: Cash ratio
+  definition_zh: 現金比率以現金及等價物除以流動負債，是最保守的短期流動性指標。
+  definition_en: The cash ratio divides cash and equivalents by current liabilities, the most conservative short-term liquidity
+    measure.

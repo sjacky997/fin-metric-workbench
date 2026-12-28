@@ -1,0 +1,80 @@
+id: general-single-quarter-revenue-growth
+slug: single-quarter-revenue-growth
+name_zh: 單季營收增速 · Single-quarter revenue growth
+name_en: Single-quarter revenue growth
+abbr: Single-quarter revenue growth
+title_zh: 單季營收增速 · Single-quarter revenue growth
+title_en: Single-quarter revenue growth
+subtitle_zh: 季度 · 最新經營拐點
+subtitle_en: Quarterly · latest operating turning point
+category: general
+sector_tags: []
+indicator_types:
+- growth
+frequency: quarterly
+definition_zh: 單季營收增速以本期單季營收除以去年同季，較 TTM 更靈敏地反映最新拐點。
+definition_en: Single-quarter revenue growth divides current-quarter revenue by the prior-year same quarter, more sensitive
+  than TTM to the latest turning point.
+inputs:
+- key: revenue_current_quarter
+  label_zh: 本期單季營收
+  label_en: Current quarter revenue
+  unit: currency
+  placeholder_zh: 例如 300
+  placeholder_en: e.g. 300
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: revenue_prior_year_quarter
+  label_zh: 去年同季營收
+  label_en: Prior-year same-quarter revenue
+  unit: currency
+  placeholder_zh: 例如 250
+  placeholder_en: e.g. 250
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (revenue_current_quarter / revenue_prior_year_quarter - 1) * 100
+  latex: (revenue\_current\_quarter  \div  revenue\_prior\_year\_quarter - 1)  \times  100
+  logic_desc_zh: 以本期單季營收除以去年同季，減一後乘以 100。
+  logic_desc_en: Divide current-quarter by prior-year same-quarter revenue, subtract one, and multiply by 100.
+  edge_cases_zh: 去年同季營收不可為零；需注意季節性。
+  edge_cases_en: Prior-year same-quarter revenue must not be zero; watch seasonality.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 單季營收
+  - 成長
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-revenue-growth
+  - general-growth-acceleration
+interpretation:
+  standard_zh: 沒有統一標準；與 TTM 增速比較可判斷拐點。
+  standard_en: No universal threshold; compare with TTM growth to identify turning points.
+  short_term_zh: 單季增速改善短期可能領先盈利預期；惡化則相反。
+  short_term_en: Improving single-quarter growth can lead earnings expectations; worsening works in reverse.
+  long_term_zh: 長期需看季節性與可持續性；單季波動不應過度外推。
+  long_term_en: Long-run analysis needs seasonality and durability; one quarter should not be overextrapolated.
+version: '1.0'
+status: active
+key_terms:
+- term: Single-quarter revenue growth
+  label_zh: 單季營收增速
+  label_en: Single-quarter revenue growth
+  definition_zh: 單季營收增速以本期單季營收除以去年同季，較 TTM 更靈敏地反映最新拐點。
+  definition_en: Single-quarter revenue growth divides current-quarter revenue by the prior-year same quarter, more sensitive
+    than TTM to the latest turning point.

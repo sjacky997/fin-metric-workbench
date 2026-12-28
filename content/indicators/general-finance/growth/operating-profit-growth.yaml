@@ -1,0 +1,81 @@
+id: general-operating-profit-growth
+slug: operating-profit-growth
+name_zh: 營業利潤增速 · Operating profit growth
+name_en: Operating profit growth
+abbr: Operating profit growth
+title_zh: 營業利潤增速 · Operating profit growth
+title_en: Operating profit growth
+subtitle_zh: 季度 · 核心經營成長
+subtitle_en: Quarterly · core operating growth
+category: general
+sector_tags: []
+indicator_types:
+- growth
+frequency: quarterly
+definition_zh: 營業利潤增速衡量核心經營利潤的同比變化，剔除投資收益與營業外收支。
+definition_en: Operating profit growth measures the year-over-year change in core operating profit, excluding investment income
+  and non-operating items.
+inputs:
+- key: operating_profit_current
+  label_zh: 本期營業利潤
+  label_en: Current operating profit
+  unit: currency
+  placeholder_zh: 例如 120
+  placeholder_en: e.g. 120
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: operating_profit_prior
+  label_zh: 上期營業利潤
+  label_en: Prior operating profit
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (operating_profit_current / operating_profit_prior - 1) * 100
+  latex: (operating\_profit\_current  \div  operating\_profit\_prior - 1)  \times  100
+  logic_desc_zh: 以本期營業利潤除以上期，減一後乘以 100。
+  logic_desc_en: Divide current by prior operating profit, subtract one, and multiply by 100.
+  edge_cases_zh: 上期營業利潤不可為零；負值基期會使增速方向失真。
+  edge_cases_en: Prior operating profit must not be zero; a negative base distorts growth.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 營業利潤
+  - 成長
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-net-profit-growth
+  - general-revenue-growth
+interpretation:
+  standard_zh: 沒有統一標準；與營收增速與利潤率一起看，高於營收增速代表經營槓桿改善。
+  standard_en: No universal threshold; compare with revenue growth and margins; growth above revenue indicates improving operating
+    leverage.
+  short_term_zh: 增速加快短期可能支持盈利預期；放緩則相反。
+  short_term_en: Accelerating growth can support earnings expectations; slowing works in reverse.
+  long_term_zh: 長期需看可持續性與再投資；高增速可能來自低基期。
+  long_term_en: Long-run analysis needs durability and reinvestment; high growth can come from a low base.
+version: '1.0'
+status: active
+key_terms:
+- term: Operating profit growth
+  label_zh: 營業利潤增速
+  label_en: Operating profit growth
+  definition_zh: 營業利潤增速衡量核心經營利潤的同比變化，剔除投資收益與營業外收支。
+  definition_en: Operating profit growth measures the year-over-year change in core operating profit, excluding investment
+    income and non-operating items.

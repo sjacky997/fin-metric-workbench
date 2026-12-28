@@ -1,0 +1,78 @@
+id: general-asset-turnover-change
+slug: asset-turnover-change
+name_zh: 資產周轉率變動 · ATO change
+name_en: ATO change · Asset turnover change
+abbr: ATO change
+title_zh: 資產周轉率變動 · ATO change
+title_en: ATO change · Asset turnover change
+subtitle_zh: 季度 · 周轉率邊際改善
+subtitle_en: Quarterly · marginal change in turnover
+category: general
+sector_tags: []
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: ATO 變動以本期資產周轉率減上期值，觀察周轉效率的邊際改善或惡化。
+definition_en: ATO change subtracts prior asset turnover from the current value to observe marginal improvement or deterioration.
+inputs:
+- key: asset_turnover_current
+  label_zh: 本期資產周轉率
+  label_en: Current asset turnover
+  unit: times
+  placeholder_zh: 例如 0.85
+  placeholder_en: e.g. 0.85
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: asset_turnover_prior
+  label_zh: 上期資產周轉率
+  label_en: Prior asset turnover
+  unit: times
+  placeholder_zh: 例如 0.80
+  placeholder_en: e.g. 0.80
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: asset_turnover_current - asset_turnover_prior
+  latex: asset\_turnover\_current - asset\_turnover\_prior
+  logic_desc_zh: 以本期資產周轉率減上期值。
+  logic_desc_en: Subtract prior asset turnover from the current value.
+  edge_cases_zh: 兩期口徑需一致；正值代表改善。
+  edge_cases_en: Both periods must use the same basis; positive means improvement.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - ATO
+  - 周轉率變動
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-asset-turnover
+  - general-growth-acceleration
+interpretation:
+  standard_zh: 正值代表周轉加速，負值代表減慢；需與營收與資產變化一起看。
+  standard_en: Positive means accelerating turnover and negative slowing; read with revenue and asset changes.
+  short_term_zh: 改善短期可能領先盈利改善；惡化則相反。
+  short_term_en: Improvement can lead earnings improvement; deterioration works the opposite way.
+  long_term_zh: 長期需看持續性；單季變動可能受季節性影響。
+  long_term_en: Long-run analysis needs persistence; single-quarter changes can be seasonal.
+version: '1.0'
+status: active
+key_terms:
+- term: ATO change
+  label_zh: 資產周轉率變動
+  label_en: Asset turnover change
+  definition_zh: ATO 變動以本期資產周轉率減上期值，觀察周轉效率的邊際改善或惡化。
+  definition_en: ATO change subtracts prior asset turnover from the current value to observe marginal improvement or deterioration.

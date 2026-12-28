@@ -1,0 +1,79 @@
+id: general-ocf-to-revenue
+slug: ocf-to-revenue
+name_zh: 經營現金流／營業收入 · OCF/Revenue
+name_en: OCF / Revenue
+abbr: OCF/Revenue
+title_zh: 經營現金流／營業收入 · OCF/Revenue
+title_en: OCF / Revenue
+subtitle_zh: 季度 · 現金流利潤率
+subtitle_en: Quarterly · cash-flow margin
+category: general
+sector_tags: []
+indicator_types:
+- cashflow
+frequency: quarterly
+definition_zh: OCF/Revenue 以經營現金流除以營業收入，衡量現金流利潤率，較不易受應計項目影響。
+definition_en: OCF/Revenue divides operating cash flow by revenue to measure cash-flow margin, which is less affected by accruals.
+inputs:
+- key: operating_cash_flow
+  label_zh: 經營現金流
+  label_en: Operating cash flow
+  unit: currency
+  placeholder_zh: 例如 120
+  placeholder_en: e.g. 120
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: revenue
+  label_zh: 營業收入
+  label_en: Revenue
+  unit: currency
+  placeholder_zh: 例如 1,000
+  placeholder_en: e.g. 1,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: operating_cash_flow / revenue * 100
+  latex: operating\_cash\_flow  \div  revenue  \times  100
+  logic_desc_zh: 以經營現金流除以營業收入，再乘以 100。
+  logic_desc_en: Divide operating cash flow by revenue and multiply by 100.
+  edge_cases_zh: 營業收入不可為零；經營現金流可為負。
+  edge_cases_en: Revenue must not be zero; operating cash flow can be negative.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - OCF/Revenue
+  - 現金流利潤率
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-net-margin
+  - general-ocf-to-net-income
+interpretation:
+  standard_zh: 越高代表現金流轉化越好；行業差異大。
+  standard_en: Higher means better cash conversion; industry differences are large.
+  short_term_zh: 比率下降短期可能代表現金流壓力；上升則改善。
+  short_term_en: A falling ratio can signal cash-flow pressure; a rise improves it.
+  long_term_zh: 長期需與淨利率比較；現金流利潤率持續低於淨利率代表應計項目較多。
+  long_term_en: Compare with net margin; cash-flow margin persistently below net margin implies higher accruals.
+version: '1.0'
+status: active
+key_terms:
+- term: OCF/Revenue
+  label_zh: 經營現金流／營業收入
+  label_en: Operating cash flow to revenue
+  definition_zh: OCF/Revenue 以經營現金流除以營業收入，衡量現金流利潤率，較不易受應計項目影響。
+  definition_en: OCF/Revenue divides operating cash flow by revenue to measure cash-flow margin, which is less affected by
+    accruals.

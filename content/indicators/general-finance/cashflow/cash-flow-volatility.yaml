@@ -1,0 +1,80 @@
+id: general-cash-flow-volatility
+slug: cash-flow-volatility
+name_zh: 現金流波動率 · Cash flow volatility
+name_en: Cash flow volatility
+abbr: Cash flow volatility
+title_zh: 現金流波動率 · Cash flow volatility
+title_en: Cash flow volatility
+subtitle_zh: 季度 · 多年現金流穩定性
+subtitle_en: Quarterly · multi-year cash-flow stability
+category: general
+sector_tags: []
+indicator_types:
+- cashflow
+frequency: quarterly
+definition_zh: 現金流波動率以經營現金流標準差除以平均經營現金流，衡量多年現金流穩定性。
+definition_en: Cash flow volatility divides operating cash flow standard deviation by average operating cash flow to measure
+  multi-year stability.
+inputs:
+- key: cash_flow_standard_deviation
+  label_zh: 經營現金流標準差
+  label_en: Operating cash flow standard deviation
+  unit: currency
+  placeholder_zh: 例如 15
+  placeholder_en: e.g. 15
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: average_cash_flow
+  label_zh: 平均經營現金流
+  label_en: Average operating cash flow
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: cash_flow_standard_deviation / average_cash_flow
+  latex: cash\_flow\_standard\_deviation  \div  average\_cash\_flow
+  logic_desc_zh: 以經營現金流標準差除以平均經營現金流。
+  logic_desc_en: Divide operating cash flow standard deviation by average operating cash flow.
+  edge_cases_zh: 平均經營現金流不可為零或負值；需使用同一多年窗口。
+  edge_cases_en: Average operating cash flow must not be zero or negative; use the same multi-year window.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 現金流波動
+  - 穩定性
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-operating-cashflow
+  - general-ocf-to-net-income
+interpretation:
+  standard_zh: 越低代表現金流越穩定；高 ROIC 但高波動的公司護城河需要打折。
+  standard_en: Lower means more stable cash flow; high ROIC with high volatility deserves a durability discount.
+  short_term_zh: 波動率上升短期可能增加風險溢價；下降則改善。
+  short_term_en: Rising volatility can increase the risk premium short term; a decline improves it.
+  long_term_zh: 長期需看商業模式與周期；高波動行業的穩定公司更稀缺。
+  long_term_en: Long-run analysis needs business model and cycle; stable companies are scarcer in volatile industries.
+version: '1.0'
+status: active
+key_terms:
+- term: Cash flow volatility
+  label_zh: 現金流波動率
+  label_en: Cash flow volatility
+  definition_zh: 現金流波動率以經營現金流標準差除以平均經營現金流，衡量多年現金流穩定性。
+  definition_en: Cash flow volatility divides operating cash flow standard deviation by average operating cash flow to measure
+    multi-year stability.

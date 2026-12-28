@@ -1,0 +1,83 @@
+id: general-cash-flow-current-liabilities
+slug: cash-flow-current-liabilities
+name_zh: 現金流動負債比率 · CCR
+name_en: CCR · Cash flow to current liabilities
+abbr: CCR
+title_zh: 現金流動負債比率 · CCR
+title_en: CCR · Cash flow to current liabilities
+subtitle_zh: 季度 · 現金流覆蓋短期債務
+subtitle_en: Quarterly · cash flow coverage of current liabilities
+category: general
+sector_tags: []
+indicator_types:
+- solvency
+frequency: quarterly
+definition_zh: CCR 以經營淨現金流除以流動負債，衡量以現金流而非流動資產償付短期負債的能力。
+definition_en: CCR divides operating cash flow by current liabilities to measure short-term debt service with cash flow rather
+  than current assets.
+inputs:
+- key: operating_cash_flow
+  label_zh: 經營現金流
+  label_en: Operating cash flow
+  unit: currency
+  placeholder_zh: 例如 60
+  placeholder_en: e.g. 60
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: current_liabilities
+  label_zh: 流動負債
+  label_en: Current liabilities
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: operating_cash_flow / current_liabilities
+  latex: operating\_cash\_flow  \div  current\_liabilities
+  logic_desc_zh: 以經營現金流除以流動負債。
+  logic_desc_en: Divide operating cash flow by current liabilities.
+  edge_cases_zh: 流動負債不可為零；經營現金流可為負。
+  edge_cases_en: Current liabilities must not be zero; operating cash flow can be negative.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: ring
+  tags:
+  - CCR
+  - 現金流
+  - 流動負債
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-operating-cashflow
+  - general-quick-ratio
+interpretation:
+  standard_zh: 大於 1 代表一年經營現金流可覆蓋流動負債；0.5–1 為中等；低於 0.5 需留意。
+  standard_en: Above 1 means operating cash flow covers current liabilities in a year; 0.5–1 is moderate; below 0.5 needs
+    attention.
+  short_term_zh: CCR 上升短期代表償債現金流改善；下降則壓力增加。
+  short_term_en: A rising CCR means improving cash-flow debt service; a decline increases pressure.
+  long_term_zh: 長期需看現金流穩定與季節性；高比率也可能代表負債管理保守。
+  long_term_en: Long-run analysis needs cash-flow stability and seasonality; a high ratio can also mean conservative debt
+    management.
+version: '1.0'
+status: active
+key_terms:
+- term: CCR
+  label_zh: 現金流動負債比率
+  label_en: Cash flow to current liabilities
+  definition_zh: CCR 以經營淨現金流除以流動負債，衡量以現金流而非流動資產償付短期負債的能力。
+  definition_en: CCR divides operating cash flow by current liabilities to measure short-term debt service with cash flow
+    rather than current assets.

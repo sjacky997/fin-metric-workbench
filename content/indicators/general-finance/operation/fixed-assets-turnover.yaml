@@ -1,0 +1,79 @@
+id: general-fixed-assets-turnover
+slug: fixed-assets-turnover
+name_zh: 固定資產周轉率 · Fixed asset turnover
+name_en: Fixed asset turnover
+abbr: Fixed asset turnover
+title_zh: 固定資產周轉率 · Fixed asset turnover
+title_en: Fixed asset turnover
+subtitle_zh: 季度 · 產能利用效率
+subtitle_en: Quarterly · capacity utilisation efficiency
+category: general
+sector_tags: []
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: 固定資產周轉率以營業收入除以平均固定資產，用於觀察重資產行業的產能利用效率。
+definition_en: Fixed asset turnover divides revenue by average fixed assets to gauge capacity utilisation in asset-heavy industries.
+inputs:
+- key: revenue
+  label_zh: 營業收入
+  label_en: Revenue
+  unit: currency
+  placeholder_zh: 例如 1,000
+  placeholder_en: e.g. 1,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: average_fixed_assets
+  label_zh: 平均固定資產
+  label_en: Average fixed assets
+  unit: currency
+  placeholder_zh: 例如 700
+  placeholder_en: e.g. 700
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: revenue / average_fixed_assets
+  latex: revenue  \div  average\_fixed\_assets
+  logic_desc_zh: 以營業收入除以平均固定資產。
+  logic_desc_en: Divide revenue by average fixed assets.
+  edge_cases_zh: 平均固定資產不可為零；需使用同一期間。
+  edge_cases_en: Average fixed assets must not be zero; use the same period.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 固定資產周轉
+  - 產能
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-asset-turnover
+  - general-current-assets-turnover
+interpretation:
+  standard_zh: 越高代表固定資產產出越高；行業差異大。
+  standard_en: Higher means more revenue per unit of fixed assets; industry differences are large.
+  short_term_zh: 周轉率下降短期可能反映產能閒置；上升代表利用改善。
+  short_term_en: A falling turnover can reflect idle capacity; a rise means better utilisation.
+  long_term_zh: 長期需看資本開支與折舊政策；過高可能代表設備老化。
+  long_term_en: Long-run analysis needs capital spending and depreciation policy; too high can indicate ageing assets.
+version: '1.0'
+status: active
+key_terms:
+- term: Fixed asset turnover
+  label_zh: 固定資產周轉率
+  label_en: Fixed asset turnover
+  definition_zh: 固定資產周轉率以營業收入除以平均固定資產，用於觀察重資產行業的產能利用效率。
+  definition_en: Fixed asset turnover divides revenue by average fixed assets to gauge capacity utilisation in asset-heavy
+    industries.

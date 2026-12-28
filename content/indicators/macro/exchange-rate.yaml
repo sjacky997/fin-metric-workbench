@@ -12,21 +12,22 @@ sector_tags: []
 indicator_types:
 - macro
 frequency: daily
-definition_zh: 以人民幣金額除以美元金額，得到每一美元可兌換的人民幣數量。
-definition_en: Divide the CNY amount by the USD amount to obtain the number of yuan per US dollar.
+definition_zh: 以貨幣 1 金額除以貨幣 2 金額，得到 CNY/USD 即期匯率；數值代表每一單位貨幣 2 可兌換的貨幣 1 數量。
+definition_en: Divide currency 1 amount by currency 2 amount to obtain the CNY/USD spot rate; the value is the number of currency
+  1 units per currency 2 unit.
 inputs:
-- key: cny_amount
-  label_zh: 人民幣金額
-  label_en: CNY amount
+- key: currency1
+  label_zh: 貨幣 1 金額（CNY）
+  label_en: Currency 1 amount (CNY)
   unit: currency
   placeholder_zh: 例如 1,000,000
   placeholder_en: e.g. 1,000,000
   required: true
   step: '0.01'
   input_mode: decimal
-- key: usd_amount
-  label_zh: 美元金額
-  label_en: USD amount
+- key: currency2
+  label_zh: 貨幣 2 金額（USD）
+  label_en: Currency 2 amount (USD)
   unit: currency
   placeholder_zh: 例如 1,000,000
   placeholder_en: e.g. 1,000,000
@@ -34,13 +35,15 @@ inputs:
   step: '0.01'
   input_mode: decimal
 formula:
-  expression: cny_amount / usd_amount
-  latex: \text{cny\_amount} \div \text{usd\_amount}
-  logic_desc_zh: 以同一時點的人民幣金額除以美元金額，得到 CNY/USD 報價。
-  logic_desc_en: Divide the CNY amount by the USD amount at the same observation time to obtain the CNY/USD quote.
-  edge_cases_zh: 美元金額不可為零；比較不同報價慣例時應確認是直接報價還是間接報價。
-  edge_cases_en: The USD amount must not be zero; confirm whether the quote convention is direct or indirect when comparing
+  expression: currency1 / currency2
+  latex: \text{currency1} \div \text{currency2}
+  logic_desc_zh: 以同一時點的貨幣 1 金額除以貨幣 2 金額，得到 Exchange_rate 報價。
+  logic_desc_en: Divide currency 1 amount by currency 2 amount at the same observation time to obtain the Exchange_rate quote.
+  edge_cases_zh: 貨幣 2 金額不可為零；比較不同報價慣例時應確認是直接報價還是間接報價。
+  edge_cases_en: Currency 2 amount must not be zero; confirm whether the quote convention is direct or indirect when comparing
     sources.
+  lhs_zh: Exchange_rate
+  lhs_en: Exchange_rate
 output:
   unit: ratio
   precision: 4

@@ -1,0 +1,83 @@
+id: valuation-sp
+slug: sp
+name_zh: SP · 市銷率倒數
+name_en: SP · Sales-to-price
+abbr: SP
+title_zh: SP · 市銷率倒數
+title_en: SP · Sales-to-price
+subtitle_zh: 季度 · 收入相對市值
+subtitle_en: Quarterly · revenue relative to market cap
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: SP 以營業收入（TTM）除以市值，是市銷率的倒數，對虧損或微利企業仍可使用。
+definition_en: SP divides revenue (TTM) by market capitalisation; it is the inverse of P/S and remains usable for loss-making
+  or low-margin companies.
+inputs:
+- key: revenue_ttm
+  label_zh: 營業收入（TTM）
+  label_en: Revenue (TTM)
+  unit: currency
+  placeholder_zh: 例如 800,000,000
+  placeholder_en: e.g. 800,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: market_cap
+  label_zh: 總市值
+  label_en: Market capitalisation
+  unit: currency
+  placeholder_zh: 例如 1,000,000,000
+  placeholder_en: e.g. 1,000,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: revenue_ttm / market_cap * 100
+  latex: revenue\_ttm  \div  market\_cap  \times  100
+  logic_desc_zh: 以營業收入除以總市值，再乘以 100。
+  logic_desc_en: Divide revenue by market capitalisation and multiply by 100.
+  edge_cases_zh: 市值不可為零；收入為負或零的企業不適用。
+  edge_cases_en: Market capitalisation must not be zero; companies with negative or zero revenue are not suitable.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - SP
+  - 估值
+  - 收入因子
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-ps
+  - valuation-pe
+interpretation:
+  standard_zh: SP 越高代表每一元市值的收入越多；需配合利潤率，否則高收入未必有價值。
+  standard_en: A higher SP means more revenue per unit of market value; pair with margins, since high revenue alone need not
+    create value.
+  short_term_zh: SP 上升短期可能帶動收入型估值；下降代表估值變貴或收入下修。
+  short_term_en: A rising SP can support revenue-based valuation; a decline means richer valuation or lower revenue.
+  long_term_zh: 長期 SP 需配合利潤率與現金流；低收入利潤的公司可能高 SP 但低價值。
+  long_term_en: Long-run SP needs margins and cash flow; low-margin companies can have high SP without much value.
+version: '1.0'
+status: active
+key_terms:
+- term: SP
+  label_zh: 市銷率倒數
+  label_en: Sales-to-price
+  definition_zh: SP 以營業收入（TTM）除以市值，是市銷率的倒數，對虧損或微利企業仍可使用。
+  definition_en: SP divides revenue (TTM) by market capitalisation; it is the inverse of P/S and remains usable for loss-making
+    or low-margin companies.
+valuation_group: yield

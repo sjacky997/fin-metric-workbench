@@ -1,0 +1,81 @@
+id: general-total-debt-ebitda
+slug: total-debt-ebitda
+name_zh: 總負債／EBITDA · Debt/EBITDA
+name_en: Total debt / EBITDA
+abbr: Debt/EBITDA
+title_zh: 總負債／EBITDA · Debt/EBITDA
+title_en: Total debt / EBITDA
+subtitle_zh: 季度 · 債務相對經營盈利
+subtitle_en: Quarterly · debt relative to operating earnings
+category: general
+sector_tags: []
+indicator_types:
+- solvency
+frequency: quarterly
+definition_zh: 總債務／EBITDA 衡量以經營盈利覆蓋債務所需的年數，是槓桿的現金流量口徑。
+definition_en: Total debt to EBITDA measures how many years of operating earnings are needed to cover debt, a cash-flow view
+  of leverage.
+inputs:
+- key: total_debt
+  label_zh: 總債務
+  label_en: Total debt
+  unit: currency
+  placeholder_zh: 例如 300
+  placeholder_en: e.g. 300
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: ebitda
+  label_zh: EBITDA
+  label_en: EBITDA
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: total_debt / ebitda
+  latex: total\_debt  \div  ebitda
+  logic_desc_zh: 以總債務除以 EBITDA。
+  logic_desc_en: Divide total debt by EBITDA.
+  edge_cases_zh: EBITDA 不可為零或負值；高負債與負 EBITDA 時不適用。
+  edge_cases_en: EBITDA must not be zero or negative; not suitable with high debt and negative EBITDA.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - Debt/EBITDA
+  - EBITDA
+  - 槓桿
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-debt-to-asset
+  - general-interest-coverage
+interpretation:
+  standard_zh: 一般以 3 倍以下為較保守、3–5 倍為中等、5 倍以上為較高；行業差異大。
+  standard_en: Below 3× is generally conservative, 3–5× moderate, and above 5× higher; industry differences are large.
+  short_term_zh: 倍數上升短期增加償債壓力；下降則改善。
+  short_term_en: A rising multiple increases short-term debt pressure; a decline improves it.
+  long_term_zh: 長期需看 EBITDA 穩定性與債務到期；周期性行業的高倍數風險更大。
+  long_term_en: Long-run analysis needs EBITDA stability and debt maturities; high multiples are riskier in cyclical industries.
+version: '1.0'
+status: active
+key_terms:
+- term: Debt/EBITDA
+  label_zh: 總負債／EBITDA
+  label_en: Total debt to EBITDA
+  definition_zh: 總債務／EBITDA 衡量以經營盈利覆蓋債務所需的年數，是槓桿的現金流量口徑。
+  definition_en: Total debt to EBITDA measures how many years of operating earnings are needed to cover debt, a cash-flow
+    view of leverage.

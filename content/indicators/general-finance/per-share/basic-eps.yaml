@@ -1,0 +1,79 @@
+id: general-basic-eps
+slug: basic-eps
+name_zh: 基本每股收益 · Basic EPS
+name_en: Basic EPS
+abbr: Basic EPS
+title_zh: 基本每股收益 · Basic EPS
+title_en: Basic EPS
+subtitle_zh: 季度 · 歸母淨利潤／加權股數
+subtitle_en: Quarterly · net income / weighted shares
+category: general
+sector_tags: []
+indicator_types:
+- per_share
+frequency: quarterly
+definition_zh: 基本每股收益以歸母淨利潤除以加權平均普通股數。
+definition_en: Basic EPS divides net income attributable to owners by weighted average ordinary shares.
+inputs:
+- key: net_income_attributable
+  label_zh: 歸母淨利潤
+  label_en: Net income attributable to owners
+  unit: currency
+  placeholder_zh: 例如 100,000,000
+  placeholder_en: e.g. 100,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: weighted_average_shares
+  label_zh: 加權平均普通股數
+  label_en: Weighted average ordinary shares
+  unit: number
+  placeholder_zh: 例如 100,000,000
+  placeholder_en: e.g. 100,000,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: net_income_attributable / weighted_average_shares
+  latex: net\_income\_attributable  \div  weighted\_average\_shares
+  logic_desc_zh: 以歸母淨利潤除以加權平均普通股數。
+  logic_desc_en: Divide attributable net income by weighted average ordinary shares.
+  edge_cases_zh: 加權股數不可為零；需使用同一期間。
+  edge_cases_en: Weighted shares must not be zero; use the same period.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - EPS
+  - 每股
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-pe
+  - general-diluted-eps
+interpretation:
+  standard_zh: 沒有統一高低標準；需與股價、增長與股本變化一起看。
+  standard_en: No universal threshold; read with share price, growth, and share count.
+  short_term_zh: EPS 超預期短期可能支持股價；低於預期則相反。
+  short_term_en: An EPS beat can support the share price; a miss works in reverse.
+  long_term_zh: 長期需看每股盈利增長是否被股本稀釋。
+  long_term_en: Long-run analysis needs EPS growth and share dilution.
+version: '1.0'
+status: active
+key_terms:
+- term: Basic EPS
+  label_zh: 基本每股收益
+  label_en: Basic earnings per share
+  definition_zh: 基本每股收益以歸母淨利潤除以加權平均普通股數。
+  definition_en: Basic EPS divides net income attributable to owners by weighted average ordinary shares.

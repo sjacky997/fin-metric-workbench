@@ -1,0 +1,84 @@
+id: valuation-ocfp
+slug: ocfp
+name_zh: OCFP · 經營現金流／市值
+name_en: OCFP · Operating cash flow to market cap
+abbr: OCFP
+title_zh: OCFP · 經營現金流／市值
+title_en: OCFP · Operating cash flow to market cap
+subtitle_zh: 季度 · 現金流估值口徑
+subtitle_en: Quarterly · cash-flow valuation basis
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: OCFP 以經營現金流除以市值，衡量以現金流為錨的估值水平，較盈利難被會計政策扭曲。
+definition_en: OCFP divides operating cash flow by market capitalisation to measure cash-flow-based valuation, which is harder
+  to distort through accounting policy than earnings.
+inputs:
+- key: operating_cash_flow
+  label_zh: 經營現金流
+  label_en: Operating cash flow
+  unit: currency
+  placeholder_zh: 例如 120,000,000
+  placeholder_en: e.g. 120,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: market_cap
+  label_zh: 總市值
+  label_en: Market capitalisation
+  unit: currency
+  placeholder_zh: 例如 1,000,000,000
+  placeholder_en: e.g. 1,000,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: operating_cash_flow / market_cap * 100
+  latex: operating\_cash\_flow  \div  market\_cap  \times  100
+  logic_desc_zh: 以經營現金流除以總市值，再乘以 100。
+  logic_desc_en: Divide operating cash flow by market capitalisation and multiply by 100.
+  edge_cases_zh: 市值不可為零；經營現金流可為負。
+  edge_cases_en: Market capitalisation must not be zero; operating cash flow can be negative.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - OCFP
+  - 估值
+  - 現金流
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-operating-cashflow
+  - general-ocf-to-net-income
+interpretation:
+  standard_zh: OCFP 越高代表現金流回報越高；需與資本開支與現金流穩定性一起看。
+  standard_en: A higher OCFP means a higher cash-flow return; consider capital spending and cash-flow stability.
+  short_term_zh: OCFP 上升短期可能吸引現金流型資金；下降可能反映估值變貴或現金流轉弱。
+  short_term_en: A rising OCFP can attract cash-flow-focused capital; a decline can reflect richer valuation or weaker cash
+    flow.
+  long_term_zh: 長期 OCFP 需結合 FCF 與資本開支；高經營現金流但高資本開支可能不可持續。
+  long_term_en: Long-run OCFP should combine FCF and capital spending; high operating cash flow with high capital spending
+    may not be sustainable.
+version: '1.0'
+status: active
+key_terms:
+- term: OCFP
+  label_zh: 經營現金流／市值
+  label_en: Operating cash flow to market cap
+  definition_zh: OCFP 以經營現金流除以市值，衡量以現金流為錨的估值水平，較盈利難被會計政策扭曲。
+  definition_en: OCFP divides operating cash flow by market capitalisation to measure cash-flow-based valuation, which is
+    harder to distort through accounting policy than earnings.
+valuation_group: yield

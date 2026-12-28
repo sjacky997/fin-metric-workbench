@@ -1,0 +1,80 @@
+id: general-days-sales-outstanding
+slug: days-sales-outstanding
+name_zh: 應收賬款周轉天數 · DSO
+name_en: DSO · Days sales outstanding
+abbr: DSO
+title_zh: 應收賬款周轉天數 · DSO
+title_en: DSO · Days sales outstanding
+subtitle_zh: 季度 · 應收回款天數
+subtitle_en: Quarterly · receivables collection days
+category: general
+sector_tags: []
+indicator_types:
+- operation
+frequency: quarterly
+definition_zh: DSO 以平均應收賬款除以營業收入再乘以 360，衡量平均回款天數。
+definition_en: DSO divides average receivables by revenue and multiplies by 360 to measure average collection days.
+inputs:
+- key: average_receivables
+  label_zh: 平均應收賬款
+  label_en: Average receivables
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: revenue
+  label_zh: 營業收入
+  label_en: Revenue
+  unit: currency
+  placeholder_zh: 例如 1,000
+  placeholder_en: e.g. 1,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: average_receivables / revenue * 360
+  latex: average\_receivables  \div  revenue  \times  360
+  logic_desc_zh: 以平均應收賬款除以營業收入，再乘以 360。
+  logic_desc_en: Divide average receivables by revenue and multiply by 360.
+  edge_cases_zh: 營業收入不可為零；年度天數可按 365 調整。
+  edge_cases_en: Revenue must not be zero; the day count can be adjusted to 365.
+output:
+  unit: number
+  precision: 1
+  suffix_zh: 天
+  suffix_en: days
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - DSO
+  - 應收天數
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-receivables-turnover
+  - general-operating-cycle
+interpretation:
+  standard_zh: 一般以 30 天以下為快、30–60 天為正常、60 天以上為較慢；行業差異大。
+  standard_en: Below 30 days is fast, 30–60 normal, and above 60 slower; industry differences are large.
+  short_term_zh: DSO 上升短期佔用現金；下降則改善現金流。
+  short_term_en: Rising DSO ties up cash short term; a decline improves cash flow.
+  long_term_zh: 長期需看賬齡與客戶集中度；DSO 惡化可能預警壞賬。
+  long_term_en: Long-run analysis needs ageing and customer concentration; worsening DSO can warn of bad debts.
+version: '1.0'
+status: active
+key_terms:
+- term: DSO
+  label_zh: 應收賬款周轉天數
+  label_en: Days sales outstanding
+  definition_zh: DSO 以平均應收賬款除以營業收入再乘以 360，衡量平均回款天數。
+  definition_en: DSO divides average receivables by revenue and multiplies by 360 to measure average collection days.

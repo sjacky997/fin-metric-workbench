@@ -1,0 +1,82 @@
+id: valuation-ep
+slug: ep
+name_zh: EP · 市盈率倒數
+name_en: EP · Earnings yield (inverse P/E)
+abbr: EP
+title_zh: EP · 市盈率倒數
+title_en: EP · Earnings yield (inverse P/E)
+subtitle_zh: 季度 · 淨利潤相對市值
+subtitle_en: Quarterly · net income relative to market cap
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: EP 以淨利潤（TTM）除以總市值，是市盈率的倒數；數值越高代表相對盈利越便宜。
+definition_en: EP divides net income (TTM) by market capitalisation; it is the inverse of P/E, with higher values indicating
+  cheaper earnings.
+inputs:
+- key: net_income_ttm
+  label_zh: 淨利潤（TTM）
+  label_en: Net income (TTM)
+  unit: currency
+  placeholder_zh: 例如 100,000,000
+  placeholder_en: e.g. 100,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: market_cap
+  label_zh: 總市值
+  label_en: Market capitalisation
+  unit: currency
+  placeholder_zh: 例如 1,000,000,000
+  placeholder_en: e.g. 1,000,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: net_income_ttm / market_cap * 100
+  latex: net\_income\_ttm  \div  market\_cap  \times  100
+  logic_desc_zh: 以淨利潤（TTM）除以總市值，再乘以 100。
+  logic_desc_en: Divide net income (TTM) by market capitalisation and multiply by 100.
+  edge_cases_zh: 市值不可為零；虧損公司 EP 為負，需與正盈利公司分開排序。
+  edge_cases_en: Market capitalisation must not be zero; loss-making companies have negative EP and should be ranked separately.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - EP
+  - 估值
+  - 盈利收益率
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-pe
+  - valuation-earnings-yield
+interpretation:
+  standard_zh: EP 越高越便宜，但沒有統一行業門檻；與自身歷史、同業及利率比較。
+  standard_en: A higher EP is cheaper, but there is no universal industry threshold; compare with history, peers, and rates.
+  short_term_zh: EP 上升短期可能吸引價值排序資金；下降代表估值變貴或盈利下修。
+  short_term_en: A rising EP can attract value-screening capital; a decline means richer valuation or lower earnings.
+  long_term_zh: 長期 EP 需與盈利質量及再投資回報一起看；高 EP 可能是價值陷阱。
+  long_term_en: Long-run EP needs earnings quality and reinvestment returns; high EP can be a value trap.
+version: '1.0'
+status: active
+key_terms:
+- term: EP
+  label_zh: 市盈率倒數
+  label_en: Earnings yield (inverse P/E)
+  definition_zh: EP 以淨利潤（TTM）除以總市值，是市盈率的倒數；數值越高代表相對盈利越便宜。
+  definition_en: EP divides net income (TTM) by market capitalisation; it is the inverse of P/E, with higher values indicating
+    cheaper earnings.
+valuation_group: yield

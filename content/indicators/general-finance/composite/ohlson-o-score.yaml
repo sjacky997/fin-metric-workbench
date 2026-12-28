@@ -1,0 +1,167 @@
+id: general-ohlson-o-score
+slug: ohlson-o-score
+name_zh: Ohlson O-Score · 破產風險
+name_en: Ohlson O-Score
+abbr: Ohlson O-Score
+title_zh: Ohlson O-Score · 破產風險
+title_en: Ohlson O-Score
+subtitle_zh: 季度 · Logit 破產風險模型
+subtitle_en: Quarterly · logit bankruptcy-risk model
+category: general
+sector_tags: []
+indicator_types:
+- risk
+frequency: quarterly
+definition_zh: Ohlson O-Score 以九個財務變數的 logistic 回歸（以 logit 表示）估算破產風險，與 Altman Z-Score 形成互補。
+definition_en: Ohlson O-Score estimates bankruptcy risk with a nine-variable logit model, complementing Altman Z-Score.
+inputs:
+- key: total_assets
+  label_zh: 總資產
+  label_en: Total assets
+  unit: currency
+  placeholder_zh: 例如 1,000
+  placeholder_en: e.g. 1,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: gnp_price_index
+  label_zh: GNP 物價指數
+  label_en: GNP price-level index
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+- key: total_liabilities
+  label_zh: 總負債
+  label_en: Total liabilities
+  unit: currency
+  placeholder_zh: 例如 400
+  placeholder_en: e.g. 400
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: working_capital
+  label_zh: 營運資金
+  label_en: Working capital
+  unit: currency
+  placeholder_zh: 例如 200
+  placeholder_en: e.g. 200
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: current_liabilities
+  label_zh: 流動負債
+  label_en: Current liabilities
+  unit: currency
+  placeholder_zh: 例如 150
+  placeholder_en: e.g. 150
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: current_assets
+  label_zh: 流動資產
+  label_en: Current assets
+  unit: currency
+  placeholder_zh: 例如 350
+  placeholder_en: e.g. 350
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: net_income
+  label_zh: 淨利潤
+  label_en: Net income
+  unit: currency
+  placeholder_zh: 例如 80
+  placeholder_en: e.g. 80
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: funds_from_operations
+  label_zh: 經營資金
+  label_en: Funds from operations
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: loss_dummy
+  label_zh: 虧損標記（0／1）
+  label_en: Loss dummy (0/1)
+  unit: number
+  placeholder_zh: 例如 0
+  placeholder_en: e.g. 0
+  required: true
+  step: any
+  input_mode: decimal
+- key: default_dummy
+  label_zh: 違約標記（0／1）
+  label_en: Default dummy (0/1)
+  unit: number
+  placeholder_zh: 例如 0
+  placeholder_en: e.g. 0
+  required: true
+  step: any
+  input_mode: decimal
+- key: change_in_net_income
+  label_zh: 淨利潤變動
+  label_en: Change in net income
+  unit: currency
+  placeholder_zh: 例如 10
+  placeholder_en: e.g. 10
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: -1.32 - 0.407 * log10(total_assets / gnp_price_index) + 6.03 * total_liabilities / total_assets - 1.43 * working_capital
+    / total_assets + 0.0757 * current_liabilities / current_assets - 2.37 * net_income / total_assets - 1.83 * funds_from_operations
+    / total_liabilities + 0.285 * loss_dummy - 1.72 * default_dummy - 0.521 * change_in_net_income
+  latex: -1.32 - 0.407  \times  log10(total\_assets  \div  gnp\_price\_index) + 6.03  \times  total\_liabilities  \div  total\_assets
+    - 1.43  \times  working\_capital  \div  total\_assets + 0.0757  \times  current\_liabilities  \div  current\_assets -
+    2.37  \times  net\_income  \div  total\_assets - 1.83  \times  funds\_from\_operations  \div  total\_liabilities + 0.285  \times  loss\_dummy
+    - 1.72  \times  default\_dummy - 0.521  \times  change\_in\_net\_income
+  logic_desc_zh: 將資產規模、槓桿、流動性、盈利、經營資金、虧損、違約與盈利變動代入原始模型。
+  logic_desc_en: Plug assets, leverage, liquidity, profitability, operating funds, loss/default flags, and earnings change
+    into the original model.
+  edge_cases_zh: 總資產、GNP 指數、總負債與流動資產不可為零；dummy 只可用 0 或 1；模型以 logit 表示，數值越高風險越高。
+  edge_cases_en: Total assets, GNP index, total liabilities, and current assets must not be zero; dummies must be 0 or 1;
+    higher logit means higher risk.
+output:
+  unit: number
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - Ohlson
+  - 破產風險
+  - 綜合評分
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-altman-z-score
+  - general-beneish-m-score
+interpretation:
+  standard_zh: 沒有統一門檻；可轉成機率 1/(1+e^−O) 後比較，或以同業分布排序。
+  standard_en: No universal cutoff; convert to probability 1/(1+e^-O) or rank within peers.
+  short_term_zh: O-Score 上升短期可能提高風險溢價；下降則改善。
+  short_term_en: A rising O-Score can raise risk premium short term; a decline improves it.
+  long_term_zh: 長期需配合現金流與債務到期；模型不是違約的定論。
+  long_term_en: Long-run analysis needs cash flow and maturities; the model is not a definitive default prediction.
+version: '1.0'
+status: active
+key_terms:
+- term: Ohlson O-Score
+  label_zh: Ohlson O-Score
+  label_en: Ohlson O-Score
+  definition_zh: Ohlson O-Score 以九個財務變數的 logistic 回歸（以 logit 表示）估算破產風險，與 Altman Z-Score 形成互補。
+  definition_en: Ohlson O-Score estimates bankruptcy risk with a nine-variable logit model, complementing Altman Z-Score.

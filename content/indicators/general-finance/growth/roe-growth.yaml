@@ -1,0 +1,78 @@
+id: general-roe-growth
+slug: roe-growth
+name_zh: ROE 增速 · ROE growth
+name_en: ROE growth
+abbr: ROE growth
+title_zh: ROE 增速 · ROE growth
+title_en: ROE growth
+subtitle_zh: 季度 · 資本回報改善
+subtitle_en: Quarterly · improving return on equity
+category: general
+sector_tags: []
+indicator_types:
+- growth
+frequency: quarterly
+definition_zh: ROE 增速衡量資本回報效率的同比變化，是質量成長的核心變量。
+definition_en: ROE growth measures the year-over-year change in return on equity, a core quality-growth variable.
+inputs:
+- key: roe_current
+  label_zh: 本期 ROE
+  label_en: Current ROE
+  unit: percent
+  placeholder_zh: 例如 15
+  placeholder_en: e.g. 15
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: roe_prior
+  label_zh: 上期 ROE
+  label_en: Prior ROE
+  unit: percent
+  placeholder_zh: 例如 12
+  placeholder_en: e.g. 12
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (roe_current / roe_prior - 1) * 100
+  latex: (roe\_current  \div  roe\_prior - 1)  \times  100
+  logic_desc_zh: 以本期 ROE 除以上期 ROE，減一後乘以 100。
+  logic_desc_en: Divide current by prior ROE, subtract one, and multiply by 100.
+  edge_cases_zh: 上期 ROE 不可為零或負值；負值基期會使增速失真。
+  edge_cases_en: Prior ROE must not be zero or negative; a negative base distorts growth.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: trend
+  tags:
+  - ROE 增速
+  - 質量成長
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-roe
+  - general-dupond-analysis
+interpretation:
+  standard_zh: 正增長代表資本效率改善；負增長代表惡化。
+  standard_en: Positive growth means improving capital efficiency; negative means deterioration.
+  short_term_zh: ROE 增速轉正短期可能支持質量溢價；轉負則壓力上升。
+  short_term_en: ROE growth turning positive can support a quality premium; turning negative raises pressure.
+  long_term_zh: 長期需看 ROE 可持續性與再投資；高增速可能來自槓桿上升。
+  long_term_en: Long-run analysis needs ROE durability and reinvestment; high growth can come from higher leverage.
+version: '1.0'
+status: active
+key_terms:
+- term: ROE growth
+  label_zh: ROE 增速
+  label_en: ROE growth
+  definition_zh: ROE 增速衡量資本回報效率的同比變化，是質量成長的核心變量。
+  definition_en: ROE growth measures the year-over-year change in return on equity, a core quality-growth variable.

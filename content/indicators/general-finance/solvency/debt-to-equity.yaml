@@ -1,0 +1,81 @@
+id: general-debt-to-equity
+slug: debt-to-equity
+name_zh: 產權比率 · Debt-to-equity
+name_en: DTE · Debt-to-equity
+abbr: DTE
+title_zh: 產權比率 · Debt-to-equity
+title_en: DTE · Debt-to-equity
+subtitle_zh: 季度 · 負債相對股東權益
+subtitle_en: Quarterly · liabilities relative to equity
+category: general
+sector_tags: []
+indicator_types:
+- solvency
+frequency: quarterly
+definition_zh: 產權比率以總負債除以歸母股東權益，從權益角度衡量槓桿，與資產負債率互為鏡像。
+definition_en: Debt-to-equity divides total liabilities by equity attributable to owners, measuring leverage from the equity
+  side and mirroring debt-to-assets.
+inputs:
+- key: total_liabilities
+  label_zh: 總負債
+  label_en: Total liabilities
+  unit: currency
+  placeholder_zh: 例如 300
+  placeholder_en: e.g. 300
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: equity
+  label_zh: 歸母股東權益
+  label_en: Equity attributable to owners
+  unit: currency
+  placeholder_zh: 例如 200
+  placeholder_en: e.g. 200
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: total_liabilities / equity
+  latex: total\_liabilities  \div  equity
+  logic_desc_zh: 以總負債除以歸母股東權益。
+  logic_desc_en: Divide total liabilities by equity attributable to owners.
+  edge_cases_zh: 股東權益不可為零或負值；負權益時比率失去比較意義。
+  edge_cases_en: Equity must not be zero or negative; the ratio becomes hard to compare with negative equity.
+output:
+  unit: times
+  precision: 2
+accounting_notes:
+  standards:
+  - CAS
+  - IFRS
+  - US GAAP
+  adjustment_zh: 不同會計準則對收入、費用、資產與負債分類可能不同；跨公司比較前需統一會計口徑與期間。
+  adjustment_en: Accounting standards classify revenue, expenses, assets, and liabilities differently; normalise the basis
+    and period before comparing companies.
+ui:
+  thumbnail_type: bars
+  tags:
+  - DTE
+  - 產權比率
+  - 槓桿
+relations:
+  macro_factors: []
+  related_indicators:
+  - general-debt-to-asset
+  - general-interest-bearing-debt-ratio
+interpretation:
+  standard_zh: 一般以 1 以下為保守、1–2 為中等、2 以上為較高；銀行與公用事業可更高。
+  standard_en: Below 1 is generally conservative, 1–2 moderate, and above 2 higher; banks and utilities can be higher.
+  short_term_zh: DTE 上升短期提高財務風險；下降則改善。
+  short_term_en: Rising DTE increases short-term financial risk; a decline improves it.
+  long_term_zh: 長期需看債務成本與現金流；高 DTE 在利率上升時更脆弱。
+  long_term_en: Long-run analysis needs debt expense and cash flow; high DTE is more fragile when rates rise.
+version: '1.0'
+status: active
+key_terms:
+- term: DTE
+  label_zh: 產權比率
+  label_en: Debt-to-equity
+  definition_zh: 產權比率以總負債除以歸母股東權益，從權益角度衡量槓桿，與資產負債率互為鏡像。
+  definition_en: Debt-to-equity divides total liabilities by equity attributable to owners, measuring leverage from the equity
+    side and mirroring debt-to-assets.
