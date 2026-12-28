@@ -1,0 +1,92 @@
+id: technical-pivot-points
+slug: pivot-points
+name_zh: Pivot Points · 樞軸點
+name_en: Pivot Points
+abbr: Pivot
+title_zh: Pivot Points · 樞軸點
+title_en: Pivot Points
+subtitle_zh: 日線 · 綜合與其他
+subtitle_en: Daily · composite and miscellaneous
+category: technical
+technical_group: composite
+sector_tags: []
+indicator_types:
+- composite
+frequency: daily
+definition_zh: Pivot Points 以前一日高、低、收盤計算樞軸點，再衍生支撐與阻力位，常用於日內交易。
+definition_en: Pivot Points use the prior high, low, and close to calculate a pivot and derived support and resistance levels,
+  often for intraday trading.
+inputs:
+- key: high
+  label_zh: 前高
+  label_en: Previous high
+  unit: currency
+  placeholder_zh: 例如 110
+  placeholder_en: e.g. 110
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: low
+  label_zh: 前低
+  label_en: Previous low
+  unit: currency
+  placeholder_zh: 例如 90
+  placeholder_en: e.g. 90
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: close
+  label_zh: 前收
+  label_en: Previous close
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (high + low + close) / 3
+  latex: (high + low + close)  \div  3
+  logic_desc_zh: 以高、低、收盤的算術平均計算樞軸點。
+  logic_desc_en: Average the high, low, and close to calculate the pivot.
+  edge_cases_zh: 不適用於缺前一日資料的標的；不同時段需重新計算。
+  edge_cases_en: Not applicable without prior-session data; recalculate for each session.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 日線
+  - 綜合與其他
+  - Pivot
+  - 支撐阻力
+  - 日內
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-fibonacci-retracement
+  - technical-donchian
+interpretation:
+  standard_zh: 價格在樞軸上方偏多、下方偏空；R1／S1 可作日內支撐阻力參考。
+  standard_en: Price above pivot is bullish and below it bearish; R1 and S1 can serve as intraday references.
+  short_term_zh: 價格穿越樞軸短期可能改變日內方向；觸及支撐阻力需留意反應。
+  short_term_en: A pivot cross can shift short-term direction; watch reactions at support and resistance.
+  long_term_zh: 長期需配合其他工具；日內水平每日重算。
+  long_term_en: Long-run use should combine other tools; intraday levels reset daily.
+version: '1.0'
+status: active
+key_terms:
+- term: Pivot Points
+  label_zh: 樞軸點
+  label_en: Pivot Points
+  definition_zh: Pivot Points 以前一日高、低、收盤計算樞軸點，再衍生支撐與阻力位，常用於日內交易。
+  definition_en: Pivot Points use the prior high, low, and close to calculate a pivot and derived support and resistance levels,
+    often for intraday trading.

@@ -49,7 +49,7 @@
   function renderCards() {
     var node = byId('macro-grid');
     if (node) {
-      node.innerHTML = FM.components.indicatorCard.renderGrid(items);
+      node.innerHTML = FM.components.indicatorCard.render(items);
     }
   }
 
@@ -144,7 +144,7 @@
         updateCount();
         updateSource();
         updateTitle();
-      } else if (changedKey === 'view') {
+      } else if (changedKey === 'view' || changedKey === 'layout') {
         updateUrl();
         renderCards();
       }

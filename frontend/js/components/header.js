@@ -20,7 +20,8 @@
       'technical.html': 'technical',
       'search.html': 'search',
       'cases.html': 'cases',
-      'feedback.html': 'feedback'
+      'feedback.html': 'feedback',
+      'settings.html': 'settings'
     };
     var file = path.split('/').pop() || 'index.html';
     if (file === '') {
@@ -46,6 +47,14 @@
       return '<a class="site-nav__link" href="' + esc(item.href) + '"' + current + '>' +
         esc(lang === 'en' ? item.label_en : item.label_zh) + '</a>';
     }).join('');
+    var settingsIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm0 2.1a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4Z" fill="currentColor"/>' +
+      '<path d="m19.4 13.4 1.2.7-1.5 2.6-1.3-.6a7 7 0 0 1-1.4.8l-.2 1.4h-3l-.2-1.4a7 7 0 0 1-1.4-.8l-1.3.6L8.8 15l1.2-.7a7 7 0 0 1 0-1.6l-1.2-.7 1.5-2.6 1.3.6a7 7 0 0 1 1.4-.8l.2-1.4h3l.2 1.4a7 7 0 0 1 1.4.8l1.3-.6 1.5 2.6-1.2.7a7 7 0 0 1 0 1.6Z" fill="currentColor"/>' +
+      '</svg>';
+    var settingsLink = '<a class="site-icon-link' + (active === 'settings' ? ' is-active' : '') +
+      '" href="settings.html" aria-label="' + esc(lang === 'en' ? 'Settings' : '設定') +
+      '" title="' + esc(lang === 'en' ? 'Settings' : '設定') + '"' +
+      (active === 'settings' ? ' aria-current="page"' : '') + '>' + settingsIcon + '</a>';
     var site = FM.config.navigation.site;
     var currentLang = FM.state.get().lang;
     var categoryActive = currentPage() === 'home' ? 'all' : currentPage();
@@ -67,7 +76,7 @@
         '</button>' +
         '<div class="site-header__menu" id="primary-nav">' +
           '<nav class="site-nav" aria-label="' + esc(lang === 'en' ? 'Main navigation' : '主導航') + '">' +
-            links +
+            links + settingsLink +
           '</nav>' +
           '<div class="language-switch" role="group" aria-label="' + esc(lang === 'en' ? 'Language' : '語言') + '">' +
             '<button type="button" class="lang-button' + (currentLang === 'zh' ? ' is-active' : '') + '" data-lang="zh" aria-pressed="' + (currentLang === 'zh') + '">中文</button>' +

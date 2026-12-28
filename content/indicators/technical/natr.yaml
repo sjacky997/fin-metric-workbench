@@ -1,0 +1,80 @@
+id: technical-natr
+slug: natr
+name_zh: NATR · 標準化 ATR
+name_en: NATR · Normalized ATR
+abbr: NATR
+title_zh: NATR · 標準化 ATR
+title_en: NATR · Normalized ATR
+subtitle_zh: 日線 · 波動率與通道
+subtitle_en: Daily · volatility and channels
+category: technical
+technical_group: volatility
+sector_tags: []
+indicator_types:
+- volatility
+frequency: daily
+definition_zh: NATR 以 ATR 除以價格，將波動標準化，便於比較不同價格的標的。
+definition_en: NATR divides ATR by price to normalise volatility across instruments with different price levels.
+inputs:
+- key: atr
+  label_zh: ATR
+  label_en: ATR
+  unit: currency
+  placeholder_zh: 例如 2
+  placeholder_en: e.g. 2
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: close
+  label_zh: 收盤價
+  label_en: Close
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: atr / close * 100
+  latex: atr  \div  close  \times  100
+  logic_desc_zh: 以 ATR 除以收盤價，再乘以 100。
+  logic_desc_en: Divide ATR by the close and multiply by 100.
+  edge_cases_zh: 收盤價不可為零；ATR 需與收盤價同一期間。
+  edge_cases_en: Close must not be zero; ATR and close must use the same period.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 波動率與通道
+  - NATR
+  - ATR
+  - 跨標的
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-atr
+  - technical-volatility
+interpretation:
+  standard_zh: NATR 越高代表相對波動越大；可用於跨資產比較，沒有統一的低高閾值。
+  standard_en: A higher NATR means higher relative volatility; it supports cross-asset comparison without a universal threshold.
+  short_term_zh: NATR 上升短期代表波動增加；下降代表波動收斂。
+  short_term_en: A rising NATR means higher short-term volatility; a decline means contraction.
+  long_term_zh: 長期 NATR 有助於倉位大小控制；需留意趨勢與市場狀態。
+  long_term_en: Long-run NATR helps position sizing; consider trend and market regime.
+version: '1.0'
+status: active
+key_terms:
+- term: NATR
+  label_zh: 標準化 ATR
+  label_en: Normalized ATR
+  definition_zh: NATR 以 ATR 除以價格，將波動標準化，便於比較不同價格的標的。
+  definition_en: NATR divides ATR by price to normalise volatility across instruments with different price levels.

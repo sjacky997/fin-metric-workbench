@@ -1,0 +1,80 @@
+id: technical-cmo
+slug: cmo
+name_zh: CMO · 錢德動量振盪器
+name_en: CMO · Chande Momentum Oscillator
+abbr: CMO
+title_zh: CMO · 錢德動量振盪器
+title_en: CMO · Chande Momentum Oscillator
+subtitle_zh: 日線 · 動量與震盪
+subtitle_en: Daily · momentum and oscillators
+category: technical
+technical_group: momentum
+sector_tags: []
+indicator_types:
+- momentum
+frequency: daily
+definition_zh: CMO 以期間上漲與下跌動能的比例衡量動量，範圍約 −100 到 +100。
+definition_en: CMO measures momentum from the ratio of gains and losses over a period, broadly between -100 and +100.
+inputs:
+- key: sum_gains
+  label_zh: 期間上漲總和
+  label_en: Sum of gains
+  unit: currency
+  placeholder_zh: 例如 60
+  placeholder_en: e.g. 60
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: sum_losses
+  label_zh: 期間下跌總和
+  label_en: Sum of losses
+  unit: currency
+  placeholder_zh: 例如 40
+  placeholder_en: e.g. 40
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (sum_gains - sum_losses) / (sum_gains + sum_losses) * 100
+  latex: (sum\_gains - sum\_losses)  \div  (sum\_gains + sum\_losses)  \times  100
+  logic_desc_zh: 以上漲減下跌，除以上漲加下跌，再乘以 100。
+  logic_desc_en: Subtract losses from gains, divide by gains plus losses, and multiply by 100.
+  edge_cases_zh: 上漲與下跌總和不可同時為零；需使用同一期間。
+  edge_cases_en: Gains and losses cannot both be zero; use the same period.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: flow
+  tags:
+  - 日線
+  - 動量與震盪
+  - CMO
+  - 動量
+  - 超買超賣
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-rsi
+  - technical-mom
+interpretation:
+  standard_zh: 高於 +50 視為超買，低於 −50 視為超賣。
+  standard_en: Above +50 is overbought and below -50 oversold.
+  short_term_zh: CMO 快速回落短期可能代表上漲動能減弱；快速上升則相反。
+  short_term_en: A rapid CMO decline can mean fading upward momentum; a rapid rise works the opposite way.
+  long_term_zh: 長期 CMO 維持正值代表多頭動能；反覆穿越零軸代表動能搖擺。
+  long_term_en: A persistently positive CMO indicates bullish momentum; repeated zero crossings show swinging momentum.
+version: '1.0'
+status: active
+key_terms:
+- term: CMO
+  label_zh: 錢德動量振盪器
+  label_en: Chande Momentum Oscillator
+  definition_zh: CMO 以期間上漲與下跌動能的比例衡量動量，範圍約 −100 到 +100。
+  definition_en: CMO measures momentum from the ratio of gains and losses over a period, broadly between -100 and +100.

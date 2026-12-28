@@ -168,7 +168,7 @@ check('explains the API calculation source in the result panel', () => {
 
 check('renders explanatory diagrams for every technical indicator', () => {
   const technical = indicators.filter((indicator) => indicator.category === 'technical');
-  assert.strictEqual(technical.length, 12);
+  assert.strictEqual(technical.length, 56);
   technical.forEach((indicator) => {
     const html = FM.components.indicatorDiagram.renderHtml(indicator);
     assert.match(html, new RegExp('data-diagram-id="' + indicator.id + '"'));

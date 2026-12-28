@@ -79,3 +79,4 @@ key_terms:
   label_en: Simple moving average
   definition_zh: 一段期間收盤價的算術平均。
   definition_en: Arithmetic average of closing prices over a period.
+technical_group: trend

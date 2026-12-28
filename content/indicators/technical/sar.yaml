@@ -1,0 +1,94 @@
+id: technical-sar
+slug: sar
+name_zh: SAR · 拋物轉向系統
+name_en: SAR · Parabolic SAR
+abbr: SAR
+title_zh: SAR · 拋物轉向系統
+title_en: SAR · Parabolic SAR
+subtitle_zh: 日線 · 趨勢與均線
+subtitle_en: Daily · trend and moving averages
+category: technical
+technical_group: trend
+sector_tags: []
+indicator_types:
+- trend
+frequency: daily
+definition_zh: Parabolic SAR 以加速因子與極值點逐步移動止損位，提供趨勢方向與反轉價位。
+definition_en: Parabolic SAR steps a stop level using an acceleration factor and the extreme point to show trend direction
+  and reversal levels.
+inputs:
+- key: previous_sar
+  label_zh: 前期 SAR
+  label_en: Previous SAR
+  unit: currency
+  placeholder_zh: 例如 98
+  placeholder_en: e.g. 98
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: extreme_point
+  label_zh: 極值點
+  label_en: Extreme point
+  unit: currency
+  placeholder_zh: 例如 110
+  placeholder_en: e.g. 110
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: acceleration_factor
+  label_zh: 加速因子
+  label_en: Acceleration factor
+  unit: number
+  placeholder_zh: 例如 0.02
+  placeholder_en: e.g. 0.02
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: previous_sar + acceleration_factor * (extreme_point - previous_sar)
+  latex: previous\_sar + acceleration\_factor  \times  (extreme\_point - previous\_sar)
+  logic_desc_zh: 以前期 SAR 為起點，將極值點與前期 SAR 的差距乘以加速因子後加回。
+  logic_desc_en: Start from the previous SAR and add the gap between the extreme point and the previous SAR multiplied by
+    the acceleration factor.
+  edge_cases_zh: 加速因子通常小於 1；極值點需隨趨勢更新。
+  edge_cases_en: The acceleration factor is typically below 1; the extreme point must be updated as the trend extends.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 日線
+  - 趨勢與均線
+  - SAR
+  - 止損
+  - 趨勢
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-supertrend
+  - technical-atr
+interpretation:
+  standard_zh: 價格在 SAR 上方通常視為上升趨勢，跌破 SAR 可能反轉；SAR 亦用作追蹤止損。
+  standard_en: Price above SAR is usually read as uptrend; a break below SAR may reverse. SAR is also used as a trailing stop.
+  short_term_zh: 價格穿越 SAR 短期可能觸發反轉或止損；加速因子越高，SAR 越貼近價格。
+  short_term_en: A price cross through SAR can quickly trigger a reversal or stop; a higher acceleration factor keeps SAR
+    closer to price.
+  long_term_zh: SAR 不宜單獨使用，需配合趨勢與波動；反覆穿越會產生假訊號。
+  long_term_en: SAR should not be used alone; combine it with trend and volatility, as repeated crosses can create false signals.
+version: '1.0'
+status: active
+key_terms:
+- term: SAR
+  label_zh: 拋物轉向系統
+  label_en: Parabolic SAR
+  definition_zh: Parabolic SAR 以加速因子與極值點逐步移動止損位，提供趨勢方向與反轉價位。
+  definition_en: Parabolic SAR steps a stop level using an acceleration factor and the extreme point to show trend direction
+    and reversal levels.

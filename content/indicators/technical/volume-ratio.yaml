@@ -12,8 +12,9 @@ sector_tags: []
 indicator_types:
 - volume
 frequency: daily
-definition_zh: 量比把當期成交量除以平均成交量，衡量交易活躍程度。
-definition_en: Volume ratio divides current volume by average volume to measure trading activity relative to normal.
+definition_zh: 量比把當期成交量除以平均成交量，衡量交易活躍程度；亦稱 RVOL。
+definition_en: Volume ratio divides current volume by average volume to measure trading activity relative to normal; also
+  known as RVOL.
 inputs:
 - key: current_volume
   label_zh: 當期成交量
@@ -55,6 +56,9 @@ ui:
   - 日線
   - 成交量
   - 量比
+  - RVOL
+  - Relative Volume
+  - 相對成交量
 relations:
   macro_factors: []
   related_indicators:
@@ -71,3 +75,4 @@ interpretation:
     caution.
   long_term_zh: 長期量能趨勢可輔助判斷資金參與度，但需配合價格結構。
   long_term_en: Long-run volume trends can help gauge participation, but need price structure for context.
+technical_group: volume

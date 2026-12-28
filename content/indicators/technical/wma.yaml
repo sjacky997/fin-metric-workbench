@@ -1,0 +1,82 @@
+id: technical-wma
+slug: wma
+name_zh: WMA · 加權移動平均
+name_en: WMA · Weighted Moving Average
+abbr: WMA
+title_zh: WMA · 加權移動平均
+title_en: WMA · Weighted Moving Average
+subtitle_zh: 日線 · 趨勢與均線
+subtitle_en: Daily · trend and moving averages
+category: technical
+technical_group: trend
+sector_tags: []
+indicator_types:
+- trend
+frequency: daily
+definition_zh: WMA 對各期價格給予線性遞增權重，近期價格權重較高，較 SMA 更敏感。
+definition_en: WMA applies linearly increasing weights to prices, giving recent prices more weight and making it more responsive
+  than SMA.
+inputs:
+- key: weighted_price_sum
+  label_zh: 價格×權重總和
+  label_en: Weighted price sum
+  unit: number
+  placeholder_zh: 例如 1,050
+  placeholder_en: e.g. 1,050
+  required: true
+  step: any
+  input_mode: decimal
+- key: weight_sum
+  label_zh: 權重總和
+  label_en: Weight sum
+  unit: number
+  placeholder_zh: 例如 10
+  placeholder_en: e.g. 10
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: weighted_price_sum / weight_sum
+  latex: weighted\_price\_sum  \div  weight\_sum
+  logic_desc_zh: 以價格乘權重的總和，除以權重總和。
+  logic_desc_en: Divide the sum of price times weight by the total weight.
+  edge_cases_zh: 權重總和不可為零；權重與價格需使用同一期間。
+  edge_cases_en: The weight sum must not be zero; weights and prices must use the same period.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 日線
+  - 趨勢與均線
+  - WMA
+  - 加權均線
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-sma
+  - technical-hma
+interpretation:
+  standard_zh: 價格在 WMA 上方代表短期平均成本向上；下方代表向下。
+  standard_en: Price above WMA suggests the short-term average is rising; below it suggests the opposite.
+  short_term_zh: WMA 轉向通常比 SMA 更早，但假訊號也更多。
+  short_term_en: WMA turns earlier than SMA, but can produce more false signals.
+  long_term_zh: 長期 WMA 與價格方向一致時趨勢較可信；均線交叉可作參考。
+  long_term_en: A long-run WMA aligned with price makes the trend more reliable; crosses can be used as reference.
+version: '1.0'
+status: active
+key_terms:
+- term: WMA
+  label_zh: 加權移動平均
+  label_en: Weighted Moving Average
+  definition_zh: WMA 對各期價格給予線性遞增權重，近期價格權重較高，較 SMA 更敏感。
+  definition_en: WMA applies linearly increasing weights to prices, giving recent prices more weight and making it more responsive
+    than SMA.

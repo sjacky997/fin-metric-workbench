@@ -1,0 +1,81 @@
+id: technical-vwma
+slug: vwma
+name_zh: VWMA · 成交量加權移動平均
+name_en: VWMA · Volume Weighted Moving Average
+abbr: VWMA
+title_zh: VWMA · 成交量加權移動平均
+title_en: VWMA · Volume Weighted Moving Average
+subtitle_zh: 日線 · 成交量與資金流
+subtitle_en: Daily · volume and money flow
+category: technical
+technical_group: volume
+sector_tags: []
+indicator_types:
+- volume
+frequency: daily
+definition_zh: VWMA 是移動視窗版本的成交量加權平均價，用於確認趨勢。
+definition_en: VWMA is the rolling-window version of volume-weighted average price and is used to confirm trends.
+inputs:
+- key: price_volume_sum
+  label_zh: 視窗內價格×成交量總和
+  label_en: Window price-volume sum
+  unit: number
+  placeholder_zh: 例如 10,000,000
+  placeholder_en: e.g. 10,000,000
+  required: true
+  step: any
+  input_mode: decimal
+- key: volume_sum
+  label_zh: 視窗內成交量總和
+  label_en: Window volume sum
+  unit: number
+  placeholder_zh: 例如 100,000
+  placeholder_en: e.g. 100,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: price_volume_sum / volume_sum
+  latex: price\_volume\_sum  \div  volume\_sum
+  logic_desc_zh: 以視窗內的價格乘成交量總和除以成交量總和。
+  logic_desc_en: Divide the window sum of price times volume by window volume.
+  edge_cases_zh: 成交量總和不可為零；視窗需一致。
+  edge_cases_en: Volume sum must not be zero; the window must be consistent.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 成交量與資金流
+  - VWMA
+  - 成交量
+  - 均線
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-vwap
+  - technical-sma
+interpretation:
+  standard_zh: 價格在 VWMA 上方代表量價平均支撐；下方代表壓力。
+  standard_en: Price above VWMA suggests volume-weighted support; below VWMA suggests resistance.
+  short_term_zh: VWMA 轉向短期可能確認量能趨勢。
+  short_term_en: A VWMA turn can confirm short-term volume-weighted trend.
+  long_term_zh: 長期 VWMA 與價格同向代表趨勢健康；背離需留意。
+  long_term_en: A long-run VWMA aligned with price is healthier; divergences need attention.
+version: '1.0'
+status: active
+key_terms:
+- term: VWMA
+  label_zh: 成交量加權移動平均
+  label_en: Volume Weighted Moving Average
+  definition_zh: VWMA 是移動視窗版本的成交量加權平均價，用於確認趨勢。
+  definition_en: VWMA is the rolling-window version of volume-weighted average price and is used to confirm trends.

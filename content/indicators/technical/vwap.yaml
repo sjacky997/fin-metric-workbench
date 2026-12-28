@@ -1,0 +1,81 @@
+id: technical-vwap
+slug: vwap
+name_zh: VWAP · 成交量加權平均價
+name_en: VWAP · Volume Weighted Average Price
+abbr: VWAP
+title_zh: VWAP · 成交量加權平均價
+title_en: VWAP · Volume Weighted Average Price
+subtitle_zh: 日線 · 成交量與資金流
+subtitle_en: Daily · volume and money flow
+category: technical
+technical_group: volume
+sector_tags: []
+indicator_types:
+- volume
+frequency: daily
+definition_zh: VWAP 以成交量加權計算平均價格，常作為日內交易的參考基準。
+definition_en: VWAP weights average price by volume and is commonly used as an intraday reference.
+inputs:
+- key: price_volume_sum
+  label_zh: 價格×成交量總和
+  label_en: Price-volume sum
+  unit: number
+  placeholder_zh: 例如 10,000,000
+  placeholder_en: e.g. 10,000,000
+  required: true
+  step: any
+  input_mode: decimal
+- key: volume_sum
+  label_zh: 成交量總和
+  label_en: Volume sum
+  unit: number
+  placeholder_zh: 例如 100,000
+  placeholder_en: e.g. 100,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: price_volume_sum / volume_sum
+  latex: price\_volume\_sum  \div  volume\_sum
+  logic_desc_zh: 以價格乘成交量的總和除以成交量總和。
+  logic_desc_en: Divide the sum of price times volume by total volume.
+  edge_cases_zh: 成交量總和不可為零；價格與成交量需使用同一時段。
+  edge_cases_en: Volume sum must not be zero; price and volume must use the same session.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 成交量與資金流
+  - VWAP
+  - 成交量
+  - 均價
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-vwma
+  - technical-sma
+interpretation:
+  standard_zh: 價格在 VWAP 上方代表買方平均成本較低；下方代表賣方壓力。
+  standard_en: Price above VWAP suggests buyers average below current price; below VWAP suggests selling pressure.
+  short_term_zh: 價格穿越 VWAP 短期可能代表日內強弱轉換。
+  short_term_en: A VWAP cross can indicate a short-term intraday strength shift.
+  long_term_zh: 長期 VWAP 需按時段重置；不同窗口需使用不同數據。
+  long_term_en: Long-run VWAP resets by session; different windows need different data.
+version: '1.0'
+status: active
+key_terms:
+- term: VWAP
+  label_zh: 成交量加權平均價
+  label_en: Volume Weighted Average Price
+  definition_zh: VWAP 以成交量加權計算平均價格，常作為日內交易的參考基準。
+  definition_en: VWAP weights average price by volume and is commonly used as an intraday reference.

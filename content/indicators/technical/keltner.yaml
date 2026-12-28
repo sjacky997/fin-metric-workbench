@@ -1,0 +1,84 @@
+id: technical-keltner
+slug: keltner
+name_zh: Keltner · 肯特納通道
+name_en: Keltner Channels
+abbr: Keltner
+title_zh: Keltner · 肯特納通道
+title_en: Keltner Channels
+subtitle_zh: 日線 · 波動率與通道
+subtitle_en: Daily · volatility and channels
+category: technical
+technical_group: volatility
+sector_tags: []
+indicator_types:
+- volatility
+frequency: daily
+definition_zh: 肯特納通道以 EMA 為中軌，加減 ATR 倍數形成上下軌；此卡計算通道寬度。
+definition_en: Keltner Channels use an EMA as the midline with ATR-based upper and lower bands; this card calculates channel
+  width.
+inputs:
+- key: multiplier
+  label_zh: ATR 倍數
+  label_en: ATR multiplier
+  unit: number
+  placeholder_zh: 例如 2
+  placeholder_en: e.g. 2
+  required: true
+  step: any
+  input_mode: decimal
+- key: atr
+  label_zh: ATR
+  label_en: ATR
+  unit: currency
+  placeholder_zh: 例如 2
+  placeholder_en: e.g. 2
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: 2 * multiplier * atr
+  latex: 2  \times  multiplier  \times  atr
+  logic_desc_zh: 以 2 倍 ATR 倍數乘 ATR，得到上下軌距離。
+  logic_desc_en: Multiply 2 by the ATR multiplier and ATR to get the distance between the bands.
+  edge_cases_zh: ATR 需與通道期間一致；倍數通常大於零。
+  edge_cases_en: ATR should match the channel period; the multiplier is normally positive.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 波動率與通道
+  - Keltner
+  - ATR
+  - 通道
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-bollinger-width
+  - technical-atr
+interpretation:
+  standard_zh: 寬度擴張代表波動增加；價格突破上軌或下軌可作趨勢參考。
+  standard_en: Expanding width indicates higher volatility; a break above the upper or below the lower band can indicate trend.
+  short_term_zh: 寬度擴張且價格沿上軌上行，短期趨勢較強；收窄代表波動回落。
+  short_term_en: Expanding width with price riding the upper band is a stronger short-term trend; contraction means lower
+    volatility.
+  long_term_zh: 長期通道寬度與波動率相關；與布林帶相比，Keltner 較不受極端價格影響。
+  long_term_en: Long-run width tracks volatility; unlike Bollinger, Keltner is less driven by extreme prices.
+version: '1.0'
+status: active
+key_terms:
+- term: Keltner Channels
+  label_zh: 肯特納通道
+  label_en: Keltner Channels
+  definition_zh: 肯特納通道以 EMA 為中軌，加減 ATR 倍數形成上下軌；此卡計算通道寬度。
+  definition_en: Keltner Channels use an EMA as the midline with ATR-based upper and lower bands; this card calculates channel
+    width.

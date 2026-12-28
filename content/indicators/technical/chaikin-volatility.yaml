@@ -1,0 +1,80 @@
+id: technical-chaikin-volatility
+slug: chaikin-volatility
+name_zh: Chaikin Volatility · 蔡金波動率
+name_en: Chaikin Volatility
+abbr: Chaikin Volatility
+title_zh: Chaikin Volatility · 蔡金波動率
+title_en: Chaikin Volatility
+subtitle_zh: 日線 · 波動率與通道
+subtitle_en: Daily · volatility and channels
+category: technical
+technical_group: volatility
+sector_tags: []
+indicator_types:
+- volatility
+frequency: daily
+definition_zh: Chaikin Volatility 衡量高低價差的擴張或收縮，用於判斷波動率趨勢。
+definition_en: Chaikin Volatility measures expansion or contraction in the high-low range to gauge volatility trends.
+inputs:
+- key: ema_range_current
+  label_zh: 本期 EMA 高低價差
+  label_en: Current EMA high-low range
+  unit: currency
+  placeholder_zh: 例如 12
+  placeholder_en: e.g. 12
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: ema_range_previous
+  label_zh: 前期 EMA 高低價差
+  label_en: Previous EMA high-low range
+  unit: currency
+  placeholder_zh: 例如 10
+  placeholder_en: e.g. 10
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (ema_range_current - ema_range_previous) / ema_range_previous * 100
+  latex: (ema\_range\_current - ema\_range\_previous)  \div  ema\_range\_previous  \times  100
+  logic_desc_zh: 以本期與前期 EMA 高低價差的變化率計算。
+  logic_desc_en: Calculate the percentage change in the EMA high-low range versus the prior period.
+  edge_cases_zh: 前期高低價差不可為零；需使用同一期間與 EMA 長度。
+  edge_cases_en: The prior range must not be zero; use the same period and EMA length.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 波動率與通道
+  - Chaikin
+  - 波動率
+  - 高低價差
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-atr
+  - technical-natr
+interpretation:
+  standard_zh: 數值上升代表波動擴張，下降代表收縮；沒有單一高低標準。
+  standard_en: A rising value means volatility expansion and a falling value contraction; there is no single threshold.
+  short_term_zh: 快速上升短期可能伴隨突破或風險擴大；下降代表區間收縮。
+  short_term_en: A rapid rise can accompany breakouts or rising risk; a decline means range contraction.
+  long_term_zh: 長期波動擴張後常伴隨回歸；需配合價格方向。
+  long_term_en: Long-run volatility expansion often mean-reverts; combine with price direction.
+version: '1.0'
+status: active
+key_terms:
+- term: Chaikin Volatility
+  label_zh: 蔡金波動率
+  label_en: Chaikin Volatility
+  definition_zh: Chaikin Volatility 衡量高低價差的擴張或收縮，用於判斷波動率趨勢。
+  definition_en: Chaikin Volatility measures expansion or contraction in the high-low range to gauge volatility trends.

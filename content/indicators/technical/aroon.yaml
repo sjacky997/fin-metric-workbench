@@ -1,0 +1,80 @@
+id: technical-aroon
+slug: aroon
+name_zh: Aroon · 阿隆指標
+name_en: Aroon
+abbr: Aroon
+title_zh: Aroon · 阿隆指標
+title_en: Aroon
+subtitle_zh: 日線 · 趨勢與均線
+subtitle_en: Daily · trend and moving averages
+category: technical
+technical_group: trend
+sector_tags: []
+indicator_types:
+- trend
+frequency: daily
+definition_zh: Aroon 衡量價格創新高或新低距今的期數，用來判斷趨勢新鮮度；此卡計算 Aroon Up。
+definition_en: Aroon measures how recently price made a high or low; this card calculates Aroon Up.
+inputs:
+- key: period
+  label_zh: 計算期間
+  label_en: Lookback period
+  unit: number
+  placeholder_zh: 例如 25
+  placeholder_en: e.g. 25
+  required: true
+  step: any
+  input_mode: decimal
+- key: periods_since_high
+  label_zh: 距上次新高期數
+  label_en: Periods since high
+  unit: number
+  placeholder_zh: 例如 2
+  placeholder_en: e.g. 2
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: ((period - periods_since_high) / period) * 100
+  latex: ((period - periods\_since\_high)  \div  period)  \times  100
+  logic_desc_zh: 以期間減去距新高期數，再除以期間並乘以 100。
+  logic_desc_en: Subtract periods since the high from the lookback, divide by the lookback, and multiply by 100.
+  edge_cases_zh: 期間必須大於零；距新高期數不可超過期間。
+  edge_cases_en: The lookback must be greater than zero; periods since the high cannot exceed the lookback.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 日線
+  - 趨勢與均線
+  - Aroon
+  - 趨勢新鮮度
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-adx-dmi
+  - technical-donchian
+interpretation:
+  standard_zh: 一般以 Aroon 高於 70 為強趨勢、低於 30 為弱趨勢；Aroon Up 接近 100 表示近期創新高。
+  standard_en: Aroon above 70 is often a strong trend and below 30 weak; Aroon Up near 100 means a recent new high.
+  short_term_zh: Aroon Up 快速上升且維持高位，短期可能延續升勢；快速下降代表趨勢新鮮度減弱。
+  short_term_en: A rapidly rising Aroon Up at high levels can support further strength; a sharp decline means the trend is
+    aging.
+  long_term_zh: 長期高 Aroon 代表持續創新高；高低交錯則偏向區間。
+  long_term_en: Sustained high Aroon indicates persistent new highs; alternating readings suggest a range.
+version: '1.0'
+status: active
+key_terms:
+- term: Aroon
+  label_zh: 阿隆指標
+  label_en: Aroon
+  definition_zh: Aroon 衡量價格創新高或新低距今的期數，用來判斷趨勢新鮮度；此卡計算 Aroon Up。
+  definition_en: Aroon measures how recently price made a high or low; this card calculates Aroon Up.

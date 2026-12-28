@@ -1,0 +1,86 @@
+id: technical-kdj
+slug: kdj
+name_zh: KDJ · 隨機指標
+name_en: KDJ
+abbr: KDJ
+title_zh: KDJ · 隨機指標
+title_en: KDJ
+subtitle_zh: 日線 · 動量與震盪
+subtitle_en: Daily · momentum and oscillators
+category: technical
+technical_group: momentum
+sector_tags: []
+indicator_types:
+- momentum
+frequency: daily
+definition_zh: KDJ 是隨機指標變體，K 與 D 為平滑後的隨機值，J 等於 3K − 2D，對轉折更敏感。
+definition_en: 'KDJ is a stochastic variant: K and D are smoothed stochastic values and J equals 3K - 2D, making it more sensitive
+  to turns.'
+inputs:
+- key: k_value
+  label_zh: K 值
+  label_en: K value
+  unit: number
+  placeholder_zh: 例如 80
+  placeholder_en: e.g. 80
+  required: true
+  step: any
+  input_mode: decimal
+- key: d_value
+  label_zh: D 值
+  label_en: D value
+  unit: number
+  placeholder_zh: 例如 70
+  placeholder_en: e.g. 70
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: 3 * k_value - 2 * d_value
+  latex: 3  \times  k\_value - 2  \times  d\_value
+  logic_desc_zh: 以 J = 3K − 2D 計算 J 線。
+  logic_desc_en: Calculate the J line as 3K - 2D.
+  edge_cases_zh: K、D 通常介於 0 到 100；J 可超出此範圍。
+  edge_cases_en: K and D are normally between 0 and 100; J can move outside that range.
+output:
+  unit: number
+  precision: 1
+  suffix_zh: 點
+  suffix_en: pts
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: flow
+  tags:
+  - 日線
+  - 動量與震盪
+  - KDJ
+  - K
+  - D
+  - J
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-stochastic-k
+  - technical-rsi
+interpretation:
+  standard_zh: K／D 高於 80 視為超買、低於 20 視為超賣；J 更敏感。
+  standard_en: K or D above 80 is overbought and below 20 oversold; J is more sensitive.
+  short_term_zh: K／D 在高位轉向下時，短期可能出現回落；低位轉向上則可能反彈。
+  short_term_en: K or D turning down from high levels can precede short-term pullbacks; turning up from low levels can precede
+    rebounds.
+  long_term_zh: 長期需配合趨勢與成交量；頻繁交叉在盤整市容易產生假訊號。
+  long_term_en: Long-run use should combine trend and volume; frequent crosses in a range produce false signals.
+version: '1.0'
+status: active
+key_terms:
+- term: KDJ
+  label_zh: 隨機指標
+  label_en: KDJ
+  definition_zh: KDJ 是隨機指標變體，K 與 D 為平滑後的隨機值，J 等於 3K − 2D，對轉折更敏感。
+  definition_en: 'KDJ is a stochastic variant: K and D are smoothed stochastic values and J equals 3K - 2D, making it more
+    sensitive to turns.'

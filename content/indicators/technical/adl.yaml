@@ -1,0 +1,91 @@
+id: technical-adl
+slug: adl
+name_zh: ADL · 騰落指標
+name_en: ADL · Advance-Decline Line
+abbr: ADL
+title_zh: ADL · 騰落指標
+title_en: ADL · Advance-Decline Line
+subtitle_zh: 日線 · 成交量與資金流
+subtitle_en: Daily · volume and money flow
+category: technical
+technical_group: volume
+sector_tags: []
+indicator_types:
+- volume
+frequency: daily
+definition_zh: ADL 累積上漲與下跌家數的差距，衡量市場寬度；常與成交量搭配。
+definition_en: ADL accumulates the difference between advancing and declining issues to measure market breadth, often with
+  volume.
+inputs:
+- key: previous_adl
+  label_zh: 前期 ADL
+  label_en: Previous ADL
+  unit: number
+  placeholder_zh: 例如 5,000
+  placeholder_en: e.g. 5,000
+  required: true
+  step: any
+  input_mode: decimal
+- key: advancing_issues
+  label_zh: 上漲家數
+  label_en: Advancing issues
+  unit: number
+  placeholder_zh: 例如 1,500
+  placeholder_en: e.g. 1,500
+  required: true
+  step: any
+  input_mode: decimal
+- key: declining_issues
+  label_zh: 下跌家數
+  label_en: Declining issues
+  unit: number
+  placeholder_zh: 例如 1,000
+  placeholder_en: e.g. 1,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: previous_adl + (advancing_issues - declining_issues)
+  latex: previous\_adl + (advancing\_issues - declining\_issues)
+  logic_desc_zh: 以前期 ADL 加上上漲家數減下跌家數。
+  logic_desc_en: Add advancing minus declining issues to the previous ADL.
+  edge_cases_zh: 家數需使用同一市場與同一時段；不同市場不可直接比較。
+  edge_cases_en: Issues must use the same market and period; different markets are not directly comparable.
+output:
+  unit: number
+  precision: 0
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 成交量與資金流
+  - ADL
+  - 市場寬度
+  - 騰落
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-obv
+  - technical-vpt
+interpretation:
+  standard_zh: ADL 上升代表市場寬度改善；與指數背離需留意。
+  standard_en: Rising ADL means improving breadth; divergence from the index needs attention.
+  short_term_zh: ADL 快速上升短期可能支持風險偏好；下降代表寬度轉弱。
+  short_term_en: A rapidly rising ADL can support short-term risk appetite; a decline means weakening breadth.
+  long_term_zh: 長期 ADL 與指數同向代表健康的多頭；背離可能預警。
+  long_term_en: A long-run ADL aligned with the index is a healthier bull market; divergence can warn.
+version: '1.0'
+status: active
+key_terms:
+- term: ADL
+  label_zh: 騰落指標
+  label_en: Advance-Decline Line
+  definition_zh: ADL 累積上漲與下跌家數的差距，衡量市場寬度；常與成交量搭配。
+  definition_en: ADL accumulates the difference between advancing and declining issues to measure market breadth, often with
+    volume.

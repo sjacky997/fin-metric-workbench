@@ -1,0 +1,80 @@
+id: technical-cmf
+slug: cmf
+name_zh: CMF · 蔡金資金流量
+name_en: CMF · Chaikin Money Flow
+abbr: CMF
+title_zh: CMF · 蔡金資金流量
+title_en: CMF · Chaikin Money Flow
+subtitle_zh: 日線 · 成交量與資金流
+subtitle_en: Daily · volume and money flow
+category: technical
+technical_group: volume
+sector_tags: []
+indicator_types:
+- volume
+frequency: daily
+definition_zh: CMF 以資金流量成交量累加除以成交量，衡量期間內的買賣壓力。
+definition_en: CMF divides accumulated money-flow volume by volume to measure buying and selling pressure over a period.
+inputs:
+- key: money_flow_volume_sum
+  label_zh: 資金流量×成交量總和
+  label_en: Money flow volume sum
+  unit: number
+  placeholder_zh: 例如 500,000
+  placeholder_en: e.g. 500,000
+  required: true
+  step: any
+  input_mode: decimal
+- key: volume_sum
+  label_zh: 成交量總和
+  label_en: Volume sum
+  unit: number
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: money_flow_volume_sum / volume_sum
+  latex: money\_flow\_volume\_sum  \div  volume\_sum
+  logic_desc_zh: 以資金流量成交量的累加除以成交量累加。
+  logic_desc_en: Divide accumulated money-flow volume by accumulated volume.
+  edge_cases_zh: 成交量總和不可為零；需使用同一期間。
+  edge_cases_en: Volume sum must not be zero; use the same period.
+output:
+  unit: number
+  precision: 3
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 成交量與資金流
+  - CMF
+  - 資金流
+  - 量價
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-mfi
+  - technical-obv
+interpretation:
+  standard_zh: 大於零代表買方壓力，小於零代表賣方壓力；接近 ±0.1 可作參考。
+  standard_en: Above zero indicates buying pressure and below zero selling pressure; ±0.1 is a rough reference.
+  short_term_zh: CMF 由負轉正短期可能代表買盤改善；由正轉負相反。
+  short_term_en: CMF turning from negative to positive can indicate improving buying; the reverse for selling.
+  long_term_zh: 長期 CMF 持續為正代表累積；持續為負代表派發。
+  long_term_en: A persistently positive CMF indicates accumulation; negative indicates distribution.
+version: '1.0'
+status: active
+key_terms:
+- term: CMF
+  label_zh: 蔡金資金流量
+  label_en: Chaikin Money Flow
+  definition_zh: CMF 以資金流量成交量累加除以成交量，衡量期間內的買賣壓力。
+  definition_en: CMF divides accumulated money-flow volume by volume to measure buying and selling pressure over a period.

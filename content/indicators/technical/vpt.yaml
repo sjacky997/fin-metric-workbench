@@ -1,0 +1,89 @@
+id: technical-vpt
+slug: vpt
+name_zh: VPT · 價量趨勢
+name_en: VPT · Volume Price Trend
+abbr: VPT
+title_zh: VPT · 價量趨勢
+title_en: VPT · Volume Price Trend
+subtitle_zh: 日線 · 成交量與資金流
+subtitle_en: Daily · volume and money flow
+category: technical
+technical_group: volume
+sector_tags: []
+indicator_types:
+- volume
+frequency: daily
+definition_zh: VPT 以成交量乘以價格變化率累加，衡量量價動能。
+definition_en: VPT accumulates volume multiplied by price-change percentage to measure volume-price momentum.
+inputs:
+- key: previous_vpt
+  label_zh: 前期 VPT
+  label_en: Previous VPT
+  unit: number
+  placeholder_zh: 例如 1,000
+  placeholder_en: e.g. 1,000
+  required: true
+  step: any
+  input_mode: decimal
+- key: volume
+  label_zh: 本期成交量
+  label_en: Current volume
+  unit: number
+  placeholder_zh: 例如 200,000
+  placeholder_en: e.g. 200,000
+  required: true
+  step: any
+  input_mode: decimal
+- key: price_change_pct
+  label_zh: 價格變化率
+  label_en: Price change percentage
+  unit: percent
+  placeholder_zh: 例如 2
+  placeholder_en: e.g. 2
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: previous_vpt + volume * price_change_pct / 100
+  latex: previous\_vpt + volume  \times  price\_change\_pct  \div  100
+  logic_desc_zh: 以前期 VPT 加上成交量乘價格變化率（以小數計）。
+  logic_desc_en: Add volume times the price-change percentage (as a decimal) to the previous VPT.
+  edge_cases_zh: 成交量與價格變化需同一期間；價格變化率以百分點輸入。
+  edge_cases_en: Volume and price change must use the same period; the percentage is entered in percentage points.
+output:
+  unit: number
+  precision: 0
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 成交量與資金流
+  - VPT
+  - 量價
+  - 累積
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-obv
+  - technical-mfi
+interpretation:
+  standard_zh: VPT 上升代表量價動能改善；與價格背離需留意。
+  standard_en: Rising VPT indicates improving volume-price momentum; watch for divergence with price.
+  short_term_zh: VPT 快速上升短期可能確認趨勢；下降代表量價動能減弱。
+  short_term_en: A rapid VPT rise can confirm a short-term trend; a decline means fading momentum.
+  long_term_zh: 長期 VPT 與價格同向較健康；背離可能預警反轉。
+  long_term_en: A long-run VPT aligned with price is healthier; divergence can warn of reversal.
+version: '1.0'
+status: active
+key_terms:
+- term: VPT
+  label_zh: 價量趨勢
+  label_en: Volume Price Trend
+  definition_zh: VPT 以成交量乘以價格變化率累加，衡量量價動能。
+  definition_en: VPT accumulates volume multiplied by price-change percentage to measure volume-price momentum.

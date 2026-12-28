@@ -33,6 +33,7 @@ FUNCTIONS: dict[str, tuple[int, int | None, Callable[..., float]]] = {
     "round": (1, 2, _round),
     "floor": (1, 1, math.floor),
     "ceil": (1, 1, math.ceil),
+    "log10": (1, 1, math.log10),
     "gt": (2, 2, lambda left, right: 1 if left > right else 0),
     "gte": (2, 2, lambda left, right: 1 if left >= right else 0),
     "lt": (2, 2, lambda left, right: 1 if left < right else 0),

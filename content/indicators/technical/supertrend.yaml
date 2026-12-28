@@ -1,0 +1,93 @@
+id: technical-supertrend
+slug: supertrend
+name_zh: SuperTrend · 超級趨勢
+name_en: SuperTrend
+abbr: SuperTrend
+title_zh: SuperTrend · 超級趨勢
+title_en: SuperTrend
+subtitle_zh: 日線 · 趨勢與均線
+subtitle_en: Daily · trend and moving averages
+category: technical
+technical_group: trend
+sector_tags: []
+indicator_types:
+- trend
+frequency: daily
+definition_zh: SuperTrend 以中間價加減 ATR 倍數建立趨勢止損線，價格在線上方看多、下方看空。
+definition_en: SuperTrend builds a trailing trend line from the midpoint plus or minus an ATR multiple; price above it is
+  bullish and below it is bearish.
+inputs:
+- key: midpoint
+  label_zh: 中間價
+  label_en: Midpoint
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: atr
+  label_zh: ATR
+  label_en: ATR
+  unit: currency
+  placeholder_zh: 例如 2
+  placeholder_en: e.g. 2
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: multiplier
+  label_zh: ATR 倍數
+  label_en: ATR multiplier
+  unit: number
+  placeholder_zh: 例如 3
+  placeholder_en: e.g. 3
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: midpoint - multiplier * atr
+  latex: midpoint - multiplier  \times  atr
+  logic_desc_zh: 此卡計算上升趨勢的下方止損線：中間價減去 ATR 倍數。
+  logic_desc_en: 'This card calculates the lower trailing line in an uptrend: midpoint minus the ATR multiple.'
+  edge_cases_zh: ATR 與中間價需使用同一期間；ATR 為零時線會失去區分能力。
+  edge_cases_en: ATR and the midpoint must use the same period; a zero ATR removes the line distinction.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 日線
+  - 趨勢與均線
+  - SuperTrend
+  - ATR
+  - 止損
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-atr
+  - technical-sar
+interpretation:
+  standard_zh: 價格在 SuperTrend 上方為多頭，跌破則轉空；線的斜率可用於確認趨勢。
+  standard_en: Price above SuperTrend is bullish and a break below flips bearish; the slope of the line helps confirm the
+    trend.
+  short_term_zh: 價格穿越 SuperTrend 短期可能觸發反轉；ATR 倍數越低，訊號越敏感。
+  short_term_en: A price cross of SuperTrend can quickly trigger a reversal; a lower ATR multiple makes signals more sensitive.
+  long_term_zh: 長期跟隨止損可減少小波動干擾，但震盪市會出現反覆訊號。
+  long_term_en: Long-run trailing stops reduce noise, but choppy markets produce repeated signals.
+version: '1.0'
+status: active
+key_terms:
+- term: SuperTrend
+  label_zh: 超級趨勢
+  label_en: SuperTrend
+  definition_zh: SuperTrend 以中間價加減 ATR 倍數建立趨勢止損線，價格在線上方看多、下方看空。
+  definition_en: SuperTrend builds a trailing trend line from the midpoint plus or minus an ATR multiple; price above it is
+    bullish and below it is bearish.

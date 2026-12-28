@@ -1,0 +1,101 @@
+id: technical-kst
+slug: kst
+name_zh: KST · 確立指標
+name_en: KST · Know Sure Thing
+abbr: KST
+title_zh: KST · 確立指標
+title_en: KST · Know Sure Thing
+subtitle_zh: 日線 · 趨勢與均線
+subtitle_en: Daily · trend and moving averages
+category: technical
+technical_group: trend
+sector_tags: []
+indicator_types:
+- trend
+frequency: daily
+definition_zh: KST 以四個不同期間的 ROC 按 1、2、3、4 加權，確認趨勢周期與動能。
+definition_en: KST weights four ROC periods by 1, 2, 3, and 4 to confirm trend cycles and momentum.
+inputs:
+- key: roc_1
+  label_zh: ROC 1
+  label_en: ROC 1
+  unit: percent
+  placeholder_zh: 例如 5
+  placeholder_en: e.g. 5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: roc_2
+  label_zh: ROC 2
+  label_en: ROC 2
+  unit: percent
+  placeholder_zh: 例如 4
+  placeholder_en: e.g. 4
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: roc_3
+  label_zh: ROC 3
+  label_en: ROC 3
+  unit: percent
+  placeholder_zh: 例如 3
+  placeholder_en: e.g. 3
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: roc_4
+  label_zh: ROC 4
+  label_en: ROC 4
+  unit: percent
+  placeholder_zh: 例如 2
+  placeholder_en: e.g. 2
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: roc_1 + 2 * roc_2 + 3 * roc_3 + 4 * roc_4
+  latex: roc\_1 + 2  \times  roc\_2 + 3  \times  roc\_3 + 4  \times  roc\_4
+  logic_desc_zh: 將四個 ROC 按固定權重加總。
+  logic_desc_en: Sum the four ROCs using fixed weights.
+  edge_cases_zh: 四個 ROC 需使用同一價格序列與一致期間；權重為標準 1/2/3/4。
+  edge_cases_en: The four ROCs need the same series and consistent periods; weights are the standard 1/2/3/4.
+output:
+  unit: number
+  precision: 2
+  suffix_zh: 點
+  suffix_en: pts
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 日線
+  - 趨勢與均線
+  - KST
+  - ROC
+  - 趨勢確認
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-roc
+  - technical-macd
+interpretation:
+  standard_zh: KST 高於零且上升代表趨勢偏多；低於零且下降偏空。與自身訊號線比較可作確認。
+  standard_en: KST above zero and rising is bullish; below zero and falling is bearish. Comparing with its signal line adds
+    confirmation.
+  short_term_zh: KST 快速上升短期可能支持趨勢；高位鈍化代表動能減弱。
+  short_term_en: A rapidly rising KST can support the trend short term; flattening at highs means fading momentum.
+  long_term_zh: 長期 KST 上升代表多周期動能一致；反覆穿越零軸代表周期不穩。
+  long_term_en: A rising KST over time shows multi-period momentum alignment; repeated zero crosses indicate unstable cycles.
+version: '1.0'
+status: active
+key_terms:
+- term: KST
+  label_zh: 確立指標
+  label_en: Know Sure Thing
+  definition_zh: KST 以四個不同期間的 ROC 按 1、2、3、4 加權，確認趨勢周期與動能。
+  definition_en: KST weights four ROC periods by 1, 2, 3, and 4 to confirm trend cycles and momentum.

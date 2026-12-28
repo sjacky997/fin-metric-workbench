@@ -1,9 +1,9 @@
 id: macro-policy-rate
 slug: policy-rate
-name_zh: 政策利率 · 實際政策利率
+name_zh: 實際政策利率 · Real policy rate
 name_en: Real policy rate
-abbr: Policy rate
-title_zh: 政策利率 · 實際政策利率
+abbr: Real policy rate
+title_zh: 實際政策利率 · Real policy rate
 title_en: Real policy rate
 subtitle_zh: 月度 · 政策利率與通脹
 subtitle_en: Monthly · policy rate and inflation
@@ -42,6 +42,8 @@ formula:
   edge_cases_zh: 名義利率與通脹率需採用同一期間；負實際利率代表名義利率低於通脹率。
   edge_cases_en: Match the periods for the nominal rate and inflation; a negative real rate means the nominal rate is below
     inflation.
+  lhs_zh: 實際政策利率
+  lhs_en: Real policy rate
 output:
   unit: percent
   precision: 2

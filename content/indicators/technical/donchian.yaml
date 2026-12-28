@@ -1,0 +1,84 @@
+id: technical-donchian
+slug: donchian
+name_zh: Donchian · 唐奇安通道
+name_en: Donchian Channels
+abbr: Donchian
+title_zh: Donchian · 唐奇安通道
+title_en: Donchian Channels
+subtitle_zh: 日線 · 趨勢與均線
+subtitle_en: Daily · trend and moving averages
+category: technical
+technical_group: trend
+sector_tags: []
+indicator_types:
+- trend
+frequency: daily
+definition_zh: 唐奇安通道以 N 期最高與最低價建立上下軌；此卡計算通道寬度，突破上軌或跌破下軌常用於趨勢。
+definition_en: Donchian channels use the N-period highest high and lowest low; this card calculates channel width. Breaks
+  above the upper or below the lower band are commonly used for trend entries.
+inputs:
+- key: highest_high
+  label_zh: N 期最高價
+  label_en: N-period highest high
+  unit: currency
+  placeholder_zh: 例如 110
+  placeholder_en: e.g. 110
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: lowest_low
+  label_zh: N 期最低價
+  label_en: N-period lowest low
+  unit: currency
+  placeholder_zh: 例如 90
+  placeholder_en: e.g. 90
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: highest_high - lowest_low
+  latex: highest\_high - lowest\_low
+  logic_desc_zh: 以 N 期最高價減去 N 期最低價。
+  logic_desc_en: Subtract the N-period lowest low from the N-period highest high.
+  edge_cases_zh: 上下軌需使用同一期間；突破需要收盤確認，避免盤中假突破。
+  edge_cases_en: Both bands must use the same period; confirm breakouts with closing prices to reduce intraday false breaks.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 日線
+  - 趨勢與均線
+  - Donchian
+  - 通道
+  - 突破
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-bollinger-width
+  - technical-keltner
+interpretation:
+  standard_zh: 通道寬度擴大代表波動與趨勢增強；價格突破上軌或下軌可用作突破訊號。
+  standard_en: Expanding width means stronger range and trend; breaks above the upper or below the lower band can act as breakout
+    signals.
+  short_term_zh: 寬度快速擴張時突破更值得留意；收窄代表盤整，突破后可能加速。
+  short_term_en: A rapid expansion makes breakouts more meaningful; contraction means consolidation and can precede an acceleration.
+  long_term_zh: 長期寬度上升代表大趨勢；持續盤整則寬度偏低。
+  long_term_en: A rising width over time indicates a major trend; prolonged consolidation keeps width low.
+version: '1.0'
+status: active
+key_terms:
+- term: Donchian
+  label_zh: 唐奇安通道
+  label_en: Donchian Channels
+  definition_zh: 唐奇安通道以 N 期最高與最低價建立上下軌；此卡計算通道寬度，突破上軌或跌破下軌常用於趨勢。
+  definition_en: Donchian channels use the N-period highest high and lowest low; this card calculates channel width. Breaks
+    above the upper or below the lower band are commonly used for trend entries.

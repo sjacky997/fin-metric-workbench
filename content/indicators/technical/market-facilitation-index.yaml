@@ -1,0 +1,91 @@
+id: technical-market-facilitation-index
+slug: market-facilitation-index
+name_zh: Market Facilitation Index · 市場促進指數
+name_en: Market Facilitation Index
+abbr: MFI
+title_zh: Market Facilitation Index · 市場促進指數
+title_en: Market Facilitation Index
+subtitle_zh: 日線 · 綜合與其他
+subtitle_en: Daily · composite and miscellaneous
+category: technical
+technical_group: composite
+sector_tags: []
+indicator_types:
+- composite
+frequency: daily
+definition_zh: 市場促進指數以高低價差除以成交量，衡量市場對成交量的反應效率。
+definition_en: The Market Facilitation Index divides the high-low range by volume to measure how efficiently the market absorbs
+  volume.
+inputs:
+- key: high
+  label_zh: 最高價
+  label_en: High
+  unit: currency
+  placeholder_zh: 例如 110
+  placeholder_en: e.g. 110
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: low
+  label_zh: 最低價
+  label_en: Low
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: volume
+  label_zh: 成交量
+  label_en: Volume
+  unit: number
+  placeholder_zh: 例如 200,000
+  placeholder_en: e.g. 200,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: (high - low) / volume
+  latex: (high - low)  \div  volume
+  logic_desc_zh: 以最高價減最低價，再除以成交量。
+  logic_desc_en: Subtract low from high and divide by volume.
+  edge_cases_zh: 成交量不可為零；絕對值不宜單獨解讀，應看變化。
+  edge_cases_en: Volume must not be zero; the absolute value should not be read alone, focus on changes.
+output:
+  unit: number
+  precision: 6
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 日線
+  - 綜合與其他
+  - MFI
+  - 成交量
+  - 價格區間
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-volume-ratio
+  - technical-fve
+interpretation:
+  standard_zh: 指標上升且成交量放大代表市場效率提高；下降代表效率降低。
+  standard_en: Rising index with higher volume suggests rising efficiency; falling suggests lower efficiency.
+  short_term_zh: MFI 快速上升短期可能伴隨波動擴張；下降代表市場接受度降低。
+  short_term_en: A rapid MFI rise can accompany volatility expansion; a decline means lower market acceptance.
+  long_term_zh: 長期需與成交量及價格方向配合；不同價格水平不可直接比較。
+  long_term_en: Long-run use should combine volume and price direction; different price levels are not directly comparable.
+version: '1.0'
+status: active
+key_terms:
+- term: Market Facilitation Index
+  label_zh: 市場促進指數
+  label_en: Market Facilitation Index
+  definition_zh: 市場促進指數以高低價差除以成交量，衡量市場對成交量的反應效率。
+  definition_en: The Market Facilitation Index divides the high-low range by volume to measure how efficiently the market
+    absorbs volume.

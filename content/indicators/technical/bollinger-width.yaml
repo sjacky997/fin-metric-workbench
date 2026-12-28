@@ -86,3 +86,4 @@ key_terms:
   label_en: Bollinger bands
   definition_zh: 以移動平均加減標準差形成的價格通道。
   definition_en: Price bands formed by a moving average plus and minus standard deviations.
+technical_group: volatility

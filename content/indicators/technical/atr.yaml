@@ -87,3 +87,4 @@ key_terms:
   label_en: Average true range
   definition_zh: 平滑後的平均每日真實波幅。
   definition_en: A smoothed average of daily true ranges.
+technical_group: volatility

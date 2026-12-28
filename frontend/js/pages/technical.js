@@ -25,6 +25,32 @@
       t(FM.config.navigation.pageTitles.technical.zh, FM.config.navigation.pageTitles.technical.en);
   }
 
+  function renderGroupPills() {
+    var container = byId('technical-group-pills');
+    if (!container) {
+      return;
+    }
+    var current = state.get().technicalGroup;
+    var language = state.get().lang;
+    container.innerHTML = FM.config.navigation.technicalGroups.map(function (group) {
+      var selected = group.id === current;
+      var label = language === 'en' ? group.label_en : group.label_zh;
+      return '<button type="button" class="pill' + (selected ? ' is-active' : '') + '" data-tech-group="' +
+        FM.utils.format.escapeHtml(group.id) + '" aria-pressed="' + selected + '">' +
+        FM.utils.format.escapeHtml(label) + '</button>';
+    }).join('');
+  }
+
+  function visibleItems() {
+    var group = state.get().technicalGroup;
+    if (!group || group === 'all') {
+      return items;
+    }
+    return items.filter(function (item) {
+      return item.technical_group === group;
+    });
+  }
+
   function updateSource() {
     var node = byId('technical-data-source');
     if (!node) {
@@ -42,14 +68,15 @@
   function updateCount() {
     var node = byId('technical-result-count');
     if (node) {
-      node.textContent = t('共 ' + items.length + ' 個指標', items.length + (items.length === 1 ? ' indicator' : ' indicators'));
+      var visible = visibleItems();
+      node.textContent = t('共 ' + visible.length + ' 個指標', visible.length + (visible.length === 1 ? ' indicator' : ' indicators'));
     }
   }
 
   function renderCards() {
     var node = byId('technical-grid');
     if (node) {
-      node.innerHTML = FM.components.indicatorCard.renderGrid(items);
+      node.innerHTML = FM.components.indicatorCard.render(visibleItems());
     }
   }
 
@@ -93,7 +120,11 @@
   }
 
   function updateUrl() {
-    state.replaceQuery({ q: state.get().q ? state.get().q : null, view: state.get().view });
+    state.replaceQuery({
+      q: state.get().q ? state.get().q : null,
+      view: state.get().view,
+      group: state.get().technicalGroup !== 'all' ? state.get().technicalGroup : null
+    });
   }
 
   function applySearch(value, immediate) {
@@ -122,6 +153,7 @@
       return;
     }
     updateTitle();
+    renderGroupPills();
     var search = byId('technical-search-input');
     var form = byId('technical-search-form');
     if (search) {
@@ -138,13 +170,32 @@
         }
       });
     }
+    var pills = byId('technical-group-pills');
+    if (pills) {
+      pills.addEventListener('click', function (event) {
+        var button = event.target && event.target.closest ? event.target.closest('[data-tech-group]') : null;
+        if (!button) {
+          return;
+        }
+        var next = button.getAttribute('data-tech-group');
+        if (state.get().technicalGroup === next) {
+          return;
+        }
+        state.set('technicalGroup', next);
+        updateUrl();
+        renderGroupPills();
+        renderCards();
+        updateCount();
+      });
+    }
     state.subscribe(function (next, changedKey) {
       if (changedKey === 'lang') {
+        renderGroupPills();
         renderCards();
         updateCount();
         updateSource();
         updateTitle();
-      } else if (changedKey === 'view') {
+      } else if (changedKey === 'view' || changedKey === 'layout' || changedKey === 'technicalGroup') {
         updateUrl();
         renderCards();
       }

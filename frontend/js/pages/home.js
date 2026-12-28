@@ -62,10 +62,10 @@
       return;
     }
     if (!items.length) {
-      container.innerHTML = FM.components.indicatorCard.renderGrid([]);
+      container.innerHTML = FM.components.indicatorCard.render([]);
       return;
     }
-    container.innerHTML = FM.components.indicatorCard.renderGrid(items);
+    container.innerHTML = FM.components.indicatorCard.render(items);
   }
 
   function setLoading() {
@@ -188,6 +188,8 @@
         onLanguageChange();
       } else if (changedKey === 'view') {
         onViewChange(next, changedKey);
+      } else if (changedKey === 'layout') {
+        renderCards();
       }
     });
     load();

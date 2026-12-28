@@ -16,7 +16,8 @@
     { id: 'trend', label_zh: '趨勢', label_en: 'Trend' },
     { id: 'momentum', label_zh: '動量', label_en: 'Momentum' },
     { id: 'volatility', label_zh: '波動率', label_en: 'Volatility' },
-    { id: 'volume', label_zh: '成交量', label_en: 'Volume' }
+    { id: 'volume', label_zh: '成交量', label_en: 'Volume' },
+    { id: 'composite', label_zh: '綜合', label_en: 'Composite' }
   ];
 
   var frequencies = [

@@ -1,0 +1,109 @@
+id: technical-fve
+slug: fve
+name_zh: FVE · 有限成交量元素
+name_en: FVE · Finite Volume Element
+abbr: FVE
+title_zh: FVE · 有限成交量元素
+title_en: FVE · Finite Volume Element
+subtitle_zh: 日線 · 成交量與資金流
+subtitle_en: Daily · volume and money flow
+category: technical
+technical_group: volume
+sector_tags: []
+indicator_types:
+- volume
+frequency: daily
+definition_zh: FVE 以典型價格變化乘成交量，再以平均成交量與價格波動標準化，衡量買賣壓力。
+definition_en: FVE multiplies typical-price change by volume and normalises by average volume and price volatility to measure
+  pressure.
+inputs:
+- key: typical_price_current
+  label_zh: 本期典型價格
+  label_en: Current typical price
+  unit: currency
+  placeholder_zh: 例如 102
+  placeholder_en: e.g. 102
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: typical_price_previous
+  label_zh: 前期典型價格
+  label_en: Previous typical price
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: volume
+  label_zh: 成交量
+  label_en: Volume
+  unit: number
+  placeholder_zh: 例如 200,000
+  placeholder_en: e.g. 200,000
+  required: true
+  step: any
+  input_mode: decimal
+- key: average_volume
+  label_zh: 平均成交量
+  label_en: Average volume
+  unit: number
+  placeholder_zh: 例如 150,000
+  placeholder_en: e.g. 150,000
+  required: true
+  step: any
+  input_mode: decimal
+- key: price_volatility
+  label_zh: 價格波動率
+  label_en: Price volatility
+  unit: number
+  placeholder_zh: 例如 2
+  placeholder_en: e.g. 2
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: ((typical_price_current - typical_price_previous) * volume) / (average_volume * price_volatility)
+  latex: ((typical\_price\_current - typical\_price\_previous)  \times  volume)  \div  (average\_volume  \times  price\_volatility)
+  logic_desc_zh: 以本期與前期典型價格差乘成交量，再除以平均成交量與價格波動率。
+  logic_desc_en: Multiply the change in typical price by volume, then divide by average volume and price volatility.
+  edge_cases_zh: 平均成交量與價格波動率不可為零；需使用同一期間。
+  edge_cases_en: Average volume and price volatility must not be zero; use the same period.
+output:
+  unit: number
+  precision: 3
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 成交量與資金流
+  - FVE
+  - 量價
+  - 波動
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-obv
+  - technical-mfi
+interpretation:
+  standard_zh: 正值代表買方主導，負值代表賣方主導；絕對值大小與波動環境有關。
+  standard_en: Positive values indicate buyer dominance and negative values seller dominance; magnitude depends on volatility.
+  short_term_zh: FVE 由負轉正短期可能代表買盤改善；由正轉負相反。
+  short_term_en: FVE turning positive can indicate improving buying; turning negative the opposite.
+  long_term_zh: 長期 FVE 需配合趨勢與波動；單一讀數不足以判斷。
+  long_term_en: Long-run FVE needs trend and volatility context; one reading is not enough.
+version: '1.0'
+status: active
+key_terms:
+- term: FVE
+  label_zh: 有限成交量元素
+  label_en: Finite Volume Element
+  definition_zh: FVE 以典型價格變化乘成交量，再以平均成交量與價格波動標準化，衡量買賣壓力。
+  definition_en: FVE multiplies typical-price change by volume and normalises by average volume and price volatility to measure
+    pressure.

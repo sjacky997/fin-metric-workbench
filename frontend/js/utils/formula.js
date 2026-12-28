@@ -56,6 +56,11 @@
       max: 1,
       fn: Math.ceil
     },
+    log10: {
+      min: 1,
+      max: 1,
+      fn: Math.log10
+    },
     gt: {
       min: 2,
       max: 2,

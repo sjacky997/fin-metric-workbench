@@ -12,9 +12,9 @@ sector_tags: []
 indicator_types:
 - volatility
 frequency: daily
-definition_zh: 以日收益率標準差乘以每年交易日數的平方根，估算年化波動率。
+definition_zh: 以日收益率標準差乘以每年交易日數的平方根，估算年化波動率；亦稱 Historical Volatility / HV。
 definition_en: Annualised volatility estimates the yearly volatility by multiplying daily return standard deviation by the
-  square root of trading days.
+  square root of trading days; also known as Historical Volatility / HV.
 inputs:
 - key: daily_stddev
   label_zh: 日收益率標準差
@@ -58,6 +58,9 @@ ui:
   - 日線
   - 波動率
   - 年化
+  - HV
+  - Historical Volatility
+  - 歷史波動率
 relations:
   macro_factors: []
   related_indicators:
@@ -79,3 +82,4 @@ key_terms:
   label_en: Annualised volatility
   definition_zh: 日收益率標準差按交易日數年化。
   definition_en: Daily return standard deviation annualised by trading days.
+technical_group: volatility

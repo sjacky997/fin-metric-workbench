@@ -29,7 +29,7 @@ function find(id) {
 console.log('indicator-card');
 
 check('loads the full indicator catalogue', () => {
-  assert.strictEqual(indicators.length, 80);
+  assert.strictEqual(indicators.length, 124);
   assert.ok(find('macro-cpi'));
   assert.ok(find('general-roe'));
   assert.ok(find('sector-banking-nim'));
@@ -42,6 +42,11 @@ check('loads the full indicator catalogue', () => {
   assert.ok(find('valuation-dcf-per-share'));
   assert.strictEqual(find('general-sustainable-growth').title_en, 'Sustainable growth rate');
   assert.strictEqual(find('general-debt-to-asset').industry_thresholds.length, 6);
+  assert.strictEqual(find('macro-policy-rate').title_en, 'Real policy rate');
+  assert.ok(find('technical-adx-dmi'));
+  assert.ok(find('technical-ichimoku'));
+  assert.ok(find('technical-vwap'));
+  assert.strictEqual(find('technical-adx-dmi').technical_group, 'trend');
 });
 
 check('removes category badge duplicates from tags', () => {
@@ -142,6 +147,19 @@ check('produces inline SVG for every thumbnail type', () => {
     assert.match(html, /^<svg /);
     assert.match(html, /<\/svg>$/);
   });
+});
+
+check('renders the compact list mode', () => {
+  const html = FM.components.indicatorCard.renderList([
+    find('macro-cpi'),
+    find('general-debt-to-asset'),
+    find('technical-adx-dmi')
+  ]);
+  assert.match(html, /class="indicator-list"/);
+  assert.match(html, /class="indicator-row"/);
+  assert.match(html, /data-id="macro-cpi"/);
+  assert.match(html, /data-id="technical-adx-dmi"/);
+  assert.match(html, /indicator-row__link/);
 });
 
 check('renders cards from the indicator catalogue', () => {

@@ -1,0 +1,81 @@
+id: technical-hvr
+slug: hvr
+name_zh: HVR · 歷史波動率比率
+name_en: HVR · Historical Volatility Ratio
+abbr: HVR
+title_zh: HVR · 歷史波動率比率
+title_en: HVR · Historical Volatility Ratio
+subtitle_zh: 日線 · 波動率與通道
+subtitle_en: Daily · volatility and channels
+category: technical
+technical_group: volatility
+sector_tags: []
+indicator_types:
+- volatility
+frequency: daily
+definition_zh: HVR 以短期歷史波動率除以長期歷史波動率，衡量目前波動相對歷史水平的位置。
+definition_en: HVR divides short-term historical volatility by long-term historical volatility to show current volatility
+  relative to history.
+inputs:
+- key: short_term_volatility
+  label_zh: 短期波動率
+  label_en: Short-term volatility
+  unit: percent
+  placeholder_zh: 例如 20
+  placeholder_en: e.g. 20
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: long_term_volatility
+  label_zh: 長期波動率
+  label_en: Long-term volatility
+  unit: percent
+  placeholder_zh: 例如 15
+  placeholder_en: e.g. 15
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: short_term_volatility / long_term_volatility
+  latex: short\_term\_volatility  \div  long\_term\_volatility
+  logic_desc_zh: 以短期波動率除以長期波動率。
+  logic_desc_en: Divide short-term volatility by long-term volatility.
+  edge_cases_zh: 長期波動率不可為零；兩者需使用同一收益率口徑。
+  edge_cases_en: Long-term volatility must not be zero; both must use the same return basis.
+output:
+  unit: number
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 波動率與通道
+  - HVR
+  - 波動率比率
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-volatility
+  - technical-natr
+interpretation:
+  standard_zh: 大於 1 代表短期波動高於長期；小於 1 代表低於長期。
+  standard_en: Above 1 means short-term volatility exceeds long-term; below 1 means it is lower.
+  short_term_zh: HVR 上升短期代表波動升溫；下降代表降溫。
+  short_term_en: A rising HVR means short-term volatility is heating up; a decline means cooling.
+  long_term_zh: 長期高 HVR 可能代表不穩定；低 HVR 代表平靜，但也可能醞釀變化。
+  long_term_en: Persistently high HVR suggests instability; low HVR suggests calm but can precede change.
+version: '1.0'
+status: active
+key_terms:
+- term: HVR
+  label_zh: 歷史波動率比率
+  label_en: Historical Volatility Ratio
+  definition_zh: HVR 以短期歷史波動率除以長期歷史波動率，衡量目前波動相對歷史水平的位置。
+  definition_en: HVR divides short-term historical volatility by long-term historical volatility to show current volatility
+    relative to history.

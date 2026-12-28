@@ -1,0 +1,105 @@
+id: technical-adx-dmi
+slug: adx-dmi
+name_zh: ADX / DMI · 平均趨向指數／動向指標
+name_en: ADX / DMI · Average Directional Index / Directional Movement Index
+abbr: ADX / DMI
+title_zh: ADX / DMI · 平均趨向指數／動向指標
+title_en: ADX / DMI · Average Directional Index / Directional Movement Index
+subtitle_zh: 日線 · 趨勢與均線
+subtitle_en: Daily · trend and moving averages
+category: technical
+technical_group: trend
+sector_tags: []
+indicator_types:
+- trend
+frequency: daily
+definition_zh: ADX 衡量趨勢強度，DMI 的 +DI 與 −DI 衡量上升與下跌方向；此公式以 +DI、−DI 與前期 ADX 計算最新 ADX。
+definition_en: ADX measures trend strength, while DMI +DI and −DI measure upward and downward direction; this formula updates
+  ADX from +DI, −DI, and the prior ADX.
+inputs:
+- key: plus_di
+  label_zh: +DI
+  label_en: +DI
+  unit: number
+  placeholder_zh: 例如 28
+  placeholder_en: e.g. 28
+  required: true
+  step: any
+  input_mode: decimal
+- key: minus_di
+  label_zh: −DI
+  label_en: -DI
+  unit: number
+  placeholder_zh: 例如 18
+  placeholder_en: e.g. 18
+  required: true
+  step: any
+  input_mode: decimal
+- key: previous_adx
+  label_zh: 前期 ADX
+  label_en: Previous ADX
+  unit: number
+  placeholder_zh: 例如 24
+  placeholder_en: e.g. 24
+  required: true
+  step: any
+  input_mode: decimal
+- key: period
+  label_zh: 平滑期間
+  label_en: Smoothing period
+  unit: number
+  placeholder_zh: 例如 14
+  placeholder_en: e.g. 14
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: ((period - 1) * previous_adx + 100 * abs(plus_di - minus_di) / (plus_di + minus_di)) / period
+  latex: ((period - 1)  \times  previous\_adx + 100  \times  abs(plus\_di - minus\_di)  \div  (plus\_di + minus\_di))  \div  period
+  logic_desc_zh: 先以 +DI、−DI 算出方向指標 DX，再用 Wilder 平滑與前期 ADX 更新。
+  logic_desc_en: Compute the directional index DX from +DI and −DI, then update ADX with Wilder smoothing and the prior ADX.
+  edge_cases_zh: +DI 加 −DI 必須大於零；平滑期間必須大於零。
+  edge_cases_en: +DI plus −DI must be greater than zero; the smoothing period must be greater than zero.
+output:
+  unit: number
+  precision: 1
+  suffix_zh: 點
+  suffix_en: pts
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 日線
+  - 趨勢與均線
+  - ADX
+  - DMI
+  - 趨勢強度
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-sma
+  - technical-supertrend
+interpretation:
+  standard_zh: 一般以 ADX 高於 25 為強趨勢、低於 20 為弱趨勢；+DI 高於 −DI 表示上升方向較強。
+  standard_en: ADX above 25 is often read as a strong trend and below 20 as weak; +DI above −DI indicates stronger upward
+    direction.
+  short_term_zh: ADX 快速上升且 +DI 高於 −DI 時，短期趨勢訊號較強；低 ADX 則容易反覆。
+  short_term_en: A rapidly rising ADX with +DI above −DI strengthens short-term trend signals; low ADX tends to mean choppy
+    moves.
+  long_term_zh: 長期高 ADX 代表持續趨勢；ADX 轉向下降可能代表趨勢成熟或轉入區間。
+  long_term_en: A high ADX over time signals a persistent trend; a falling ADX may mean the trend is maturing or entering
+    a range.
+version: '1.0'
+status: active
+key_terms:
+- term: ADX / DMI
+  label_zh: 平均趨向指數／動向指標
+  label_en: Average Directional Index / Directional Movement Index
+  definition_zh: ADX 衡量趨勢強度，DMI 的 +DI 與 −DI 衡量上升與下跌方向；此公式以 +DI、−DI 與前期 ADX 計算最新 ADX。
+  definition_en: ADX measures trend strength, while DMI +DI and −DI measure upward and downward direction; this formula updates
+    ADX from +DI, −DI, and the prior ADX.

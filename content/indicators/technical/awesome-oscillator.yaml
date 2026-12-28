@@ -1,0 +1,83 @@
+id: technical-awesome-oscillator
+slug: awesome-oscillator
+name_zh: Awesome Oscillator · AO 動量震盪指標
+name_en: Awesome Oscillator
+abbr: AO
+title_zh: Awesome Oscillator · AO 動量震盪指標
+title_en: Awesome Oscillator
+subtitle_zh: 日線 · 動量與震盪
+subtitle_en: Daily · momentum and oscillators
+category: technical
+technical_group: momentum
+sector_tags: []
+indicator_types:
+- momentum
+frequency: daily
+definition_zh: Awesome Oscillator 以 5 期與 34 期中位價均線的差值確認趨勢或預測反轉。
+definition_en: The Awesome Oscillator uses the difference between 5-period and 34-period median-price SMAs to confirm trend
+  or anticipate reversals.
+inputs:
+- key: sma5_median
+  label_zh: 5 期中位價均線
+  label_en: 5-period median SMA
+  unit: currency
+  placeholder_zh: 例如 101
+  placeholder_en: e.g. 101
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: sma34_median
+  label_zh: 34 期中位價均線
+  label_en: 34-period median SMA
+  unit: currency
+  placeholder_zh: 例如 99
+  placeholder_en: e.g. 99
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: sma5_median - sma34_median
+  latex: sma5\_median - sma34\_median
+  logic_desc_zh: 以 5 期中位價均線減去 34 期中位價均線。
+  logic_desc_en: Subtract the 34-period median SMA from the 5-period median SMA.
+  edge_cases_zh: 兩個均線需使用同一中位價序列；期間需一致。
+  edge_cases_en: Both averages must use the same median-price series; periods must be consistent.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: flow
+  tags:
+  - 日線
+  - 動量與震盪
+  - AO
+  - 5/34
+  - 動量
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-sma
+  - technical-macd
+interpretation:
+  standard_zh: AO 高於零偏多、低於零偏空；由負轉正可作短期反轉參考。
+  standard_en: AO above zero is bullish and below zero bearish; a turn from negative to positive can signal a short-term reversal.
+  short_term_zh: AO 快速上升表示短期動能改善；與價格背離需留意。
+  short_term_en: A rapidly rising AO shows improving short-term momentum; watch for price divergence.
+  long_term_zh: 長期 AO 與趨勢一致時較可靠；震盪市容易反覆。
+  long_term_en: A long-run AO aligned with the trend is more reliable; ranges produce repeated signals.
+version: '1.0'
+status: active
+key_terms:
+- term: AO
+  label_zh: AO 動量震盪指標
+  label_en: Awesome Oscillator
+  definition_zh: Awesome Oscillator 以 5 期與 34 期中位價均線的差值確認趨勢或預測反轉。
+  definition_en: The Awesome Oscillator uses the difference between 5-period and 34-period median-price SMAs to confirm trend
+    or anticipate reversals.

@@ -1,0 +1,92 @@
+id: technical-cci
+slug: cci
+name_zh: CCI · 商品通道指數
+name_en: CCI · Commodity Channel Index
+abbr: CCI
+title_zh: CCI · 商品通道指數
+title_en: CCI · Commodity Channel Index
+subtitle_zh: 日線 · 動量與震盪
+subtitle_en: Daily · momentum and oscillators
+category: technical
+technical_group: momentum
+sector_tags: []
+indicator_types:
+- momentum
+frequency: daily
+definition_zh: CCI 衡量典型價格相對其移動平均與平均偏差的位置，用於識別趨勢強度與極端區間。
+definition_en: CCI measures typical price relative to its moving average and mean deviation to identify trend strength and
+  extremes.
+inputs:
+- key: typical_price
+  label_zh: 典型價格
+  label_en: Typical price
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: sma_typical
+  label_zh: 典型價格均線
+  label_en: SMA of typical price
+  unit: currency
+  placeholder_zh: 例如 98
+  placeholder_en: e.g. 98
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: mean_deviation
+  label_zh: 平均偏差
+  label_en: Mean deviation
+  unit: currency
+  placeholder_zh: 例如 2
+  placeholder_en: e.g. 2
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (typical_price - sma_typical) / (0.015 * mean_deviation)
+  latex: (typical\_price - sma\_typical)  \div  (0.015  \times  mean\_deviation)
+  logic_desc_zh: 以典型價格減去均線，再除以 0.015 倍平均偏差。
+  logic_desc_en: Subtract the average from typical price and divide by 0.015 times mean deviation.
+  edge_cases_zh: 平均偏差不可為零；典型價格通常取高、低、收盤的平均。
+  edge_cases_en: Mean deviation must not be zero; typical price is usually the average of high, low, and close.
+output:
+  unit: number
+  precision: 2
+  suffix_zh: 點
+  suffix_en: pts
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: flow
+  tags:
+  - 日線
+  - 動量與震盪
+  - CCI
+  - 超買超賣
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-rsi
+  - technical-mfi
+interpretation:
+  standard_zh: 高於 +100 視為超買，低於 −100 視為超賣；越過零軸可作趨勢參考。
+  standard_en: Above +100 is overbought and below -100 oversold; a zero crossing can indicate a trend shift.
+  short_term_zh: CCI 從極端區間回落，短期可能出現均值回歸；突破 ±100 也可能代表趨勢啟動。
+  short_term_en: A pullback from an extreme can precede mean reversion; a break through ±100 can also mark a new trend.
+  long_term_zh: 長期 CCI 極端讀數不宜單獨解讀，需配合價格結構與趨勢。
+  long_term_en: Long-run extreme CCI readings should be read with price structure and trend.
+version: '1.0'
+status: active
+key_terms:
+- term: CCI
+  label_zh: 商品通道指數
+  label_en: Commodity Channel Index
+  definition_zh: CCI 衡量典型價格相對其移動平均與平均偏差的位置，用於識別趨勢強度與極端區間。
+  definition_en: CCI measures typical price relative to its moving average and mean deviation to identify trend strength and
+    extremes.

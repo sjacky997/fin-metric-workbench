@@ -1,0 +1,88 @@
+id: technical-williams-r
+slug: williams-r
+name_zh: Williams %R · 威廉指標
+name_en: Williams %R
+abbr: Williams %R
+title_zh: Williams %R · 威廉指標
+title_en: Williams %R
+subtitle_zh: 日線 · 動量與震盪
+subtitle_en: Daily · momentum and oscillators
+category: technical
+technical_group: momentum
+sector_tags: []
+indicator_types:
+- momentum
+frequency: daily
+definition_zh: Williams %R 衡量收盤價相對期間高低區間的位置，方向與隨機指標相反。
+definition_en: Williams %R measures the close within the period high-low range and moves inversely to the stochastic oscillator.
+inputs:
+- key: highest_high
+  label_zh: 期間最高價
+  label_en: Highest high
+  unit: currency
+  placeholder_zh: 例如 110
+  placeholder_en: e.g. 110
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: lowest_low
+  label_zh: 期間最低價
+  label_en: Lowest low
+  unit: currency
+  placeholder_zh: 例如 90
+  placeholder_en: e.g. 90
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: close
+  label_zh: 收盤價
+  label_en: Close
+  unit: currency
+  placeholder_zh: 例如 95
+  placeholder_en: e.g. 95
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (highest_high - close) / (highest_high - lowest_low) * -100
+  latex: (highest\_high - close)  \div  (highest\_high - lowest\_low)  \times  -100
+  logic_desc_zh: 以最高價減收盤，除以高低區間，再乘以 −100。
+  logic_desc_en: Subtract the close from the highest high, divide by the high-low range, and multiply by -100.
+  edge_cases_zh: 最高價必須高於最低價；期間需一致。
+  edge_cases_en: The highest high must exceed the lowest low; periods must be consistent.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: flow
+  tags:
+  - 日線
+  - 動量與震盪
+  - Williams %R
+  - 超買超賣
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-stochastic-k
+  - technical-rsi
+interpretation:
+  standard_zh: 高於 −20 視為超買，低於 −80 視為超賣。
+  standard_en: Above -20 is overbought and below -80 oversold.
+  short_term_zh: 由超買區回落短期可能轉弱；由超賣區回升可能轉強。
+  short_term_en: Turning down from overbought can weaken short term; turning up from oversold can strengthen.
+  long_term_zh: 長期極端讀數需配合趨勢；強趨勢中可能長時間停留在極端區。
+  long_term_en: Long-run extremes need trend context; strong trends can stay extreme for extended periods.
+version: '1.0'
+status: active
+key_terms:
+- term: Williams %R
+  label_zh: 威廉指標
+  label_en: Williams %R
+  definition_zh: Williams %R 衡量收盤價相對期間高低區間的位置，方向與隨機指標相反。
+  definition_en: Williams %R measures the close within the period high-low range and moves inversely to the stochastic oscillator.

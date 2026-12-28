@@ -1,0 +1,91 @@
+id: technical-ultimate-oscillator
+slug: ultimate-oscillator
+name_zh: Ultimate Oscillator · 終極震盪器
+name_en: Ultimate Oscillator
+abbr: Ultimate
+title_zh: Ultimate Oscillator · 終極震盪器
+title_en: Ultimate Oscillator
+subtitle_zh: 日線 · 動量與震盪
+subtitle_en: Daily · momentum and oscillators
+category: technical
+technical_group: momentum
+sector_tags: []
+indicator_types:
+- momentum
+frequency: daily
+definition_zh: 終極震盪器以 7、14、28 期買壓比率加權，減少單一週期誤判。
+definition_en: The Ultimate Oscillator weights 7-, 14-, and 28-period buying-pressure ratios to reduce single-period false
+  signals.
+inputs:
+- key: avg_7
+  label_zh: 7 期平均值
+  label_en: 7-period average
+  unit: percent
+  placeholder_zh: 例如 55
+  placeholder_en: e.g. 55
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: avg_14
+  label_zh: 14 期平均值
+  label_en: 14-period average
+  unit: percent
+  placeholder_zh: 例如 50
+  placeholder_en: e.g. 50
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: avg_28
+  label_zh: 28 期平均值
+  label_en: 28-period average
+  unit: percent
+  placeholder_zh: 例如 45
+  placeholder_en: e.g. 45
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: 100 * (4 * avg_7 + 2 * avg_14 + avg_28) / 7
+  latex: 100  \times  (4  \times  avg\_7 + 2  \times  avg\_14 + avg\_28)  \div  7
+  logic_desc_zh: 以 4:2:1 權重加總三個平均並乘以 100／7。
+  logic_desc_en: Weight the three averages 4:2:1 and multiply by 100/7.
+  edge_cases_zh: 三個平均需使用同一價格序列；權重為標準 4/2/1。
+  edge_cases_en: The three averages need the same series; weights are the standard 4/2/1.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: flow
+  tags:
+  - 日線
+  - 動量與震盪
+  - Ultimate
+  - 多週期
+  - 震盪
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-rsi
+  - technical-mfi
+interpretation:
+  standard_zh: 高於 70 視為超買、低於 30 視為超賣；亦可用於觀察背離。
+  standard_en: Above 70 is overbought and below 30 oversold; divergences can also be watched.
+  short_term_zh: 多週期同時轉弱時，短期反轉風險較高。
+  short_term_en: When all periods weaken together, short-term reversal risk is higher.
+  long_term_zh: 長期需配合趨勢與價格結構；極端讀數不代表立即反轉。
+  long_term_en: Long-run use needs trend and price structure; extremes do not imply immediate reversal.
+version: '1.0'
+status: active
+key_terms:
+- term: Ultimate Oscillator
+  label_zh: 終極震盪器
+  label_en: Ultimate Oscillator
+  definition_zh: 終極震盪器以 7、14、28 期買壓比率加權，減少單一週期誤判。
+  definition_en: The Ultimate Oscillator weights 7-, 14-, and 28-period buying-pressure ratios to reduce single-period false
+    signals.

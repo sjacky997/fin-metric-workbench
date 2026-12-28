@@ -12,9 +12,9 @@ sector_tags: []
 indicator_types:
 - trend
 frequency: daily
-definition_zh: 價格相對移動平均的百分比差距，正值表示價格高於均線，負值表示低於均線。
+definition_zh: 價格相對移動平均的百分比差距，正值表示價格高於均線，負值表示低於均線；又稱 BIAS。
 definition_en: The percentage gap between price and its moving average; positive means above the average and negative means
-  below.
+  below; also known as BIAS.
 inputs:
 - key: price
   label_zh: 價格
@@ -56,6 +56,7 @@ ui:
   - 日線
   - 乖離率
   - 均值回歸
+  - BIAS
 relations:
   macro_factors: []
   related_indicators:
@@ -78,3 +79,4 @@ key_terms:
   label_en: Moving average
   definition_zh: 價格在一段期間的平均值。
   definition_en: Average price over a period.
+technical_group: momentum

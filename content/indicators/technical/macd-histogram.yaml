@@ -80,3 +80,4 @@ key_terms:
   label_en: Moving average convergence divergence
   definition_zh: 快慢 EMA 的差值。
   definition_en: The difference between a fast and slow EMA.
+technical_group: momentum

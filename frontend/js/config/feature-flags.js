@@ -28,6 +28,7 @@
   };
 
   var state = {};
+  var STORAGE_KEY = 'fm_feature_flags';
 
   function normalizeName(name) {
     if (!name) {
@@ -163,6 +164,24 @@
     }
   }
 
+  function applyStored() {
+    try {
+      var raw = global.localStorage ? global.localStorage.getItem(STORAGE_KEY) : null;
+      var stored = raw ? JSON.parse(raw) : null;
+      if (!stored || typeof stored !== 'object') {
+        return;
+      }
+      Object.keys(stored).forEach(function (key) {
+        var name = normalizeName(key);
+        if (Object.prototype.hasOwnProperty.call(DEFAULTS, name)) {
+          state[name] = toBoolean(stored[key]);
+        }
+      });
+    } catch (error) {
+      /* Stored preferences are optional. */
+    }
+  }
+
   function snapshot() {
     var copy = {};
     Object.keys(DEFAULTS).forEach(function (key) {
@@ -178,6 +197,7 @@
 
   reset();
   applyConfigOverrides();
+  applyStored();
   applyQueryOverrides();
 
   var api = {

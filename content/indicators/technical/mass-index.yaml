@@ -1,0 +1,83 @@
+id: technical-mass-index
+slug: mass-index
+name_zh: Mass Index · 質量指數
+name_en: Mass Index
+abbr: Mass Index
+title_zh: Mass Index · 質量指數
+title_en: Mass Index
+subtitle_zh: 日線 · 波動率與通道
+subtitle_en: Daily · volatility and channels
+category: technical
+technical_group: volatility
+sector_tags: []
+indicator_types:
+- volatility
+frequency: daily
+definition_zh: Mass Index 以高低區間的 EMA 與其再平滑的比率累加，觀察區間擴張後的反轉警訊。
+definition_en: Mass Index sums the ratio of an EMA of the high-low range to a further EMA, watching for reversal warnings
+  after range expansion.
+inputs:
+- key: average_range_ratio
+  label_zh: EMA 區間比率的平均值
+  label_en: Average EMA range ratio
+  unit: number
+  placeholder_zh: 例如 1.1
+  placeholder_en: e.g. 1.1
+  required: true
+  step: any
+  input_mode: decimal
+- key: period
+  label_zh: 累積期間
+  label_en: Summation period
+  unit: number
+  placeholder_zh: 例如 25
+  placeholder_en: e.g. 25
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: average_range_ratio * period
+  latex: average\_range\_ratio  \times  period
+  logic_desc_zh: 以平均區間比率乘以累積期間。
+  logic_desc_en: Multiply the average range ratio by the summation period.
+  edge_cases_zh: 此卡以平均比率近似加總；實際計算需逐期比率；期間通常為 25。
+  edge_cases_en: This card uses the average ratio to approximate the sum; the actual calculation sums period-by-period ratios;
+    the default period is 25.
+output:
+  unit: number
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 波動率與通道
+  - Mass Index
+  - 反轉
+  - 區間
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-atr
+  - technical-bollinger-width
+interpretation:
+  standard_zh: 高於 27 出現隆起，之後回落至 26.5 以下常被視為反轉警訊。
+  standard_en: A bulge above 27 followed by a drop below 26.5 is often read as a reversal warning.
+  short_term_zh: 隆起後快速回落短期可能伴隨反轉；需配合價格確認。
+  short_term_en: A fast drop after a bulge can accompany a short-term reversal; confirm with price.
+  long_term_zh: 長期需配合其他波動指標；單一讀數不足以判斷反轉。
+  long_term_en: Long-run use needs other volatility indicators; one reading is not enough to call a reversal.
+version: '1.0'
+status: active
+key_terms:
+- term: Mass Index
+  label_zh: 質量指數
+  label_en: Mass Index
+  definition_zh: Mass Index 以高低區間的 EMA 與其再平滑的比率累加，觀察區間擴張後的反轉警訊。
+  definition_en: Mass Index sums the ratio of an EMA of the high-low range to a further EMA, watching for reversal warnings
+    after range expansion.

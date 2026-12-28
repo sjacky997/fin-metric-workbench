@@ -1,0 +1,83 @@
+id: technical-hma
+slug: hma
+name_zh: HMA · 赫爾移動平均
+name_en: HMA · Hull Moving Average
+abbr: HMA
+title_zh: HMA · 赫爾移動平均
+title_en: HMA · Hull Moving Average
+subtitle_zh: 日線 · 趨勢與均線
+subtitle_en: Daily · trend and moving averages
+category: technical
+technical_group: trend
+sector_tags: []
+indicator_types:
+- trend
+frequency: daily
+definition_zh: HMA 以半週期與全週期 WMA 的差值減少均線延遲，再對該差值做 sqrt(n) 週期 WMA；此卡計算平滑前基礎線。
+definition_en: HMA reduces lag by subtracting a full-period WMA from twice a half-period WMA, then smoothing the result with
+  a sqrt(n) WMA; this card calculates the pre-smoothing line.
+inputs:
+- key: wma_half
+  label_zh: 半週期 WMA
+  label_en: Half-period WMA
+  unit: currency
+  placeholder_zh: 例如 101
+  placeholder_en: e.g. 101
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: wma_full
+  label_zh: 全週期 WMA
+  label_en: Full-period WMA
+  unit: currency
+  placeholder_zh: 例如 103
+  placeholder_en: e.g. 103
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: 2 * wma_half - wma_full
+  latex: 2  \times  wma\_half - wma\_full
+  logic_desc_zh: 以 2 倍半週期 WMA 減去全週期 WMA。
+  logic_desc_en: Subtract the full-period WMA from twice the half-period WMA.
+  edge_cases_zh: 兩個 WMA 需使用同一價格序列與一致期間；最終 HMA 還需再做 sqrt(n) WMA。
+  edge_cases_en: Both WMAs must use the same series and consistent periods; the final HMA still needs the sqrt(n) WMA.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 日線
+  - 趨勢與均線
+  - HMA
+  - 赫爾
+  - 均線
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-wma
+  - technical-sma
+interpretation:
+  standard_zh: 價格在 HMA 上方且 HMA 上升偏多；下方偏空。HMA 比 SMA 更敏感。
+  standard_en: Price above a rising HMA is bullish; below it is bearish. HMA is more responsive than SMA.
+  short_term_zh: HMA 轉向可能較早反映短期趨勢；噪音較多時需確認。
+  short_term_en: HMA turns can reflect short-term trend changes earlier; confirm in noisy conditions.
+  long_term_zh: 長期 HMA 上升代表中期趨勢向上；反覆纏繞代表區間。
+  long_term_en: A rising HMA over time indicates an upward medium-term trend; repeated crossings indicate a range.
+version: '1.0'
+status: active
+key_terms:
+- term: HMA
+  label_zh: 赫爾移動平均
+  label_en: Hull Moving Average
+  definition_zh: HMA 以半週期與全週期 WMA 的差值減少均線延遲，再對該差值做 sqrt(n) 週期 WMA；此卡計算平滑前基礎線。
+  definition_en: HMA reduces lag by subtracting a full-period WMA from twice a half-period WMA, then smoothing the result
+    with a sqrt(n) WMA; this card calculates the pre-smoothing line.

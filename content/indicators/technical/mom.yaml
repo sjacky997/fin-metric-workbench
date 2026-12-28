@@ -1,0 +1,82 @@
+id: technical-mom
+slug: mom
+name_zh: MOM · 動量指標
+name_en: MOM · Momentum
+abbr: MOM
+title_zh: MOM · 動量指標
+title_en: MOM · Momentum
+subtitle_zh: 日線 · 動量與震盪
+subtitle_en: Daily · momentum and oscillators
+category: technical
+technical_group: momentum
+sector_tags: []
+indicator_types:
+- momentum
+frequency: daily
+definition_zh: MOM 是本期價格與 N 期前價格的差值，衡量價格變化的速度。
+definition_en: MOM is the difference between the current price and the price N periods ago, measuring the speed of price change.
+inputs:
+- key: price
+  label_zh: 本期價格
+  label_en: Current price
+  unit: currency
+  placeholder_zh: 例如 105
+  placeholder_en: e.g. 105
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: price_n
+  label_zh: N 期前價格
+  label_en: Price N periods ago
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: price - price_n
+  latex: price - price\_n
+  logic_desc_zh: 以本期價格減去 N 期前價格。
+  logic_desc_en: Subtract the price N periods ago from the current price.
+  edge_cases_zh: N 期前價格需使用同一價格序列；時間間隔需一致。
+  edge_cases_en: The price N periods ago must use the same series; the interval must be consistent.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: flow
+  tags:
+  - 日線
+  - 動量與震盪
+  - MOM
+  - 價格動量
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-roc
+  - technical-cmo
+interpretation:
+  standard_zh: MOM 高於零代表價格高於 N 期前；上升代表動量改善；低於零則相反。
+  standard_en: MOM above zero means price is above its level N periods ago; a rise shows improving momentum; below zero is
+    the opposite.
+  short_term_zh: MOM 穿越零軸短期可能提供動能轉換訊號。
+  short_term_en: A MOM zero-line cross can signal a short-term momentum shift.
+  long_term_zh: 長期 MOM 上升代表價格趨勢加速；與價格背離需留意。
+  long_term_en: A rising MOM over time shows accelerating price trend; watch for divergence with price.
+version: '1.0'
+status: active
+key_terms:
+- term: MOM
+  label_zh: 動量指標
+  label_en: Momentum
+  definition_zh: MOM 是本期價格與 N 期前價格的差值，衡量價格變化的速度。
+  definition_en: MOM is the difference between the current price and the price N periods ago, measuring the speed of price
+    change.

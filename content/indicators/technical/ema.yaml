@@ -87,3 +87,4 @@ key_terms:
   label_en: Exponential moving average
   definition_zh: 近期價格權重較高的移動平均。
   definition_en: A moving average that weights recent prices more heavily.
+technical_group: trend

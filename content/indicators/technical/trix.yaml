@@ -1,0 +1,82 @@
+id: technical-trix
+slug: trix
+name_zh: TRIX · 三重指數平滑移動平均
+name_en: TRIX
+abbr: TRIX
+title_zh: TRIX · 三重指數平滑移動平均
+title_en: TRIX
+subtitle_zh: 日線 · 趨勢與均線
+subtitle_en: Daily · trend and moving averages
+category: technical
+technical_group: trend
+sector_tags: []
+indicator_types:
+- trend
+frequency: daily
+definition_zh: TRIX 對價格做三次 EMA 平滑，再計算本期與前期的變化率，用以捕捉中長期趨勢。
+definition_en: TRIX applies three EMA smoothings and then calculates the percentage change versus the prior period to capture
+  medium- to long-term trends.
+inputs:
+- key: triple_ema_current
+  label_zh: 本期三重 EMA
+  label_en: Current triple EMA
+  unit: currency
+  placeholder_zh: 例如 110
+  placeholder_en: e.g. 110
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: triple_ema_previous
+  label_zh: 前期三重 EMA
+  label_en: Previous triple EMA
+  unit: currency
+  placeholder_zh: 例如 108
+  placeholder_en: e.g. 108
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (triple_ema_current / triple_ema_previous - 1) * 100
+  latex: (triple\_ema\_current  \div  triple\_ema\_previous - 1)  \times  100
+  logic_desc_zh: 以本期三重 EMA 除以前期三重 EMA，減一後乘以 100。
+  logic_desc_en: Divide current triple EMA by the previous triple EMA, subtract one, and multiply by 100.
+  edge_cases_zh: 前期三重 EMA 不可為零；平滑期間需一致。
+  edge_cases_en: The previous triple EMA must not be zero; smoothing periods must be consistent.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 日線
+  - 趨勢與均線
+  - TRIX
+  - 三重 EMA
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-ema
+  - technical-macd
+interpretation:
+  standard_zh: TRIX 高於零且上升代表上升趨勢；低於零代表下降趨勢。沒有統一的超買超賣閾值。
+  standard_en: TRIX above zero and rising indicates an uptrend; below zero indicates a downtrend. There is no universal overbought
+    or oversold threshold.
+  short_term_zh: TRIX 穿越零軸短期可能提供趨勢轉換訊號；變化率過快時需留意過度延伸。
+  short_term_en: A TRIX zero-line cross can signal a trend change; rapid changes need caution for overextension.
+  long_term_zh: 三重平滑可過濾短期噪音，適合中期趨勢，但訊號較慢。
+  long_term_en: Triple smoothing filters short-term noise and suits medium-term trends, at the expense of slower signals.
+version: '1.0'
+status: active
+key_terms:
+- term: TRIX
+  label_zh: 三重指數平滑移動平均
+  label_en: TRIX
+  definition_zh: TRIX 對價格做三次 EMA 平滑，再計算本期與前期的變化率，用以捕捉中長期趨勢。
+  definition_en: TRIX applies three EMA smoothings and then calculates the percentage change versus the prior period to capture
+    medium- to long-term trends.

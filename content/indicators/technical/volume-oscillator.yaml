@@ -1,0 +1,82 @@
+id: technical-volume-oscillator
+slug: volume-oscillator
+name_zh: VO · 成交量震盪指標
+name_en: VO · Volume Oscillator
+abbr: VO
+title_zh: VO · 成交量震盪指標
+title_en: VO · Volume Oscillator
+subtitle_zh: 日線 · 成交量與資金流
+subtitle_en: Daily · volume and money flow
+category: technical
+technical_group: volume
+sector_tags: []
+indicator_types:
+- volume
+frequency: daily
+definition_zh: VO 衡量短期與長期成交量均線的差距，用於確認量能擴張或收縮。
+definition_en: The Volume Oscillator measures the gap between short- and long-term volume averages to confirm volume expansion
+  or contraction.
+inputs:
+- key: short_volume_ma
+  label_zh: 短期成交量均線
+  label_en: Short-term volume MA
+  unit: number
+  placeholder_zh: 例如 120,000
+  placeholder_en: e.g. 120,000
+  required: true
+  step: any
+  input_mode: decimal
+- key: long_volume_ma
+  label_zh: 長期成交量均線
+  label_en: Long-term volume MA
+  unit: number
+  placeholder_zh: 例如 100,000
+  placeholder_en: e.g. 100,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: (short_volume_ma - long_volume_ma) / long_volume_ma * 100
+  latex: (short\_volume\_ma - long\_volume\_ma)  \div  long\_volume\_ma  \times  100
+  logic_desc_zh: 以短期均量減長期均量，除以長期均量，再乘以 100。
+  logic_desc_en: Subtract long-term from short-term average volume, divide by long-term average volume, and multiply by 100.
+  edge_cases_zh: 長期均量不可為零；均線期間需一致。
+  edge_cases_en: Long-term average volume must not be zero; periods must be consistent.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 成交量與資金流
+  - VO
+  - 成交量
+  - 短長期
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-volume-ratio
+  - technical-vpt
+interpretation:
+  standard_zh: 大於零代表短期量能高於長期；小於零代表收縮。
+  standard_en: Above zero means short-term volume exceeds long-term; below zero means contraction.
+  short_term_zh: VO 由負轉正短期可能代表量能擴張；由正轉負代表量能收縮。
+  short_term_en: VO turning positive can indicate short-term volume expansion; turning negative indicates contraction.
+  long_term_zh: 長期 VO 與價格同向可確認趨勢；背離需留意。
+  long_term_en: A long-run VO aligned with price confirms trend; divergences need attention.
+version: '1.0'
+status: active
+key_terms:
+- term: VO
+  label_zh: 成交量震盪指標
+  label_en: Volume Oscillator
+  definition_zh: VO 衡量短期與長期成交量均線的差距，用於確認量能擴張或收縮。
+  definition_en: The Volume Oscillator measures the gap between short- and long-term volume averages to confirm volume expansion
+    or contraction.

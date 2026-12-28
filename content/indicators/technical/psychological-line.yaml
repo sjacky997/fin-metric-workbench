@@ -1,0 +1,80 @@
+id: technical-psychological-line
+slug: psychological-line
+name_zh: Psychological Line · 心理線
+name_en: Psychological Line
+abbr: PSL
+title_zh: Psychological Line · 心理線
+title_en: Psychological Line
+subtitle_zh: 日線 · 綜合與其他
+subtitle_en: Daily · composite and miscellaneous
+category: technical
+technical_group: composite
+sector_tags: []
+indicator_types:
+- composite
+frequency: daily
+definition_zh: 心理線以上漲天數佔總天數的比例衡量市場情緒。
+definition_en: The Psychological Line measures market sentiment as the share of advancing days.
+inputs:
+- key: advancing_days
+  label_zh: 上漲天數
+  label_en: Advancing days
+  unit: number
+  placeholder_zh: 例如 8
+  placeholder_en: e.g. 8
+  required: true
+  step: any
+  input_mode: decimal
+- key: total_days
+  label_zh: 總交易天數
+  label_en: Total trading days
+  unit: number
+  placeholder_zh: 例如 12
+  placeholder_en: e.g. 12
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: advancing_days / total_days * 100
+  latex: advancing\_days  \div  total\_days  \times  100
+  logic_desc_zh: 以上漲天數除總天數，再乘以 100。
+  logic_desc_en: Divide advancing days by total days and multiply by 100.
+  edge_cases_zh: 總天數不可為零；需使用同一期間。
+  edge_cases_en: Total days must not be zero; use the same period.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 日線
+  - 綜合與其他
+  - Psychological
+  - 情緒
+  - 上漲天數
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-rsi
+  - technical-mfi
+interpretation:
+  standard_zh: 高於 75 代表情緒偏熱，低於 25 代表偏冷；常用 75／25 或 80／20。
+  standard_en: Above 75 is overheated and below 25 cold; 75/25 or 80/20 are common bands.
+  short_term_zh: 快速升至高位短期可能過熱；跌至低位可能過冷。
+  short_term_en: A rapid rise to high levels can mean overheating; a drop to lows can mean excessive pessimism.
+  long_term_zh: 長期心理線可觀察情緒周期；不宜單獨作為買賣訊號。
+  long_term_en: Long-run use can track sentiment cycles; not a standalone signal.
+version: '1.0'
+status: active
+key_terms:
+- term: Psychological Line
+  label_zh: 心理線
+  label_en: Psychological Line
+  definition_zh: 心理線以上漲天數佔總天數的比例衡量市場情緒。
+  definition_en: The Psychological Line measures market sentiment as the share of advancing days.

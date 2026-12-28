@@ -23,7 +23,7 @@ CASES = CONTENT / "cases"
 CATEGORIES = {"macro", "general", "sector", "valuation", "technical"}
 UNITS = {"number", "currency", "percent", "times", "ratio"}
 FREQUENCIES = {"daily", "monthly", "quarterly", "yearly"}
-FUNCTIONS = {"sqrt", "abs", "min", "max", "pow", "round", "floor", "ceil", "gt", "gte", "lt", "lte", "eq", "neq"}
+FUNCTIONS = {"sqrt", "abs", "min", "max", "pow", "round", "floor", "ceil", "gt", "gte", "lt", "lte", "eq", "neq", "log10"}
 IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 ALLOWED_FORMULA = re.compile(r"^[0-9A-Za-z_+\-*/().,\s]+$")
 FORBIDDEN_PATTERNS = [
@@ -165,6 +165,11 @@ def validate_indicator(path: Path, seen_ids: dict[str, Path], errors: list[str])
         title_parts = [part.strip() for part in english_title.split("·")]
         if len(title_parts) > 1 and title_parts[0] and title_parts[0].casefold() == title_parts[-1].casefold():
             fail(errors, f"{rel}: {field} repeats its first and last phrase")
+
+    if item.get("category") == "technical":
+        group = item.get("technical_group")
+        if group not in {"trend", "momentum", "volatility", "volume", "composite"}:
+            fail(errors, f"{rel}: technical indicator needs a valid technical_group")
 
     for key_term in item.get("key_terms") or []:
         if not isinstance(key_term, dict):

@@ -266,6 +266,17 @@
     );
   }
 
+  function compositeFallback() {
+    return svg(
+      series(PRICE, '#334155', 2.2) +
+      '<line x1="45" y1="65" x2="680" y2="65" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="6 4"/>' +
+      '<line x1="45" y1="185" x2="680" y2="185" stroke="#10b981" stroke-width="1.8" stroke-dasharray="6 4"/>' +
+      label(590, 57, L('阻力', 'Resistance'), 'start', '#b91c1c') +
+      label(590, 203, L('支撐', 'Support'), 'start', '#047857'),
+      L('支撐與阻力示意', 'Support and resistance schematic')
+    );
+  }
+
   var DIAGRAMS = {
     'technical-sma': sma,
     'technical-ema': ema,
@@ -296,21 +307,39 @@
     'technical-volatility': ['日收益率標準差按交易日年化；數值越大波動越大。', 'Daily return standard deviation annualised by trading days; higher means more volatility.']
   };
 
+  var GROUP_DIAGRAMS = {
+    trend: sma,
+    momentum: rsi,
+    volatility: bollinger,
+    volume: volumeRatio,
+    composite: compositeFallback
+  };
+
+  var GROUP_CAPTIONS = {
+    trend: ['趨勢與均線分類示意；此指標的專屬圖解尚未提供，詳細定義請參考下方。', 'Trend and moving-average group schematic; a dedicated diagram for this indicator is not yet available.'],
+    momentum: ['動量與震盪分類示意；此指標的專屬圖解尚未提供，詳細定義請參考下方。', 'Momentum and oscillator group schematic; a dedicated diagram for this indicator is not yet available.'],
+    volatility: ['波動率與通道分類示意；此指標的專屬圖解尚未提供，詳細定義請參考下方。', 'Volatility and channel group schematic; a dedicated diagram for this indicator is not yet available.'],
+    volume: ['成交量與資金流分類示意；此指標的專屬圖解尚未提供，詳細定義請參考下方。', 'Volume and money-flow group schematic; a dedicated diagram for this indicator is not yet available.'],
+    composite: ['綜合與其他類示意；此指標的專屬圖解尚未提供，詳細定義請參考下方。', 'Composite and miscellaneous group schematic; a dedicated diagram for this indicator is not yet available.']
+  };
+
   function renderHtml(indicator) {
     var id = indicator && indicator.id;
-    var draw = id ? DIAGRAMS[id] : null;
+    var dedicated = id ? DIAGRAMS[id] : null;
+    var group = indicator && indicator.technical_group;
+    var draw = dedicated || (group ? GROUP_DIAGRAMS[group] : null);
     if (!draw) {
       return '';
     }
-    var caption = CAPTIONS[id] || ['', ''];
+    var caption = CAPTIONS[id] || (group ? GROUP_CAPTIONS[group] : null) || ['', ''];
     var language = lang();
     return '<section class="panel diagram-panel" data-diagram-id="' + id + '">' +
       '<div class="section-heading">' +
         '<div>' +
           '<h2>' + (language === 'en' ? 'Diagram' : '圖解') + '</h2>' +
           '<p class="section-heading__hint">' + (language === 'en'
-            ? 'Conceptual illustration, not real-time data.'
-            : '概念示意，非即時資料，僅用於理解指標。') + '</p>' +
+            ? (dedicated ? 'Conceptual illustration, not real-time data.' : 'Group schematic, not a dedicated diagram; see the definition below.')
+            : (dedicated ? '概念示意，非即時資料，僅用於理解指標。' : '分類示意，非此指標專屬圖表；詳細定義請參考下方。')) + '</p>' +
         '</div>' +
       '</div>' +
       '<div class="diagram-frame">' + draw() + '</div>' +

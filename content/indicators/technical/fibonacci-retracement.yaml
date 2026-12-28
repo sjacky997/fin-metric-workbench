@@ -1,0 +1,92 @@
+id: technical-fibonacci-retracement
+slug: fibonacci-retracement
+name_zh: Fibonacci Retracement · 斐波那契回撤
+name_en: Fibonacci Retracement
+abbr: Fibonacci
+title_zh: Fibonacci Retracement · 斐波那契回撤
+title_en: Fibonacci Retracement
+subtitle_zh: 日線 · 綜合與其他
+subtitle_en: Daily · composite and miscellaneous
+category: technical
+technical_group: composite
+sector_tags: []
+indicator_types:
+- composite
+frequency: daily
+definition_zh: 斐波那契回撤以黃金分割比例計算潛在支撐與阻力；此卡計算指定比例的水平。
+definition_en: Fibonacci retracement uses golden-ratio ratios to calculate potential support and resistance; this card calculates
+  a selected level.
+inputs:
+- key: swing_high
+  label_zh: 波段高點
+  label_en: Swing high
+  unit: currency
+  placeholder_zh: 例如 120
+  placeholder_en: e.g. 120
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: swing_low
+  label_zh: 波段低點
+  label_en: Swing low
+  unit: currency
+  placeholder_zh: 例如 80
+  placeholder_en: e.g. 80
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: fibonacci_ratio
+  label_zh: 回撤比例
+  label_en: Retracement ratio
+  unit: number
+  placeholder_zh: 例如 0.618
+  placeholder_en: e.g. 0.618
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: swing_high - (swing_high - swing_low) * fibonacci_ratio
+  latex: swing\_high - (swing\_high - swing\_low)  \times  fibonacci\_ratio
+  logic_desc_zh: 以波段高點減去高低差乘回撤比例。
+  logic_desc_en: Subtract the swing range times the retracement ratio from the swing high.
+  edge_cases_zh: 波段高低需來自同一段走勢；常用比例為 0.382、0.5、0.618。
+  edge_cases_en: The swing high and low must come from the same move; common ratios are 0.382, 0.5, and 0.618.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 日線
+  - 綜合與其他
+  - Fibonacci
+  - 回撤
+  - 支撐阻力
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-pivot-points
+  - technical-donchian
+interpretation:
+  standard_zh: 價格在 38.2%、50%、61.8% 水平附近可能出現支撐或阻力；需配合趨勢。
+  standard_en: Price may find support or resistance near 38.2%, 50%, and 61.8%; confirm with trend.
+  short_term_zh: 回撤至關鍵比例短期可能出現反彈；跌破 61.8% 可能代表趨勢轉弱。
+  short_term_en: A pullback to a key ratio can produce a short-term bounce; a break below 61.8% may weaken the trend.
+  long_term_zh: 長期需配合大級別趨勢與成交量；比例本身不保證反轉。
+  long_term_en: Long-run use needs major trend and volume; ratios alone do not guarantee reversal.
+version: '1.0'
+status: active
+key_terms:
+- term: Fibonacci
+  label_zh: 斐波那契回撤
+  label_en: Fibonacci Retracement
+  definition_zh: 斐波那契回撤以黃金分割比例計算潛在支撐與阻力；此卡計算指定比例的水平。
+  definition_en: Fibonacci retracement uses golden-ratio ratios to calculate potential support and resistance; this card calculates
+    a selected level.

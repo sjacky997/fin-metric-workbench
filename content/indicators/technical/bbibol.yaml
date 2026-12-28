@@ -1,0 +1,101 @@
+id: technical-bbibol
+slug: bbibol
+name_zh: BBIBOLL · 多空布林帶
+name_en: BBIBOLL · BBI Bollinger Bands
+abbr: BBIBOLL
+title_zh: BBIBOLL · 多空布林帶
+title_en: BBIBOLL · BBI Bollinger Bands
+subtitle_zh: 日線 · 綜合與其他
+subtitle_en: Daily · composite and miscellaneous
+category: technical
+technical_group: composite
+sector_tags: []
+indicator_types:
+- composite
+frequency: daily
+definition_zh: BBIBOLL 以 3、6、12、24 期均線的平均作中軌，再加減標準差形成多空布林帶；此卡計算 BBI 中軌。
+definition_en: BBIBOLL uses the average of 3-, 6-, 12-, and 24-period SMAs as the midline, with standard-deviation bands;
+  this card calculates the BBI midline.
+inputs:
+- key: sma_3
+  label_zh: 3 期 SMA
+  label_en: 3-period SMA
+  unit: currency
+  placeholder_zh: 例如 101
+  placeholder_en: e.g. 101
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: sma_6
+  label_zh: 6 期 SMA
+  label_en: 6-period SMA
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: sma_12
+  label_zh: 12 期 SMA
+  label_en: 12-period SMA
+  unit: currency
+  placeholder_zh: 例如 98
+  placeholder_en: e.g. 98
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: sma_24
+  label_zh: 24 期 SMA
+  label_en: 24-period SMA
+  unit: currency
+  placeholder_zh: 例如 95
+  placeholder_en: e.g. 95
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (sma_3 + sma_6 + sma_12 + sma_24) / 4
+  latex: (sma\_3 + sma\_6 + sma\_12 + sma\_24)  \div  4
+  logic_desc_zh: 以四個均線加總後除以 4。
+  logic_desc_en: Sum the four SMAs and divide by 4.
+  edge_cases_zh: 四個均線需使用同一價格序列；BBI 不包含標準差。
+  edge_cases_en: All four SMAs must use the same series; BBI does not include the standard deviation.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 日線
+  - 綜合與其他
+  - BBIBOLL
+  - BBI
+  - 布林帶
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-bollinger-width
+  - technical-sma
+interpretation:
+  standard_zh: 價格在 BBI 上方偏多、下方偏空；上下軌由 BBI 加減標準差形成。
+  standard_en: Price above BBI is bullish and below it bearish; the bands are BBI plus or minus standard deviations.
+  short_term_zh: 價格穿越 BBI 短期可能代表多空切換；帶寬變化需配合 BBI。
+  short_term_en: A BBI cross can signal a short-term long-short shift; band width changes need BBI context.
+  long_term_zh: 長期需配合帶寬與趨勢；BBI 本身只是四均線平均。
+  long_term_en: Long-run use needs band width and trend; BBI itself is only a four-SMA average.
+version: '1.0'
+status: active
+key_terms:
+- term: BBIBOLL
+  label_zh: 多空布林帶
+  label_en: BBI Bollinger Bands
+  definition_zh: BBIBOLL 以 3、6、12、24 期均線的平均作中軌，再加減標準差形成多空布林帶；此卡計算 BBI 中軌。
+  definition_en: BBIBOLL uses the average of 3-, 6-, 12-, and 24-period SMAs as the midline, with standard-deviation bands;
+    this card calculates the BBI midline.

@@ -109,10 +109,10 @@
       ? { sectorMode: true, sectorId: current.sector }
       : { sectorMode: false };
     if (proNode) {
-      proNode.innerHTML = FM.components.indicatorCard.renderGrid(professional, options);
+      proNode.innerHTML = FM.components.indicatorCard.render(professional, options);
     }
     if (genNode) {
-      genNode.innerHTML = FM.components.indicatorCard.renderGrid(general, options);
+      genNode.innerHTML = FM.components.indicatorCard.render(general, options);
     }
   }
 
@@ -255,7 +255,7 @@
         renderCards();
         updateCounts();
         updateSource();
-      } else if (changedKey === 'view') {
+      } else if (changedKey === 'view' || changedKey === 'layout') {
         updateUrl();
         renderCards();
       }

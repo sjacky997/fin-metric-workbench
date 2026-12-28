@@ -1,0 +1,100 @@
+id: technical-chop
+slug: chop
+name_zh: CHOP · 波動指數
+name_en: CHOP · Choppiness Index
+abbr: CHOP
+title_zh: CHOP · 波動指數
+title_en: CHOP · Choppiness Index
+subtitle_zh: 日線 · 波動率與通道
+subtitle_en: Daily · volatility and channels
+category: technical
+technical_group: volatility
+sector_tags: []
+indicator_types:
+- volatility
+frequency: daily
+definition_zh: CHOP 以 ATR 累加相對高低區間的比例，判斷市場處於趨勢或區間震盪。
+definition_en: CHOP uses the ratio of summed ATR to the high-low range to judge whether the market is trending or choppy.
+inputs:
+- key: lowest_low
+  label_zh: N 期最低價
+  label_en: N-period lowest low
+  unit: currency
+  placeholder_zh: 例如 90
+  placeholder_en: e.g. 90
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: highest_high
+  label_zh: N 期最高價
+  label_en: N-period highest high
+  unit: currency
+  placeholder_zh: 例如 110
+  placeholder_en: e.g. 110
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: period
+  label_zh: 計算期間
+  label_en: Lookback period
+  unit: number
+  placeholder_zh: 例如 14
+  placeholder_en: e.g. 14
+  required: true
+  step: any
+  input_mode: decimal
+- key: sum_atr
+  label_zh: ATR 累加
+  label_en: ATR sum
+  unit: currency
+  placeholder_zh: 例如 20
+  placeholder_en: e.g. 20
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: 100 * log10(sum_atr / abs(highest_high - lowest_low)) / log10(period)
+  latex: 100 \times log10(sum\_atr \div abs(highest\_high - lowest\_low)) \div log10(period)
+  logic_desc_zh: 以 ATR 累加除以高低區間，取對數後除以期間對數，再乘以 100。
+  logic_desc_en: Divide summed ATR by the high-low range, take log10, divide by log10(period), and multiply by 100.
+  edge_cases_zh: 高低區間與期間對數不可為零；期間必須大於 1。
+  edge_cases_en: The range and log10(period) must not be zero; the period must exceed 1.
+output:
+  unit: number
+  precision: 2
+  suffix_zh: ''
+  suffix_en: ''
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 波動率與通道
+  - CHOP
+  - 趨勢
+  - 區間
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-adx-dmi
+  - technical-atr
+interpretation:
+  standard_zh: 高於 61.8 通常視為區間震盪，低於 38.2 視為趨勢較強；中間為過渡。
+  standard_en: Above 61.8 is generally choppy and below 38.2 trending; the middle is transitional.
+  short_term_zh: CHOP 快速下降短期可能代表趨勢啟動；快速上升代表轉入區間。
+  short_term_en: A rapid CHOP decline can mark a new trend; a rapid rise means a move into a range.
+  long_term_zh: 長期 CHOP 高位代表缺乏方向；低位代表持續趨勢。
+  long_term_en: High CHOP over time indicates a lack of direction; low readings indicate persistent trend.
+version: '1.0'
+status: active
+key_terms:
+- term: CHOP
+  label_zh: 波動指數
+  label_en: Choppiness Index
+  definition_zh: CHOP 以 ATR 累加相對高低區間的比例，判斷市場處於趨勢或區間震盪。
+  definition_en: CHOP uses the ratio of summed ATR to the high-low range to judge whether the market is trending or choppy.

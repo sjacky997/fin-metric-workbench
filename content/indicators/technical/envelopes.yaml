@@ -1,0 +1,82 @@
+id: technical-envelopes
+slug: envelopes
+name_zh: Envelopes · 包絡線
+name_en: Envelopes
+abbr: Envelopes
+title_zh: Envelopes · 包絡線
+title_en: Envelopes
+subtitle_zh: 日線 · 綜合與其他
+subtitle_en: Daily · composite and miscellaneous
+category: technical
+technical_group: composite
+sector_tags: []
+indicator_types:
+- composite
+frequency: daily
+definition_zh: 包絡線以移動平均為中心，上下加減固定百分比；此卡計算通道寬度。
+definition_en: Envelopes add and subtract a fixed percentage around a moving average; this card calculates the channel width.
+inputs:
+- key: upper_band
+  label_zh: 上軌
+  label_en: Upper band
+  unit: currency
+  placeholder_zh: 例如 110
+  placeholder_en: e.g. 110
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: lower_band
+  label_zh: 下軌
+  label_en: Lower band
+  unit: currency
+  placeholder_zh: 例如 90
+  placeholder_en: e.g. 90
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: upper_band - lower_band
+  latex: upper\_band - lower\_band
+  logic_desc_zh: 以上軌減去下軌。
+  logic_desc_en: Subtract the lower band from the upper band.
+  edge_cases_zh: 上下軌需使用同一均線與百分比；不同參數不可直接比較。
+  edge_cases_en: Both bands must use the same moving average and percentage; different settings are not directly comparable.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 日線
+  - 綜合與其他
+  - Envelopes
+  - 均線
+  - 通道
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-bollinger-width
+  - technical-keltner
+interpretation:
+  standard_zh: 寬度擴大代表波動增加；價格觸及或突破上下軌可能代表超買超賣或趨勢。
+  standard_en: Expanding width indicates higher volatility; touches or breaks of the bands can indicate overbought, oversold,
+    or trend.
+  short_term_zh: 價格突破上軌短期可能偏強，但在盤整市易假突破。
+  short_term_en: A break above the upper band can be strong short term, but ranges produce false breaks.
+  long_term_zh: 長期需配合均線方向；固定百分比通道在低波動時可能過寬。
+  long_term_en: Long-run use needs the moving-average direction; fixed-percentage bands can be too wide in low volatility.
+version: '1.0'
+status: active
+key_terms:
+- term: Envelopes
+  label_zh: 包絡線
+  label_en: Envelopes
+  definition_zh: 包絡線以移動平均為中心，上下加減固定百分比；此卡計算通道寬度。
+  definition_en: Envelopes add and subtract a fixed percentage around a moving average; this card calculates the channel width.

@@ -1,0 +1,80 @@
+id: technical-dpo
+slug: dpo
+name_zh: DPO · 區間震盪線
+name_en: DPO · Detrended Price Oscillator
+abbr: DPO
+title_zh: DPO · 區間震盪線
+title_en: DPO · Detrended Price Oscillator
+subtitle_zh: 日線 · 動量與震盪
+subtitle_en: Daily · momentum and oscillators
+category: technical
+technical_group: momentum
+sector_tags: []
+indicator_types:
+- momentum
+frequency: daily
+definition_zh: DPO 以價格減去位移後的移動平均，去除趨勢以觀察周期波動。
+definition_en: DPO subtracts a displaced moving average from price to remove trend and reveal cyclical fluctuations.
+inputs:
+- key: price
+  label_zh: 本期價格
+  label_en: Current price
+  unit: currency
+  placeholder_zh: 例如 105
+  placeholder_en: e.g. 105
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: displaced_sma
+  label_zh: 位移均線
+  label_en: Displaced SMA
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: price - displaced_sma
+  latex: price - displaced\_sma
+  logic_desc_zh: 以本期價格減去位移均線。
+  logic_desc_en: Subtract the displaced moving average from current price.
+  edge_cases_zh: 均線位移需按週期設定；價格與均線需同一序列。
+  edge_cases_en: The SMA displacement depends on the period; price and average need the same series.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: flow
+  tags:
+  - 日線
+  - 動量與震盪
+  - DPO
+  - 去趨勢
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-sma
+  - technical-roc
+interpretation:
+  standard_zh: DPO 高於零代表價格高於位移均線；低於零代表低於均線。
+  standard_en: DPO above zero means price is above the displaced average; below zero means below it.
+  short_term_zh: DPO 穿越零軸短期可能代表周期轉折。
+  short_term_en: A DPO zero-line cross can indicate a short-term cycle turn.
+  long_term_zh: 長期 DPO 適合觀察周期，不宜單獨用於趨勢判斷。
+  long_term_en: Long-run DPO is better for cycles than standalone trend judgement.
+version: '1.0'
+status: active
+key_terms:
+- term: DPO
+  label_zh: 區間震盪線
+  label_en: Detrended Price Oscillator
+  definition_zh: DPO 以價格減去位移後的移動平均，去除趨勢以觀察周期波動。
+  definition_en: DPO subtracts a displaced moving average from price to remove trend and reveal cyclical fluctuations.

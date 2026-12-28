@@ -227,9 +227,66 @@
     }).join('') + '</div>';
   }
 
+  function renderRow(item, options) {
+    options = options || {};
+    var language = lang();
+    var badge = badgeInfo(item, options);
+    var title = language === 'en' ? (item.title_en || item.name_en) : (item.title_zh || item.name_zh);
+    var subtitle = language === 'en' ? item.subtitle_en : item.subtitle_zh;
+    var frequency = FM.config.indicatorTypes.frequencyLabel(item.frequency, language);
+    var typeId = FM.config.indicatorTypes.inferType(item);
+    var type = FM.config.indicatorTypes.typeLabel(typeId, language);
+    var href = indicatorUrl(item, options);
+    var linkLabel = language === 'en'
+      ? (view() === 'encyclopedia' ? 'Encyclopedia →' : 'Open →')
+      : (view() === 'encyclopedia' ? '百科 →' : '打開 →');
+    return '' +
+      '<article class="indicator-row" data-id="' + esc(item.id) + '">' +
+        '<div class="indicator-row__main">' +
+          '<span class="indicator-row__abbr">' + esc(item.abbr || '') + '</span>' +
+          '<div class="indicator-row__text">' +
+            '<h3 class="indicator-row__title"><a href="' + esc(href) + '">' + esc(title) + '</a></h3>' +
+            '<p class="indicator-row__subtitle">' + esc(subtitle || '') + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<span class="badge ' + esc(badge.className) + '">' + esc(badge.text) + '</span>' +
+        '<span class="indicator-row__freq">' + esc(frequency) + '</span>' +
+        '<span class="indicator-row__type">' + esc(type) + '</span>' +
+        '<a class="indicator-row__link" href="' + esc(href) + '">' + esc(linkLabel) + '</a>' +
+      '</article>';
+  }
+
+  function renderList(items, options) {
+    var list = Array.isArray(items) ? items : [];
+    var language = lang();
+    if (!list.length) {
+      return '<div class="empty-state">' +
+        '<p class="empty-state__title">' + (language === 'en' ? 'No matching indicators' : '找不到符合條件的指標') + '</p>' +
+        '<p class="empty-state__text">' + (language === 'en' ? 'Try a broader keyword or reset the filters.' : '可嘗試更寬鬆的關鍵詞，或重設篩選條件。') + '</p>' +
+        '</div>';
+    }
+    return '<div class="indicator-list">' +
+      '<div class="indicator-list__head">' +
+        '<span>' + (language === 'en' ? 'Indicator' : '指標') + '</span>' +
+        '<span>' + (language === 'en' ? 'Category' : '分類') + '</span>' +
+        '<span>' + (language === 'en' ? 'Frequency' : '頻率') + '</span>' +
+        '<span>' + (language === 'en' ? 'Type' : '類型') + '</span>' +
+        '<span></span>' +
+      '</div>' +
+      list.map(function (item) { return renderRow(item, options); }).join('') +
+      '</div>';
+  }
+
+  function render(items, options) {
+    var layout = FM.state && FM.state.get ? FM.state.get().layout : 'grid';
+    return layout === 'list' ? renderList(items, options) : renderGrid(items, options);
+  }
+
   var api = {
     renderCard: renderCard,
+    render: render,
     renderGrid: renderGrid,
+    renderList: renderList,
     filterTags: filterTags,
     thumbnailSvg: thumbnailSvg
   };

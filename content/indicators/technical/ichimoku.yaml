@@ -1,0 +1,84 @@
+id: technical-ichimoku
+slug: ichimoku
+name_zh: Ichimoku · 一目均衡表
+name_en: Ichimoku · Ichimoku Kinko Hyo
+abbr: Ichimoku
+title_zh: Ichimoku · 一目均衡表
+title_en: Ichimoku · Ichimoku Kinko Hyo
+subtitle_zh: 日線 · 趨勢與均線
+subtitle_en: Daily · trend and moving averages
+category: technical
+technical_group: trend
+sector_tags: []
+indicator_types:
+- trend
+frequency: daily
+definition_zh: 一目均衡表由轉換線、基準線、先行帶 A、先行帶 B 與遲行線五條線構成；此卡計算轉換線與基準線的差距。
+definition_en: Ichimoku consists of the Tenkan-sen, Kijun-sen, Senkou Span A, Senkou Span B, and Chikou Span; this card calculates
+  the Tenkan minus Kijun spread.
+inputs:
+- key: tenkan_sen
+  label_zh: 轉換線
+  label_en: Tenkan-sen
+  unit: currency
+  placeholder_zh: 例如 105
+  placeholder_en: e.g. 105
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: kijun_sen
+  label_zh: 基準線
+  label_en: Kijun-sen
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: tenkan_sen - kijun_sen
+  latex: tenkan\_sen - kijun\_sen
+  logic_desc_zh: 以轉換線減去基準線；正值代表短期線在基準線上方。
+  logic_desc_en: Subtract Kijun-sen from Tenkan-sen; a positive spread means the shorter line is above the base line.
+  edge_cases_zh: 五條線需使用同一價格序列與期間；先行帶需平移到未來。
+  edge_cases_en: All five lines must use the same price series and periods; the cloud is shifted forward.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 日線
+  - 趨勢與均線
+  - Ichimoku
+  - 一目
+  - 支撐阻力
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-sar
+  - technical-donchian
+interpretation:
+  standard_zh: 轉換線高於基準線為偏多；低於基準線為偏空。價格與雲帶的相對位置亦用於判斷支撐阻力。
+  standard_en: Tenkan above Kijun is bullish; below it is bearish. Price relative to the cloud also indicates support and
+    resistance.
+  short_term_zh: TK 差由負轉正或由正轉負，短期可能代表買賣訊號；需配合價格與雲帶。
+  short_term_en: A TK spread crossing above or below zero can be a short-term signal; confirm with price and the cloud.
+  long_term_zh: 長期趨勢方向需看價格在雲帶上方或下方，以及先行帶的形態。
+  long_term_en: Long-run direction depends on whether price is above or below the cloud and on the shape of the forward spans.
+version: '1.0'
+status: active
+key_terms:
+- term: Ichimoku
+  label_zh: 一目均衡表
+  label_en: Ichimoku Kinko Hyo
+  definition_zh: 一目均衡表由轉換線、基準線、先行帶 A、先行帶 B 與遲行線五條線構成；此卡計算轉換線與基準線的差距。
+  definition_en: Ichimoku consists of the Tenkan-sen, Kijun-sen, Senkou Span A, Senkou Span B, and Chikou Span; this card
+    calculates the Tenkan minus Kijun spread.

@@ -33,6 +33,15 @@
     { id: 'other', label_zh: '其他市場指標', label_en: 'Other market metrics' }
   ];
 
+  var technicalGroups = [
+    { id: 'all', label_zh: '全部技術', label_en: 'All technical' },
+    { id: 'trend', label_zh: '趨勢與均線', label_en: 'Trend & moving averages' },
+    { id: 'momentum', label_zh: '動量與震盪', label_en: 'Momentum & oscillators' },
+    { id: 'volatility', label_zh: '波動率與通道', label_en: 'Volatility & channels' },
+    { id: 'volume', label_zh: '成交量與資金流', label_en: 'Volume & money flow' },
+    { id: 'composite', label_zh: '綜合與其他', label_en: 'Composite & miscellaneous' }
+  ];
+
   var caseTypes = [
     { id: 'all', label_zh: '全部案例', label_en: 'All cases' },
     { id: 'dupont', label_zh: '杜邦分析', label_en: 'DuPont analysis' },
@@ -58,7 +67,8 @@
     technical: 'technical.html',
     search: 'search.html',
     cases: 'cases.html',
-    feedback: 'feedback.html'
+    feedback: 'feedback.html',
+    settings: 'settings.html'
   };
 
   var pageTitles = {
@@ -71,7 +81,8 @@
     technical: { zh: '技術分析', en: 'Technical analysis' },
     search: { zh: '搜尋與篩選', en: 'Search' },
     cases: { zh: '案例庫', en: 'Cases' },
-    feedback: { zh: '意見反饋', en: 'Feedback' }
+    feedback: { zh: '意見反饋', en: 'Feedback' },
+    settings: { zh: '設定', en: 'Settings' }
   };
 
   function technicalEnabled() {
@@ -163,6 +174,7 @@
     categories: categories,
     views: views,
     valuationGroups: valuationGroups,
+    technicalGroups: technicalGroups,
     caseTypes: caseTypes,
     headerLinks: headerLinks,
     pageUrls: pageUrls,
@@ -172,6 +184,9 @@
     getCategory: getCategory,
     getView: getView,
     getValuationGroup: getValuationGroup,
+    getTechnicalGroup: function (id) {
+      return findIn(technicalGroups, id) || technicalGroups[0];
+    },
     getCaseType: getCaseType,
     categoryLabel: categoryLabel,
     viewLabel: viewLabel,

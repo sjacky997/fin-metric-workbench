@@ -1,0 +1,91 @@
+id: technical-vma
+slug: vma
+name_zh: VMA · 變異移動平均
+name_en: VMA · Variable Moving Average
+abbr: VMA
+title_zh: VMA · 變異移動平均
+title_en: VMA · Variable Moving Average
+subtitle_zh: 日線 · 趨勢與均線
+subtitle_en: Daily · trend and moving averages
+category: technical
+technical_group: trend
+sector_tags: []
+indicator_types:
+- trend
+frequency: daily
+definition_zh: VMA 的平滑因子會隨波動調整，高波動時提高反應速度；此卡以指定的平滑因子計算更新。
+definition_en: VMA adjusts its smoothing factor with volatility, becoming more responsive in volatile markets; this card updates
+  using a supplied smoothing factor.
+inputs:
+- key: price
+  label_zh: 本期價格
+  label_en: Current price
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: smoothing_factor
+  label_zh: 平滑因子
+  label_en: Smoothing factor
+  unit: percent
+  placeholder_zh: 例如 20
+  placeholder_en: e.g. 20
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: previous_vma
+  label_zh: 前期 VMA
+  label_en: Previous VMA
+  unit: currency
+  placeholder_zh: 例如 98
+  placeholder_en: e.g. 98
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: price * smoothing_factor / 100 + previous_vma * (1 - smoothing_factor / 100)
+  latex: price  \times  smoothing\_factor  \div  100 + previous\_vma  \times  (1 - smoothing\_factor  \div  100)
+  logic_desc_zh: 以本期價格與前期 VMA 按平滑因子加權平均。
+  logic_desc_en: Weight the current price and previous VMA by the smoothing factor.
+  edge_cases_zh: 平滑因子通常介於 0 與 100；需使用正確的變動平滑因子。
+  edge_cases_en: The smoothing factor is normally between 0 and 100; use the correct adaptive factor.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 日線
+  - 趨勢與均線
+  - VMA
+  - 變異均線
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-ema
+  - technical-hma
+interpretation:
+  standard_zh: 價格在 VMA 上方偏多、下方偏空； VMA 的斜率代表趨勢方向。
+  standard_en: Price above VMA is bullish and below it bearish; the slope shows trend direction.
+  short_term_zh: 平滑因子提高會令 VMA 更快跟隨價格，但短期噪音增加。
+  short_term_en: A higher smoothing factor makes VMA follow price faster but adds short-term noise.
+  long_term_zh: 長期 VMA 可減少滯後，但在極端波動時可能過度反應。
+  long_term_en: Long-run VMA can reduce lag but may overreact in extreme volatility.
+version: '1.0'
+status: active
+key_terms:
+- term: VMA
+  label_zh: 變異移動平均
+  label_en: Variable Moving Average
+  definition_zh: VMA 的平滑因子會隨波動調整，高波動時提高反應速度；此卡以指定的平滑因子計算更新。
+  definition_en: VMA adjusts its smoothing factor with volatility, becoming more responsive in volatile markets; this card
+    updates using a supplied smoothing factor.

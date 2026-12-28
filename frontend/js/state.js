@@ -4,6 +4,7 @@
   var FM = global.FM = global.FM || {};
 
   var LANG_KEY = 'fm_lang';
+  var LAYOUT_KEY = 'fm_layout';
   var listeners = [];
   var state = {
     lang: 'zh',
@@ -15,7 +16,9 @@
     sector: 'all',
     standard: 'all',
     valuationGroup: 'all',
-    caseType: 'all'
+    technicalGroup: 'all',
+    caseType: 'all',
+    layout: 'grid'
   };
 
   function safeStorageGet(key) {
@@ -121,6 +124,12 @@
     }
     if (query.group) {
       state.valuationGroup = validId(FM.config.navigation.valuationGroups, query.group, 'all');
+      state.technicalGroup = validId(FM.config.navigation.technicalGroups, query.group, 'all');
+    }
+    var storedLayout = safeStorageGet(LAYOUT_KEY);
+    state.layout = storedLayout === 'list' ? 'list' : 'grid';
+    if (query.layout === 'list' || query.layout === 'grid') {
+      state.layout = query.layout;
     }
     if (query.caseType) {
       state.caseType = validId(FM.config.navigation.caseTypes, query.caseType, 'all');
@@ -203,6 +212,9 @@
       emit('fm:language-change', { lang: state.lang });
       translateDom();
     }
+    if (key === 'layout') {
+      safeStorageSet(LAYOUT_KEY, value === 'list' ? 'list' : 'grid');
+    }
     if (key === 'view') {
       emit('fm:view-change', {
         view: state.view,
@@ -224,7 +236,9 @@
       sector: state.sector,
       standard: state.standard,
       valuationGroup: state.valuationGroup,
-      caseType: state.caseType
+      technicalGroup: state.technicalGroup,
+      caseType: state.caseType,
+      layout: state.layout
     };
   }
 

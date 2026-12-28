@@ -1,0 +1,82 @@
+id: technical-zigzag
+slug: zigzag
+name_zh: ZigZag · 之字轉向
+name_en: ZigZag
+abbr: ZigZag
+title_zh: ZigZag · 之字轉向
+title_en: ZigZag
+subtitle_zh: 日線 · 綜合與其他
+subtitle_en: Daily · composite and miscellaneous
+category: technical
+technical_group: composite
+sector_tags: []
+indicator_types:
+- composite
+frequency: daily
+definition_zh: ZigZag 過濾小波動，只保留超過設定閾值的轉折點；此卡計算兩個轉折點之間的幅度。
+definition_en: ZigZag filters small moves and keeps only turns above a threshold; this card calculates the move between two
+  pivots.
+inputs:
+- key: current_pivot
+  label_zh: 本期轉折價
+  label_en: Current pivot
+  unit: currency
+  placeholder_zh: 例如 110
+  placeholder_en: e.g. 110
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: previous_pivot
+  label_zh: 前期轉折價
+  label_en: Previous pivot
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (current_pivot - previous_pivot) / previous_pivot * 100
+  latex: (current\_pivot - previous\_pivot)  \div  previous\_pivot  \times  100
+  logic_desc_zh: 以本期轉折價減前期轉折價，除以前期轉折價，再乘以 100。
+  logic_desc_en: Subtract previous from current pivot, divide by previous pivot, and multiply by 100.
+  edge_cases_zh: 前期轉折價不可為零；轉折需按設定百分比確認。
+  edge_cases_en: Previous pivot must not be zero; turns must be confirmed by the chosen percentage threshold.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: grid
+  tags:
+  - 日線
+  - 綜合與其他
+  - ZigZag
+  - 轉折
+  - 趨勢結構
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-fibonacci-retracement
+  - technical-donchian
+interpretation:
+  standard_zh: 正數代表上行轉折，負數代表下行轉折；閾值過低會增加假轉折。
+  standard_en: Positive means an upward swing and negative a downward swing; too low a threshold creates more false turns.
+  short_term_zh: 新轉折確認短期可能代表波段的開始；需等閾值達成才確認。
+  short_term_en: A confirmed new turn can mark the start of a short-term swing; wait for the threshold.
+  long_term_zh: 長期用於識別大級別趨勢結構；不應用於精確預測。
+  long_term_en: Long-run use identifies major trend structure; it is not for precise forecasting.
+version: '1.0'
+status: active
+key_terms:
+- term: ZigZag
+  label_zh: 之字轉向
+  label_en: ZigZag
+  definition_zh: ZigZag 過濾小波動，只保留超過設定閾值的轉折點；此卡計算兩個轉折點之間的幅度。
+  definition_en: ZigZag filters small moves and keeps only turns above a threshold; this card calculates the move between
+    two pivots.

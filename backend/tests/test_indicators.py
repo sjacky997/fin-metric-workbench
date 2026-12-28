@@ -15,8 +15,8 @@ def test_catalogue_count() -> None:
     response = client().get("/api/v1/indicators")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["total"] == 80
-    assert len(payload["items"]) == 80
+    assert payload["total"] == 124
+    assert len(payload["items"]) == 124
     assert payload["items"][0]["id"] == "macro-cpi"
 
 
@@ -29,7 +29,7 @@ def test_category_filter() -> None:
 def test_technical_and_type_filters() -> None:
     technical = client().get("/api/v1/indicators", params={"category": "technical"})
     assert technical.status_code == 200
-    assert technical.json()["total"] == 12
+    assert technical.json()["total"] == 56
 
     valuation = client().get("/api/v1/indicators", params={"category": "valuation"})
     assert valuation.status_code == 200
@@ -48,7 +48,11 @@ def test_technical_and_type_filters() -> None:
 
     trend = client().get("/api/v1/indicators", params={"type": "trend"})
     assert trend.status_code == 200
-    assert trend.json()["total"] == 4
+    assert trend.json()["total"] == 16
+
+    composite = client().get("/api/v1/indicators", params={"type": "composite"})
+    assert composite.status_code == 200
+    assert composite.json()["total"] == 7
 
 
 def test_sector_and_valuation_filters() -> None:
@@ -92,6 +96,8 @@ def test_detail_and_missing_detail() -> None:
 
     gdp = client().get("/api/v1/indicators/macro-gdp").json()["item"]
     assert gdp["title_zh"] == "GDP · 國內生產總值"
+    policy = client().get("/api/v1/indicators/macro-policy-rate").json()["item"]
+    assert policy["title_en"] == "Real policy rate"
     debt = client().get("/api/v1/indicators/general-debt-to-asset").json()["item"]
     assert len(debt["industry_thresholds"]) == 6
     assert any(row["industry_en"] == "Banking" for row in debt["industry_thresholds"])

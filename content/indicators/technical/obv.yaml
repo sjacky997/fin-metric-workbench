@@ -1,0 +1,89 @@
+id: technical-obv
+slug: obv
+name_zh: OBV · 能量潮
+name_en: OBV · On-Balance Volume
+abbr: OBV
+title_zh: OBV · 能量潮
+title_en: OBV · On-Balance Volume
+subtitle_zh: 日線 · 成交量與資金流
+subtitle_en: Daily · volume and money flow
+category: technical
+technical_group: volume
+sector_tags: []
+indicator_types:
+- volume
+frequency: daily
+definition_zh: OBV 依價格方向累積成交量，用於觀察量能是否支持價格趨勢。
+definition_en: OBV accumulates volume by price direction to see whether volume supports the price trend.
+inputs:
+- key: previous_obv
+  label_zh: 前期 OBV
+  label_en: Previous OBV
+  unit: number
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: any
+  input_mode: decimal
+- key: volume
+  label_zh: 本期成交量
+  label_en: Current volume
+  unit: number
+  placeholder_zh: 例如 200,000
+  placeholder_en: e.g. 200,000
+  required: true
+  step: any
+  input_mode: decimal
+- key: price_direction
+  label_zh: 價格方向（+1／−1）
+  label_en: Price direction (+1/-1)
+  unit: number
+  placeholder_zh: 例如 1
+  placeholder_en: e.g. 1
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: previous_obv + price_direction * volume
+  latex: previous\_obv + price\_direction  \times  volume
+  logic_desc_zh: 以此前期 OBV 加上價格方向乘成交量。
+  logic_desc_en: Add price direction times volume to the previous OBV.
+  edge_cases_zh: 價格方向通常為 +1、−1 或 0；成交量需使用同一期間。
+  edge_cases_en: Price direction is usually +1, -1, or 0; volume must use the same period.
+output:
+  unit: number
+  precision: 0
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 成交量與資金流
+  - OBV
+  - 量能
+  - 背離
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-volume-ratio
+  - technical-adl
+interpretation:
+  standard_zh: OBV 與價格同向上升為健康；價格創新高但 OBV 未創新高即為背離警訊。
+  standard_en: OBV rising with price is healthy; price new highs without OBV new highs is a bearish divergence warning.
+  short_term_zh: OBV 突破短期可能確認量能；背離需配合價格確認。
+  short_term_en: An OBV breakout can confirm short-term volume; confirm divergences with price.
+  long_term_zh: 長期 OBV 上升代表累積量能；停滯或下降需留意。
+  long_term_en: A rising OBV over time indicates accumulation; stagnation or decline needs attention.
+version: '1.0'
+status: active
+key_terms:
+- term: OBV
+  label_zh: 能量潮
+  label_en: On-Balance Volume
+  definition_zh: OBV 依價格方向累積成交量，用於觀察量能是否支持價格趨勢。
+  definition_en: OBV accumulates volume by price direction to see whether volume supports the price trend.

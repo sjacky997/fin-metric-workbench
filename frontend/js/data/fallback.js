@@ -2,7 +2,7 @@
   'use strict';
   global.FM_FALLBACK_DATA = {
   "meta": {
-    "indicator_count": 80,
+    "indicator_count": 124,
     "case_count": 3
   },
   "indicators": [
@@ -548,10 +548,10 @@
     {
       "id": "macro-policy-rate",
       "slug": "policy-rate",
-      "name_zh": "政策利率 · 實際政策利率",
+      "name_zh": "實際政策利率 · Real policy rate",
       "name_en": "Real policy rate",
-      "abbr": "Policy rate",
-      "title_zh": "政策利率 · 實際政策利率",
+      "abbr": "Real policy rate",
+      "title_zh": "實際政策利率 · Real policy rate",
       "title_en": "Real policy rate",
       "subtitle_zh": "月度 · 政策利率與通脹",
       "subtitle_en": "Monthly · policy rate and inflation",
@@ -593,7 +593,9 @@
         "logic_desc_zh": "以名義政策利率減去通脹率，得到實際政策利率；兩項均以百分點輸入。",
         "logic_desc_en": "Subtract inflation from the nominal policy rate to obtain the real policy rate; both inputs are in percentage points.",
         "edge_cases_zh": "名義利率與通脹率需採用同一期間；負實際利率代表名義利率低於通脹率。",
-        "edge_cases_en": "Match the periods for the nominal rate and inflation; a negative real rate means the nominal rate is below inflation."
+        "edge_cases_en": "Match the periods for the nominal rate and inflation; a negative real rate means the nominal rate is below inflation.",
+        "lhs_zh": "實際政策利率",
+        "lhs_en": "Real policy rate"
       },
       "output": {
         "unit": "percent",
@@ -8116,6 +8118,337 @@
       ]
     },
     {
+      "id": "technical-adl",
+      "slug": "adl",
+      "name_zh": "ADL · 騰落指標",
+      "name_en": "ADL · Advance-Decline Line",
+      "abbr": "ADL",
+      "title_zh": "ADL · 騰落指標",
+      "title_en": "ADL · Advance-Decline Line",
+      "subtitle_zh": "日線 · 成交量與資金流",
+      "subtitle_en": "Daily · volume and money flow",
+      "category": "technical",
+      "technical_group": "volume",
+      "sector_tags": [],
+      "indicator_types": [
+        "volume"
+      ],
+      "frequency": "daily",
+      "definition_zh": "ADL 累積上漲與下跌家數的差距，衡量市場寬度；常與成交量搭配。",
+      "definition_en": "ADL accumulates the difference between advancing and declining issues to measure market breadth, often with volume.",
+      "inputs": [
+        {
+          "key": "previous_adl",
+          "label_zh": "前期 ADL",
+          "label_en": "Previous ADL",
+          "unit": "number",
+          "placeholder_zh": "例如 5,000",
+          "placeholder_en": "e.g. 5,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "advancing_issues",
+          "label_zh": "上漲家數",
+          "label_en": "Advancing issues",
+          "unit": "number",
+          "placeholder_zh": "例如 1,500",
+          "placeholder_en": "e.g. 1,500",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "declining_issues",
+          "label_zh": "下跌家數",
+          "label_en": "Declining issues",
+          "unit": "number",
+          "placeholder_zh": "例如 1,000",
+          "placeholder_en": "e.g. 1,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "previous_adl + (advancing_issues - declining_issues)",
+        "latex": "previous\\_adl + (advancing\\_issues - declining\\_issues)",
+        "logic_desc_zh": "以前期 ADL 加上上漲家數減下跌家數。",
+        "logic_desc_en": "Add advancing minus declining issues to the previous ADL.",
+        "edge_cases_zh": "家數需使用同一市場與同一時段；不同市場不可直接比較。",
+        "edge_cases_en": "Issues must use the same market and period; different markets are not directly comparable."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "成交量與資金流",
+          "ADL",
+          "市場寬度",
+          "騰落"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-obv",
+          "technical-vpt"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "ADL 上升代表市場寬度改善；與指數背離需留意。",
+        "standard_en": "Rising ADL means improving breadth; divergence from the index needs attention.",
+        "short_term_zh": "ADL 快速上升短期可能支持風險偏好；下降代表寬度轉弱。",
+        "short_term_en": "A rapidly rising ADL can support short-term risk appetite; a decline means weakening breadth.",
+        "long_term_zh": "長期 ADL 與指數同向代表健康的多頭；背離可能預警。",
+        "long_term_en": "A long-run ADL aligned with the index is a healthier bull market; divergence can warn."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "ADL",
+          "label_zh": "騰落指標",
+          "label_en": "Advance-Decline Line",
+          "definition_zh": "ADL 累積上漲與下跌家數的差距，衡量市場寬度；常與成交量搭配。",
+          "definition_en": "ADL accumulates the difference between advancing and declining issues to measure market breadth, often with volume."
+        }
+      ]
+    },
+    {
+      "id": "technical-adx-dmi",
+      "slug": "adx-dmi",
+      "name_zh": "ADX / DMI · 平均趨向指數／動向指標",
+      "name_en": "ADX / DMI · Average Directional Index / Directional Movement Index",
+      "abbr": "ADX / DMI",
+      "title_zh": "ADX / DMI · 平均趨向指數／動向指標",
+      "title_en": "ADX / DMI · Average Directional Index / Directional Movement Index",
+      "subtitle_zh": "日線 · 趨勢與均線",
+      "subtitle_en": "Daily · trend and moving averages",
+      "category": "technical",
+      "technical_group": "trend",
+      "sector_tags": [],
+      "indicator_types": [
+        "trend"
+      ],
+      "frequency": "daily",
+      "definition_zh": "ADX 衡量趨勢強度，DMI 的 +DI 與 −DI 衡量上升與下跌方向；此公式以 +DI、−DI 與前期 ADX 計算最新 ADX。",
+      "definition_en": "ADX measures trend strength, while DMI +DI and −DI measure upward and downward direction; this formula updates ADX from +DI, −DI, and the prior ADX.",
+      "inputs": [
+        {
+          "key": "plus_di",
+          "label_zh": "+DI",
+          "label_en": "+DI",
+          "unit": "number",
+          "placeholder_zh": "例如 28",
+          "placeholder_en": "e.g. 28",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "minus_di",
+          "label_zh": "−DI",
+          "label_en": "-DI",
+          "unit": "number",
+          "placeholder_zh": "例如 18",
+          "placeholder_en": "e.g. 18",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "previous_adx",
+          "label_zh": "前期 ADX",
+          "label_en": "Previous ADX",
+          "unit": "number",
+          "placeholder_zh": "例如 24",
+          "placeholder_en": "e.g. 24",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "period",
+          "label_zh": "平滑期間",
+          "label_en": "Smoothing period",
+          "unit": "number",
+          "placeholder_zh": "例如 14",
+          "placeholder_en": "e.g. 14",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "((period - 1) * previous_adx + 100 * abs(plus_di - minus_di) / (plus_di + minus_di)) / period",
+        "latex": "((period - 1)  \\times  previous\\_adx + 100  \\times  abs(plus\\_di - minus\\_di)  \\div  (plus\\_di + minus\\_di))  \\div  period",
+        "logic_desc_zh": "先以 +DI、−DI 算出方向指標 DX，再用 Wilder 平滑與前期 ADX 更新。",
+        "logic_desc_en": "Compute the directional index DX from +DI and −DI, then update ADX with Wilder smoothing and the prior ADX.",
+        "edge_cases_zh": "+DI 加 −DI 必須大於零；平滑期間必須大於零。",
+        "edge_cases_en": "+DI plus −DI must be greater than zero; the smoothing period must be greater than zero."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "點",
+        "suffix_en": "pts"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "日線",
+          "趨勢與均線",
+          "ADX",
+          "DMI",
+          "趨勢強度"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-sma",
+          "technical-supertrend"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以 ADX 高於 25 為強趨勢、低於 20 為弱趨勢；+DI 高於 −DI 表示上升方向較強。",
+        "standard_en": "ADX above 25 is often read as a strong trend and below 20 as weak; +DI above −DI indicates stronger upward direction.",
+        "short_term_zh": "ADX 快速上升且 +DI 高於 −DI 時，短期趨勢訊號較強；低 ADX 則容易反覆。",
+        "short_term_en": "A rapidly rising ADX with +DI above −DI strengthens short-term trend signals; low ADX tends to mean choppy moves.",
+        "long_term_zh": "長期高 ADX 代表持續趨勢；ADX 轉向下降可能代表趨勢成熟或轉入區間。",
+        "long_term_en": "A high ADX over time signals a persistent trend; a falling ADX may mean the trend is maturing or entering a range."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "ADX / DMI",
+          "label_zh": "平均趨向指數／動向指標",
+          "label_en": "Average Directional Index / Directional Movement Index",
+          "definition_zh": "ADX 衡量趨勢強度，DMI 的 +DI 與 −DI 衡量上升與下跌方向；此公式以 +DI、−DI 與前期 ADX 計算最新 ADX。",
+          "definition_en": "ADX measures trend strength, while DMI +DI and −DI measure upward and downward direction; this formula updates ADX from +DI, −DI, and the prior ADX."
+        }
+      ]
+    },
+    {
+      "id": "technical-aroon",
+      "slug": "aroon",
+      "name_zh": "Aroon · 阿隆指標",
+      "name_en": "Aroon",
+      "abbr": "Aroon",
+      "title_zh": "Aroon · 阿隆指標",
+      "title_en": "Aroon",
+      "subtitle_zh": "日線 · 趨勢與均線",
+      "subtitle_en": "Daily · trend and moving averages",
+      "category": "technical",
+      "technical_group": "trend",
+      "sector_tags": [],
+      "indicator_types": [
+        "trend"
+      ],
+      "frequency": "daily",
+      "definition_zh": "Aroon 衡量價格創新高或新低距今的期數，用來判斷趨勢新鮮度；此卡計算 Aroon Up。",
+      "definition_en": "Aroon measures how recently price made a high or low; this card calculates Aroon Up.",
+      "inputs": [
+        {
+          "key": "period",
+          "label_zh": "計算期間",
+          "label_en": "Lookback period",
+          "unit": "number",
+          "placeholder_zh": "例如 25",
+          "placeholder_en": "e.g. 25",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "periods_since_high",
+          "label_zh": "距上次新高期數",
+          "label_en": "Periods since high",
+          "unit": "number",
+          "placeholder_zh": "例如 2",
+          "placeholder_en": "e.g. 2",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "((period - periods_since_high) / period) * 100",
+        "latex": "((period - periods\\_since\\_high)  \\div  period)  \\times  100",
+        "logic_desc_zh": "以期間減去距新高期數，再除以期間並乘以 100。",
+        "logic_desc_en": "Subtract periods since the high from the lookback, divide by the lookback, and multiply by 100.",
+        "edge_cases_zh": "期間必須大於零；距新高期數不可超過期間。",
+        "edge_cases_en": "The lookback must be greater than zero; periods since the high cannot exceed the lookback."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "日線",
+          "趨勢與均線",
+          "Aroon",
+          "趨勢新鮮度"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-adx-dmi",
+          "technical-donchian"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以 Aroon 高於 70 為強趨勢、低於 30 為弱趨勢；Aroon Up 接近 100 表示近期創新高。",
+        "standard_en": "Aroon above 70 is often a strong trend and below 30 weak; Aroon Up near 100 means a recent new high.",
+        "short_term_zh": "Aroon Up 快速上升且維持高位，短期可能延續升勢；快速下降代表趨勢新鮮度減弱。",
+        "short_term_en": "A rapidly rising Aroon Up at high levels can support further strength; a sharp decline means the trend is aging.",
+        "long_term_zh": "長期高 Aroon 代表持續創新高；高低交錯則偏向區間。",
+        "long_term_en": "Sustained high Aroon indicates persistent new highs; alternating readings suggest a range."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Aroon",
+          "label_zh": "阿隆指標",
+          "label_en": "Aroon",
+          "definition_zh": "Aroon 衡量價格創新高或新低距今的期數，用來判斷趨勢新鮮度；此卡計算 Aroon Up。",
+          "definition_en": "Aroon measures how recently price made a high or low; this card calculates Aroon Up."
+        }
+      ]
+    },
+    {
       "id": "technical-atr",
       "slug": "atr",
       "name_zh": "ATR · 平均真實波幅",
@@ -8220,6 +8553,229 @@
           "label_en": "Average true range",
           "definition_zh": "平滑後的平均每日真實波幅。",
           "definition_en": "A smoothed average of daily true ranges."
+        }
+      ],
+      "technical_group": "volatility"
+    },
+    {
+      "id": "technical-awesome-oscillator",
+      "slug": "awesome-oscillator",
+      "name_zh": "Awesome Oscillator · AO 動量震盪指標",
+      "name_en": "Awesome Oscillator",
+      "abbr": "AO",
+      "title_zh": "Awesome Oscillator · AO 動量震盪指標",
+      "title_en": "Awesome Oscillator",
+      "subtitle_zh": "日線 · 動量與震盪",
+      "subtitle_en": "Daily · momentum and oscillators",
+      "category": "technical",
+      "technical_group": "momentum",
+      "sector_tags": [],
+      "indicator_types": [
+        "momentum"
+      ],
+      "frequency": "daily",
+      "definition_zh": "Awesome Oscillator 以 5 期與 34 期中位價均線的差值確認趨勢或預測反轉。",
+      "definition_en": "The Awesome Oscillator uses the difference between 5-period and 34-period median-price SMAs to confirm trend or anticipate reversals.",
+      "inputs": [
+        {
+          "key": "sma5_median",
+          "label_zh": "5 期中位價均線",
+          "label_en": "5-period median SMA",
+          "unit": "currency",
+          "placeholder_zh": "例如 101",
+          "placeholder_en": "e.g. 101",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "sma34_median",
+          "label_zh": "34 期中位價均線",
+          "label_en": "34-period median SMA",
+          "unit": "currency",
+          "placeholder_zh": "例如 99",
+          "placeholder_en": "e.g. 99",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "sma5_median - sma34_median",
+        "latex": "sma5\\_median - sma34\\_median",
+        "logic_desc_zh": "以 5 期中位價均線減去 34 期中位價均線。",
+        "logic_desc_en": "Subtract the 34-period median SMA from the 5-period median SMA.",
+        "edge_cases_zh": "兩個均線需使用同一中位價序列；期間需一致。",
+        "edge_cases_en": "Both averages must use the same median-price series; periods must be consistent."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "flow",
+        "tags": [
+          "日線",
+          "動量與震盪",
+          "AO",
+          "5/34",
+          "動量"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-sma",
+          "technical-macd"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "AO 高於零偏多、低於零偏空；由負轉正可作短期反轉參考。",
+        "standard_en": "AO above zero is bullish and below zero bearish; a turn from negative to positive can signal a short-term reversal.",
+        "short_term_zh": "AO 快速上升表示短期動能改善；與價格背離需留意。",
+        "short_term_en": "A rapidly rising AO shows improving short-term momentum; watch for price divergence.",
+        "long_term_zh": "長期 AO 與趨勢一致時較可靠；震盪市容易反覆。",
+        "long_term_en": "A long-run AO aligned with the trend is more reliable; ranges produce repeated signals."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "AO",
+          "label_zh": "AO 動量震盪指標",
+          "label_en": "Awesome Oscillator",
+          "definition_zh": "Awesome Oscillator 以 5 期與 34 期中位價均線的差值確認趨勢或預測反轉。",
+          "definition_en": "The Awesome Oscillator uses the difference between 5-period and 34-period median-price SMAs to confirm trend or anticipate reversals."
+        }
+      ]
+    },
+    {
+      "id": "technical-bbibol",
+      "slug": "bbibol",
+      "name_zh": "BBIBOLL · 多空布林帶",
+      "name_en": "BBIBOLL · BBI Bollinger Bands",
+      "abbr": "BBIBOLL",
+      "title_zh": "BBIBOLL · 多空布林帶",
+      "title_en": "BBIBOLL · BBI Bollinger Bands",
+      "subtitle_zh": "日線 · 綜合與其他",
+      "subtitle_en": "Daily · composite and miscellaneous",
+      "category": "technical",
+      "technical_group": "composite",
+      "sector_tags": [],
+      "indicator_types": [
+        "composite"
+      ],
+      "frequency": "daily",
+      "definition_zh": "BBIBOLL 以 3、6、12、24 期均線的平均作中軌，再加減標準差形成多空布林帶；此卡計算 BBI 中軌。",
+      "definition_en": "BBIBOLL uses the average of 3-, 6-, 12-, and 24-period SMAs as the midline, with standard-deviation bands; this card calculates the BBI midline.",
+      "inputs": [
+        {
+          "key": "sma_3",
+          "label_zh": "3 期 SMA",
+          "label_en": "3-period SMA",
+          "unit": "currency",
+          "placeholder_zh": "例如 101",
+          "placeholder_en": "e.g. 101",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "sma_6",
+          "label_zh": "6 期 SMA",
+          "label_en": "6-period SMA",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "sma_12",
+          "label_zh": "12 期 SMA",
+          "label_en": "12-period SMA",
+          "unit": "currency",
+          "placeholder_zh": "例如 98",
+          "placeholder_en": "e.g. 98",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "sma_24",
+          "label_zh": "24 期 SMA",
+          "label_en": "24-period SMA",
+          "unit": "currency",
+          "placeholder_zh": "例如 95",
+          "placeholder_en": "e.g. 95",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(sma_3 + sma_6 + sma_12 + sma_24) / 4",
+        "latex": "(sma\\_3 + sma\\_6 + sma\\_12 + sma\\_24)  \\div  4",
+        "logic_desc_zh": "以四個均線加總後除以 4。",
+        "logic_desc_en": "Sum the four SMAs and divide by 4.",
+        "edge_cases_zh": "四個均線需使用同一價格序列；BBI 不包含標準差。",
+        "edge_cases_en": "All four SMAs must use the same series; BBI does not include the standard deviation."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "grid",
+        "tags": [
+          "日線",
+          "綜合與其他",
+          "BBIBOLL",
+          "BBI",
+          "布林帶"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-bollinger-width",
+          "technical-sma"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "價格在 BBI 上方偏多、下方偏空；上下軌由 BBI 加減標準差形成。",
+        "standard_en": "Price above BBI is bullish and below it bearish; the bands are BBI plus or minus standard deviations.",
+        "short_term_zh": "價格穿越 BBI 短期可能代表多空切換；帶寬變化需配合 BBI。",
+        "short_term_en": "A BBI cross can signal a short-term long-short shift; band width changes need BBI context.",
+        "long_term_zh": "長期需配合帶寬與趨勢；BBI 本身只是四均線平均。",
+        "long_term_en": "Long-run use needs band width and trend; BBI itself is only a four-SMA average."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "BBIBOLL",
+          "label_zh": "多空布林帶",
+          "label_en": "BBI Bollinger Bands",
+          "definition_zh": "BBIBOLL 以 3、6、12、24 期均線的平均作中軌，再加減標準差形成多空布林帶；此卡計算 BBI 中軌。",
+          "definition_en": "BBIBOLL uses the average of 3-, 6-, 12-, and 24-period SMAs as the midline, with standard-deviation bands; this card calculates the BBI midline."
         }
       ]
     },
@@ -8327,6 +8883,737 @@
           "label_en": "Bollinger bands",
           "definition_zh": "以移動平均加減標準差形成的價格通道。",
           "definition_en": "Price bands formed by a moving average plus and minus standard deviations."
+        }
+      ],
+      "technical_group": "volatility"
+    },
+    {
+      "id": "technical-cci",
+      "slug": "cci",
+      "name_zh": "CCI · 商品通道指數",
+      "name_en": "CCI · Commodity Channel Index",
+      "abbr": "CCI",
+      "title_zh": "CCI · 商品通道指數",
+      "title_en": "CCI · Commodity Channel Index",
+      "subtitle_zh": "日線 · 動量與震盪",
+      "subtitle_en": "Daily · momentum and oscillators",
+      "category": "technical",
+      "technical_group": "momentum",
+      "sector_tags": [],
+      "indicator_types": [
+        "momentum"
+      ],
+      "frequency": "daily",
+      "definition_zh": "CCI 衡量典型價格相對其移動平均與平均偏差的位置，用於識別趨勢強度與極端區間。",
+      "definition_en": "CCI measures typical price relative to its moving average and mean deviation to identify trend strength and extremes.",
+      "inputs": [
+        {
+          "key": "typical_price",
+          "label_zh": "典型價格",
+          "label_en": "Typical price",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "sma_typical",
+          "label_zh": "典型價格均線",
+          "label_en": "SMA of typical price",
+          "unit": "currency",
+          "placeholder_zh": "例如 98",
+          "placeholder_en": "e.g. 98",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "mean_deviation",
+          "label_zh": "平均偏差",
+          "label_en": "Mean deviation",
+          "unit": "currency",
+          "placeholder_zh": "例如 2",
+          "placeholder_en": "e.g. 2",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(typical_price - sma_typical) / (0.015 * mean_deviation)",
+        "latex": "(typical\\_price - sma\\_typical)  \\div  (0.015  \\times  mean\\_deviation)",
+        "logic_desc_zh": "以典型價格減去均線，再除以 0.015 倍平均偏差。",
+        "logic_desc_en": "Subtract the average from typical price and divide by 0.015 times mean deviation.",
+        "edge_cases_zh": "平均偏差不可為零；典型價格通常取高、低、收盤的平均。",
+        "edge_cases_en": "Mean deviation must not be zero; typical price is usually the average of high, low, and close."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2,
+        "suffix_zh": "點",
+        "suffix_en": "pts"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "flow",
+        "tags": [
+          "日線",
+          "動量與震盪",
+          "CCI",
+          "超買超賣"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-rsi",
+          "technical-mfi"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "高於 +100 視為超買，低於 −100 視為超賣；越過零軸可作趨勢參考。",
+        "standard_en": "Above +100 is overbought and below -100 oversold; a zero crossing can indicate a trend shift.",
+        "short_term_zh": "CCI 從極端區間回落，短期可能出現均值回歸；突破 ±100 也可能代表趨勢啟動。",
+        "short_term_en": "A pullback from an extreme can precede mean reversion; a break through ±100 can also mark a new trend.",
+        "long_term_zh": "長期 CCI 極端讀數不宜單獨解讀，需配合價格結構與趨勢。",
+        "long_term_en": "Long-run extreme CCI readings should be read with price structure and trend."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "CCI",
+          "label_zh": "商品通道指數",
+          "label_en": "Commodity Channel Index",
+          "definition_zh": "CCI 衡量典型價格相對其移動平均與平均偏差的位置，用於識別趨勢強度與極端區間。",
+          "definition_en": "CCI measures typical price relative to its moving average and mean deviation to identify trend strength and extremes."
+        }
+      ]
+    },
+    {
+      "id": "technical-chaikin-volatility",
+      "slug": "chaikin-volatility",
+      "name_zh": "Chaikin Volatility · 蔡金波動率",
+      "name_en": "Chaikin Volatility",
+      "abbr": "Chaikin Volatility",
+      "title_zh": "Chaikin Volatility · 蔡金波動率",
+      "title_en": "Chaikin Volatility",
+      "subtitle_zh": "日線 · 波動率與通道",
+      "subtitle_en": "Daily · volatility and channels",
+      "category": "technical",
+      "technical_group": "volatility",
+      "sector_tags": [],
+      "indicator_types": [
+        "volatility"
+      ],
+      "frequency": "daily",
+      "definition_zh": "Chaikin Volatility 衡量高低價差的擴張或收縮，用於判斷波動率趨勢。",
+      "definition_en": "Chaikin Volatility measures expansion or contraction in the high-low range to gauge volatility trends.",
+      "inputs": [
+        {
+          "key": "ema_range_current",
+          "label_zh": "本期 EMA 高低價差",
+          "label_en": "Current EMA high-low range",
+          "unit": "currency",
+          "placeholder_zh": "例如 12",
+          "placeholder_en": "e.g. 12",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "ema_range_previous",
+          "label_zh": "前期 EMA 高低價差",
+          "label_en": "Previous EMA high-low range",
+          "unit": "currency",
+          "placeholder_zh": "例如 10",
+          "placeholder_en": "e.g. 10",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(ema_range_current - ema_range_previous) / ema_range_previous * 100",
+        "latex": "(ema\\_range\\_current - ema\\_range\\_previous)  \\div  ema\\_range\\_previous  \\times  100",
+        "logic_desc_zh": "以本期與前期 EMA 高低價差的變化率計算。",
+        "logic_desc_en": "Calculate the percentage change in the EMA high-low range versus the prior period.",
+        "edge_cases_zh": "前期高低價差不可為零；需使用同一期間與 EMA 長度。",
+        "edge_cases_en": "The prior range must not be zero; use the same period and EMA length."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "波動率與通道",
+          "Chaikin",
+          "波動率",
+          "高低價差"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-atr",
+          "technical-natr"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "數值上升代表波動擴張，下降代表收縮；沒有單一高低標準。",
+        "standard_en": "A rising value means volatility expansion and a falling value contraction; there is no single threshold.",
+        "short_term_zh": "快速上升短期可能伴隨突破或風險擴大；下降代表區間收縮。",
+        "short_term_en": "A rapid rise can accompany breakouts or rising risk; a decline means range contraction.",
+        "long_term_zh": "長期波動擴張後常伴隨回歸；需配合價格方向。",
+        "long_term_en": "Long-run volatility expansion often mean-reverts; combine with price direction."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Chaikin Volatility",
+          "label_zh": "蔡金波動率",
+          "label_en": "Chaikin Volatility",
+          "definition_zh": "Chaikin Volatility 衡量高低價差的擴張或收縮，用於判斷波動率趨勢。",
+          "definition_en": "Chaikin Volatility measures expansion or contraction in the high-low range to gauge volatility trends."
+        }
+      ]
+    },
+    {
+      "id": "technical-chop",
+      "slug": "chop",
+      "name_zh": "CHOP · 波動指數",
+      "name_en": "CHOP · Choppiness Index",
+      "abbr": "CHOP",
+      "title_zh": "CHOP · 波動指數",
+      "title_en": "CHOP · Choppiness Index",
+      "subtitle_zh": "日線 · 波動率與通道",
+      "subtitle_en": "Daily · volatility and channels",
+      "category": "technical",
+      "technical_group": "volatility",
+      "sector_tags": [],
+      "indicator_types": [
+        "volatility"
+      ],
+      "frequency": "daily",
+      "definition_zh": "CHOP 以 ATR 累加相對高低區間的比例，判斷市場處於趨勢或區間震盪。",
+      "definition_en": "CHOP uses the ratio of summed ATR to the high-low range to judge whether the market is trending or choppy.",
+      "inputs": [
+        {
+          "key": "lowest_low",
+          "label_zh": "N 期最低價",
+          "label_en": "N-period lowest low",
+          "unit": "currency",
+          "placeholder_zh": "例如 90",
+          "placeholder_en": "e.g. 90",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "highest_high",
+          "label_zh": "N 期最高價",
+          "label_en": "N-period highest high",
+          "unit": "currency",
+          "placeholder_zh": "例如 110",
+          "placeholder_en": "e.g. 110",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "period",
+          "label_zh": "計算期間",
+          "label_en": "Lookback period",
+          "unit": "number",
+          "placeholder_zh": "例如 14",
+          "placeholder_en": "e.g. 14",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "sum_atr",
+          "label_zh": "ATR 累加",
+          "label_en": "ATR sum",
+          "unit": "currency",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "100 * log10(sum_atr / abs(highest_high - lowest_low)) / log10(period)",
+        "latex": "100 \\times log10(sum\\_atr \\div abs(highest\\_high - lowest\\_low)) \\div log10(period)",
+        "logic_desc_zh": "以 ATR 累加除以高低區間，取對數後除以期間對數，再乘以 100。",
+        "logic_desc_en": "Divide summed ATR by the high-low range, take log10, divide by log10(period), and multiply by 100.",
+        "edge_cases_zh": "高低區間與期間對數不可為零；期間必須大於 1。",
+        "edge_cases_en": "The range and log10(period) must not be zero; the period must exceed 1."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2,
+        "suffix_zh": "",
+        "suffix_en": ""
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "波動率與通道",
+          "CHOP",
+          "趨勢",
+          "區間"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-adx-dmi",
+          "technical-atr"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "高於 61.8 通常視為區間震盪，低於 38.2 視為趨勢較強；中間為過渡。",
+        "standard_en": "Above 61.8 is generally choppy and below 38.2 trending; the middle is transitional.",
+        "short_term_zh": "CHOP 快速下降短期可能代表趨勢啟動；快速上升代表轉入區間。",
+        "short_term_en": "A rapid CHOP decline can mark a new trend; a rapid rise means a move into a range.",
+        "long_term_zh": "長期 CHOP 高位代表缺乏方向；低位代表持續趨勢。",
+        "long_term_en": "High CHOP over time indicates a lack of direction; low readings indicate persistent trend."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "CHOP",
+          "label_zh": "波動指數",
+          "label_en": "Choppiness Index",
+          "definition_zh": "CHOP 以 ATR 累加相對高低區間的比例，判斷市場處於趨勢或區間震盪。",
+          "definition_en": "CHOP uses the ratio of summed ATR to the high-low range to judge whether the market is trending or choppy."
+        }
+      ]
+    },
+    {
+      "id": "technical-cmf",
+      "slug": "cmf",
+      "name_zh": "CMF · 蔡金資金流量",
+      "name_en": "CMF · Chaikin Money Flow",
+      "abbr": "CMF",
+      "title_zh": "CMF · 蔡金資金流量",
+      "title_en": "CMF · Chaikin Money Flow",
+      "subtitle_zh": "日線 · 成交量與資金流",
+      "subtitle_en": "Daily · volume and money flow",
+      "category": "technical",
+      "technical_group": "volume",
+      "sector_tags": [],
+      "indicator_types": [
+        "volume"
+      ],
+      "frequency": "daily",
+      "definition_zh": "CMF 以資金流量成交量累加除以成交量，衡量期間內的買賣壓力。",
+      "definition_en": "CMF divides accumulated money-flow volume by volume to measure buying and selling pressure over a period.",
+      "inputs": [
+        {
+          "key": "money_flow_volume_sum",
+          "label_zh": "資金流量×成交量總和",
+          "label_en": "Money flow volume sum",
+          "unit": "number",
+          "placeholder_zh": "例如 500,000",
+          "placeholder_en": "e.g. 500,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "volume_sum",
+          "label_zh": "成交量總和",
+          "label_en": "Volume sum",
+          "unit": "number",
+          "placeholder_zh": "例如 1,000,000",
+          "placeholder_en": "e.g. 1,000,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "money_flow_volume_sum / volume_sum",
+        "latex": "money\\_flow\\_volume\\_sum  \\div  volume\\_sum",
+        "logic_desc_zh": "以資金流量成交量的累加除以成交量累加。",
+        "logic_desc_en": "Divide accumulated money-flow volume by accumulated volume.",
+        "edge_cases_zh": "成交量總和不可為零；需使用同一期間。",
+        "edge_cases_en": "Volume sum must not be zero; use the same period."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 3
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "成交量與資金流",
+          "CMF",
+          "資金流",
+          "量價"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-mfi",
+          "technical-obv"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "大於零代表買方壓力，小於零代表賣方壓力；接近 ±0.1 可作參考。",
+        "standard_en": "Above zero indicates buying pressure and below zero selling pressure; ±0.1 is a rough reference.",
+        "short_term_zh": "CMF 由負轉正短期可能代表買盤改善；由正轉負相反。",
+        "short_term_en": "CMF turning from negative to positive can indicate improving buying; the reverse for selling.",
+        "long_term_zh": "長期 CMF 持續為正代表累積；持續為負代表派發。",
+        "long_term_en": "A persistently positive CMF indicates accumulation; negative indicates distribution."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "CMF",
+          "label_zh": "蔡金資金流量",
+          "label_en": "Chaikin Money Flow",
+          "definition_zh": "CMF 以資金流量成交量累加除以成交量，衡量期間內的買賣壓力。",
+          "definition_en": "CMF divides accumulated money-flow volume by volume to measure buying and selling pressure over a period."
+        }
+      ]
+    },
+    {
+      "id": "technical-cmo",
+      "slug": "cmo",
+      "name_zh": "CMO · 錢德動量振盪器",
+      "name_en": "CMO · Chande Momentum Oscillator",
+      "abbr": "CMO",
+      "title_zh": "CMO · 錢德動量振盪器",
+      "title_en": "CMO · Chande Momentum Oscillator",
+      "subtitle_zh": "日線 · 動量與震盪",
+      "subtitle_en": "Daily · momentum and oscillators",
+      "category": "technical",
+      "technical_group": "momentum",
+      "sector_tags": [],
+      "indicator_types": [
+        "momentum"
+      ],
+      "frequency": "daily",
+      "definition_zh": "CMO 以期間上漲與下跌動能的比例衡量動量，範圍約 −100 到 +100。",
+      "definition_en": "CMO measures momentum from the ratio of gains and losses over a period, broadly between -100 and +100.",
+      "inputs": [
+        {
+          "key": "sum_gains",
+          "label_zh": "期間上漲總和",
+          "label_en": "Sum of gains",
+          "unit": "currency",
+          "placeholder_zh": "例如 60",
+          "placeholder_en": "e.g. 60",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "sum_losses",
+          "label_zh": "期間下跌總和",
+          "label_en": "Sum of losses",
+          "unit": "currency",
+          "placeholder_zh": "例如 40",
+          "placeholder_en": "e.g. 40",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(sum_gains - sum_losses) / (sum_gains + sum_losses) * 100",
+        "latex": "(sum\\_gains - sum\\_losses)  \\div  (sum\\_gains + sum\\_losses)  \\times  100",
+        "logic_desc_zh": "以上漲減下跌，除以上漲加下跌，再乘以 100。",
+        "logic_desc_en": "Subtract losses from gains, divide by gains plus losses, and multiply by 100.",
+        "edge_cases_zh": "上漲與下跌總和不可同時為零；需使用同一期間。",
+        "edge_cases_en": "Gains and losses cannot both be zero; use the same period."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "flow",
+        "tags": [
+          "日線",
+          "動量與震盪",
+          "CMO",
+          "動量",
+          "超買超賣"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-rsi",
+          "technical-mom"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "高於 +50 視為超買，低於 −50 視為超賣。",
+        "standard_en": "Above +50 is overbought and below -50 oversold.",
+        "short_term_zh": "CMO 快速回落短期可能代表上漲動能減弱；快速上升則相反。",
+        "short_term_en": "A rapid CMO decline can mean fading upward momentum; a rapid rise works the opposite way.",
+        "long_term_zh": "長期 CMO 維持正值代表多頭動能；反覆穿越零軸代表動能搖擺。",
+        "long_term_en": "A persistently positive CMO indicates bullish momentum; repeated zero crossings show swinging momentum."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "CMO",
+          "label_zh": "錢德動量振盪器",
+          "label_en": "Chande Momentum Oscillator",
+          "definition_zh": "CMO 以期間上漲與下跌動能的比例衡量動量，範圍約 −100 到 +100。",
+          "definition_en": "CMO measures momentum from the ratio of gains and losses over a period, broadly between -100 and +100."
+        }
+      ]
+    },
+    {
+      "id": "technical-donchian",
+      "slug": "donchian",
+      "name_zh": "Donchian · 唐奇安通道",
+      "name_en": "Donchian Channels",
+      "abbr": "Donchian",
+      "title_zh": "Donchian · 唐奇安通道",
+      "title_en": "Donchian Channels",
+      "subtitle_zh": "日線 · 趨勢與均線",
+      "subtitle_en": "Daily · trend and moving averages",
+      "category": "technical",
+      "technical_group": "trend",
+      "sector_tags": [],
+      "indicator_types": [
+        "trend"
+      ],
+      "frequency": "daily",
+      "definition_zh": "唐奇安通道以 N 期最高與最低價建立上下軌；此卡計算通道寬度，突破上軌或跌破下軌常用於趨勢。",
+      "definition_en": "Donchian channels use the N-period highest high and lowest low; this card calculates channel width. Breaks above the upper or below the lower band are commonly used for trend entries.",
+      "inputs": [
+        {
+          "key": "highest_high",
+          "label_zh": "N 期最高價",
+          "label_en": "N-period highest high",
+          "unit": "currency",
+          "placeholder_zh": "例如 110",
+          "placeholder_en": "e.g. 110",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "lowest_low",
+          "label_zh": "N 期最低價",
+          "label_en": "N-period lowest low",
+          "unit": "currency",
+          "placeholder_zh": "例如 90",
+          "placeholder_en": "e.g. 90",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "highest_high - lowest_low",
+        "latex": "highest\\_high - lowest\\_low",
+        "logic_desc_zh": "以 N 期最高價減去 N 期最低價。",
+        "logic_desc_en": "Subtract the N-period lowest low from the N-period highest high.",
+        "edge_cases_zh": "上下軌需使用同一期間；突破需要收盤確認，避免盤中假突破。",
+        "edge_cases_en": "Both bands must use the same period; confirm breakouts with closing prices to reduce intraday false breaks."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "日線",
+          "趨勢與均線",
+          "Donchian",
+          "通道",
+          "突破"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-bollinger-width",
+          "technical-keltner"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "通道寬度擴大代表波動與趨勢增強；價格突破上軌或下軌可用作突破訊號。",
+        "standard_en": "Expanding width means stronger range and trend; breaks above the upper or below the lower band can act as breakout signals.",
+        "short_term_zh": "寬度快速擴張時突破更值得留意；收窄代表盤整，突破后可能加速。",
+        "short_term_en": "A rapid expansion makes breakouts more meaningful; contraction means consolidation and can precede an acceleration.",
+        "long_term_zh": "長期寬度上升代表大趨勢；持續盤整則寬度偏低。",
+        "long_term_en": "A rising width over time indicates a major trend; prolonged consolidation keeps width low."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Donchian",
+          "label_zh": "唐奇安通道",
+          "label_en": "Donchian Channels",
+          "definition_zh": "唐奇安通道以 N 期最高與最低價建立上下軌；此卡計算通道寬度，突破上軌或跌破下軌常用於趨勢。",
+          "definition_en": "Donchian channels use the N-period highest high and lowest low; this card calculates channel width. Breaks above the upper or below the lower band are commonly used for trend entries."
+        }
+      ]
+    },
+    {
+      "id": "technical-dpo",
+      "slug": "dpo",
+      "name_zh": "DPO · 區間震盪線",
+      "name_en": "DPO · Detrended Price Oscillator",
+      "abbr": "DPO",
+      "title_zh": "DPO · 區間震盪線",
+      "title_en": "DPO · Detrended Price Oscillator",
+      "subtitle_zh": "日線 · 動量與震盪",
+      "subtitle_en": "Daily · momentum and oscillators",
+      "category": "technical",
+      "technical_group": "momentum",
+      "sector_tags": [],
+      "indicator_types": [
+        "momentum"
+      ],
+      "frequency": "daily",
+      "definition_zh": "DPO 以價格減去位移後的移動平均，去除趨勢以觀察周期波動。",
+      "definition_en": "DPO subtracts a displaced moving average from price to remove trend and reveal cyclical fluctuations.",
+      "inputs": [
+        {
+          "key": "price",
+          "label_zh": "本期價格",
+          "label_en": "Current price",
+          "unit": "currency",
+          "placeholder_zh": "例如 105",
+          "placeholder_en": "e.g. 105",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "displaced_sma",
+          "label_zh": "位移均線",
+          "label_en": "Displaced SMA",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "price - displaced_sma",
+        "latex": "price - displaced\\_sma",
+        "logic_desc_zh": "以本期價格減去位移均線。",
+        "logic_desc_en": "Subtract the displaced moving average from current price.",
+        "edge_cases_zh": "均線位移需按週期設定；價格與均線需同一序列。",
+        "edge_cases_en": "The SMA displacement depends on the period; price and average need the same series."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "flow",
+        "tags": [
+          "日線",
+          "動量與震盪",
+          "DPO",
+          "去趨勢"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-sma",
+          "technical-roc"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "DPO 高於零代表價格高於位移均線；低於零代表低於均線。",
+        "standard_en": "DPO above zero means price is above the displaced average; below zero means below it.",
+        "short_term_zh": "DPO 穿越零軸短期可能代表周期轉折。",
+        "short_term_en": "A DPO zero-line cross can indicate a short-term cycle turn.",
+        "long_term_zh": "長期 DPO 適合觀察周期，不宜單獨用於趨勢判斷。",
+        "long_term_en": "Long-run DPO is better for cycles than standalone trend judgement."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "DPO",
+          "label_zh": "區間震盪線",
+          "label_en": "Detrended Price Oscillator",
+          "definition_zh": "DPO 以價格減去位移後的移動平均，去除趨勢以觀察周期波動。",
+          "definition_en": "DPO subtracts a displaced moving average from price to remove trend and reveal cyclical fluctuations."
         }
       ]
     },
@@ -8436,6 +9723,973 @@
           "definition_zh": "近期價格權重較高的移動平均。",
           "definition_en": "A moving average that weights recent prices more heavily."
         }
+      ],
+      "technical_group": "trend"
+    },
+    {
+      "id": "technical-envelopes",
+      "slug": "envelopes",
+      "name_zh": "Envelopes · 包絡線",
+      "name_en": "Envelopes",
+      "abbr": "Envelopes",
+      "title_zh": "Envelopes · 包絡線",
+      "title_en": "Envelopes",
+      "subtitle_zh": "日線 · 綜合與其他",
+      "subtitle_en": "Daily · composite and miscellaneous",
+      "category": "technical",
+      "technical_group": "composite",
+      "sector_tags": [],
+      "indicator_types": [
+        "composite"
+      ],
+      "frequency": "daily",
+      "definition_zh": "包絡線以移動平均為中心，上下加減固定百分比；此卡計算通道寬度。",
+      "definition_en": "Envelopes add and subtract a fixed percentage around a moving average; this card calculates the channel width.",
+      "inputs": [
+        {
+          "key": "upper_band",
+          "label_zh": "上軌",
+          "label_en": "Upper band",
+          "unit": "currency",
+          "placeholder_zh": "例如 110",
+          "placeholder_en": "e.g. 110",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "lower_band",
+          "label_zh": "下軌",
+          "label_en": "Lower band",
+          "unit": "currency",
+          "placeholder_zh": "例如 90",
+          "placeholder_en": "e.g. 90",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "upper_band - lower_band",
+        "latex": "upper\\_band - lower\\_band",
+        "logic_desc_zh": "以上軌減去下軌。",
+        "logic_desc_en": "Subtract the lower band from the upper band.",
+        "edge_cases_zh": "上下軌需使用同一均線與百分比；不同參數不可直接比較。",
+        "edge_cases_en": "Both bands must use the same moving average and percentage; different settings are not directly comparable."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "grid",
+        "tags": [
+          "日線",
+          "綜合與其他",
+          "Envelopes",
+          "均線",
+          "通道"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-bollinger-width",
+          "technical-keltner"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "寬度擴大代表波動增加；價格觸及或突破上下軌可能代表超買超賣或趨勢。",
+        "standard_en": "Expanding width indicates higher volatility; touches or breaks of the bands can indicate overbought, oversold, or trend.",
+        "short_term_zh": "價格突破上軌短期可能偏強，但在盤整市易假突破。",
+        "short_term_en": "A break above the upper band can be strong short term, but ranges produce false breaks.",
+        "long_term_zh": "長期需配合均線方向；固定百分比通道在低波動時可能過寬。",
+        "long_term_en": "Long-run use needs the moving-average direction; fixed-percentage bands can be too wide in low volatility."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Envelopes",
+          "label_zh": "包絡線",
+          "label_en": "Envelopes",
+          "definition_zh": "包絡線以移動平均為中心，上下加減固定百分比；此卡計算通道寬度。",
+          "definition_en": "Envelopes add and subtract a fixed percentage around a moving average; this card calculates the channel width."
+        }
+      ]
+    },
+    {
+      "id": "technical-fibonacci-retracement",
+      "slug": "fibonacci-retracement",
+      "name_zh": "Fibonacci Retracement · 斐波那契回撤",
+      "name_en": "Fibonacci Retracement",
+      "abbr": "Fibonacci",
+      "title_zh": "Fibonacci Retracement · 斐波那契回撤",
+      "title_en": "Fibonacci Retracement",
+      "subtitle_zh": "日線 · 綜合與其他",
+      "subtitle_en": "Daily · composite and miscellaneous",
+      "category": "technical",
+      "technical_group": "composite",
+      "sector_tags": [],
+      "indicator_types": [
+        "composite"
+      ],
+      "frequency": "daily",
+      "definition_zh": "斐波那契回撤以黃金分割比例計算潛在支撐與阻力；此卡計算指定比例的水平。",
+      "definition_en": "Fibonacci retracement uses golden-ratio ratios to calculate potential support and resistance; this card calculates a selected level.",
+      "inputs": [
+        {
+          "key": "swing_high",
+          "label_zh": "波段高點",
+          "label_en": "Swing high",
+          "unit": "currency",
+          "placeholder_zh": "例如 120",
+          "placeholder_en": "e.g. 120",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "swing_low",
+          "label_zh": "波段低點",
+          "label_en": "Swing low",
+          "unit": "currency",
+          "placeholder_zh": "例如 80",
+          "placeholder_en": "e.g. 80",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "fibonacci_ratio",
+          "label_zh": "回撤比例",
+          "label_en": "Retracement ratio",
+          "unit": "number",
+          "placeholder_zh": "例如 0.618",
+          "placeholder_en": "e.g. 0.618",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "swing_high - (swing_high - swing_low) * fibonacci_ratio",
+        "latex": "swing\\_high - (swing\\_high - swing\\_low)  \\times  fibonacci\\_ratio",
+        "logic_desc_zh": "以波段高點減去高低差乘回撤比例。",
+        "logic_desc_en": "Subtract the swing range times the retracement ratio from the swing high.",
+        "edge_cases_zh": "波段高低需來自同一段走勢；常用比例為 0.382、0.5、0.618。",
+        "edge_cases_en": "The swing high and low must come from the same move; common ratios are 0.382, 0.5, and 0.618."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "grid",
+        "tags": [
+          "日線",
+          "綜合與其他",
+          "Fibonacci",
+          "回撤",
+          "支撐阻力"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-pivot-points",
+          "technical-donchian"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "價格在 38.2%、50%、61.8% 水平附近可能出現支撐或阻力；需配合趨勢。",
+        "standard_en": "Price may find support or resistance near 38.2%, 50%, and 61.8%; confirm with trend.",
+        "short_term_zh": "回撤至關鍵比例短期可能出現反彈；跌破 61.8% 可能代表趨勢轉弱。",
+        "short_term_en": "A pullback to a key ratio can produce a short-term bounce; a break below 61.8% may weaken the trend.",
+        "long_term_zh": "長期需配合大級別趨勢與成交量；比例本身不保證反轉。",
+        "long_term_en": "Long-run use needs major trend and volume; ratios alone do not guarantee reversal."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Fibonacci",
+          "label_zh": "斐波那契回撤",
+          "label_en": "Fibonacci Retracement",
+          "definition_zh": "斐波那契回撤以黃金分割比例計算潛在支撐與阻力；此卡計算指定比例的水平。",
+          "definition_en": "Fibonacci retracement uses golden-ratio ratios to calculate potential support and resistance; this card calculates a selected level."
+        }
+      ]
+    },
+    {
+      "id": "technical-fve",
+      "slug": "fve",
+      "name_zh": "FVE · 有限成交量元素",
+      "name_en": "FVE · Finite Volume Element",
+      "abbr": "FVE",
+      "title_zh": "FVE · 有限成交量元素",
+      "title_en": "FVE · Finite Volume Element",
+      "subtitle_zh": "日線 · 成交量與資金流",
+      "subtitle_en": "Daily · volume and money flow",
+      "category": "technical",
+      "technical_group": "volume",
+      "sector_tags": [],
+      "indicator_types": [
+        "volume"
+      ],
+      "frequency": "daily",
+      "definition_zh": "FVE 以典型價格變化乘成交量，再以平均成交量與價格波動標準化，衡量買賣壓力。",
+      "definition_en": "FVE multiplies typical-price change by volume and normalises by average volume and price volatility to measure pressure.",
+      "inputs": [
+        {
+          "key": "typical_price_current",
+          "label_zh": "本期典型價格",
+          "label_en": "Current typical price",
+          "unit": "currency",
+          "placeholder_zh": "例如 102",
+          "placeholder_en": "e.g. 102",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "typical_price_previous",
+          "label_zh": "前期典型價格",
+          "label_en": "Previous typical price",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "volume",
+          "label_zh": "成交量",
+          "label_en": "Volume",
+          "unit": "number",
+          "placeholder_zh": "例如 200,000",
+          "placeholder_en": "e.g. 200,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "average_volume",
+          "label_zh": "平均成交量",
+          "label_en": "Average volume",
+          "unit": "number",
+          "placeholder_zh": "例如 150,000",
+          "placeholder_en": "e.g. 150,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "price_volatility",
+          "label_zh": "價格波動率",
+          "label_en": "Price volatility",
+          "unit": "number",
+          "placeholder_zh": "例如 2",
+          "placeholder_en": "e.g. 2",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "((typical_price_current - typical_price_previous) * volume) / (average_volume * price_volatility)",
+        "latex": "((typical\\_price\\_current - typical\\_price\\_previous)  \\times  volume)  \\div  (average\\_volume  \\times  price\\_volatility)",
+        "logic_desc_zh": "以本期與前期典型價格差乘成交量，再除以平均成交量與價格波動率。",
+        "logic_desc_en": "Multiply the change in typical price by volume, then divide by average volume and price volatility.",
+        "edge_cases_zh": "平均成交量與價格波動率不可為零；需使用同一期間。",
+        "edge_cases_en": "Average volume and price volatility must not be zero; use the same period."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 3
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "成交量與資金流",
+          "FVE",
+          "量價",
+          "波動"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-obv",
+          "technical-mfi"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "正值代表買方主導，負值代表賣方主導；絕對值大小與波動環境有關。",
+        "standard_en": "Positive values indicate buyer dominance and negative values seller dominance; magnitude depends on volatility.",
+        "short_term_zh": "FVE 由負轉正短期可能代表買盤改善；由正轉負相反。",
+        "short_term_en": "FVE turning positive can indicate improving buying; turning negative the opposite.",
+        "long_term_zh": "長期 FVE 需配合趨勢與波動；單一讀數不足以判斷。",
+        "long_term_en": "Long-run FVE needs trend and volatility context; one reading is not enough."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "FVE",
+          "label_zh": "有限成交量元素",
+          "label_en": "Finite Volume Element",
+          "definition_zh": "FVE 以典型價格變化乘成交量，再以平均成交量與價格波動標準化，衡量買賣壓力。",
+          "definition_en": "FVE multiplies typical-price change by volume and normalises by average volume and price volatility to measure pressure."
+        }
+      ]
+    },
+    {
+      "id": "technical-hma",
+      "slug": "hma",
+      "name_zh": "HMA · 赫爾移動平均",
+      "name_en": "HMA · Hull Moving Average",
+      "abbr": "HMA",
+      "title_zh": "HMA · 赫爾移動平均",
+      "title_en": "HMA · Hull Moving Average",
+      "subtitle_zh": "日線 · 趨勢與均線",
+      "subtitle_en": "Daily · trend and moving averages",
+      "category": "technical",
+      "technical_group": "trend",
+      "sector_tags": [],
+      "indicator_types": [
+        "trend"
+      ],
+      "frequency": "daily",
+      "definition_zh": "HMA 以半週期與全週期 WMA 的差值減少均線延遲，再對該差值做 sqrt(n) 週期 WMA；此卡計算平滑前基礎線。",
+      "definition_en": "HMA reduces lag by subtracting a full-period WMA from twice a half-period WMA, then smoothing the result with a sqrt(n) WMA; this card calculates the pre-smoothing line.",
+      "inputs": [
+        {
+          "key": "wma_half",
+          "label_zh": "半週期 WMA",
+          "label_en": "Half-period WMA",
+          "unit": "currency",
+          "placeholder_zh": "例如 101",
+          "placeholder_en": "e.g. 101",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "wma_full",
+          "label_zh": "全週期 WMA",
+          "label_en": "Full-period WMA",
+          "unit": "currency",
+          "placeholder_zh": "例如 103",
+          "placeholder_en": "e.g. 103",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "2 * wma_half - wma_full",
+        "latex": "2  \\times  wma\\_half - wma\\_full",
+        "logic_desc_zh": "以 2 倍半週期 WMA 減去全週期 WMA。",
+        "logic_desc_en": "Subtract the full-period WMA from twice the half-period WMA.",
+        "edge_cases_zh": "兩個 WMA 需使用同一價格序列與一致期間；最終 HMA 還需再做 sqrt(n) WMA。",
+        "edge_cases_en": "Both WMAs must use the same series and consistent periods; the final HMA still needs the sqrt(n) WMA."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "日線",
+          "趨勢與均線",
+          "HMA",
+          "赫爾",
+          "均線"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-wma",
+          "technical-sma"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "價格在 HMA 上方且 HMA 上升偏多；下方偏空。HMA 比 SMA 更敏感。",
+        "standard_en": "Price above a rising HMA is bullish; below it is bearish. HMA is more responsive than SMA.",
+        "short_term_zh": "HMA 轉向可能較早反映短期趨勢；噪音較多時需確認。",
+        "short_term_en": "HMA turns can reflect short-term trend changes earlier; confirm in noisy conditions.",
+        "long_term_zh": "長期 HMA 上升代表中期趨勢向上；反覆纏繞代表區間。",
+        "long_term_en": "A rising HMA over time indicates an upward medium-term trend; repeated crossings indicate a range."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "HMA",
+          "label_zh": "赫爾移動平均",
+          "label_en": "Hull Moving Average",
+          "definition_zh": "HMA 以半週期與全週期 WMA 的差值減少均線延遲，再對該差值做 sqrt(n) 週期 WMA；此卡計算平滑前基礎線。",
+          "definition_en": "HMA reduces lag by subtracting a full-period WMA from twice a half-period WMA, then smoothing the result with a sqrt(n) WMA; this card calculates the pre-smoothing line."
+        }
+      ]
+    },
+    {
+      "id": "technical-hvr",
+      "slug": "hvr",
+      "name_zh": "HVR · 歷史波動率比率",
+      "name_en": "HVR · Historical Volatility Ratio",
+      "abbr": "HVR",
+      "title_zh": "HVR · 歷史波動率比率",
+      "title_en": "HVR · Historical Volatility Ratio",
+      "subtitle_zh": "日線 · 波動率與通道",
+      "subtitle_en": "Daily · volatility and channels",
+      "category": "technical",
+      "technical_group": "volatility",
+      "sector_tags": [],
+      "indicator_types": [
+        "volatility"
+      ],
+      "frequency": "daily",
+      "definition_zh": "HVR 以短期歷史波動率除以長期歷史波動率，衡量目前波動相對歷史水平的位置。",
+      "definition_en": "HVR divides short-term historical volatility by long-term historical volatility to show current volatility relative to history.",
+      "inputs": [
+        {
+          "key": "short_term_volatility",
+          "label_zh": "短期波動率",
+          "label_en": "Short-term volatility",
+          "unit": "percent",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "long_term_volatility",
+          "label_zh": "長期波動率",
+          "label_en": "Long-term volatility",
+          "unit": "percent",
+          "placeholder_zh": "例如 15",
+          "placeholder_en": "e.g. 15",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "short_term_volatility / long_term_volatility",
+        "latex": "short\\_term\\_volatility  \\div  long\\_term\\_volatility",
+        "logic_desc_zh": "以短期波動率除以長期波動率。",
+        "logic_desc_en": "Divide short-term volatility by long-term volatility.",
+        "edge_cases_zh": "長期波動率不可為零；兩者需使用同一收益率口徑。",
+        "edge_cases_en": "Long-term volatility must not be zero; both must use the same return basis."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "波動率與通道",
+          "HVR",
+          "波動率比率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-volatility",
+          "technical-natr"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "大於 1 代表短期波動高於長期；小於 1 代表低於長期。",
+        "standard_en": "Above 1 means short-term volatility exceeds long-term; below 1 means it is lower.",
+        "short_term_zh": "HVR 上升短期代表波動升溫；下降代表降溫。",
+        "short_term_en": "A rising HVR means short-term volatility is heating up; a decline means cooling.",
+        "long_term_zh": "長期高 HVR 可能代表不穩定；低 HVR 代表平靜，但也可能醞釀變化。",
+        "long_term_en": "Persistently high HVR suggests instability; low HVR suggests calm but can precede change."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "HVR",
+          "label_zh": "歷史波動率比率",
+          "label_en": "Historical Volatility Ratio",
+          "definition_zh": "HVR 以短期歷史波動率除以長期歷史波動率，衡量目前波動相對歷史水平的位置。",
+          "definition_en": "HVR divides short-term historical volatility by long-term historical volatility to show current volatility relative to history."
+        }
+      ]
+    },
+    {
+      "id": "technical-ichimoku",
+      "slug": "ichimoku",
+      "name_zh": "Ichimoku · 一目均衡表",
+      "name_en": "Ichimoku · Ichimoku Kinko Hyo",
+      "abbr": "Ichimoku",
+      "title_zh": "Ichimoku · 一目均衡表",
+      "title_en": "Ichimoku · Ichimoku Kinko Hyo",
+      "subtitle_zh": "日線 · 趨勢與均線",
+      "subtitle_en": "Daily · trend and moving averages",
+      "category": "technical",
+      "technical_group": "trend",
+      "sector_tags": [],
+      "indicator_types": [
+        "trend"
+      ],
+      "frequency": "daily",
+      "definition_zh": "一目均衡表由轉換線、基準線、先行帶 A、先行帶 B 與遲行線五條線構成；此卡計算轉換線與基準線的差距。",
+      "definition_en": "Ichimoku consists of the Tenkan-sen, Kijun-sen, Senkou Span A, Senkou Span B, and Chikou Span; this card calculates the Tenkan minus Kijun spread.",
+      "inputs": [
+        {
+          "key": "tenkan_sen",
+          "label_zh": "轉換線",
+          "label_en": "Tenkan-sen",
+          "unit": "currency",
+          "placeholder_zh": "例如 105",
+          "placeholder_en": "e.g. 105",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "kijun_sen",
+          "label_zh": "基準線",
+          "label_en": "Kijun-sen",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "tenkan_sen - kijun_sen",
+        "latex": "tenkan\\_sen - kijun\\_sen",
+        "logic_desc_zh": "以轉換線減去基準線；正值代表短期線在基準線上方。",
+        "logic_desc_en": "Subtract Kijun-sen from Tenkan-sen; a positive spread means the shorter line is above the base line.",
+        "edge_cases_zh": "五條線需使用同一價格序列與期間；先行帶需平移到未來。",
+        "edge_cases_en": "All five lines must use the same price series and periods; the cloud is shifted forward."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "日線",
+          "趨勢與均線",
+          "Ichimoku",
+          "一目",
+          "支撐阻力"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-sar",
+          "technical-donchian"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "轉換線高於基準線為偏多；低於基準線為偏空。價格與雲帶的相對位置亦用於判斷支撐阻力。",
+        "standard_en": "Tenkan above Kijun is bullish; below it is bearish. Price relative to the cloud also indicates support and resistance.",
+        "short_term_zh": "TK 差由負轉正或由正轉負，短期可能代表買賣訊號；需配合價格與雲帶。",
+        "short_term_en": "A TK spread crossing above or below zero can be a short-term signal; confirm with price and the cloud.",
+        "long_term_zh": "長期趨勢方向需看價格在雲帶上方或下方，以及先行帶的形態。",
+        "long_term_en": "Long-run direction depends on whether price is above or below the cloud and on the shape of the forward spans."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Ichimoku",
+          "label_zh": "一目均衡表",
+          "label_en": "Ichimoku Kinko Hyo",
+          "definition_zh": "一目均衡表由轉換線、基準線、先行帶 A、先行帶 B 與遲行線五條線構成；此卡計算轉換線與基準線的差距。",
+          "definition_en": "Ichimoku consists of the Tenkan-sen, Kijun-sen, Senkou Span A, Senkou Span B, and Chikou Span; this card calculates the Tenkan minus Kijun spread."
+        }
+      ]
+    },
+    {
+      "id": "technical-kdj",
+      "slug": "kdj",
+      "name_zh": "KDJ · 隨機指標",
+      "name_en": "KDJ",
+      "abbr": "KDJ",
+      "title_zh": "KDJ · 隨機指標",
+      "title_en": "KDJ",
+      "subtitle_zh": "日線 · 動量與震盪",
+      "subtitle_en": "Daily · momentum and oscillators",
+      "category": "technical",
+      "technical_group": "momentum",
+      "sector_tags": [],
+      "indicator_types": [
+        "momentum"
+      ],
+      "frequency": "daily",
+      "definition_zh": "KDJ 是隨機指標變體，K 與 D 為平滑後的隨機值，J 等於 3K − 2D，對轉折更敏感。",
+      "definition_en": "KDJ is a stochastic variant: K and D are smoothed stochastic values and J equals 3K - 2D, making it more sensitive to turns.",
+      "inputs": [
+        {
+          "key": "k_value",
+          "label_zh": "K 值",
+          "label_en": "K value",
+          "unit": "number",
+          "placeholder_zh": "例如 80",
+          "placeholder_en": "e.g. 80",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "d_value",
+          "label_zh": "D 值",
+          "label_en": "D value",
+          "unit": "number",
+          "placeholder_zh": "例如 70",
+          "placeholder_en": "e.g. 70",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "3 * k_value - 2 * d_value",
+        "latex": "3  \\times  k\\_value - 2  \\times  d\\_value",
+        "logic_desc_zh": "以 J = 3K − 2D 計算 J 線。",
+        "logic_desc_en": "Calculate the J line as 3K - 2D.",
+        "edge_cases_zh": "K、D 通常介於 0 到 100；J 可超出此範圍。",
+        "edge_cases_en": "K and D are normally between 0 and 100; J can move outside that range."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "點",
+        "suffix_en": "pts"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "flow",
+        "tags": [
+          "日線",
+          "動量與震盪",
+          "KDJ",
+          "K",
+          "D",
+          "J"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-stochastic-k",
+          "technical-rsi"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "K／D 高於 80 視為超買、低於 20 視為超賣；J 更敏感。",
+        "standard_en": "K or D above 80 is overbought and below 20 oversold; J is more sensitive.",
+        "short_term_zh": "K／D 在高位轉向下時，短期可能出現回落；低位轉向上則可能反彈。",
+        "short_term_en": "K or D turning down from high levels can precede short-term pullbacks; turning up from low levels can precede rebounds.",
+        "long_term_zh": "長期需配合趨勢與成交量；頻繁交叉在盤整市容易產生假訊號。",
+        "long_term_en": "Long-run use should combine trend and volume; frequent crosses in a range produce false signals."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "KDJ",
+          "label_zh": "隨機指標",
+          "label_en": "KDJ",
+          "definition_zh": "KDJ 是隨機指標變體，K 與 D 為平滑後的隨機值，J 等於 3K − 2D，對轉折更敏感。",
+          "definition_en": "KDJ is a stochastic variant: K and D are smoothed stochastic values and J equals 3K - 2D, making it more sensitive to turns."
+        }
+      ]
+    },
+    {
+      "id": "technical-keltner",
+      "slug": "keltner",
+      "name_zh": "Keltner · 肯特納通道",
+      "name_en": "Keltner Channels",
+      "abbr": "Keltner",
+      "title_zh": "Keltner · 肯特納通道",
+      "title_en": "Keltner Channels",
+      "subtitle_zh": "日線 · 波動率與通道",
+      "subtitle_en": "Daily · volatility and channels",
+      "category": "technical",
+      "technical_group": "volatility",
+      "sector_tags": [],
+      "indicator_types": [
+        "volatility"
+      ],
+      "frequency": "daily",
+      "definition_zh": "肯特納通道以 EMA 為中軌，加減 ATR 倍數形成上下軌；此卡計算通道寬度。",
+      "definition_en": "Keltner Channels use an EMA as the midline with ATR-based upper and lower bands; this card calculates channel width.",
+      "inputs": [
+        {
+          "key": "multiplier",
+          "label_zh": "ATR 倍數",
+          "label_en": "ATR multiplier",
+          "unit": "number",
+          "placeholder_zh": "例如 2",
+          "placeholder_en": "e.g. 2",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "atr",
+          "label_zh": "ATR",
+          "label_en": "ATR",
+          "unit": "currency",
+          "placeholder_zh": "例如 2",
+          "placeholder_en": "e.g. 2",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "2 * multiplier * atr",
+        "latex": "2  \\times  multiplier  \\times  atr",
+        "logic_desc_zh": "以 2 倍 ATR 倍數乘 ATR，得到上下軌距離。",
+        "logic_desc_en": "Multiply 2 by the ATR multiplier and ATR to get the distance between the bands.",
+        "edge_cases_zh": "ATR 需與通道期間一致；倍數通常大於零。",
+        "edge_cases_en": "ATR should match the channel period; the multiplier is normally positive."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "波動率與通道",
+          "Keltner",
+          "ATR",
+          "通道"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-bollinger-width",
+          "technical-atr"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "寬度擴張代表波動增加；價格突破上軌或下軌可作趨勢參考。",
+        "standard_en": "Expanding width indicates higher volatility; a break above the upper or below the lower band can indicate trend.",
+        "short_term_zh": "寬度擴張且價格沿上軌上行，短期趨勢較強；收窄代表波動回落。",
+        "short_term_en": "Expanding width with price riding the upper band is a stronger short-term trend; contraction means lower volatility.",
+        "long_term_zh": "長期通道寬度與波動率相關；與布林帶相比，Keltner 較不受極端價格影響。",
+        "long_term_en": "Long-run width tracks volatility; unlike Bollinger, Keltner is less driven by extreme prices."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Keltner Channels",
+          "label_zh": "肯特納通道",
+          "label_en": "Keltner Channels",
+          "definition_zh": "肯特納通道以 EMA 為中軌，加減 ATR 倍數形成上下軌；此卡計算通道寬度。",
+          "definition_en": "Keltner Channels use an EMA as the midline with ATR-based upper and lower bands; this card calculates channel width."
+        }
+      ]
+    },
+    {
+      "id": "technical-kst",
+      "slug": "kst",
+      "name_zh": "KST · 確立指標",
+      "name_en": "KST · Know Sure Thing",
+      "abbr": "KST",
+      "title_zh": "KST · 確立指標",
+      "title_en": "KST · Know Sure Thing",
+      "subtitle_zh": "日線 · 趨勢與均線",
+      "subtitle_en": "Daily · trend and moving averages",
+      "category": "technical",
+      "technical_group": "trend",
+      "sector_tags": [],
+      "indicator_types": [
+        "trend"
+      ],
+      "frequency": "daily",
+      "definition_zh": "KST 以四個不同期間的 ROC 按 1、2、3、4 加權，確認趨勢周期與動能。",
+      "definition_en": "KST weights four ROC periods by 1, 2, 3, and 4 to confirm trend cycles and momentum.",
+      "inputs": [
+        {
+          "key": "roc_1",
+          "label_zh": "ROC 1",
+          "label_en": "ROC 1",
+          "unit": "percent",
+          "placeholder_zh": "例如 5",
+          "placeholder_en": "e.g. 5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "roc_2",
+          "label_zh": "ROC 2",
+          "label_en": "ROC 2",
+          "unit": "percent",
+          "placeholder_zh": "例如 4",
+          "placeholder_en": "e.g. 4",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "roc_3",
+          "label_zh": "ROC 3",
+          "label_en": "ROC 3",
+          "unit": "percent",
+          "placeholder_zh": "例如 3",
+          "placeholder_en": "e.g. 3",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "roc_4",
+          "label_zh": "ROC 4",
+          "label_en": "ROC 4",
+          "unit": "percent",
+          "placeholder_zh": "例如 2",
+          "placeholder_en": "e.g. 2",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "roc_1 + 2 * roc_2 + 3 * roc_3 + 4 * roc_4",
+        "latex": "roc\\_1 + 2  \\times  roc\\_2 + 3  \\times  roc\\_3 + 4  \\times  roc\\_4",
+        "logic_desc_zh": "將四個 ROC 按固定權重加總。",
+        "logic_desc_en": "Sum the four ROCs using fixed weights.",
+        "edge_cases_zh": "四個 ROC 需使用同一價格序列與一致期間；權重為標準 1/2/3/4。",
+        "edge_cases_en": "The four ROCs need the same series and consistent periods; weights are the standard 1/2/3/4."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2,
+        "suffix_zh": "點",
+        "suffix_en": "pts"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "日線",
+          "趨勢與均線",
+          "KST",
+          "ROC",
+          "趨勢確認"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-roc",
+          "technical-macd"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "KST 高於零且上升代表趨勢偏多；低於零且下降偏空。與自身訊號線比較可作確認。",
+        "standard_en": "KST above zero and rising is bullish; below zero and falling is bearish. Comparing with its signal line adds confirmation.",
+        "short_term_zh": "KST 快速上升短期可能支持趨勢；高位鈍化代表動能減弱。",
+        "short_term_en": "A rapidly rising KST can support the trend short term; flattening at highs means fading momentum.",
+        "long_term_zh": "長期 KST 上升代表多周期動能一致；反覆穿越零軸代表周期不穩。",
+        "long_term_en": "A rising KST over time shows multi-period momentum alignment; repeated zero crosses indicate unstable cycles."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "KST",
+          "label_zh": "確立指標",
+          "label_en": "Know Sure Thing",
+          "definition_zh": "KST 以四個不同期間的 ROC 按 1、2、3、4 加權，確認趨勢周期與動能。",
+          "definition_en": "KST weights four ROC periods by 1, 2, 3, and 4 to confirm trend cycles and momentum."
+        }
       ]
     },
     {
@@ -8454,8 +10708,8 @@
         "trend"
       ],
       "frequency": "daily",
-      "definition_zh": "價格相對移動平均的百分比差距，正值表示價格高於均線，負值表示低於均線。",
-      "definition_en": "The percentage gap between price and its moving average; positive means above the average and negative means below.",
+      "definition_zh": "價格相對移動平均的百分比差距，正值表示價格高於均線，負值表示低於均線；又稱 BIAS。",
+      "definition_en": "The percentage gap between price and its moving average; positive means above the average and negative means below; also known as BIAS.",
       "inputs": [
         {
           "key": "price",
@@ -8504,7 +10758,8 @@
         "tags": [
           "日線",
           "乖離率",
-          "均值回歸"
+          "均值回歸",
+          "BIAS"
         ]
       },
       "relations": {
@@ -8532,7 +10787,8 @@
           "definition_zh": "價格在一段期間的平均值。",
           "definition_en": "Average price over a period."
         }
-      ]
+      ],
+      "technical_group": "momentum"
     },
     {
       "id": "technical-macd",
@@ -8636,7 +10892,8 @@
           "definition_zh": "近期價格權重較高的移動平均。",
           "definition_en": "A moving average that weights recent prices more heavily."
         }
-      ]
+      ],
+      "technical_group": "momentum"
     },
     {
       "id": "technical-macd-histogram",
@@ -8732,6 +10989,833 @@
           "label_en": "Moving average convergence divergence",
           "definition_zh": "快慢 EMA 的差值。",
           "definition_en": "The difference between a fast and slow EMA."
+        }
+      ],
+      "technical_group": "momentum"
+    },
+    {
+      "id": "technical-market-facilitation-index",
+      "slug": "market-facilitation-index",
+      "name_zh": "Market Facilitation Index · 市場促進指數",
+      "name_en": "Market Facilitation Index",
+      "abbr": "MFI",
+      "title_zh": "Market Facilitation Index · 市場促進指數",
+      "title_en": "Market Facilitation Index",
+      "subtitle_zh": "日線 · 綜合與其他",
+      "subtitle_en": "Daily · composite and miscellaneous",
+      "category": "technical",
+      "technical_group": "composite",
+      "sector_tags": [],
+      "indicator_types": [
+        "composite"
+      ],
+      "frequency": "daily",
+      "definition_zh": "市場促進指數以高低價差除以成交量，衡量市場對成交量的反應效率。",
+      "definition_en": "The Market Facilitation Index divides the high-low range by volume to measure how efficiently the market absorbs volume.",
+      "inputs": [
+        {
+          "key": "high",
+          "label_zh": "最高價",
+          "label_en": "High",
+          "unit": "currency",
+          "placeholder_zh": "例如 110",
+          "placeholder_en": "e.g. 110",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "low",
+          "label_zh": "最低價",
+          "label_en": "Low",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "volume",
+          "label_zh": "成交量",
+          "label_en": "Volume",
+          "unit": "number",
+          "placeholder_zh": "例如 200,000",
+          "placeholder_en": "e.g. 200,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(high - low) / volume",
+        "latex": "(high - low)  \\div  volume",
+        "logic_desc_zh": "以最高價減最低價，再除以成交量。",
+        "logic_desc_en": "Subtract low from high and divide by volume.",
+        "edge_cases_zh": "成交量不可為零；絕對值不宜單獨解讀，應看變化。",
+        "edge_cases_en": "Volume must not be zero; the absolute value should not be read alone, focus on changes."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 6
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "grid",
+        "tags": [
+          "日線",
+          "綜合與其他",
+          "MFI",
+          "成交量",
+          "價格區間"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-volume-ratio",
+          "technical-fve"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "指標上升且成交量放大代表市場效率提高；下降代表效率降低。",
+        "standard_en": "Rising index with higher volume suggests rising efficiency; falling suggests lower efficiency.",
+        "short_term_zh": "MFI 快速上升短期可能伴隨波動擴張；下降代表市場接受度降低。",
+        "short_term_en": "A rapid MFI rise can accompany volatility expansion; a decline means lower market acceptance.",
+        "long_term_zh": "長期需與成交量及價格方向配合；不同價格水平不可直接比較。",
+        "long_term_en": "Long-run use should combine volume and price direction; different price levels are not directly comparable."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Market Facilitation Index",
+          "label_zh": "市場促進指數",
+          "label_en": "Market Facilitation Index",
+          "definition_zh": "市場促進指數以高低價差除以成交量，衡量市場對成交量的反應效率。",
+          "definition_en": "The Market Facilitation Index divides the high-low range by volume to measure how efficiently the market absorbs volume."
+        }
+      ]
+    },
+    {
+      "id": "technical-mass-index",
+      "slug": "mass-index",
+      "name_zh": "Mass Index · 質量指數",
+      "name_en": "Mass Index",
+      "abbr": "Mass Index",
+      "title_zh": "Mass Index · 質量指數",
+      "title_en": "Mass Index",
+      "subtitle_zh": "日線 · 波動率與通道",
+      "subtitle_en": "Daily · volatility and channels",
+      "category": "technical",
+      "technical_group": "volatility",
+      "sector_tags": [],
+      "indicator_types": [
+        "volatility"
+      ],
+      "frequency": "daily",
+      "definition_zh": "Mass Index 以高低區間的 EMA 與其再平滑的比率累加，觀察區間擴張後的反轉警訊。",
+      "definition_en": "Mass Index sums the ratio of an EMA of the high-low range to a further EMA, watching for reversal warnings after range expansion.",
+      "inputs": [
+        {
+          "key": "average_range_ratio",
+          "label_zh": "EMA 區間比率的平均值",
+          "label_en": "Average EMA range ratio",
+          "unit": "number",
+          "placeholder_zh": "例如 1.1",
+          "placeholder_en": "e.g. 1.1",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "period",
+          "label_zh": "累積期間",
+          "label_en": "Summation period",
+          "unit": "number",
+          "placeholder_zh": "例如 25",
+          "placeholder_en": "e.g. 25",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "average_range_ratio * period",
+        "latex": "average\\_range\\_ratio  \\times  period",
+        "logic_desc_zh": "以平均區間比率乘以累積期間。",
+        "logic_desc_en": "Multiply the average range ratio by the summation period.",
+        "edge_cases_zh": "此卡以平均比率近似加總；實際計算需逐期比率；期間通常為 25。",
+        "edge_cases_en": "This card uses the average ratio to approximate the sum; the actual calculation sums period-by-period ratios; the default period is 25."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "波動率與通道",
+          "Mass Index",
+          "反轉",
+          "區間"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-atr",
+          "technical-bollinger-width"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "高於 27 出現隆起，之後回落至 26.5 以下常被視為反轉警訊。",
+        "standard_en": "A bulge above 27 followed by a drop below 26.5 is often read as a reversal warning.",
+        "short_term_zh": "隆起後快速回落短期可能伴隨反轉；需配合價格確認。",
+        "short_term_en": "A fast drop after a bulge can accompany a short-term reversal; confirm with price.",
+        "long_term_zh": "長期需配合其他波動指標；單一讀數不足以判斷反轉。",
+        "long_term_en": "Long-run use needs other volatility indicators; one reading is not enough to call a reversal."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Mass Index",
+          "label_zh": "質量指數",
+          "label_en": "Mass Index",
+          "definition_zh": "Mass Index 以高低區間的 EMA 與其再平滑的比率累加，觀察區間擴張後的反轉警訊。",
+          "definition_en": "Mass Index sums the ratio of an EMA of the high-low range to a further EMA, watching for reversal warnings after range expansion."
+        }
+      ]
+    },
+    {
+      "id": "technical-mfi",
+      "slug": "mfi",
+      "name_zh": "MFI · 資金流量指數",
+      "name_en": "MFI · Money Flow Index",
+      "abbr": "MFI",
+      "title_zh": "MFI · 資金流量指數",
+      "title_en": "MFI · Money Flow Index",
+      "subtitle_zh": "日線 · 動量與震盪",
+      "subtitle_en": "Daily · momentum and oscillators",
+      "category": "technical",
+      "technical_group": "momentum",
+      "sector_tags": [],
+      "indicator_types": [
+        "momentum"
+      ],
+      "frequency": "daily",
+      "definition_zh": "MFI 以正負資金流計算價量結合的動能，用於判斷買賣壓力。",
+      "definition_en": "MFI combines price and volume into a money-flow oscillator to gauge buying and selling pressure.",
+      "inputs": [
+        {
+          "key": "positive_money_flow",
+          "label_zh": "正資金流",
+          "label_en": "Positive money flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "negative_money_flow",
+          "label_zh": "負資金流",
+          "label_en": "Negative money flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "100 - 100 / (1 + positive_money_flow / negative_money_flow)",
+        "latex": "100 - 100  \\div  (1 + positive\\_money\\_flow  \\div  negative\\_money\\_flow)",
+        "logic_desc_zh": "以正資金流除以負資金流，代入 100 − 100/(1 + 比值)。",
+        "logic_desc_en": "Divide positive by negative money flow, then use 100 - 100 / (1 + ratio).",
+        "edge_cases_zh": "負資金流不可為零；資金流需使用同一期間。",
+        "edge_cases_en": "Negative money flow must not be zero; money flows must use the same period."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "flow",
+        "tags": [
+          "日線",
+          "動量與震盪",
+          "MFI",
+          "量價",
+          "超買超賣"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-rsi",
+          "technical-obv"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "高於 80 視為超買，低於 20 視為超賣；亦可用於觀察背離。",
+        "standard_en": "Above 80 is overbought and below 20 oversold; divergences can also be watched.",
+        "short_term_zh": "MFI 在高位回落且價格仍創高，短期可能出現買盤減弱。",
+        "short_term_en": "MFI falling from high levels while price makes new highs can signal weakening buying pressure.",
+        "long_term_zh": "長期 MFI 與價格同步較健康；反覆背離需留意趨勢反轉。",
+        "long_term_en": "A long-run MFI aligned with price is healthier; repeated divergences need attention for trend reversal."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "MFI",
+          "label_zh": "資金流量指數",
+          "label_en": "Money Flow Index",
+          "definition_zh": "MFI 以正負資金流計算價量結合的動能，用於判斷買賣壓力。",
+          "definition_en": "MFI combines price and volume into a money-flow oscillator to gauge buying and selling pressure."
+        }
+      ]
+    },
+    {
+      "id": "technical-mom",
+      "slug": "mom",
+      "name_zh": "MOM · 動量指標",
+      "name_en": "MOM · Momentum",
+      "abbr": "MOM",
+      "title_zh": "MOM · 動量指標",
+      "title_en": "MOM · Momentum",
+      "subtitle_zh": "日線 · 動量與震盪",
+      "subtitle_en": "Daily · momentum and oscillators",
+      "category": "technical",
+      "technical_group": "momentum",
+      "sector_tags": [],
+      "indicator_types": [
+        "momentum"
+      ],
+      "frequency": "daily",
+      "definition_zh": "MOM 是本期價格與 N 期前價格的差值，衡量價格變化的速度。",
+      "definition_en": "MOM is the difference between the current price and the price N periods ago, measuring the speed of price change.",
+      "inputs": [
+        {
+          "key": "price",
+          "label_zh": "本期價格",
+          "label_en": "Current price",
+          "unit": "currency",
+          "placeholder_zh": "例如 105",
+          "placeholder_en": "e.g. 105",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "price_n",
+          "label_zh": "N 期前價格",
+          "label_en": "Price N periods ago",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "price - price_n",
+        "latex": "price - price\\_n",
+        "logic_desc_zh": "以本期價格減去 N 期前價格。",
+        "logic_desc_en": "Subtract the price N periods ago from the current price.",
+        "edge_cases_zh": "N 期前價格需使用同一價格序列；時間間隔需一致。",
+        "edge_cases_en": "The price N periods ago must use the same series; the interval must be consistent."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "flow",
+        "tags": [
+          "日線",
+          "動量與震盪",
+          "MOM",
+          "價格動量"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-roc",
+          "technical-cmo"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "MOM 高於零代表價格高於 N 期前；上升代表動量改善；低於零則相反。",
+        "standard_en": "MOM above zero means price is above its level N periods ago; a rise shows improving momentum; below zero is the opposite.",
+        "short_term_zh": "MOM 穿越零軸短期可能提供動能轉換訊號。",
+        "short_term_en": "A MOM zero-line cross can signal a short-term momentum shift.",
+        "long_term_zh": "長期 MOM 上升代表價格趨勢加速；與價格背離需留意。",
+        "long_term_en": "A rising MOM over time shows accelerating price trend; watch for divergence with price."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "MOM",
+          "label_zh": "動量指標",
+          "label_en": "Momentum",
+          "definition_zh": "MOM 是本期價格與 N 期前價格的差值，衡量價格變化的速度。",
+          "definition_en": "MOM is the difference between the current price and the price N periods ago, measuring the speed of price change."
+        }
+      ]
+    },
+    {
+      "id": "technical-natr",
+      "slug": "natr",
+      "name_zh": "NATR · 標準化 ATR",
+      "name_en": "NATR · Normalized ATR",
+      "abbr": "NATR",
+      "title_zh": "NATR · 標準化 ATR",
+      "title_en": "NATR · Normalized ATR",
+      "subtitle_zh": "日線 · 波動率與通道",
+      "subtitle_en": "Daily · volatility and channels",
+      "category": "technical",
+      "technical_group": "volatility",
+      "sector_tags": [],
+      "indicator_types": [
+        "volatility"
+      ],
+      "frequency": "daily",
+      "definition_zh": "NATR 以 ATR 除以價格，將波動標準化，便於比較不同價格的標的。",
+      "definition_en": "NATR divides ATR by price to normalise volatility across instruments with different price levels.",
+      "inputs": [
+        {
+          "key": "atr",
+          "label_zh": "ATR",
+          "label_en": "ATR",
+          "unit": "currency",
+          "placeholder_zh": "例如 2",
+          "placeholder_en": "e.g. 2",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "close",
+          "label_zh": "收盤價",
+          "label_en": "Close",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "atr / close * 100",
+        "latex": "atr  \\div  close  \\times  100",
+        "logic_desc_zh": "以 ATR 除以收盤價，再乘以 100。",
+        "logic_desc_en": "Divide ATR by the close and multiply by 100.",
+        "edge_cases_zh": "收盤價不可為零；ATR 需與收盤價同一期間。",
+        "edge_cases_en": "Close must not be zero; ATR and close must use the same period."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "波動率與通道",
+          "NATR",
+          "ATR",
+          "跨標的"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-atr",
+          "technical-volatility"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "NATR 越高代表相對波動越大；可用於跨資產比較，沒有統一的低高閾值。",
+        "standard_en": "A higher NATR means higher relative volatility; it supports cross-asset comparison without a universal threshold.",
+        "short_term_zh": "NATR 上升短期代表波動增加；下降代表波動收斂。",
+        "short_term_en": "A rising NATR means higher short-term volatility; a decline means contraction.",
+        "long_term_zh": "長期 NATR 有助於倉位大小控制；需留意趨勢與市場狀態。",
+        "long_term_en": "Long-run NATR helps position sizing; consider trend and market regime."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "NATR",
+          "label_zh": "標準化 ATR",
+          "label_en": "Normalized ATR",
+          "definition_zh": "NATR 以 ATR 除以價格，將波動標準化，便於比較不同價格的標的。",
+          "definition_en": "NATR divides ATR by price to normalise volatility across instruments with different price levels."
+        }
+      ]
+    },
+    {
+      "id": "technical-obv",
+      "slug": "obv",
+      "name_zh": "OBV · 能量潮",
+      "name_en": "OBV · On-Balance Volume",
+      "abbr": "OBV",
+      "title_zh": "OBV · 能量潮",
+      "title_en": "OBV · On-Balance Volume",
+      "subtitle_zh": "日線 · 成交量與資金流",
+      "subtitle_en": "Daily · volume and money flow",
+      "category": "technical",
+      "technical_group": "volume",
+      "sector_tags": [],
+      "indicator_types": [
+        "volume"
+      ],
+      "frequency": "daily",
+      "definition_zh": "OBV 依價格方向累積成交量，用於觀察量能是否支持價格趨勢。",
+      "definition_en": "OBV accumulates volume by price direction to see whether volume supports the price trend.",
+      "inputs": [
+        {
+          "key": "previous_obv",
+          "label_zh": "前期 OBV",
+          "label_en": "Previous OBV",
+          "unit": "number",
+          "placeholder_zh": "例如 1,000,000",
+          "placeholder_en": "e.g. 1,000,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "volume",
+          "label_zh": "本期成交量",
+          "label_en": "Current volume",
+          "unit": "number",
+          "placeholder_zh": "例如 200,000",
+          "placeholder_en": "e.g. 200,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "price_direction",
+          "label_zh": "價格方向（+1／−1）",
+          "label_en": "Price direction (+1/-1)",
+          "unit": "number",
+          "placeholder_zh": "例如 1",
+          "placeholder_en": "e.g. 1",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "previous_obv + price_direction * volume",
+        "latex": "previous\\_obv + price\\_direction  \\times  volume",
+        "logic_desc_zh": "以此前期 OBV 加上價格方向乘成交量。",
+        "logic_desc_en": "Add price direction times volume to the previous OBV.",
+        "edge_cases_zh": "價格方向通常為 +1、−1 或 0；成交量需使用同一期間。",
+        "edge_cases_en": "Price direction is usually +1, -1, or 0; volume must use the same period."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "成交量與資金流",
+          "OBV",
+          "量能",
+          "背離"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-volume-ratio",
+          "technical-adl"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "OBV 與價格同向上升為健康；價格創新高但 OBV 未創新高即為背離警訊。",
+        "standard_en": "OBV rising with price is healthy; price new highs without OBV new highs is a bearish divergence warning.",
+        "short_term_zh": "OBV 突破短期可能確認量能；背離需配合價格確認。",
+        "short_term_en": "An OBV breakout can confirm short-term volume; confirm divergences with price.",
+        "long_term_zh": "長期 OBV 上升代表累積量能；停滯或下降需留意。",
+        "long_term_en": "A rising OBV over time indicates accumulation; stagnation or decline needs attention."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "OBV",
+          "label_zh": "能量潮",
+          "label_en": "On-Balance Volume",
+          "definition_zh": "OBV 依價格方向累積成交量，用於觀察量能是否支持價格趨勢。",
+          "definition_en": "OBV accumulates volume by price direction to see whether volume supports the price trend."
+        }
+      ]
+    },
+    {
+      "id": "technical-pivot-points",
+      "slug": "pivot-points",
+      "name_zh": "Pivot Points · 樞軸點",
+      "name_en": "Pivot Points",
+      "abbr": "Pivot",
+      "title_zh": "Pivot Points · 樞軸點",
+      "title_en": "Pivot Points",
+      "subtitle_zh": "日線 · 綜合與其他",
+      "subtitle_en": "Daily · composite and miscellaneous",
+      "category": "technical",
+      "technical_group": "composite",
+      "sector_tags": [],
+      "indicator_types": [
+        "composite"
+      ],
+      "frequency": "daily",
+      "definition_zh": "Pivot Points 以前一日高、低、收盤計算樞軸點，再衍生支撐與阻力位，常用於日內交易。",
+      "definition_en": "Pivot Points use the prior high, low, and close to calculate a pivot and derived support and resistance levels, often for intraday trading.",
+      "inputs": [
+        {
+          "key": "high",
+          "label_zh": "前高",
+          "label_en": "Previous high",
+          "unit": "currency",
+          "placeholder_zh": "例如 110",
+          "placeholder_en": "e.g. 110",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "low",
+          "label_zh": "前低",
+          "label_en": "Previous low",
+          "unit": "currency",
+          "placeholder_zh": "例如 90",
+          "placeholder_en": "e.g. 90",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "close",
+          "label_zh": "前收",
+          "label_en": "Previous close",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(high + low + close) / 3",
+        "latex": "(high + low + close)  \\div  3",
+        "logic_desc_zh": "以高、低、收盤的算術平均計算樞軸點。",
+        "logic_desc_en": "Average the high, low, and close to calculate the pivot.",
+        "edge_cases_zh": "不適用於缺前一日資料的標的；不同時段需重新計算。",
+        "edge_cases_en": "Not applicable without prior-session data; recalculate for each session."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "grid",
+        "tags": [
+          "日線",
+          "綜合與其他",
+          "Pivot",
+          "支撐阻力",
+          "日內"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-fibonacci-retracement",
+          "technical-donchian"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "價格在樞軸上方偏多、下方偏空；R1／S1 可作日內支撐阻力參考。",
+        "standard_en": "Price above pivot is bullish and below it bearish; R1 and S1 can serve as intraday references.",
+        "short_term_zh": "價格穿越樞軸短期可能改變日內方向；觸及支撐阻力需留意反應。",
+        "short_term_en": "A pivot cross can shift short-term direction; watch reactions at support and resistance.",
+        "long_term_zh": "長期需配合其他工具；日內水平每日重算。",
+        "long_term_en": "Long-run use should combine other tools; intraday levels reset daily."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Pivot Points",
+          "label_zh": "樞軸點",
+          "label_en": "Pivot Points",
+          "definition_zh": "Pivot Points 以前一日高、低、收盤計算樞軸點，再衍生支撐與阻力位，常用於日內交易。",
+          "definition_en": "Pivot Points use the prior high, low, and close to calculate a pivot and derived support and resistance levels, often for intraday trading."
+        }
+      ]
+    },
+    {
+      "id": "technical-psychological-line",
+      "slug": "psychological-line",
+      "name_zh": "Psychological Line · 心理線",
+      "name_en": "Psychological Line",
+      "abbr": "PSL",
+      "title_zh": "Psychological Line · 心理線",
+      "title_en": "Psychological Line",
+      "subtitle_zh": "日線 · 綜合與其他",
+      "subtitle_en": "Daily · composite and miscellaneous",
+      "category": "technical",
+      "technical_group": "composite",
+      "sector_tags": [],
+      "indicator_types": [
+        "composite"
+      ],
+      "frequency": "daily",
+      "definition_zh": "心理線以上漲天數佔總天數的比例衡量市場情緒。",
+      "definition_en": "The Psychological Line measures market sentiment as the share of advancing days.",
+      "inputs": [
+        {
+          "key": "advancing_days",
+          "label_zh": "上漲天數",
+          "label_en": "Advancing days",
+          "unit": "number",
+          "placeholder_zh": "例如 8",
+          "placeholder_en": "e.g. 8",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_days",
+          "label_zh": "總交易天數",
+          "label_en": "Total trading days",
+          "unit": "number",
+          "placeholder_zh": "例如 12",
+          "placeholder_en": "e.g. 12",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "advancing_days / total_days * 100",
+        "latex": "advancing\\_days  \\div  total\\_days  \\times  100",
+        "logic_desc_zh": "以上漲天數除總天數，再乘以 100。",
+        "logic_desc_en": "Divide advancing days by total days and multiply by 100.",
+        "edge_cases_zh": "總天數不可為零；需使用同一期間。",
+        "edge_cases_en": "Total days must not be zero; use the same period."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "grid",
+        "tags": [
+          "日線",
+          "綜合與其他",
+          "Psychological",
+          "情緒",
+          "上漲天數"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-rsi",
+          "technical-mfi"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "高於 75 代表情緒偏熱，低於 25 代表偏冷；常用 75／25 或 80／20。",
+        "standard_en": "Above 75 is overheated and below 25 cold; 75/25 or 80/20 are common bands.",
+        "short_term_zh": "快速升至高位短期可能過熱；跌至低位可能過冷。",
+        "short_term_en": "A rapid rise to high levels can mean overheating; a drop to lows can mean excessive pessimism.",
+        "long_term_zh": "長期心理線可觀察情緒周期；不宜單獨作為買賣訊號。",
+        "long_term_en": "Long-run use can track sentiment cycles; not a standalone signal."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Psychological Line",
+          "label_zh": "心理線",
+          "label_en": "Psychological Line",
+          "definition_zh": "心理線以上漲天數佔總天數的比例衡量市場情緒。",
+          "definition_en": "The Psychological Line measures market sentiment as the share of advancing days."
         }
       ]
     },
@@ -8829,7 +11913,8 @@
           "definition_zh": "價格相對前期的百分比變動。",
           "definition_en": "Percentage price change versus a prior period."
         }
-      ]
+      ],
+      "technical_group": "momentum"
     },
     {
       "id": "technical-rsi",
@@ -8926,6 +12011,217 @@
           "label_en": "Relative strength index",
           "definition_zh": "平均上漲動能與平均下跌動能的相對強度。",
           "definition_en": "Relative strength of average gains and losses."
+        }
+      ],
+      "technical_group": "momentum"
+    },
+    {
+      "id": "technical-rvi",
+      "slug": "rvi",
+      "name_zh": "RVI · 相對波動率指數",
+      "name_en": "RVI · Relative Volatility Index",
+      "abbr": "RVI",
+      "title_zh": "RVI · 相對波動率指數",
+      "title_en": "RVI · Relative Volatility Index",
+      "subtitle_zh": "日線 · 波動率與通道",
+      "subtitle_en": "Daily · volatility and channels",
+      "category": "technical",
+      "technical_group": "volatility",
+      "sector_tags": [],
+      "indicator_types": [
+        "volatility"
+      ],
+      "frequency": "daily",
+      "definition_zh": "RVI 是區分上漲與下跌波動的 RSI 變體，衡量波動方向。",
+      "definition_en": "RVI is an RSI variant that separates upward and downward volatility to measure volatility direction.",
+      "inputs": [
+        {
+          "key": "up_volatility",
+          "label_zh": "上漲波動率",
+          "label_en": "Upward volatility",
+          "unit": "percent",
+          "placeholder_zh": "例如 18",
+          "placeholder_en": "e.g. 18",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "down_volatility",
+          "label_zh": "下跌波動率",
+          "label_en": "Downward volatility",
+          "unit": "percent",
+          "placeholder_zh": "例如 12",
+          "placeholder_en": "e.g. 12",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "100 * up_volatility / (up_volatility + down_volatility)",
+        "latex": "100  \\times  up\\_volatility  \\div  (up\\_volatility + down\\_volatility)",
+        "logic_desc_zh": "以上漲波動率除以兩者之和，再乘以 100。",
+        "logic_desc_en": "Divide upward volatility by the sum of both and multiply by 100.",
+        "edge_cases_zh": "上漲與下跌波動率不可同時為零；需使用同一期間。",
+        "edge_cases_en": "Upward and downward volatility cannot both be zero; use the same period."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "波動率與通道",
+          "RVI",
+          "波動率",
+          "RSI 變體"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-rsi",
+          "technical-atr"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "高於 70 視為偏高的上漲波動，低於 30 視為偏高的下跌波動。",
+        "standard_en": "Above 70 indicates high upward volatility; below 30 indicates high downward volatility.",
+        "short_term_zh": "RVI 由低位上升短期可能支持反彈；由高位下降可能轉弱。",
+        "short_term_en": "RVI rising from low levels can support a rebound; falling from high levels can weaken.",
+        "long_term_zh": "長期 RVI 有助於判斷波動偏向，但不宜單獨作為趨勢訊號。",
+        "long_term_en": "Long-run RVI helps identify volatility bias but is not a standalone trend signal."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "RVI",
+          "label_zh": "相對波動率指數",
+          "label_en": "Relative Volatility Index",
+          "definition_zh": "RVI 是區分上漲與下跌波動的 RSI 變體，衡量波動方向。",
+          "definition_en": "RVI is an RSI variant that separates upward and downward volatility to measure volatility direction."
+        }
+      ]
+    },
+    {
+      "id": "technical-sar",
+      "slug": "sar",
+      "name_zh": "SAR · 拋物轉向系統",
+      "name_en": "SAR · Parabolic SAR",
+      "abbr": "SAR",
+      "title_zh": "SAR · 拋物轉向系統",
+      "title_en": "SAR · Parabolic SAR",
+      "subtitle_zh": "日線 · 趨勢與均線",
+      "subtitle_en": "Daily · trend and moving averages",
+      "category": "technical",
+      "technical_group": "trend",
+      "sector_tags": [],
+      "indicator_types": [
+        "trend"
+      ],
+      "frequency": "daily",
+      "definition_zh": "Parabolic SAR 以加速因子與極值點逐步移動止損位，提供趨勢方向與反轉價位。",
+      "definition_en": "Parabolic SAR steps a stop level using an acceleration factor and the extreme point to show trend direction and reversal levels.",
+      "inputs": [
+        {
+          "key": "previous_sar",
+          "label_zh": "前期 SAR",
+          "label_en": "Previous SAR",
+          "unit": "currency",
+          "placeholder_zh": "例如 98",
+          "placeholder_en": "e.g. 98",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "extreme_point",
+          "label_zh": "極值點",
+          "label_en": "Extreme point",
+          "unit": "currency",
+          "placeholder_zh": "例如 110",
+          "placeholder_en": "e.g. 110",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "acceleration_factor",
+          "label_zh": "加速因子",
+          "label_en": "Acceleration factor",
+          "unit": "number",
+          "placeholder_zh": "例如 0.02",
+          "placeholder_en": "e.g. 0.02",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "previous_sar + acceleration_factor * (extreme_point - previous_sar)",
+        "latex": "previous\\_sar + acceleration\\_factor  \\times  (extreme\\_point - previous\\_sar)",
+        "logic_desc_zh": "以前期 SAR 為起點，將極值點與前期 SAR 的差距乘以加速因子後加回。",
+        "logic_desc_en": "Start from the previous SAR and add the gap between the extreme point and the previous SAR multiplied by the acceleration factor.",
+        "edge_cases_zh": "加速因子通常小於 1；極值點需隨趨勢更新。",
+        "edge_cases_en": "The acceleration factor is typically below 1; the extreme point must be updated as the trend extends."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "日線",
+          "趨勢與均線",
+          "SAR",
+          "止損",
+          "趨勢"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-supertrend",
+          "technical-atr"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "價格在 SAR 上方通常視為上升趨勢，跌破 SAR 可能反轉；SAR 亦用作追蹤止損。",
+        "standard_en": "Price above SAR is usually read as uptrend; a break below SAR may reverse. SAR is also used as a trailing stop.",
+        "short_term_zh": "價格穿越 SAR 短期可能觸發反轉或止損；加速因子越高，SAR 越貼近價格。",
+        "short_term_en": "A price cross through SAR can quickly trigger a reversal or stop; a higher acceleration factor keeps SAR closer to price.",
+        "long_term_zh": "SAR 不宜單獨使用，需配合趨勢與波動；反覆穿越會產生假訊號。",
+        "long_term_en": "SAR should not be used alone; combine it with trend and volatility, as repeated crosses can create false signals."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "SAR",
+          "label_zh": "拋物轉向系統",
+          "label_en": "Parabolic SAR",
+          "definition_zh": "Parabolic SAR 以加速因子與極值點逐步移動止損位，提供趨勢方向與反轉價位。",
+          "definition_en": "Parabolic SAR steps a stop level using an acceleration factor and the extreme point to show trend direction and reversal levels."
         }
       ]
     },
@@ -9024,7 +12320,8 @@
           "definition_zh": "一段期間收盤價的算術平均。",
           "definition_en": "Arithmetic average of closing prices over a period."
         }
-      ]
+      ],
+      "technical_group": "trend"
     },
     {
       "id": "technical-stochastic-k",
@@ -9133,6 +12430,436 @@
           "definition_zh": "收盤價在期間高低區間中的位置。",
           "definition_en": "Position of the close within the period high-low range."
         }
+      ],
+      "technical_group": "momentum"
+    },
+    {
+      "id": "technical-supertrend",
+      "slug": "supertrend",
+      "name_zh": "SuperTrend · 超級趨勢",
+      "name_en": "SuperTrend",
+      "abbr": "SuperTrend",
+      "title_zh": "SuperTrend · 超級趨勢",
+      "title_en": "SuperTrend",
+      "subtitle_zh": "日線 · 趨勢與均線",
+      "subtitle_en": "Daily · trend and moving averages",
+      "category": "technical",
+      "technical_group": "trend",
+      "sector_tags": [],
+      "indicator_types": [
+        "trend"
+      ],
+      "frequency": "daily",
+      "definition_zh": "SuperTrend 以中間價加減 ATR 倍數建立趨勢止損線，價格在線上方看多、下方看空。",
+      "definition_en": "SuperTrend builds a trailing trend line from the midpoint plus or minus an ATR multiple; price above it is bullish and below it is bearish.",
+      "inputs": [
+        {
+          "key": "midpoint",
+          "label_zh": "中間價",
+          "label_en": "Midpoint",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "atr",
+          "label_zh": "ATR",
+          "label_en": "ATR",
+          "unit": "currency",
+          "placeholder_zh": "例如 2",
+          "placeholder_en": "e.g. 2",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "multiplier",
+          "label_zh": "ATR 倍數",
+          "label_en": "ATR multiplier",
+          "unit": "number",
+          "placeholder_zh": "例如 3",
+          "placeholder_en": "e.g. 3",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "midpoint - multiplier * atr",
+        "latex": "midpoint - multiplier  \\times  atr",
+        "logic_desc_zh": "此卡計算上升趨勢的下方止損線：中間價減去 ATR 倍數。",
+        "logic_desc_en": "This card calculates the lower trailing line in an uptrend: midpoint minus the ATR multiple.",
+        "edge_cases_zh": "ATR 與中間價需使用同一期間；ATR 為零時線會失去區分能力。",
+        "edge_cases_en": "ATR and the midpoint must use the same period; a zero ATR removes the line distinction."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "日線",
+          "趨勢與均線",
+          "SuperTrend",
+          "ATR",
+          "止損"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-atr",
+          "technical-sar"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "價格在 SuperTrend 上方為多頭，跌破則轉空；線的斜率可用於確認趨勢。",
+        "standard_en": "Price above SuperTrend is bullish and a break below flips bearish; the slope of the line helps confirm the trend.",
+        "short_term_zh": "價格穿越 SuperTrend 短期可能觸發反轉；ATR 倍數越低，訊號越敏感。",
+        "short_term_en": "A price cross of SuperTrend can quickly trigger a reversal; a lower ATR multiple makes signals more sensitive.",
+        "long_term_zh": "長期跟隨止損可減少小波動干擾，但震盪市會出現反覆訊號。",
+        "long_term_en": "Long-run trailing stops reduce noise, but choppy markets produce repeated signals."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "SuperTrend",
+          "label_zh": "超級趨勢",
+          "label_en": "SuperTrend",
+          "definition_zh": "SuperTrend 以中間價加減 ATR 倍數建立趨勢止損線，價格在線上方看多、下方看空。",
+          "definition_en": "SuperTrend builds a trailing trend line from the midpoint plus or minus an ATR multiple; price above it is bullish and below it is bearish."
+        }
+      ]
+    },
+    {
+      "id": "technical-trix",
+      "slug": "trix",
+      "name_zh": "TRIX · 三重指數平滑移動平均",
+      "name_en": "TRIX",
+      "abbr": "TRIX",
+      "title_zh": "TRIX · 三重指數平滑移動平均",
+      "title_en": "TRIX",
+      "subtitle_zh": "日線 · 趨勢與均線",
+      "subtitle_en": "Daily · trend and moving averages",
+      "category": "technical",
+      "technical_group": "trend",
+      "sector_tags": [],
+      "indicator_types": [
+        "trend"
+      ],
+      "frequency": "daily",
+      "definition_zh": "TRIX 對價格做三次 EMA 平滑，再計算本期與前期的變化率，用以捕捉中長期趨勢。",
+      "definition_en": "TRIX applies three EMA smoothings and then calculates the percentage change versus the prior period to capture medium- to long-term trends.",
+      "inputs": [
+        {
+          "key": "triple_ema_current",
+          "label_zh": "本期三重 EMA",
+          "label_en": "Current triple EMA",
+          "unit": "currency",
+          "placeholder_zh": "例如 110",
+          "placeholder_en": "e.g. 110",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "triple_ema_previous",
+          "label_zh": "前期三重 EMA",
+          "label_en": "Previous triple EMA",
+          "unit": "currency",
+          "placeholder_zh": "例如 108",
+          "placeholder_en": "e.g. 108",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(triple_ema_current / triple_ema_previous - 1) * 100",
+        "latex": "(triple\\_ema\\_current  \\div  triple\\_ema\\_previous - 1)  \\times  100",
+        "logic_desc_zh": "以本期三重 EMA 除以前期三重 EMA，減一後乘以 100。",
+        "logic_desc_en": "Divide current triple EMA by the previous triple EMA, subtract one, and multiply by 100.",
+        "edge_cases_zh": "前期三重 EMA 不可為零；平滑期間需一致。",
+        "edge_cases_en": "The previous triple EMA must not be zero; smoothing periods must be consistent."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "日線",
+          "趨勢與均線",
+          "TRIX",
+          "三重 EMA"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-ema",
+          "technical-macd"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "TRIX 高於零且上升代表上升趨勢；低於零代表下降趨勢。沒有統一的超買超賣閾值。",
+        "standard_en": "TRIX above zero and rising indicates an uptrend; below zero indicates a downtrend. There is no universal overbought or oversold threshold.",
+        "short_term_zh": "TRIX 穿越零軸短期可能提供趨勢轉換訊號；變化率過快時需留意過度延伸。",
+        "short_term_en": "A TRIX zero-line cross can signal a trend change; rapid changes need caution for overextension.",
+        "long_term_zh": "三重平滑可過濾短期噪音，適合中期趨勢，但訊號較慢。",
+        "long_term_en": "Triple smoothing filters short-term noise and suits medium-term trends, at the expense of slower signals."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "TRIX",
+          "label_zh": "三重指數平滑移動平均",
+          "label_en": "TRIX",
+          "definition_zh": "TRIX 對價格做三次 EMA 平滑，再計算本期與前期的變化率，用以捕捉中長期趨勢。",
+          "definition_en": "TRIX applies three EMA smoothings and then calculates the percentage change versus the prior period to capture medium- to long-term trends."
+        }
+      ]
+    },
+    {
+      "id": "technical-ultimate-oscillator",
+      "slug": "ultimate-oscillator",
+      "name_zh": "Ultimate Oscillator · 終極震盪器",
+      "name_en": "Ultimate Oscillator",
+      "abbr": "Ultimate",
+      "title_zh": "Ultimate Oscillator · 終極震盪器",
+      "title_en": "Ultimate Oscillator",
+      "subtitle_zh": "日線 · 動量與震盪",
+      "subtitle_en": "Daily · momentum and oscillators",
+      "category": "technical",
+      "technical_group": "momentum",
+      "sector_tags": [],
+      "indicator_types": [
+        "momentum"
+      ],
+      "frequency": "daily",
+      "definition_zh": "終極震盪器以 7、14、28 期買壓比率加權，減少單一週期誤判。",
+      "definition_en": "The Ultimate Oscillator weights 7-, 14-, and 28-period buying-pressure ratios to reduce single-period false signals.",
+      "inputs": [
+        {
+          "key": "avg_7",
+          "label_zh": "7 期平均值",
+          "label_en": "7-period average",
+          "unit": "percent",
+          "placeholder_zh": "例如 55",
+          "placeholder_en": "e.g. 55",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "avg_14",
+          "label_zh": "14 期平均值",
+          "label_en": "14-period average",
+          "unit": "percent",
+          "placeholder_zh": "例如 50",
+          "placeholder_en": "e.g. 50",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "avg_28",
+          "label_zh": "28 期平均值",
+          "label_en": "28-period average",
+          "unit": "percent",
+          "placeholder_zh": "例如 45",
+          "placeholder_en": "e.g. 45",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "100 * (4 * avg_7 + 2 * avg_14 + avg_28) / 7",
+        "latex": "100  \\times  (4  \\times  avg\\_7 + 2  \\times  avg\\_14 + avg\\_28)  \\div  7",
+        "logic_desc_zh": "以 4:2:1 權重加總三個平均並乘以 100／7。",
+        "logic_desc_en": "Weight the three averages 4:2:1 and multiply by 100/7.",
+        "edge_cases_zh": "三個平均需使用同一價格序列；權重為標準 4/2/1。",
+        "edge_cases_en": "The three averages need the same series; weights are the standard 4/2/1."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "flow",
+        "tags": [
+          "日線",
+          "動量與震盪",
+          "Ultimate",
+          "多週期",
+          "震盪"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-rsi",
+          "technical-mfi"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "高於 70 視為超買、低於 30 視為超賣；亦可用於觀察背離。",
+        "standard_en": "Above 70 is overbought and below 30 oversold; divergences can also be watched.",
+        "short_term_zh": "多週期同時轉弱時，短期反轉風險較高。",
+        "short_term_en": "When all periods weaken together, short-term reversal risk is higher.",
+        "long_term_zh": "長期需配合趨勢與價格結構；極端讀數不代表立即反轉。",
+        "long_term_en": "Long-run use needs trend and price structure; extremes do not imply immediate reversal."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Ultimate Oscillator",
+          "label_zh": "終極震盪器",
+          "label_en": "Ultimate Oscillator",
+          "definition_zh": "終極震盪器以 7、14、28 期買壓比率加權，減少單一週期誤判。",
+          "definition_en": "The Ultimate Oscillator weights 7-, 14-, and 28-period buying-pressure ratios to reduce single-period false signals."
+        }
+      ]
+    },
+    {
+      "id": "technical-vma",
+      "slug": "vma",
+      "name_zh": "VMA · 變異移動平均",
+      "name_en": "VMA · Variable Moving Average",
+      "abbr": "VMA",
+      "title_zh": "VMA · 變異移動平均",
+      "title_en": "VMA · Variable Moving Average",
+      "subtitle_zh": "日線 · 趨勢與均線",
+      "subtitle_en": "Daily · trend and moving averages",
+      "category": "technical",
+      "technical_group": "trend",
+      "sector_tags": [],
+      "indicator_types": [
+        "trend"
+      ],
+      "frequency": "daily",
+      "definition_zh": "VMA 的平滑因子會隨波動調整，高波動時提高反應速度；此卡以指定的平滑因子計算更新。",
+      "definition_en": "VMA adjusts its smoothing factor with volatility, becoming more responsive in volatile markets; this card updates using a supplied smoothing factor.",
+      "inputs": [
+        {
+          "key": "price",
+          "label_zh": "本期價格",
+          "label_en": "Current price",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "smoothing_factor",
+          "label_zh": "平滑因子",
+          "label_en": "Smoothing factor",
+          "unit": "percent",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "previous_vma",
+          "label_zh": "前期 VMA",
+          "label_en": "Previous VMA",
+          "unit": "currency",
+          "placeholder_zh": "例如 98",
+          "placeholder_en": "e.g. 98",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "price * smoothing_factor / 100 + previous_vma * (1 - smoothing_factor / 100)",
+        "latex": "price  \\times  smoothing\\_factor  \\div  100 + previous\\_vma  \\times  (1 - smoothing\\_factor  \\div  100)",
+        "logic_desc_zh": "以本期價格與前期 VMA 按平滑因子加權平均。",
+        "logic_desc_en": "Weight the current price and previous VMA by the smoothing factor.",
+        "edge_cases_zh": "平滑因子通常介於 0 與 100；需使用正確的變動平滑因子。",
+        "edge_cases_en": "The smoothing factor is normally between 0 and 100; use the correct adaptive factor."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "日線",
+          "趨勢與均線",
+          "VMA",
+          "變異均線"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-ema",
+          "technical-hma"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "價格在 VMA 上方偏多、下方偏空； VMA 的斜率代表趨勢方向。",
+        "standard_en": "Price above VMA is bullish and below it bearish; the slope shows trend direction.",
+        "short_term_zh": "平滑因子提高會令 VMA 更快跟隨價格，但短期噪音增加。",
+        "short_term_en": "A higher smoothing factor makes VMA follow price faster but adds short-term noise.",
+        "long_term_zh": "長期 VMA 可減少滯後，但在極端波動時可能過度反應。",
+        "long_term_en": "Long-run VMA can reduce lag but may overreact in extreme volatility."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "VMA",
+          "label_zh": "變異移動平均",
+          "label_en": "Variable Moving Average",
+          "definition_zh": "VMA 的平滑因子會隨波動調整，高波動時提高反應速度；此卡以指定的平滑因子計算更新。",
+          "definition_en": "VMA adjusts its smoothing factor with volatility, becoming more responsive in volatile markets; this card updates using a supplied smoothing factor."
+        }
       ]
     },
     {
@@ -9151,8 +12878,8 @@
         "volatility"
       ],
       "frequency": "daily",
-      "definition_zh": "以日收益率標準差乘以每年交易日數的平方根，估算年化波動率。",
-      "definition_en": "Annualised volatility estimates the yearly volatility by multiplying daily return standard deviation by the square root of trading days.",
+      "definition_zh": "以日收益率標準差乘以每年交易日數的平方根，估算年化波動率；亦稱 Historical Volatility / HV。",
+      "definition_en": "Annualised volatility estimates the yearly volatility by multiplying daily return standard deviation by the square root of trading days; also known as Historical Volatility / HV.",
       "inputs": [
         {
           "key": "daily_stddev",
@@ -9201,7 +12928,10 @@
         "tags": [
           "日線",
           "波動率",
-          "年化"
+          "年化",
+          "HV",
+          "Historical Volatility",
+          "歷史波動率"
         ]
       },
       "relations": {
@@ -9229,6 +12959,205 @@
           "definition_zh": "日收益率標準差按交易日數年化。",
           "definition_en": "Daily return standard deviation annualised by trading days."
         }
+      ],
+      "technical_group": "volatility"
+    },
+    {
+      "id": "technical-volume-oscillator",
+      "slug": "volume-oscillator",
+      "name_zh": "VO · 成交量震盪指標",
+      "name_en": "VO · Volume Oscillator",
+      "abbr": "VO",
+      "title_zh": "VO · 成交量震盪指標",
+      "title_en": "VO · Volume Oscillator",
+      "subtitle_zh": "日線 · 成交量與資金流",
+      "subtitle_en": "Daily · volume and money flow",
+      "category": "technical",
+      "technical_group": "volume",
+      "sector_tags": [],
+      "indicator_types": [
+        "volume"
+      ],
+      "frequency": "daily",
+      "definition_zh": "VO 衡量短期與長期成交量均線的差距，用於確認量能擴張或收縮。",
+      "definition_en": "The Volume Oscillator measures the gap between short- and long-term volume averages to confirm volume expansion or contraction.",
+      "inputs": [
+        {
+          "key": "short_volume_ma",
+          "label_zh": "短期成交量均線",
+          "label_en": "Short-term volume MA",
+          "unit": "number",
+          "placeholder_zh": "例如 120,000",
+          "placeholder_en": "e.g. 120,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "long_volume_ma",
+          "label_zh": "長期成交量均線",
+          "label_en": "Long-term volume MA",
+          "unit": "number",
+          "placeholder_zh": "例如 100,000",
+          "placeholder_en": "e.g. 100,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(short_volume_ma - long_volume_ma) / long_volume_ma * 100",
+        "latex": "(short\\_volume\\_ma - long\\_volume\\_ma)  \\div  long\\_volume\\_ma  \\times  100",
+        "logic_desc_zh": "以短期均量減長期均量，除以長期均量，再乘以 100。",
+        "logic_desc_en": "Subtract long-term from short-term average volume, divide by long-term average volume, and multiply by 100.",
+        "edge_cases_zh": "長期均量不可為零；均線期間需一致。",
+        "edge_cases_en": "Long-term average volume must not be zero; periods must be consistent."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "成交量與資金流",
+          "VO",
+          "成交量",
+          "短長期"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-volume-ratio",
+          "technical-vpt"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "大於零代表短期量能高於長期；小於零代表收縮。",
+        "standard_en": "Above zero means short-term volume exceeds long-term; below zero means contraction.",
+        "short_term_zh": "VO 由負轉正短期可能代表量能擴張；由正轉負代表量能收縮。",
+        "short_term_en": "VO turning positive can indicate short-term volume expansion; turning negative indicates contraction.",
+        "long_term_zh": "長期 VO 與價格同向可確認趨勢；背離需留意。",
+        "long_term_en": "A long-run VO aligned with price confirms trend; divergences need attention."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "VO",
+          "label_zh": "成交量震盪指標",
+          "label_en": "Volume Oscillator",
+          "definition_zh": "VO 衡量短期與長期成交量均線的差距，用於確認量能擴張或收縮。",
+          "definition_en": "The Volume Oscillator measures the gap between short- and long-term volume averages to confirm volume expansion or contraction."
+        }
+      ]
+    },
+    {
+      "id": "technical-volume-profile",
+      "slug": "volume-profile",
+      "name_zh": "Volume Profile · 成交量分佈",
+      "name_en": "Volume Profile",
+      "abbr": "VP",
+      "title_zh": "Volume Profile · 成交量分佈",
+      "title_en": "Volume Profile",
+      "subtitle_zh": "日線 · 成交量與資金流",
+      "subtitle_en": "Daily · volume and money flow",
+      "category": "technical",
+      "technical_group": "volume",
+      "sector_tags": [],
+      "indicator_types": [
+        "volume"
+      ],
+      "frequency": "daily",
+      "definition_zh": "Volume Profile 按價格水平統計成交量，POC 是成交量最高的價格；此卡計算現價相對 POC 的距離。",
+      "definition_en": "Volume Profile shows volume by price level; POC is the highest-volume price. This card calculates the distance of current price from POC.",
+      "inputs": [
+        {
+          "key": "current_price",
+          "label_zh": "現價",
+          "label_en": "Current price",
+          "unit": "currency",
+          "placeholder_zh": "例如 105",
+          "placeholder_en": "e.g. 105",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "poc_price",
+          "label_zh": "高成交量節點價格",
+          "label_en": "POC price",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_price - poc_price) / poc_price * 100",
+        "latex": "(current\\_price - poc\\_price)  \\div  poc\\_price  \\times  100",
+        "logic_desc_zh": "以現價減 POC 價格，除以 POC 價格，再乘以 100。",
+        "logic_desc_en": "Subtract POC price from current price, divide by POC price, and multiply by 100.",
+        "edge_cases_zh": "POC 價格不可為零；需使用同一交易時段與價格範圍。",
+        "edge_cases_en": "POC price must not be zero; use the same session and price range."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "成交量與資金流",
+          "Volume Profile",
+          "POC",
+          "支撐阻力"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-vwap",
+          "technical-vwma"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "正數代表現價高於 POC，負數代表低於 POC；POC 常被視為支撐或阻力。",
+        "standard_en": "Positive means price is above POC and negative means below; POC is often used as support or resistance.",
+        "short_term_zh": "價格遠離 POC 短期可能出現回歸；突破 POC 可作方向參考。",
+        "short_term_en": "A large distance from POC can mean short-term mean reversion; a POC breakout can indicate direction.",
+        "long_term_zh": "長期需看價值區與成交量分佈的變化；POC 不是保證支撐。",
+        "long_term_en": "Long-run analysis needs the value area and changing distribution; POC is not guaranteed support."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Volume Profile",
+          "label_zh": "成交量分佈",
+          "label_en": "Volume Profile",
+          "definition_zh": "Volume Profile 按價格水平統計成交量，POC 是成交量最高的價格；此卡計算現價相對 POC 的距離。",
+          "definition_en": "Volume Profile shows volume by price level; POC is the highest-volume price. This card calculates the distance of current price from POC."
+        }
       ]
     },
     {
@@ -9247,8 +13176,8 @@
         "volume"
       ],
       "frequency": "daily",
-      "definition_zh": "量比把當期成交量除以平均成交量，衡量交易活躍程度。",
-      "definition_en": "Volume ratio divides current volume by average volume to measure trading activity relative to normal.",
+      "definition_zh": "量比把當期成交量除以平均成交量，衡量交易活躍程度；亦稱 RVOL。",
+      "definition_en": "Volume ratio divides current volume by average volume to measure trading activity relative to normal; also known as RVOL.",
       "inputs": [
         {
           "key": "current_volume",
@@ -9297,7 +13226,10 @@
         "tags": [
           "日線",
           "成交量",
-          "量比"
+          "量比",
+          "RVOL",
+          "Relative Volume",
+          "相對成交量"
         ]
       },
       "relations": {
@@ -9316,7 +13248,735 @@
         "short_term_en": "A high-volume rise can quickly confirm a breakout; a high-volume fall can signal selling; light volume suggests caution.",
         "long_term_zh": "長期量能趨勢可輔助判斷資金參與度，但需配合價格結構。",
         "long_term_en": "Long-run volume trends can help gauge participation, but need price structure for context."
-      }
+      },
+      "technical_group": "volume"
+    },
+    {
+      "id": "technical-vortex",
+      "slug": "vortex",
+      "name_zh": "Vortex · 渦流指標",
+      "name_en": "Vortex",
+      "abbr": "Vortex",
+      "title_zh": "Vortex · 渦流指標",
+      "title_en": "Vortex",
+      "subtitle_zh": "日線 · 趨勢與均線",
+      "subtitle_en": "Daily · trend and moving averages",
+      "category": "technical",
+      "technical_group": "trend",
+      "sector_tags": [],
+      "indicator_types": [
+        "trend"
+      ],
+      "frequency": "daily",
+      "definition_zh": "Vortex 以正負方向移動與真實波幅計算 VI+ 與 VI−，判斷趨勢方向與反轉。",
+      "definition_en": "Vortex uses positive and negative directional movement with true range to calculate VI+ and VI− for trend direction and reversals.",
+      "inputs": [
+        {
+          "key": "plus_vm",
+          "label_zh": "+VM 累加",
+          "label_en": "Positive VM sum",
+          "unit": "currency",
+          "placeholder_zh": "例如 120",
+          "placeholder_en": "e.g. 120",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "minus_vm",
+          "label_zh": "−VM 累加",
+          "label_en": "Negative VM sum",
+          "unit": "currency",
+          "placeholder_zh": "例如 80",
+          "placeholder_en": "e.g. 80",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "true_range",
+          "label_zh": "真實波幅累加",
+          "label_en": "True range sum",
+          "unit": "currency",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(plus_vm - minus_vm) / true_range",
+        "latex": "(plus\\_vm - minus\\_vm)  \\div  true\\_range",
+        "logic_desc_zh": "以正、負 VM 累加的差，除以真實波幅累加。",
+        "logic_desc_en": "Divide the difference between positive and negative VM sums by the true range sum.",
+        "edge_cases_zh": "真實波幅累加不可為零；正負 VM 需使用同一期間。",
+        "edge_cases_en": "The true range sum must not be zero; positive and negative VM must use the same period."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 3
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "日線",
+          "趨勢與均線",
+          "Vortex",
+          "VI+",
+          "VI−"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-adx-dmi",
+          "technical-sar"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "差值為正且上升代表上升趨勢較強；轉負或由高位回落可能代表反轉。",
+        "standard_en": "A positive and rising spread suggests an uptrend; turning negative or falling from a high may indicate a reversal.",
+        "short_term_zh": "差值穿越零軸短期可能提供方向轉換訊號；波動放大時需降低敏感度。",
+        "short_term_en": "A zero-line cross can provide a short-term direction change; reduce sensitivity when volatility expands.",
+        "long_term_zh": "長期 V I 差值持續為正代表買方主導；長期為負代表賣方主導。",
+        "long_term_en": "A persistently positive spread indicates buyer dominance; a negative one indicates seller dominance."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Vortex",
+          "label_zh": "渦流指標",
+          "label_en": "Vortex",
+          "definition_zh": "Vortex 以正負方向移動與真實波幅計算 VI+ 與 VI−，判斷趨勢方向與反轉。",
+          "definition_en": "Vortex uses positive and negative directional movement with true range to calculate VI+ and VI− for trend direction and reversals."
+        }
+      ]
+    },
+    {
+      "id": "technical-vpt",
+      "slug": "vpt",
+      "name_zh": "VPT · 價量趨勢",
+      "name_en": "VPT · Volume Price Trend",
+      "abbr": "VPT",
+      "title_zh": "VPT · 價量趨勢",
+      "title_en": "VPT · Volume Price Trend",
+      "subtitle_zh": "日線 · 成交量與資金流",
+      "subtitle_en": "Daily · volume and money flow",
+      "category": "technical",
+      "technical_group": "volume",
+      "sector_tags": [],
+      "indicator_types": [
+        "volume"
+      ],
+      "frequency": "daily",
+      "definition_zh": "VPT 以成交量乘以價格變化率累加，衡量量價動能。",
+      "definition_en": "VPT accumulates volume multiplied by price-change percentage to measure volume-price momentum.",
+      "inputs": [
+        {
+          "key": "previous_vpt",
+          "label_zh": "前期 VPT",
+          "label_en": "Previous VPT",
+          "unit": "number",
+          "placeholder_zh": "例如 1,000",
+          "placeholder_en": "e.g. 1,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "volume",
+          "label_zh": "本期成交量",
+          "label_en": "Current volume",
+          "unit": "number",
+          "placeholder_zh": "例如 200,000",
+          "placeholder_en": "e.g. 200,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "price_change_pct",
+          "label_zh": "價格變化率",
+          "label_en": "Price change percentage",
+          "unit": "percent",
+          "placeholder_zh": "例如 2",
+          "placeholder_en": "e.g. 2",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "previous_vpt + volume * price_change_pct / 100",
+        "latex": "previous\\_vpt + volume  \\times  price\\_change\\_pct  \\div  100",
+        "logic_desc_zh": "以前期 VPT 加上成交量乘價格變化率（以小數計）。",
+        "logic_desc_en": "Add volume times the price-change percentage (as a decimal) to the previous VPT.",
+        "edge_cases_zh": "成交量與價格變化需同一期間；價格變化率以百分點輸入。",
+        "edge_cases_en": "Volume and price change must use the same period; the percentage is entered in percentage points."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "成交量與資金流",
+          "VPT",
+          "量價",
+          "累積"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-obv",
+          "technical-mfi"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "VPT 上升代表量價動能改善；與價格背離需留意。",
+        "standard_en": "Rising VPT indicates improving volume-price momentum; watch for divergence with price.",
+        "short_term_zh": "VPT 快速上升短期可能確認趨勢；下降代表量價動能減弱。",
+        "short_term_en": "A rapid VPT rise can confirm a short-term trend; a decline means fading momentum.",
+        "long_term_zh": "長期 VPT 與價格同向較健康；背離可能預警反轉。",
+        "long_term_en": "A long-run VPT aligned with price is healthier; divergence can warn of reversal."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "VPT",
+          "label_zh": "價量趨勢",
+          "label_en": "Volume Price Trend",
+          "definition_zh": "VPT 以成交量乘以價格變化率累加，衡量量價動能。",
+          "definition_en": "VPT accumulates volume multiplied by price-change percentage to measure volume-price momentum."
+        }
+      ]
+    },
+    {
+      "id": "technical-vwap",
+      "slug": "vwap",
+      "name_zh": "VWAP · 成交量加權平均價",
+      "name_en": "VWAP · Volume Weighted Average Price",
+      "abbr": "VWAP",
+      "title_zh": "VWAP · 成交量加權平均價",
+      "title_en": "VWAP · Volume Weighted Average Price",
+      "subtitle_zh": "日線 · 成交量與資金流",
+      "subtitle_en": "Daily · volume and money flow",
+      "category": "technical",
+      "technical_group": "volume",
+      "sector_tags": [],
+      "indicator_types": [
+        "volume"
+      ],
+      "frequency": "daily",
+      "definition_zh": "VWAP 以成交量加權計算平均價格，常作為日內交易的參考基準。",
+      "definition_en": "VWAP weights average price by volume and is commonly used as an intraday reference.",
+      "inputs": [
+        {
+          "key": "price_volume_sum",
+          "label_zh": "價格×成交量總和",
+          "label_en": "Price-volume sum",
+          "unit": "number",
+          "placeholder_zh": "例如 10,000,000",
+          "placeholder_en": "e.g. 10,000,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "volume_sum",
+          "label_zh": "成交量總和",
+          "label_en": "Volume sum",
+          "unit": "number",
+          "placeholder_zh": "例如 100,000",
+          "placeholder_en": "e.g. 100,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "price_volume_sum / volume_sum",
+        "latex": "price\\_volume\\_sum  \\div  volume\\_sum",
+        "logic_desc_zh": "以價格乘成交量的總和除以成交量總和。",
+        "logic_desc_en": "Divide the sum of price times volume by total volume.",
+        "edge_cases_zh": "成交量總和不可為零；價格與成交量需使用同一時段。",
+        "edge_cases_en": "Volume sum must not be zero; price and volume must use the same session."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "成交量與資金流",
+          "VWAP",
+          "成交量",
+          "均價"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-vwma",
+          "technical-sma"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "價格在 VWAP 上方代表買方平均成本較低；下方代表賣方壓力。",
+        "standard_en": "Price above VWAP suggests buyers average below current price; below VWAP suggests selling pressure.",
+        "short_term_zh": "價格穿越 VWAP 短期可能代表日內強弱轉換。",
+        "short_term_en": "A VWAP cross can indicate a short-term intraday strength shift.",
+        "long_term_zh": "長期 VWAP 需按時段重置；不同窗口需使用不同數據。",
+        "long_term_en": "Long-run VWAP resets by session; different windows need different data."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "VWAP",
+          "label_zh": "成交量加權平均價",
+          "label_en": "Volume Weighted Average Price",
+          "definition_zh": "VWAP 以成交量加權計算平均價格，常作為日內交易的參考基準。",
+          "definition_en": "VWAP weights average price by volume and is commonly used as an intraday reference."
+        }
+      ]
+    },
+    {
+      "id": "technical-vwma",
+      "slug": "vwma",
+      "name_zh": "VWMA · 成交量加權移動平均",
+      "name_en": "VWMA · Volume Weighted Moving Average",
+      "abbr": "VWMA",
+      "title_zh": "VWMA · 成交量加權移動平均",
+      "title_en": "VWMA · Volume Weighted Moving Average",
+      "subtitle_zh": "日線 · 成交量與資金流",
+      "subtitle_en": "Daily · volume and money flow",
+      "category": "technical",
+      "technical_group": "volume",
+      "sector_tags": [],
+      "indicator_types": [
+        "volume"
+      ],
+      "frequency": "daily",
+      "definition_zh": "VWMA 是移動視窗版本的成交量加權平均價，用於確認趨勢。",
+      "definition_en": "VWMA is the rolling-window version of volume-weighted average price and is used to confirm trends.",
+      "inputs": [
+        {
+          "key": "price_volume_sum",
+          "label_zh": "視窗內價格×成交量總和",
+          "label_en": "Window price-volume sum",
+          "unit": "number",
+          "placeholder_zh": "例如 10,000,000",
+          "placeholder_en": "e.g. 10,000,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "volume_sum",
+          "label_zh": "視窗內成交量總和",
+          "label_en": "Window volume sum",
+          "unit": "number",
+          "placeholder_zh": "例如 100,000",
+          "placeholder_en": "e.g. 100,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "price_volume_sum / volume_sum",
+        "latex": "price\\_volume\\_sum  \\div  volume\\_sum",
+        "logic_desc_zh": "以視窗內的價格乘成交量總和除以成交量總和。",
+        "logic_desc_en": "Divide the window sum of price times volume by window volume.",
+        "edge_cases_zh": "成交量總和不可為零；視窗需一致。",
+        "edge_cases_en": "Volume sum must not be zero; the window must be consistent."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "日線",
+          "成交量與資金流",
+          "VWMA",
+          "成交量",
+          "均線"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-vwap",
+          "technical-sma"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "價格在 VWMA 上方代表量價平均支撐；下方代表壓力。",
+        "standard_en": "Price above VWMA suggests volume-weighted support; below VWMA suggests resistance.",
+        "short_term_zh": "VWMA 轉向短期可能確認量能趨勢。",
+        "short_term_en": "A VWMA turn can confirm short-term volume-weighted trend.",
+        "long_term_zh": "長期 VWMA 與價格同向代表趨勢健康；背離需留意。",
+        "long_term_en": "A long-run VWMA aligned with price is healthier; divergences need attention."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "VWMA",
+          "label_zh": "成交量加權移動平均",
+          "label_en": "Volume Weighted Moving Average",
+          "definition_zh": "VWMA 是移動視窗版本的成交量加權平均價，用於確認趨勢。",
+          "definition_en": "VWMA is the rolling-window version of volume-weighted average price and is used to confirm trends."
+        }
+      ]
+    },
+    {
+      "id": "technical-williams-r",
+      "slug": "williams-r",
+      "name_zh": "Williams %R · 威廉指標",
+      "name_en": "Williams %R",
+      "abbr": "Williams %R",
+      "title_zh": "Williams %R · 威廉指標",
+      "title_en": "Williams %R",
+      "subtitle_zh": "日線 · 動量與震盪",
+      "subtitle_en": "Daily · momentum and oscillators",
+      "category": "technical",
+      "technical_group": "momentum",
+      "sector_tags": [],
+      "indicator_types": [
+        "momentum"
+      ],
+      "frequency": "daily",
+      "definition_zh": "Williams %R 衡量收盤價相對期間高低區間的位置，方向與隨機指標相反。",
+      "definition_en": "Williams %R measures the close within the period high-low range and moves inversely to the stochastic oscillator.",
+      "inputs": [
+        {
+          "key": "highest_high",
+          "label_zh": "期間最高價",
+          "label_en": "Highest high",
+          "unit": "currency",
+          "placeholder_zh": "例如 110",
+          "placeholder_en": "e.g. 110",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "lowest_low",
+          "label_zh": "期間最低價",
+          "label_en": "Lowest low",
+          "unit": "currency",
+          "placeholder_zh": "例如 90",
+          "placeholder_en": "e.g. 90",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "close",
+          "label_zh": "收盤價",
+          "label_en": "Close",
+          "unit": "currency",
+          "placeholder_zh": "例如 95",
+          "placeholder_en": "e.g. 95",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(highest_high - close) / (highest_high - lowest_low) * -100",
+        "latex": "(highest\\_high - close)  \\div  (highest\\_high - lowest\\_low)  \\times  -100",
+        "logic_desc_zh": "以最高價減收盤，除以高低區間，再乘以 −100。",
+        "logic_desc_en": "Subtract the close from the highest high, divide by the high-low range, and multiply by -100.",
+        "edge_cases_zh": "最高價必須高於最低價；期間需一致。",
+        "edge_cases_en": "The highest high must exceed the lowest low; periods must be consistent."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "flow",
+        "tags": [
+          "日線",
+          "動量與震盪",
+          "Williams %R",
+          "超買超賣"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-stochastic-k",
+          "technical-rsi"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "高於 −20 視為超買，低於 −80 視為超賣。",
+        "standard_en": "Above -20 is overbought and below -80 oversold.",
+        "short_term_zh": "由超買區回落短期可能轉弱；由超賣區回升可能轉強。",
+        "short_term_en": "Turning down from overbought can weaken short term; turning up from oversold can strengthen.",
+        "long_term_zh": "長期極端讀數需配合趨勢；強趨勢中可能長時間停留在極端區。",
+        "long_term_en": "Long-run extremes need trend context; strong trends can stay extreme for extended periods."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Williams %R",
+          "label_zh": "威廉指標",
+          "label_en": "Williams %R",
+          "definition_zh": "Williams %R 衡量收盤價相對期間高低區間的位置，方向與隨機指標相反。",
+          "definition_en": "Williams %R measures the close within the period high-low range and moves inversely to the stochastic oscillator."
+        }
+      ]
+    },
+    {
+      "id": "technical-wma",
+      "slug": "wma",
+      "name_zh": "WMA · 加權移動平均",
+      "name_en": "WMA · Weighted Moving Average",
+      "abbr": "WMA",
+      "title_zh": "WMA · 加權移動平均",
+      "title_en": "WMA · Weighted Moving Average",
+      "subtitle_zh": "日線 · 趨勢與均線",
+      "subtitle_en": "Daily · trend and moving averages",
+      "category": "technical",
+      "technical_group": "trend",
+      "sector_tags": [],
+      "indicator_types": [
+        "trend"
+      ],
+      "frequency": "daily",
+      "definition_zh": "WMA 對各期價格給予線性遞增權重，近期價格權重較高，較 SMA 更敏感。",
+      "definition_en": "WMA applies linearly increasing weights to prices, giving recent prices more weight and making it more responsive than SMA.",
+      "inputs": [
+        {
+          "key": "weighted_price_sum",
+          "label_zh": "價格×權重總和",
+          "label_en": "Weighted price sum",
+          "unit": "number",
+          "placeholder_zh": "例如 1,050",
+          "placeholder_en": "e.g. 1,050",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "weight_sum",
+          "label_zh": "權重總和",
+          "label_en": "Weight sum",
+          "unit": "number",
+          "placeholder_zh": "例如 10",
+          "placeholder_en": "e.g. 10",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "weighted_price_sum / weight_sum",
+        "latex": "weighted\\_price\\_sum  \\div  weight\\_sum",
+        "logic_desc_zh": "以價格乘權重的總和，除以權重總和。",
+        "logic_desc_en": "Divide the sum of price times weight by the total weight.",
+        "edge_cases_zh": "權重總和不可為零；權重與價格需使用同一期間。",
+        "edge_cases_en": "The weight sum must not be zero; weights and prices must use the same period."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "日線",
+          "趨勢與均線",
+          "WMA",
+          "加權均線"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-sma",
+          "technical-hma"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "價格在 WMA 上方代表短期平均成本向上；下方代表向下。",
+        "standard_en": "Price above WMA suggests the short-term average is rising; below it suggests the opposite.",
+        "short_term_zh": "WMA 轉向通常比 SMA 更早，但假訊號也更多。",
+        "short_term_en": "WMA turns earlier than SMA, but can produce more false signals.",
+        "long_term_zh": "長期 WMA 與價格方向一致時趨勢較可信；均線交叉可作參考。",
+        "long_term_en": "A long-run WMA aligned with price makes the trend more reliable; crosses can be used as reference."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "WMA",
+          "label_zh": "加權移動平均",
+          "label_en": "Weighted Moving Average",
+          "definition_zh": "WMA 對各期價格給予線性遞增權重，近期價格權重較高，較 SMA 更敏感。",
+          "definition_en": "WMA applies linearly increasing weights to prices, giving recent prices more weight and making it more responsive than SMA."
+        }
+      ]
+    },
+    {
+      "id": "technical-zigzag",
+      "slug": "zigzag",
+      "name_zh": "ZigZag · 之字轉向",
+      "name_en": "ZigZag",
+      "abbr": "ZigZag",
+      "title_zh": "ZigZag · 之字轉向",
+      "title_en": "ZigZag",
+      "subtitle_zh": "日線 · 綜合與其他",
+      "subtitle_en": "Daily · composite and miscellaneous",
+      "category": "technical",
+      "technical_group": "composite",
+      "sector_tags": [],
+      "indicator_types": [
+        "composite"
+      ],
+      "frequency": "daily",
+      "definition_zh": "ZigZag 過濾小波動，只保留超過設定閾值的轉折點；此卡計算兩個轉折點之間的幅度。",
+      "definition_en": "ZigZag filters small moves and keeps only turns above a threshold; this card calculates the move between two pivots.",
+      "inputs": [
+        {
+          "key": "current_pivot",
+          "label_zh": "本期轉折價",
+          "label_en": "Current pivot",
+          "unit": "currency",
+          "placeholder_zh": "例如 110",
+          "placeholder_en": "e.g. 110",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "previous_pivot",
+          "label_zh": "前期轉折價",
+          "label_en": "Previous pivot",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_pivot - previous_pivot) / previous_pivot * 100",
+        "latex": "(current\\_pivot - previous\\_pivot)  \\div  previous\\_pivot  \\times  100",
+        "logic_desc_zh": "以本期轉折價減前期轉折價，除以前期轉折價，再乘以 100。",
+        "logic_desc_en": "Subtract previous from current pivot, divide by previous pivot, and multiply by 100.",
+        "edge_cases_zh": "前期轉折價不可為零；轉折需按設定百分比確認。",
+        "edge_cases_en": "Previous pivot must not be zero; turns must be confirmed by the chosen percentage threshold."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "grid",
+        "tags": [
+          "日線",
+          "綜合與其他",
+          "ZigZag",
+          "轉折",
+          "趨勢結構"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-fibonacci-retracement",
+          "technical-donchian"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "正數代表上行轉折，負數代表下行轉折；閾值過低會增加假轉折。",
+        "standard_en": "Positive means an upward swing and negative a downward swing; too low a threshold creates more false turns.",
+        "short_term_zh": "新轉折確認短期可能代表波段的開始；需等閾值達成才確認。",
+        "short_term_en": "A confirmed new turn can mark the start of a short-term swing; wait for the threshold.",
+        "long_term_zh": "長期用於識別大級別趨勢結構；不應用於精確預測。",
+        "long_term_en": "Long-run use identifies major trend structure; it is not for precise forecasting."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "ZigZag",
+          "label_zh": "之字轉向",
+          "label_en": "ZigZag",
+          "definition_zh": "ZigZag 過濾小波動，只保留超過設定閾值的轉折點；此卡計算兩個轉折點之間的幅度。",
+          "definition_en": "ZigZag filters small moves and keeps only turns above a threshold; this card calculates the move between two pivots."
+        }
+      ]
     }
   ],
   "cases": [

@@ -1,0 +1,82 @@
+id: technical-volume-profile
+slug: volume-profile
+name_zh: Volume Profile · 成交量分佈
+name_en: Volume Profile
+abbr: VP
+title_zh: Volume Profile · 成交量分佈
+title_en: Volume Profile
+subtitle_zh: 日線 · 成交量與資金流
+subtitle_en: Daily · volume and money flow
+category: technical
+technical_group: volume
+sector_tags: []
+indicator_types:
+- volume
+frequency: daily
+definition_zh: Volume Profile 按價格水平統計成交量，POC 是成交量最高的價格；此卡計算現價相對 POC 的距離。
+definition_en: Volume Profile shows volume by price level; POC is the highest-volume price. This card calculates the distance
+  of current price from POC.
+inputs:
+- key: current_price
+  label_zh: 現價
+  label_en: Current price
+  unit: currency
+  placeholder_zh: 例如 105
+  placeholder_en: e.g. 105
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: poc_price
+  label_zh: 高成交量節點價格
+  label_en: POC price
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (current_price - poc_price) / poc_price * 100
+  latex: (current\_price - poc\_price)  \div  poc\_price  \times  100
+  logic_desc_zh: 以現價減 POC 價格，除以 POC 價格，再乘以 100。
+  logic_desc_en: Subtract POC price from current price, divide by POC price, and multiply by 100.
+  edge_cases_zh: POC 價格不可為零；需使用同一交易時段與價格範圍。
+  edge_cases_en: POC price must not be zero; use the same session and price range.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 成交量與資金流
+  - Volume Profile
+  - POC
+  - 支撐阻力
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-vwap
+  - technical-vwma
+interpretation:
+  standard_zh: 正數代表現價高於 POC，負數代表低於 POC；POC 常被視為支撐或阻力。
+  standard_en: Positive means price is above POC and negative means below; POC is often used as support or resistance.
+  short_term_zh: 價格遠離 POC 短期可能出現回歸；突破 POC 可作方向參考。
+  short_term_en: A large distance from POC can mean short-term mean reversion; a POC breakout can indicate direction.
+  long_term_zh: 長期需看價值區與成交量分佈的變化；POC 不是保證支撐。
+  long_term_en: Long-run analysis needs the value area and changing distribution; POC is not guaranteed support.
+version: '1.0'
+status: active
+key_terms:
+- term: Volume Profile
+  label_zh: 成交量分佈
+  label_en: Volume Profile
+  definition_zh: Volume Profile 按價格水平統計成交量，POC 是成交量最高的價格；此卡計算現價相對 POC 的距離。
+  definition_en: Volume Profile shows volume by price level; POC is the highest-volume price. This card calculates the distance
+    of current price from POC.

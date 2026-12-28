@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="金融指標計算服務的語言、版面與功能偏好設定。" />
+  <meta name="theme-color" content="#0d243d" />
+  <link rel="icon" href="public/icons/favicon.svg" type="image/svg+xml" />
+  <title>設定 · 金融指標計算服務</title>
+  <link rel="stylesheet" href="css/base.css?v=20261228-6" />
+  <link rel="stylesheet" href="css/layout.css?v=20261228-6" />
+  <link rel="stylesheet" href="css/cards.css?v=20261228-6" />
+</head>
+<body data-page="settings">
+  <a class="skip-link" href="#main-content" data-zh="跳到主要內容" data-en="Skip to main content">跳到主要內容</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="page-shell">
+    <section class="page-hero">
+      <div class="page-hero__content">
+        <p class="eyebrow" data-zh="設定" data-en="Settings">設定</p>
+        <h1 data-zh="偏好設定" data-en="Preferences">偏好設定</h1>
+        <p class="page-hero__description" data-zh="調整語言、版面與功能；設定只儲存在目前瀏覽器，不會上傳。" data-en="Adjust language, layout, and features. Preferences stay in this browser and are not uploaded.">調整語言、版面與功能；設定只儲存在目前瀏覽器，不會上傳。</p>
+      </div>
+    </section>
+
+    <section class="panel settings-panel">
+      <div class="settings-row">
+        <div class="settings-row__copy">
+          <h2 data-zh="介面語言" data-en="Interface language">介面語言</h2>
+          <p data-zh="切換中文與英文；設定會套用到所有頁面。" data-en="Switch between Chinese and English across all pages.">切換中文與英文；設定會套用到所有頁面。</p>
+        </div>
+        <div class="segmented" role="group" data-aria-zh="介面語言" data-aria-en="Interface language">
+          <button type="button" class="segmented__button" data-setting-lang="zh">中文</button>
+          <button type="button" class="segmented__button" data-setting-lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-row__copy">
+          <h2 data-zh="預設顯示方式" data-en="Default display">預設顯示方式</h2>
+          <p data-zh="指標列表可使用卡片或精簡列表；之後仍可用工具列按鈕切換。" data-en="Indicator lists can use cards or compact rows; the toolbar toggle still switches them.">指標列表可使用卡片或精簡列表；之後仍可用工具列按鈕切換。</p>
+        </div>
+        <div class="segmented" role="group" data-aria-zh="顯示方式" data-aria-en="Display mode">
+          <button type="button" class="segmented__button" data-setting-layout="grid" data-zh="卡片" data-en="Cards">卡片</button>
+          <button type="button" class="segmented__button" data-setting-layout="list" data-zh="列表" data-en="List">列表</button>
+        </div>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-row__copy">
+          <h2 data-zh="功能顯示" data-en="Feature visibility">功能顯示</h2>
+          <p data-zh="可暫時隱藏技術分析入口或行業提示；不影響其他資料。" data-en="Optionally hide the technical-analysis entry or sector notes; other data is unaffected.">可暫時隱藏技術分析入口或行業提示；不影響其他資料。</p>
+        </div>
+        <div class="settings-toggles">
+          <label class="settings-toggle">
+            <input type="checkbox" data-setting-feature="technical" />
+            <span data-zh="顯示技術分析" data-en="Show technical analysis">顯示技術分析</span>
+          </label>
+          <label class="settings-toggle">
+            <input type="checkbox" data-setting-feature="sectorNotes" />
+            <span data-zh="顯示行業提示" data-en="Show sector notes">顯示行業提示</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-row settings-row--actions">
+        <div class="settings-row__copy">
+          <h2 data-zh="重設本機設定" data-en="Reset local settings">重設本機設定</h2>
+          <p data-zh="清除語言、版面與功能偏好，並重新載入頁面。" data-en="Clear language, layout, and feature preferences, then reload.">清除語言、版面與功能偏好，並重新載入頁面。</p>
+        </div>
+        <button type="button" class="btn btn--ghost" id="settings-reset" data-zh="重設" data-en="Reset">重設</button>
+      </div>
+    </section>
+
+    <p class="status-message" id="settings-status" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p data-zh="金融指標計算服務 · 基本面指標查詢與計算" data-en="Financial Indicator Workbench · fundamental indicator lookup and calculation">金融指標計算服務 · 基本面指標查詢與計算</p>
+      <div class="site-footer__links">
+        <a href="index.html" data-zh="首頁" data-en="Home">首頁</a>
+        <a href="technical.html" data-zh="技術分析" data-en="Technical analysis">技術分析</a>
+        <a href="search.html" data-zh="搜尋" data-en="Search">搜尋</a>
+        <a href="feedback.html" data-zh="意見反饋" data-en="Feedback">意見反饋</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config/runtime.js?v=20261228-6"></script>
+  <script src="js/config/feature-flags.js?v=20261228-6"></script>
+  <script src="js/config/navigation.js?v=20261228-6"></script>
+  <script src="js/config/indicator-types.js?v=20261228-6"></script>
+  <script src="js/config/sectors.js?v=20261228-6"></script>
+  <script src="js/data/fallback.js?v=20261228-6"></script>
+  <script src="js/state.js?v=20261228-6"></script>
+  <script src="js/api.js?v=20261228-6"></script>
+  <script src="js/utils/format.js?v=20261228-6"></script>
+  <script src="js/utils/formula.js?v=20261228-6"></script>
+  <script src="js/components/header.js?v=20261228-6"></script>
+  <script src="js/pages/settings.js?v=20261228-6"></script>
+</body>
+</html>

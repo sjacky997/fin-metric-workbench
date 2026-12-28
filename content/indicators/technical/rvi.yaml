@@ -1,0 +1,80 @@
+id: technical-rvi
+slug: rvi
+name_zh: RVI · 相對波動率指數
+name_en: RVI · Relative Volatility Index
+abbr: RVI
+title_zh: RVI · 相對波動率指數
+title_en: RVI · Relative Volatility Index
+subtitle_zh: 日線 · 波動率與通道
+subtitle_en: Daily · volatility and channels
+category: technical
+technical_group: volatility
+sector_tags: []
+indicator_types:
+- volatility
+frequency: daily
+definition_zh: RVI 是區分上漲與下跌波動的 RSI 變體，衡量波動方向。
+definition_en: RVI is an RSI variant that separates upward and downward volatility to measure volatility direction.
+inputs:
+- key: up_volatility
+  label_zh: 上漲波動率
+  label_en: Upward volatility
+  unit: percent
+  placeholder_zh: 例如 18
+  placeholder_en: e.g. 18
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: down_volatility
+  label_zh: 下跌波動率
+  label_en: Downward volatility
+  unit: percent
+  placeholder_zh: 例如 12
+  placeholder_en: e.g. 12
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: 100 * up_volatility / (up_volatility + down_volatility)
+  latex: 100  \times  up\_volatility  \div  (up\_volatility + down\_volatility)
+  logic_desc_zh: 以上漲波動率除以兩者之和，再乘以 100。
+  logic_desc_en: Divide upward volatility by the sum of both and multiply by 100.
+  edge_cases_zh: 上漲與下跌波動率不可同時為零；需使用同一期間。
+  edge_cases_en: Upward and downward volatility cannot both be zero; use the same period.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 日線
+  - 波動率與通道
+  - RVI
+  - 波動率
+  - RSI 變體
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-rsi
+  - technical-atr
+interpretation:
+  standard_zh: 高於 70 視為偏高的上漲波動，低於 30 視為偏高的下跌波動。
+  standard_en: Above 70 indicates high upward volatility; below 30 indicates high downward volatility.
+  short_term_zh: RVI 由低位上升短期可能支持反彈；由高位下降可能轉弱。
+  short_term_en: RVI rising from low levels can support a rebound; falling from high levels can weaken.
+  long_term_zh: 長期 RVI 有助於判斷波動偏向，但不宜單獨作為趨勢訊號。
+  long_term_en: Long-run RVI helps identify volatility bias but is not a standalone trend signal.
+version: '1.0'
+status: active
+key_terms:
+- term: RVI
+  label_zh: 相對波動率指數
+  label_en: Relative Volatility Index
+  definition_zh: RVI 是區分上漲與下跌波動的 RSI 變體，衡量波動方向。
+  definition_en: RVI is an RSI variant that separates upward and downward volatility to measure volatility direction.

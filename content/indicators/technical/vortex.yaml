@@ -1,0 +1,91 @@
+id: technical-vortex
+slug: vortex
+name_zh: Vortex · 渦流指標
+name_en: Vortex
+abbr: Vortex
+title_zh: Vortex · 渦流指標
+title_en: Vortex
+subtitle_zh: 日線 · 趨勢與均線
+subtitle_en: Daily · trend and moving averages
+category: technical
+technical_group: trend
+sector_tags: []
+indicator_types:
+- trend
+frequency: daily
+definition_zh: Vortex 以正負方向移動與真實波幅計算 VI+ 與 VI−，判斷趨勢方向與反轉。
+definition_en: Vortex uses positive and negative directional movement with true range to calculate VI+ and VI− for trend direction
+  and reversals.
+inputs:
+- key: plus_vm
+  label_zh: +VM 累加
+  label_en: Positive VM sum
+  unit: currency
+  placeholder_zh: 例如 120
+  placeholder_en: e.g. 120
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: minus_vm
+  label_zh: −VM 累加
+  label_en: Negative VM sum
+  unit: currency
+  placeholder_zh: 例如 80
+  placeholder_en: e.g. 80
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: true_range
+  label_zh: 真實波幅累加
+  label_en: True range sum
+  unit: currency
+  placeholder_zh: 例如 200
+  placeholder_en: e.g. 200
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (plus_vm - minus_vm) / true_range
+  latex: (plus\_vm - minus\_vm)  \div  true\_range
+  logic_desc_zh: 以正、負 VM 累加的差，除以真實波幅累加。
+  logic_desc_en: Divide the difference between positive and negative VM sums by the true range sum.
+  edge_cases_zh: 真實波幅累加不可為零；正負 VM 需使用同一期間。
+  edge_cases_en: The true range sum must not be zero; positive and negative VM must use the same period.
+output:
+  unit: number
+  precision: 3
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 日線
+  - 趨勢與均線
+  - Vortex
+  - VI+
+  - VI−
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-adx-dmi
+  - technical-sar
+interpretation:
+  standard_zh: 差值為正且上升代表上升趨勢較強；轉負或由高位回落可能代表反轉。
+  standard_en: A positive and rising spread suggests an uptrend; turning negative or falling from a high may indicate a reversal.
+  short_term_zh: 差值穿越零軸短期可能提供方向轉換訊號；波動放大時需降低敏感度。
+  short_term_en: A zero-line cross can provide a short-term direction change; reduce sensitivity when volatility expands.
+  long_term_zh: 長期 V I 差值持續為正代表買方主導；長期為負代表賣方主導。
+  long_term_en: A persistently positive spread indicates buyer dominance; a negative one indicates seller dominance.
+version: '1.0'
+status: active
+key_terms:
+- term: Vortex
+  label_zh: 渦流指標
+  label_en: Vortex
+  definition_zh: Vortex 以正負方向移動與真實波幅計算 VI+ 與 VI−，判斷趨勢方向與反轉。
+  definition_en: Vortex uses positive and negative directional movement with true range to calculate VI+ and VI− for trend
+    direction and reversals.

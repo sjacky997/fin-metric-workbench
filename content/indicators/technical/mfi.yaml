@@ -1,0 +1,80 @@
+id: technical-mfi
+slug: mfi
+name_zh: MFI · 資金流量指數
+name_en: MFI · Money Flow Index
+abbr: MFI
+title_zh: MFI · 資金流量指數
+title_en: MFI · Money Flow Index
+subtitle_zh: 日線 · 動量與震盪
+subtitle_en: Daily · momentum and oscillators
+category: technical
+technical_group: momentum
+sector_tags: []
+indicator_types:
+- momentum
+frequency: daily
+definition_zh: MFI 以正負資金流計算價量結合的動能，用於判斷買賣壓力。
+definition_en: MFI combines price and volume into a money-flow oscillator to gauge buying and selling pressure.
+inputs:
+- key: positive_money_flow
+  label_zh: 正資金流
+  label_en: Positive money flow
+  unit: currency
+  placeholder_zh: 例如 200
+  placeholder_en: e.g. 200
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: negative_money_flow
+  label_zh: 負資金流
+  label_en: Negative money flow
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: 100 - 100 / (1 + positive_money_flow / negative_money_flow)
+  latex: 100 - 100  \div  (1 + positive\_money\_flow  \div  negative\_money\_flow)
+  logic_desc_zh: 以正資金流除以負資金流，代入 100 − 100/(1 + 比值)。
+  logic_desc_en: Divide positive by negative money flow, then use 100 - 100 / (1 + ratio).
+  edge_cases_zh: 負資金流不可為零；資金流需使用同一期間。
+  edge_cases_en: Negative money flow must not be zero; money flows must use the same period.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格與成交量序列為基礎；不同資料源的復權、交易時段與停牌處理會影響結果。
+  adjustment_en: Technical indicators depend on the price and volume series; adjusted prices, trading sessions, and suspensions
+    can change the result.
+ui:
+  thumbnail_type: flow
+  tags:
+  - 日線
+  - 動量與震盪
+  - MFI
+  - 量價
+  - 超買超賣
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-rsi
+  - technical-obv
+interpretation:
+  standard_zh: 高於 80 視為超買，低於 20 視為超賣；亦可用於觀察背離。
+  standard_en: Above 80 is overbought and below 20 oversold; divergences can also be watched.
+  short_term_zh: MFI 在高位回落且價格仍創高，短期可能出現買盤減弱。
+  short_term_en: MFI falling from high levels while price makes new highs can signal weakening buying pressure.
+  long_term_zh: 長期 MFI 與價格同步較健康；反覆背離需留意趨勢反轉。
+  long_term_en: A long-run MFI aligned with price is healthier; repeated divergences need attention for trend reversal.
+version: '1.0'
+status: active
+key_terms:
+- term: MFI
+  label_zh: 資金流量指數
+  label_en: Money Flow Index
+  definition_zh: MFI 以正負資金流計算價量結合的動能，用於判斷買賣壓力。
+  definition_en: MFI combines price and volume into a money-flow oscillator to gauge buying and selling pressure.
