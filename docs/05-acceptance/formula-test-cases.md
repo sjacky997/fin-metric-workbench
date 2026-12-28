@@ -62,7 +62,7 @@
 
 ## 自動化覆蓋
 
-- `frontend/tests/calculator.test.js`：檢查所有 168 個公式皆可驗證、變量已聲明、以樣本值求值得到有限結果。
+- `frontend/tests/calculator.test.js`：檢查所有 237 個公式皆可驗證、變量已聲明、以樣本值求值得到有限結果。
 - `backend/tests/test_formulas.py`：同一組檢查的 Python 版本。
 - `backend/tests/test_calculation.py`：API 成功、缺輸入、除零、未知指標與英文步驟標籤。
 - `scripts/validate_content.py`：檢查公式字元白名單、變量與輸入宣告的一致性。
