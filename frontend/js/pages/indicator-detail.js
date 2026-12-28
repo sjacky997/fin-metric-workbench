@@ -228,6 +228,22 @@
     return FM.components.indicatorDiagram.renderHtml(item);
   }
 
+  function signalCallout(item) {
+    if (!item || !item.signal_guide || !item.signal_guide.length) {
+      return '';
+    }
+    return '<div class="signal-callout">' +
+      '<div class="signal-callout__icon">' + signalIcon((item.signal_guide[0] || {}).visual) + '</div>' +
+      '<div class="signal-callout__body">' +
+        '<strong>' + esc(t('此指標有訊號圖示與歷史案例', 'This indicator has signal icons and historical examples')) + '</strong>' +
+        '<span>' + esc(t('訊號解讀位於「指標百科」的分頁中，下方按鈕可直接前往。', 'The signal guide is in the Encyclopedia tab; use the button to open it.')) + '</span>' +
+      '</div>' +
+      '<button type="button" class="button button--secondary signal-callout__button" data-open-signal-guide="1">' +
+        esc(t('查看訊號圖示', 'View signal guide')) +
+      '</button>' +
+    '</div>';
+  }
+
   function renderCalculator() {
     var node = byId('detail-calculator');
     if (!node || !indicator) {
@@ -235,6 +251,7 @@
     }
     var language = state.get().lang;
     node.innerHTML = '' +
+      signalCallout(indicator) +
       diagramHtml(indicator) +
       '<div class="detail-layout">' +
         '<div class="detail-layout__main">' +
@@ -253,6 +270,16 @@
           '<div id="detail-result"></div>' +
         '</aside>' +
       '</div>';
+    var signalButton = node.querySelector('[data-open-signal-guide]');
+    if (signalButton) {
+      signalButton.addEventListener('click', function () {
+        state.set('view', 'encyclopedia', { source: 'signal-callout' });
+        var panel = global.document.getElementById('signal-panel');
+        if (panel) {
+          global.setTimeout(function () { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+        }
+      });
+    }
     FM.components.formulaView.mount(byId('detail-formula'), indicator);
     FM.components.variableForm.mount(byId('detail-form'), indicator, {
       onResult: function (result, values) {
@@ -407,7 +434,7 @@
       return '';
     }
     var language = state.get().lang;
-    return '<section class="panel signal-panel">' +
+    return '<section class="panel signal-panel" id="signal-panel">' +
       '<div class="section-heading">' +
         '<div>' +
           '<h2>' + esc(t('訊號解讀', 'Signal guide')) + '</h2>' +

@@ -162,6 +162,10 @@
     var title = language === 'en' ? (item.title_en || item.name_en) : (item.title_zh || item.name_zh);
     var subtitle = language === 'en' ? item.subtitle_en : item.subtitle_zh;
     var frequency = FM.config.indicatorTypes.frequencyLabel(item.frequency, language);
+    var hasSignal = !!(item.signal_guide && item.signal_guide.length);
+    var signalBadge = hasSignal
+      ? '<span class="card-signal-badge">' + (language === 'en' ? 'Signal guide' : '訊號圖示') + '</span>'
+      : '';
     var note = '';
     if (options.sectorMode && options.sectorId && options.sectorId !== 'all' && !badge.professional &&
         (!FM.config.featureFlags || FM.config.featureFlags.isEnabled('sectorNotes'))) {
@@ -200,6 +204,7 @@
           '<div class="card__meta">' +
             '<span class="card__abbr">' + esc(item.abbr || '') + '</span>' +
             '<span class="card__freq">' + esc(frequency) + '</span>' +
+            signalBadge +
           '</div>' +
           '<h3 class="card__title">' + esc(title) + '</h3>' +
           '<p class="card__subtitle">' + esc(subtitle) + '</p>' +

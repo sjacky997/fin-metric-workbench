@@ -1004,3 +1004,71 @@
   line-height: 1.6;
   color: var(--ink-soft);
 }
+
+
+.card-signal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 2px 7px;
+  border: 1px solid #bfe3db;
+  border-radius: 999px;
+  background: #eefaf6;
+  color: #0f766e;
+  font-size: 0.66rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.card-signal-badge::before {
+  content: "▲";
+  font-size: 0.55rem;
+}
+
+.signal-callout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 11px 14px;
+  border: 1px solid #cfe9e2;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #f1fbf8, #ffffff);
+}
+
+.signal-callout__icon .signal-icon {
+  width: 48px;
+  height: 32px;
+  margin: 0;
+}
+
+.signal-callout__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+
+.signal-callout__body span {
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+}
+
+.signal-callout__button {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .signal-callout {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .signal-callout__button {
+    margin-left: 60px;
+  }
+}

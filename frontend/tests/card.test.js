@@ -175,6 +175,13 @@ check('renders the compact list mode', () => {
   assert.match(html, /indicator-row__abbr">Real policy rate/);
 });
 
+check('shows a signal-guide badge only on indicators with signal guides', () => {
+  const rsi = FM.components.indicatorCard.renderCard(find('technical-rsi'));
+  assert.match(rsi, /card-signal-badge/);
+  const roe = FM.components.indicatorCard.renderCard(find('general-roe'));
+  assert.doesNotMatch(roe, /card-signal-badge/);
+});
+
 check('renders cards from the indicator catalogue', () => {
   const html = FM.components.indicatorCard.renderGrid(indicators.slice(0, 3));
   assert.strictEqual((html.match(/class="card"/g) || []).length, 3);
