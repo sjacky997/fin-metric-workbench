@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#0d243d" />
   <link rel="icon" href="public/icons/favicon.svg" type="image/svg+xml" />
   <title>設定 · 金融指標計算服務</title>
-  <link rel="stylesheet" href="css/base.css?v=20261228-25" />
-  <link rel="stylesheet" href="css/layout.css?v=20261228-25" />
-  <link rel="stylesheet" href="css/cards.css?v=20261228-25" />
+  <link rel="stylesheet" href="css/base.css?v=20261228-26" />
+  <link rel="stylesheet" href="css/layout.css?v=20261228-26" />
+  <link rel="stylesheet" href="css/cards.css?v=20261228-26" />
 </head>
 <body data-page="settings">
   <a class="skip-link" href="#main-content" data-zh="跳到主要內容" data-en="Skip to main content">跳到主要內容</a>
@@ -73,6 +73,41 @@
       </div>
     </section>
 
+    <section class="panel settings-panel settings-panel--data">
+      <div class="settings-panel__header">
+        <h2 data-zh="資料工具" data-en="Data tools">資料工具</h2>
+        <p data-zh="匯出公式與模型演算法、備份／還原本機資料，或清除本機紀錄。" data-en="Export formulas and model algorithms, back up or restore local data, or clear local records.">匯出公式與模型演算法、備份／還原本機資料，或清除本機紀錄。</p>
+      </div>
+
+      <div class="settings-row settings-row--actions">
+        <div class="settings-row__copy">
+          <h2 data-zh="匯出所有算法" data-en="Export all algorithms">匯出所有算法</h2>
+          <p data-zh="下載 Markdown，包含全部指標的公式、輸入與計算邏輯，以及全部模型的演算法與偽代碼。" data-en="Download a Markdown file with every indicator formula, input, and calculation logic, plus every model algorithm and pseudocode.">下載 Markdown，包含全部指標的公式、輸入與計算邏輯，以及全部模型的演算法與偽代碼。</p>
+        </div>
+        <button type="button" class="btn btn--ghost" id="settings-export-algorithms" data-zh="匯出所有算法" data-en="Export all algorithms">匯出所有算法</button>
+      </div>
+
+      <div class="settings-row settings-row--actions">
+        <div class="settings-row__copy">
+          <h2 data-zh="備份與還原 JSON" data-en="Back up and restore JSON">備份與還原 JSON</h2>
+          <p data-zh="匯出目前語言、版面、功能設定與本機回饋紀錄；匯入時會以 JSON 內容取代現有本機資料。" data-en="Export the current language, layout, feature settings, and local feedback records. Importing replaces the current local data with the JSON content.">匯出目前語言、版面、功能設定與本機回饋紀錄；匯入時會以 JSON 內容取代現有本機資料。</p>
+        </div>
+        <div class="settings-actions">
+          <button type="button" class="btn btn--ghost" id="settings-export-json" data-zh="匯出 JSON" data-en="Export JSON">匯出 JSON</button>
+          <button type="button" class="btn btn--ghost" id="settings-import-json" data-zh="匯入 JSON" data-en="Import JSON">匯入 JSON</button>
+          <input type="file" id="settings-import-file" accept=".json,application/json" hidden />
+        </div>
+      </div>
+
+      <div class="settings-row settings-row--actions">
+        <div class="settings-row__copy">
+          <h2 data-zh="清除紀錄" data-en="Clear records">清除紀錄</h2>
+          <p data-zh="清除本機語言、版面、功能設定與回饋紀錄；清除後可重新匯入 JSON，避免重複資料。" data-en="Clear local language, layout, feature settings, and feedback records. You can then import JSON again without duplicating data.">清除本機語言、版面、功能設定與回饋紀錄；清除後可重新匯入 JSON，避免重複資料。</p>
+        </div>
+        <button type="button" class="btn btn--danger" id="settings-clear-records" data-zh="清除紀錄" data-en="Clear records">清除紀錄</button>
+      </div>
+    </section>
+
     <p class="status-message" id="settings-status" role="status" aria-live="polite"></p>
   </main>
 
@@ -88,17 +123,18 @@
     </div>
   </footer>
 
-  <script src="js/config/runtime.js?v=20261228-25"></script>
-  <script src="js/config/feature-flags.js?v=20261228-25"></script>
-  <script src="js/config/navigation.js?v=20261228-25"></script>
-  <script src="js/config/indicator-types.js?v=20261228-25"></script>
-  <script src="js/config/sectors.js?v=20261228-25"></script>
-  <script src="js/data/fallback.js?v=20261228-25"></script>
-  <script src="js/state.js?v=20261228-25"></script>
-  <script src="js/api.js?v=20261228-25"></script>
-  <script src="js/utils/format.js?v=20261228-25"></script>
-  <script src="js/utils/formula.js?v=20261228-25"></script>
-  <script src="js/components/header.js?v=20261228-25"></script>
-  <script src="js/pages/settings.js?v=20261228-25"></script>
+  <script src="js/config/runtime.js?v=20261228-26"></script>
+  <script src="js/config/feature-flags.js?v=20261228-26"></script>
+  <script src="js/config/navigation.js?v=20261228-26"></script>
+  <script src="js/config/indicator-types.js?v=20261228-26"></script>
+  <script src="js/config/sectors.js?v=20261228-26"></script>
+  <script src="js/data/fallback.js?v=20261228-26"></script>
+  <script src="js/data/models.js?v=20261228-26"></script>
+  <script src="js/state.js?v=20261228-26"></script>
+  <script src="js/api.js?v=20261228-26"></script>
+  <script src="js/utils/format.js?v=20261228-26"></script>
+  <script src="js/utils/formula.js?v=20261228-26"></script>
+  <script src="js/components/header.js?v=20261228-26"></script>
+  <script src="js/pages/settings.js?v=20261228-26"></script>
 </body>
 </html>

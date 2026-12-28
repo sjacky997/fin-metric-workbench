@@ -1095,3 +1095,49 @@
     flex-wrap: wrap;
   }
 }
+
+.settings-panel__header {
+  padding: 20px 24px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.settings-panel__header h2 {
+  margin: 0 0 5px;
+  font-size: 1rem;
+}
+
+.settings-panel__header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.btn--danger {
+  border-color: #efc4bd;
+  background: #fff6f4;
+  color: #a33a2d;
+}
+
+.btn--danger:hover {
+  border-color: #d99a90;
+  background: #ffe9e5;
+  color: #7f2a20;
+}
+
+@media (max-width: 640px) {
+  .settings-panel__header {
+    padding: 18px 18px 12px;
+  }
+
+  .settings-actions {
+    justify-content: flex-start;
+  }
+}
