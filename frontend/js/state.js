@@ -16,6 +16,7 @@
     sector: 'all',
     standard: 'all',
     valuationGroup: 'all',
+    macroGroup: 'all',
     technicalGroup: 'all',
     caseType: 'all',
     layout: 'grid'
@@ -124,6 +125,7 @@
     }
     if (query.group) {
       state.valuationGroup = validId(FM.config.navigation.valuationGroups, query.group, 'all');
+      state.macroGroup = validId(FM.config.navigation.macroGroups, query.group, 'all');
       state.technicalGroup = validId(FM.config.navigation.technicalGroups, query.group, 'all');
     }
     var storedLayout = safeStorageGet(LAYOUT_KEY);
@@ -236,6 +238,7 @@
       sector: state.sector,
       standard: state.standard,
       valuationGroup: state.valuationGroup,
+      macroGroup: state.macroGroup,
       technicalGroup: state.technicalGroup,
       caseType: state.caseType,
       layout: state.layout

@@ -1,0 +1,79 @@
+id: macro-industrial-production
+slug: industrial-production
+name_zh: 工業增加值 · Industrial production
+name_en: Industrial production
+abbr: IP
+title_zh: 工業增加值 · Industrial production
+title_en: Industrial production
+subtitle_zh: 月度／季度 · 經濟增長與實體活動
+subtitle_en: Monthly / quarterly · growth and real activity
+category: macro
+macro_group: growth
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 工業增加值衡量製造業、採礦業與公用事業的月度產出變化，是 GDP 的月度代理。
+definition_en: Industrial production measures monthly output in manufacturing, mining, and utilities as a monthly proxy for
+  GDP.
+inputs:
+- key: current_output
+  label_zh: 本期產出
+  label_en: Current output
+  unit: number
+  placeholder_zh: 例如 105
+  placeholder_en: e.g. 105
+  required: true
+  step: any
+  input_mode: decimal
+- key: prior_output
+  label_zh: 上期產出
+  label_en: Prior output
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: (current_output / prior_output - 1) * 100
+  latex: (current\_output  \div  prior\_output - 1)  \times  100
+  logic_desc_zh: 以本期產出除以上期產出，減一後乘以 100。
+  logic_desc_en: Divide current by prior output, subtract one, and multiply by 100.
+  edge_cases_zh: 上期產出不可為零；需使用同一季節調整口徑。
+  edge_cases_en: Prior output must not be zero; use the same seasonal adjustment basis.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 工業增加值
+  - 實體活動
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-pmi
+  - macro-gdp
+interpretation:
+  standard_zh: 沒有統一門檻；連續回升代表實體活動改善，連續下降代表放緩。
+  standard_en: No universal threshold; sustained gains indicate improving activity and sustained declines weakening activity.
+  short_term_zh: 當月超預期短期可能改善增長與盈利預期。
+  short_term_en: A beat can improve growth and earnings expectations short term.
+  long_term_zh: 長期需與訂單、庫存與 PMI 交叉驗證。
+  long_term_en: Long-run analysis should cross-check orders, inventories, and PMI.
+version: '1.0'
+status: active
+key_terms:
+- term: IP
+  label_zh: 工業增加值
+  label_en: Industrial production
+  definition_zh: 工業增加值衡量製造業、採礦業與公用事業的月度產出變化，是 GDP 的月度代理。
+  definition_en: Industrial production measures monthly output in manufacturing, mining, and utilities as a monthly proxy
+    for GDP.

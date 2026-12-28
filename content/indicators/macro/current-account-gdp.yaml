@@ -1,0 +1,77 @@
+id: macro-current-account-gdp
+slug: current-account-gdp
+name_zh: 經常帳戶差額／GDP · Current account to GDP
+name_en: Current account to GDP
+abbr: CA/GDP
+title_zh: 經常帳戶差額／GDP · Current account to GDP
+title_en: Current account to GDP
+subtitle_zh: 月度 · 對外貿易與國際收支
+subtitle_en: Monthly · trade and international payments
+category: macro
+macro_group: trade
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 經常帳戶差額／GDP 衡量國際收支的結構性位置與外部失衡程度。
+definition_en: Current account to GDP measures the structural external position and imbalance.
+inputs:
+- key: current_account
+  label_zh: 經常帳戶差額
+  label_en: Current account balance
+  unit: currency
+  placeholder_zh: 例如 20
+  placeholder_en: e.g. 20
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: gdp
+  label_zh: GDP
+  label_en: GDP
+  unit: currency
+  placeholder_zh: 例如 1,000
+  placeholder_en: e.g. 1,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: current_account / gdp * 100
+  latex: current\_account  \div  gdp  \times  100
+  logic_desc_zh: 以經常帳戶差額除以 GDP，再乘以 100。
+  logic_desc_en: Divide the current account balance by GDP and multiply by 100.
+  edge_cases_zh: GDP 不可為零；需區分貨物、服務與初次收入。
+  edge_cases_en: GDP must not be zero; separate goods, services, and primary income.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 經常帳
+  - 外部失衡
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-trade-balance
+  - macro-gdp
+interpretation:
+  standard_zh: 沒有統一門檻；順差過高或逆差過高都可能帶來外部壓力。
+  standard_en: No universal threshold; very large surpluses or deficits can create external pressure.
+  short_term_zh: 順差擴大短期可能支持本幣。
+  short_term_en: A wider surplus can support the currency short term.
+  long_term_zh: 長期需看儲蓄、投資與資本流動。
+  long_term_en: Long-run analysis needs savings, investment, and capital flows.
+version: '1.0'
+status: active
+key_terms:
+- term: CA/GDP
+  label_zh: 經常帳戶差額／GDP
+  label_en: Current account to GDP
+  definition_zh: 經常帳戶差額／GDP 衡量國際收支的結構性位置與外部失衡程度。
+  definition_en: Current account to GDP measures the structural external position and imbalance.

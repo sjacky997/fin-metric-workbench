@@ -1,0 +1,68 @@
+id: macro-lpr
+slug: lpr
+name_zh: LPR · 貸款市場報價利率
+name_en: LPR
+abbr: LPR
+title_zh: LPR · 貸款市場報價利率
+title_en: LPR
+subtitle_zh: 月度／每日 · 貨幣、信貸與流動性
+subtitle_en: Monthly / daily · money, lending, and liquidity
+category: macro
+macro_group: money
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: LPR 是政策利率向實體貸款利率傳導的中間變量。
+definition_en: LPR is the intermediate variable through which the policy rate transmits to real-economy lending rates.
+inputs:
+- key: lpr_rate
+  label_zh: LPR 利率
+  label_en: LPR rate
+  unit: percent
+  placeholder_zh: 例如 3.5
+  placeholder_en: e.g. 3.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: lpr_rate
+  latex: lpr\_rate
+  logic_desc_zh: 直接使用 LPR 報價。
+  logic_desc_en: Use the LPR quote directly.
+  edge_cases_zh: 需區分 1 年期與 5 年期以上；需使用同一期限。
+  edge_cases_en: Distinguish 1-year and 5-year-plus tenors; use the same tenor.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - LPR
+  - 貸款利率
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-policy-rate
+  - macro-dr007
+interpretation:
+  standard_zh: 沒有統一門檻；需與政策利率、存款利率與貸款需求比較。
+  standard_en: No universal threshold; compare with policy and deposit rates and loan demand.
+  short_term_zh: LPR 下調短期可能降低貸款成本與支持地產。
+  short_term_en: An LPR cut can lower lending expense and support property short term.
+  long_term_zh: 長期需看銀行淨息差與傳導效率。
+  long_term_en: Long-run analysis needs bank net interest margin and transmission.
+version: '1.0'
+status: active
+key_terms:
+- term: LPR
+  label_zh: LPR
+  label_en: Loan prime rate
+  definition_zh: LPR 是政策利率向實體貸款利率傳導的中間變量。
+  definition_en: LPR is the intermediate variable through which the policy rate transmits to real-economy lending rates.

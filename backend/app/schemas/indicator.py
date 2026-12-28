@@ -69,6 +69,21 @@ class Relations(BaseModel):
     related_indicators: list[str] = Field(default_factory=list)
 
 
+class SignalPoint(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    point_zh: str = ""
+    point_en: str = ""
+
+
+class SignalSection(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    title_zh: str = ""
+    title_en: str = ""
+    points: list[SignalPoint] = Field(default_factory=list)
+
+
 class IndustryThreshold(BaseModel):
     model_config = ConfigDict(extra="allow")
 
@@ -136,6 +151,7 @@ class Indicator(BaseModel):
     key_terms: list[KeyTerm] = Field(default_factory=list)
     validation: list[ValidationRule] = Field(default_factory=list)
     industry_thresholds: list[IndustryThreshold] = Field(default_factory=list)
+    signal_guide: list[SignalSection] = Field(default_factory=list)
     interpretation: InterpretationSpec = Field(default_factory=InterpretationSpec)
     ui: UISpec
     relations: Relations

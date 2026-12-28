@@ -1,0 +1,86 @@
+id: macro-government-debt-gdp
+slug: government-debt-gdp
+name_zh: 政府債務餘額／GDP · Government debt to GDP
+name_en: Government debt to GDP
+abbr: Debt/GDP
+title_zh: 政府債務餘額／GDP · Government debt to GDP
+title_en: Government debt to GDP
+subtitle_zh: 月度／季度 · 財政政策
+subtitle_en: Monthly / quarterly · fiscal policy
+category: macro
+macro_group: fiscal
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 政府債務餘額／GDP 區分中央與地方債務，衡量財政空間與可持續性。
+definition_en: Government debt to GDP separates central and local debt to measure fiscal space and sustainability.
+inputs:
+- key: central_debt
+  label_zh: 中央政府債務
+  label_en: Central government debt
+  unit: currency
+  placeholder_zh: 例如 400
+  placeholder_en: e.g. 400
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: local_debt
+  label_zh: 地方政府債務
+  label_en: Local government debt
+  unit: currency
+  placeholder_zh: 例如 300
+  placeholder_en: e.g. 300
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: gdp
+  label_zh: GDP
+  label_en: GDP
+  unit: currency
+  placeholder_zh: 例如 1,000
+  placeholder_en: e.g. 1,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (central_debt + local_debt) / gdp * 100
+  latex: (central\_debt + local\_debt)  \div  gdp  \times  100
+  logic_desc_zh: 以中央與地方債務相加，除以 GDP，再乘以 100。
+  logic_desc_en: Add central and local debt, divide by GDP, and multiply by 100.
+  edge_cases_zh: GDP 不可為零；需區分顯性與隱性債務。
+  edge_cases_en: GDP must not be zero; distinguish explicit and implicit debt.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 政府槓桿
+  - 債務
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-fiscal-deficit-ratio
+  - macro-gdp
+interpretation:
+  standard_zh: 沒有統一門檻；需看利率、期限與增長率。
+  standard_en: No universal threshold; rates, maturity, and growth matter.
+  short_term_zh: 債務率上升短期可能壓制財政空間。
+  short_term_en: Rising debt can constrain fiscal space short term.
+  long_term_zh: 長期需看債務成本與增長差。
+  long_term_en: Long-run analysis needs debt expense and the growth differential.
+version: '1.0'
+status: active
+key_terms:
+- term: Debt/GDP
+  label_zh: 政府債務餘額／GDP
+  label_en: Government debt to GDP
+  definition_zh: 政府債務餘額／GDP 區分中央與地方債務，衡量財政空間與可持續性。
+  definition_en: Government debt to GDP separates central and local debt to measure fiscal space and sustainability.

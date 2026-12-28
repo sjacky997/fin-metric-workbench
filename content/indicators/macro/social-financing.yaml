@@ -1,0 +1,98 @@
+id: macro-social-financing
+slug: social-financing
+name_zh: 社會融資規模 · Total social financing
+name_en: Total social financing
+abbr: TSF
+title_zh: 社會融資規模 · Total social financing
+title_en: Total social financing
+subtitle_zh: 月度／每日 · 貨幣、信貸與流動性
+subtitle_en: Monthly / daily · money, lending, and liquidity
+category: macro
+macro_group: money
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 社會融資規模以貸款、直接融資與其他融資加總，衡量實體經濟從金融體系獲得的資金總量。
+definition_en: Total social financing sums loans, direct financing, and other funding to measure funds received by the real
+  economy.
+inputs:
+- key: new_rmb_loans
+  label_zh: 新增人民幣貸款
+  label_en: New RMB loans
+  unit: currency
+  placeholder_zh: 例如 500
+  placeholder_en: e.g. 500
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: new_fc_loans
+  label_zh: 新增外幣貸款
+  label_en: New foreign-currency loans
+  unit: currency
+  placeholder_zh: 例如 20
+  placeholder_en: e.g. 20
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: direct_financing
+  label_zh: 直接融資
+  label_en: Direct financing
+  unit: currency
+  placeholder_zh: 例如 150
+  placeholder_en: e.g. 150
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: other_financing
+  label_zh: 其他融資
+  label_en: Other financing
+  unit: currency
+  placeholder_zh: 例如 30
+  placeholder_en: e.g. 30
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: new_rmb_loans + new_fc_loans + direct_financing + other_financing
+  latex: new\_rmb\_loans + new\_fc\_loans + direct\_financing + other\_financing
+  logic_desc_zh: 將四類融資相加。
+  logic_desc_en: Add the four financing components.
+  edge_cases_zh: 四項需使用同一期間與同一口徑；需注意地方債置換影響。
+  edge_cases_en: All four must use the same period and basis; watch local bond swap effects.
+output:
+  unit: currency
+  precision: 0
+  currency: USD
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 社融
+  - 融資
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-m2-growth
+  - macro-loan-structure
+interpretation:
+  standard_zh: 沒有統一門檻；需與 M2 增速、貸款結構與名義 GDP 比較。
+  standard_en: No universal threshold; compare with M2 growth, loan structure, and nominal GDP.
+  short_term_zh: 社融超預期短期可能支持信用與需求預期。
+  short_term_en: A social-financing beat can support lending and demand expectations short term.
+  long_term_zh: 長期需看資金是否進入實體與投資回報。
+  long_term_en: Long-run analysis needs funds reaching the real economy and investment returns.
+version: '1.0'
+status: active
+key_terms:
+- term: TSF
+  label_zh: 社會融資規模
+  label_en: Total social financing
+  definition_zh: 社會融資規模以貸款、直接融資與其他融資加總，衡量實體經濟從金融體系獲得的資金總量。
+  definition_en: Total social financing sums loans, direct financing, and other funding to measure funds received by the real
+    economy.

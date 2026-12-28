@@ -1,0 +1,77 @@
+id: macro-m1-growth
+slug: m1-growth
+name_zh: M1 增速 · M1 growth
+name_en: M1 growth
+abbr: M1 growth
+title_zh: M1 增速 · M1 growth
+title_en: M1 growth
+subtitle_zh: 月度／每日 · 貨幣、信貸與流動性
+subtitle_en: Monthly / daily · money, lending, and liquidity
+category: macro
+macro_group: money
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: M1 增速反映企業活期存款與貨幣活化程度。
+definition_en: M1 growth reflects corporate demand deposits and money activation.
+inputs:
+- key: current_m1
+  label_zh: 本期 M1
+  label_en: Current M1
+  unit: currency
+  placeholder_zh: 例如 108
+  placeholder_en: e.g. 108
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: prior_m1
+  label_zh: 上期 M1
+  label_en: Prior M1
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (current_m1 / prior_m1 - 1) * 100
+  latex: (current\_m1  \div  prior\_m1 - 1)  \times  100
+  logic_desc_zh: 以本期 M1 除以上期，減一後乘以 100。
+  logic_desc_en: Divide current by prior M1, subtract one, and multiply by 100.
+  edge_cases_zh: 上期 M1 不可為零；需使用同一口徑。
+  edge_cases_en: Prior M1 must not be zero; use the same basis.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - M1
+  - 活期存款
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-m1-m2-scissors
+  - macro-m2-growth
+interpretation:
+  standard_zh: 沒有統一門檻；M1 增速回升常與企業交易活動改善相關。
+  standard_en: No universal threshold; recovering M1 growth is often linked to better corporate transactions.
+  short_term_zh: M1 回升短期可能支持風險偏好與周期股。
+  short_term_en: Recovering M1 can support risk appetite and cyclicals short term.
+  long_term_zh: 長期需看企業盈利與地產銷售。
+  long_term_en: Long-run analysis needs corporate earnings and property sales.
+version: '1.0'
+status: active
+key_terms:
+- term: M1 growth
+  label_zh: M1 增速
+  label_en: M1 growth
+  definition_zh: M1 增速反映企業活期存款與貨幣活化程度。
+  definition_en: M1 growth reflects corporate demand deposits and money activation.

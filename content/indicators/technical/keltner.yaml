@@ -82,3 +82,9 @@ key_terms:
   definition_zh: 肯特納通道以 EMA 為中軌，加減 ATR 倍數形成上下軌；此卡計算通道寬度。
   definition_en: Keltner Channels use an EMA as the midline with ATR-based upper and lower bands; this card calculates channel
     width.
+signal_guide:
+- title_zh: 通道突破
+  title_en: Channel breakout
+  points:
+  - point_zh: 價格突破上軌／下軌為趨勢突破訊號；回踩中軌為趨勢延續觀察點。
+    point_en: A break above or below the channel is a trend breakout; a pullback to the midline is a trend-continuation observation.

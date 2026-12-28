@@ -87,3 +87,9 @@ key_terms:
   label_en: Volume Price Trend
   definition_zh: VPT 以成交量乘以價格變化率累加，衡量量價動能。
   definition_en: VPT accumulates volume multiplied by price-change percentage to measure volume-price momentum.
+signal_guide:
+- title_zh: 量價趨勢
+  title_en: Volume-price trend
+  points:
+  - point_zh: VPT 與價格同向確認量價趨勢；與價格背離時提示內部動能轉弱。
+    point_en: VPT moving with price confirms volume-price trend; divergence from price signals weakening internal momentum.

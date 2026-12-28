@@ -86,3 +86,18 @@ key_terms:
   definition_zh: 近期價格權重較高的移動平均。
   definition_en: A moving average that weights recent prices more heavily.
 technical_group: momentum
+signal_guide:
+- title_zh: 交叉與零軸
+  title_en: Crossover and zero
+  points:
+  - point_zh: DIF 上穿 DEA 為金叉、下穿為死叉；DIF／DEA 在零軸上方偏多、下方偏空。
+    point_en: DIF crossing above DEA is a golden cross and below DEA a death cross; DIF/DEA above zero is more bullish and
+      below zero more bearish.
+  - point_zh: MACD 柱狀圖由綠翻紅或由紅翻綠，代表短線動能轉折。
+    point_en: The histogram flipping from green to red or red to green signals a short-term momentum turn.
+- title_zh: 背離
+  title_en: Divergence
+  points:
+  - point_zh: 價格創新高但 MACD 未創新高為頂背離；價格創新低但 MACD 未創新低為底背離。
+    point_en: A new price high without a new MACD high is bearish divergence; a new price low without a new MACD low is bullish
+      divergence.

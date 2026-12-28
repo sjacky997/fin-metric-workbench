@@ -1,0 +1,91 @@
+id: macro-capital-financial-account
+slug: capital-financial-account
+name_zh: 資本與金融帳戶差額 · Capital and financial account
+name_en: Capital and financial account
+abbr: Capital account
+title_zh: 資本與金融帳戶差額 · Capital and financial account
+title_en: Capital and financial account
+subtitle_zh: 月度 · 對外貿易與國際收支
+subtitle_en: Monthly · trade and international payments
+category: macro
+macro_group: trade
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 資本與金融帳戶差額以直接投資、證券投資與其他投資加總，判斷資本流動的性質。
+definition_en: The capital and financial account sums direct, portfolio, and other investment to identify the nature of capital
+  flows.
+inputs:
+- key: direct_investment
+  label_zh: 直接投資
+  label_en: Direct investment
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: portfolio_investment
+  label_zh: 證券投資
+  label_en: Portfolio investment
+  unit: currency
+  placeholder_zh: 例如 50
+  placeholder_en: e.g. 50
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: other_investment
+  label_zh: 其他投資
+  label_en: Other investment
+  unit: currency
+  placeholder_zh: 例如 20
+  placeholder_en: e.g. 20
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: direct_investment + portfolio_investment + other_investment
+  latex: direct\_investment + portfolio\_investment + other\_investment
+  logic_desc_zh: 將三類投資相加。
+  logic_desc_en: Add the three investment categories.
+  edge_cases_zh: 需注意方向與估值效應；不同國家口徑可能不同。
+  edge_cases_en: Watch signs and valuation effects; bases differ across countries.
+output:
+  unit: currency
+  precision: 0
+  currency: USD
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 資本帳
+  - 直接投資
+  - 證券投資
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-fx-reserves
+  - macro-current-account-gdp
+interpretation:
+  standard_zh: 直接投資較穩定，證券投資較敏感；需看結構而非只看總量。
+  standard_en: Direct investment is more stable and portfolio investment more sensitive; examine composition, not only the
+    total.
+  short_term_zh: 證券投資流出短期可能加大匯率與流動性壓力。
+  short_term_en: Portfolio outflows can increase currency and liquidity pressure short term.
+  long_term_zh: 長期需看投資環境與外部失衡。
+  long_term_en: Long-run analysis needs the investment climate and external imbalance.
+version: '1.0'
+status: active
+key_terms:
+- term: Capital account
+  label_zh: 資本與金融帳戶差額
+  label_en: Capital and financial account
+  definition_zh: 資本與金融帳戶差額以直接投資、證券投資與其他投資加總，判斷資本流動的性質。
+  definition_en: The capital and financial account sums direct, portfolio, and other investment to identify the nature of
+    capital flows.

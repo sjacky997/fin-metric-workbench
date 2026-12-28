@@ -1,0 +1,79 @@
+id: macro-surveyed-unemployment
+slug: surveyed-unemployment
+name_zh: 調查失業率 · Surveyed unemployment rate
+name_en: Surveyed unemployment rate
+abbr: Unemployment
+title_zh: 調查失業率 · Surveyed unemployment rate
+title_en: Surveyed unemployment rate
+subtitle_zh: 月度／每週 · 就業與勞動市場
+subtitle_en: Monthly / weekly · employment and labour
+category: macro
+macro_group: labor
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 調查失業率以失業人數除以勞動力，是中國就業狀況的月度核心指標。
+definition_en: The surveyed unemployment rate divides unemployed persons by the labour force and is a core monthly China labour
+  indicator.
+inputs:
+- key: unemployed
+  label_zh: 失業人數
+  label_en: Unemployed persons
+  unit: number
+  placeholder_zh: 例如 5
+  placeholder_en: e.g. 5
+  required: true
+  step: any
+  input_mode: decimal
+- key: labor_force
+  label_zh: 勞動力
+  label_en: Labour force
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: unemployed / labor_force * 100
+  latex: unemployed  \div  labor\_force  \times  100
+  logic_desc_zh: 以失業人數除以勞動力，再乘以 100。
+  logic_desc_en: Divide unemployed persons by the labour force and multiply by 100.
+  edge_cases_zh: 勞動力不可為零；需使用同一調查口徑。
+  edge_cases_en: Labour force must not be zero; use the same survey basis.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 失業率
+  - 就業
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-nonfarm-payrolls
+  - macro-labor-force-participation
+interpretation:
+  standard_zh: 沒有統一門檻；需看年齡、城鎮化與農民工分項。
+  standard_en: No universal threshold; age, urbanisation, and migrant-worker segments matter.
+  short_term_zh: 失業率上升短期可能增加政策寬鬆預期。
+  short_term_en: Rising unemployment can raise easing expectations short term.
+  long_term_zh: 長期需看勞動參與與結構性失業。
+  long_term_en: Long-run analysis needs participation and structural unemployment.
+version: '1.0'
+status: active
+key_terms:
+- term: Unemployment
+  label_zh: 調查失業率
+  label_en: Surveyed unemployment rate
+  definition_zh: 調查失業率以失業人數除以勞動力，是中國就業狀況的月度核心指標。
+  definition_en: The surveyed unemployment rate divides unemployed persons by the labour force and is a core monthly China
+    labour indicator.

@@ -89,3 +89,12 @@ key_terms:
   definition_zh: ADL 累積上漲與下跌家數的差距，衡量市場寬度；常與成交量搭配。
   definition_en: ADL accumulates the difference between advancing and declining issues to measure market breadth, often with
     volume.
+signal_guide:
+- title_zh: 市場寬度
+  title_en: Market breadth
+  points:
+  - point_zh: ADL 與指數同步確認上漲內部結構；指數創新高但 ADL 未確認，為寬度背離。
+    point_en: ADL confirming the index shows healthy internal structure; a new index high without ADL confirmation is breadth
+      divergence.
+  - point_zh: 漲跌家數達極端值常為情緒過熱或恐慌的逆向訊號。
+    point_en: Extreme advance-decline readings can be contrarian signals of overheated or panicked sentiment.

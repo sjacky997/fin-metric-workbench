@@ -1,0 +1,68 @@
+id: macro-dr007
+slug: dr007
+name_zh: DR007 · 銀行間回購利率
+name_en: DR007
+abbr: DR007
+title_zh: DR007 · 銀行間回購利率
+title_en: DR007
+subtitle_zh: 月度／每日 · 貨幣、信貸與流動性
+subtitle_en: Monthly / daily · money, lending, and liquidity
+category: macro
+macro_group: money
+sector_tags: []
+indicator_types:
+- macro
+frequency: daily
+definition_zh: DR007 是銀行間存款類機構質押式回購加權利率，衡量短期資金鬆緊。
+definition_en: DR007 is the weighted pledged repo rate among deposit-taking institutions, measuring short-term funding conditions.
+inputs:
+- key: dr007_rate
+  label_zh: DR007 利率
+  label_en: DR007 rate
+  unit: percent
+  placeholder_zh: 例如 1.8
+  placeholder_en: e.g. 1.8
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: dr007_rate
+  latex: dr007\_rate
+  logic_desc_zh: 直接使用 DR007 加權利率。
+  logic_desc_en: Use the weighted DR007 rate directly.
+  edge_cases_zh: 需使用同一交易時段與口徑；不同日期不可直接比較。
+  edge_cases_en: Use the same session and basis; different dates are not directly comparable.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - DR007
+  - 回購利率
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-r007
+  - macro-lpr
+interpretation:
+  standard_zh: 沒有統一門檻；需與政策利率與歷史分位比較。
+  standard_en: No universal threshold; compare with the policy rate and historical percentiles.
+  short_term_zh: DR007 上升短期代表資金面偏緊。
+  short_term_en: Rising DR007 signals tighter short-term funding.
+  long_term_zh: 長期需看政策傳導與銀行負債成本。
+  long_term_en: Long-run analysis needs policy transmission and bank funding costs.
+version: '1.0'
+status: active
+key_terms:
+- term: DR007
+  label_zh: DR007
+  label_en: DR007
+  definition_zh: DR007 是銀行間存款類機構質押式回購加權利率，衡量短期資金鬆緊。
+  definition_en: DR007 is the weighted pledged repo rate among deposit-taking institutions, measuring short-term funding conditions.

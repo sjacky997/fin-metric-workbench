@@ -80,3 +80,10 @@ key_terms:
   definition_zh: 價格在一段期間的平均值。
   definition_en: Average price over a period.
 technical_group: momentum
+signal_guide:
+- title_zh: 超買／超賣（BIAS）
+  title_en: Overbought / oversold (BIAS)
+  points:
+  - point_zh: 價格偏離均線過大即為超買／超賣；短線常見 +8%～+10% 超買、-8%～-10% 超賣，需依波動與週期調整。
+    point_en: A large deviation from the moving average can be overbought or oversold; +8% to +10% and -8% to -10% are common
+      short-term references, adjusted for volatility and period.

@@ -1,0 +1,78 @@
+id: macro-capacity-utilization
+slug: capacity-utilization
+name_zh: 產能利用率 · Capacity utilisation
+name_en: Capacity utilisation
+abbr: Capacity util.
+title_zh: 產能利用率 · Capacity utilisation
+title_en: Capacity utilisation
+subtitle_zh: 月度／季度 · 經濟增長與實體活動
+subtitle_en: Monthly / quarterly · growth and real activity
+category: macro
+macro_group: growth
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 產能利用率以實際產出除以潛在產出，衡量工業部門的閒置程度，用於判斷周期與通脹壓力。
+definition_en: Capacity utilisation divides actual by potential output to gauge idle capacity, the cycle, and inflation pressure.
+inputs:
+- key: actual_output
+  label_zh: 實際產出
+  label_en: Actual output
+  unit: number
+  placeholder_zh: 例如 82
+  placeholder_en: e.g. 82
+  required: true
+  step: any
+  input_mode: decimal
+- key: potential_output
+  label_zh: 潛在產出
+  label_en: Potential output
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: actual_output / potential_output * 100
+  latex: actual\_output  \div  potential\_output  \times  100
+  logic_desc_zh: 以實際產出除以潛在產出，再乘以 100。
+  logic_desc_en: Divide actual by potential output and multiply by 100.
+  edge_cases_zh: 潛在產出不可為零；需使用同一行業與期間口徑。
+  edge_cases_en: Potential output must not be zero; use the same industry and period.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 產能
+  - 周期
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-industrial-production
+  - macro-pmi
+interpretation:
+  standard_zh: 一般以 80% 以上為偏緊、70%–80% 為正常、低於 70% 為偏鬆；行業差異大。
+  standard_en: Above 80% is often tight, 70%–80% normal, and below 70% loose; industry differences are large.
+  short_term_zh: 利用率上升短期可能推高價格與投資需求。
+  short_term_en: Rising utilisation can raise prices and investment demand short term.
+  long_term_zh: 長期需與新增產能比較；高利用率未必持續。
+  long_term_en: Long-run analysis needs new capacity; high utilisation may not persist.
+version: '1.0'
+status: active
+key_terms:
+- term: Capacity util.
+  label_zh: 產能利用率
+  label_en: Capacity utilisation
+  definition_zh: 產能利用率以實際產出除以潛在產出，衡量工業部門的閒置程度，用於判斷周期與通脹壓力。
+  definition_en: Capacity utilisation divides actual by potential output to gauge idle capacity, the cycle, and inflation
+    pressure.

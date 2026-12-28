@@ -1,0 +1,77 @@
+id: macro-m2-growth
+slug: m2-growth
+name_zh: M2 增速 · M2 growth
+name_en: M2 growth
+abbr: M2 growth
+title_zh: M2 增速 · M2 growth
+title_en: M2 growth
+subtitle_zh: 月度／每日 · 貨幣、信貸與流動性
+subtitle_en: Monthly / daily · money, lending, and liquidity
+category: macro
+macro_group: money
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: M2 增速衡量廣義貨幣供給的同比變化。
+definition_en: M2 growth measures the year-over-year change in broad money.
+inputs:
+- key: current_m2
+  label_zh: 本期 M2
+  label_en: Current M2
+  unit: currency
+  placeholder_zh: 例如 108
+  placeholder_en: e.g. 108
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: prior_m2
+  label_zh: 上期 M2
+  label_en: Prior M2
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (current_m2 / prior_m2 - 1) * 100
+  latex: (current\_m2  \div  prior\_m2 - 1)  \times  100
+  logic_desc_zh: 以本期 M2 除以上期，減一後乘以 100。
+  logic_desc_en: Divide current by prior M2, subtract one, and multiply by 100.
+  edge_cases_zh: 上期 M2 不可為零；需使用同一口徑。
+  edge_cases_en: Prior M2 must not be zero; use the same basis.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - M2
+  - 廣義流動性
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-m1-growth
+  - macro-social-financing
+interpretation:
+  standard_zh: 沒有統一門檻；需與名義 GDP 與社融一起看。
+  standard_en: No universal threshold; compare with nominal GDP and social financing.
+  short_term_zh: M2 超預期短期可能支持流動性預期。
+  short_term_en: An M2 beat can support liquidity expectations short term.
+  long_term_zh: 長期需看資金活化與資產價格。
+  long_term_en: Long-run analysis needs money activation and asset prices.
+version: '1.0'
+status: active
+key_terms:
+- term: M2 growth
+  label_zh: M2 增速
+  label_en: M2 growth
+  definition_zh: M2 增速衡量廣義貨幣供給的同比變化。
+  definition_en: M2 growth measures the year-over-year change in broad money.

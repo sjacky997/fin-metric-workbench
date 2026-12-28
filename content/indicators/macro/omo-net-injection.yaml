@@ -1,0 +1,78 @@
+id: macro-omo-net-injection
+slug: omo-net-injection
+name_zh: 央行公開市場操作淨投放 · OMO net injection
+name_en: OMO net injection
+abbr: OMO net
+title_zh: 央行公開市場操作淨投放 · OMO net injection
+title_en: OMO net injection
+subtitle_zh: 月度／每日 · 貨幣、信貸與流動性
+subtitle_en: Monthly / daily · money, lending, and liquidity
+category: macro
+macro_group: money
+sector_tags: []
+indicator_types:
+- macro
+frequency: daily
+definition_zh: OMO 淨投放以投放減到期，衡量央行短期流動性調節方向。
+definition_en: OMO net injection subtracts maturities from injections to show short-term liquidity policy.
+inputs:
+- key: omo_injection
+  label_zh: 公開市場操作投放
+  label_en: OMO injection
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: omo_maturity
+  label_zh: 公開市場操作到期
+  label_en: OMO maturity
+  unit: currency
+  placeholder_zh: 例如 80
+  placeholder_en: e.g. 80
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: omo_injection - omo_maturity
+  latex: omo\_injection - omo\_maturity
+  logic_desc_zh: 以投放減到期。
+  logic_desc_en: Subtract maturities from injections.
+  edge_cases_zh: 需使用同一日期與同一工具範圍。
+  edge_cases_en: Use the same date and instrument scope.
+output:
+  unit: currency
+  precision: 0
+  currency: USD
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - OMO
+  - 流動性
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-dr007
+  - macro-excess-reserve-ratio
+interpretation:
+  standard_zh: 沒有統一門檻；淨投放為正代表流動性淨增加。
+  standard_en: No universal threshold; positive net injection means liquidity has increased.
+  short_term_zh: 淨投放增加短期可能緩和資金面。
+  short_term_en: Higher net injection can ease funding conditions short term.
+  long_term_zh: 長期需看政策利率與銀行信用投放。
+  long_term_en: Long-run analysis needs policy rates and bank lending.
+version: '1.0'
+status: active
+key_terms:
+- term: OMO net
+  label_zh: 公開市場操作淨投放
+  label_en: OMO net injection
+  definition_zh: OMO 淨投放以投放減到期，衡量央行短期流動性調節方向。
+  definition_en: OMO net injection subtracts maturities from injections to show short-term liquidity policy.

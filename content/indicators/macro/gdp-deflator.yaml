@@ -1,0 +1,77 @@
+id: macro-gdp-deflator
+slug: gdp-deflator
+name_zh: GDP 平減指數 · GDP deflator
+name_en: GDP deflator
+abbr: GDP deflator
+title_zh: GDP 平減指數 · GDP deflator
+title_en: GDP deflator
+subtitle_zh: 月度／季度 · 經濟增長與實體活動
+subtitle_en: Monthly / quarterly · growth and real activity
+category: macro
+macro_group: growth
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: GDP 平減指數覆蓋全部經濟活動的價格變動，比 CPI 更全面反映通脹壓力。
+definition_en: The GDP deflator covers price changes across the whole economy and is a broader inflation gauge than CPI.
+inputs:
+- key: current_deflator
+  label_zh: 本期平減指數
+  label_en: Current deflator
+  unit: number
+  placeholder_zh: 例如 102
+  placeholder_en: e.g. 102
+  required: true
+  step: any
+  input_mode: decimal
+- key: prior_deflator
+  label_zh: 上期平減指數
+  label_en: Prior deflator
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: (current_deflator / prior_deflator - 1) * 100
+  latex: (current\_deflator  \div  prior\_deflator - 1)  \times  100
+  logic_desc_zh: 以本期平減指數除以上期，減一後乘以 100。
+  logic_desc_en: Divide current by prior deflator, subtract one, and multiply by 100.
+  edge_cases_zh: 上期平減指數不可為零；需使用同一基期。
+  edge_cases_en: Prior deflator must not be zero; use the same base period.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 平減指數
+  - 通脹
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-gdp
+  - macro-cpi
+interpretation:
+  standard_zh: 沒有統一門檻；需與 CPI、PPI 與工資增長一起看。
+  standard_en: No universal threshold; compare with CPI, PPI, and wages.
+  short_term_zh: 平減指數上升短期可能提高名義增長與政策收緊預期。
+  short_term_en: A rising deflator can lift nominal growth and tightening expectations short term.
+  long_term_zh: 長期需看生產率與需求；平減指數與 CPI 的分歧反映結構差異。
+  long_term_en: Long-run analysis needs productivity and demand; divergence from CPI reflects structural differences.
+version: '1.0'
+status: active
+key_terms:
+- term: GDP deflator
+  label_zh: GDP 平減指數
+  label_en: GDP deflator
+  definition_zh: GDP 平減指數覆蓋全部經濟活動的價格變動，比 CPI 更全面反映通脹壓力。
+  definition_en: The GDP deflator covers price changes across the whole economy and is a broader inflation gauge than CPI.

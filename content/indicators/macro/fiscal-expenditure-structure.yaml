@@ -1,0 +1,98 @@
+id: macro-fiscal-expenditure-structure
+slug: fiscal-expenditure-structure
+name_zh: 財政支出結構 · Fiscal expenditure structure
+name_en: Fiscal expenditure structure
+abbr: Spending mix
+title_zh: 財政支出結構 · Fiscal expenditure structure
+title_en: Fiscal expenditure structure
+subtitle_zh: 月度／季度 · 財政政策
+subtitle_en: Monthly / quarterly · fiscal policy
+category: macro
+macro_group: fiscal
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 財政支出結構以基建、社保與轉移支付合計占總支出比重，衡量財政脈衝的行業分佈。
+definition_en: Fiscal expenditure structure measures the combined infrastructure, social-security, and transfer share of total
+  spending to show the sectoral impulse.
+inputs:
+- key: infrastructure_expenditure
+  label_zh: 基建支出
+  label_en: Infrastructure spending
+  unit: currency
+  placeholder_zh: 例如 200
+  placeholder_en: e.g. 200
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: social_security_expenditure
+  label_zh: 社保支出
+  label_en: Social security spending
+  unit: currency
+  placeholder_zh: 例如 150
+  placeholder_en: e.g. 150
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: transfer_payments
+  label_zh: 轉移支付
+  label_en: Transfer payments
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_expenditure
+  label_zh: 財政支出總額
+  label_en: Total fiscal expenditure
+  unit: currency
+  placeholder_zh: 例如 700
+  placeholder_en: e.g. 700
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (infrastructure_expenditure + social_security_expenditure + transfer_payments) / total_expenditure * 100
+  latex: (infrastructure\_expenditure + social\_security\_expenditure + transfer\_payments)  \div  total\_expenditure  \times  100
+  logic_desc_zh: 以三類支出相加，除以總支出，再乘以 100。
+  logic_desc_en: Add the three categories, divide by total spending, and multiply by 100.
+  edge_cases_zh: 總支出不可為零；三項分類需與預算口徑一致。
+  edge_cases_en: Total spending must not be zero; categories must match the budget basis.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 支出結構
+  - 財政
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-fiscal-expenditure-growth
+  - macro-gdp
+interpretation:
+  standard_zh: 沒有統一門檻；基建占比高代表投資脈衝，社保與轉移支付占比高代表消費與民生支持。
+  standard_en: No universal threshold; a high infrastructure share means an investment impulse, while social security and
+    transfers support consumption.
+  short_term_zh: 基建占比上升短期可能支持投資品需求。
+  short_term_en: A rising infrastructure share can support investment demand short term.
+  long_term_zh: 長期需看支出效率與結構轉型。
+  long_term_en: Long-run analysis needs spending efficiency and structural transition.
+version: '1.0'
+status: active
+key_terms:
+- term: Spending mix
+  label_zh: 財政支出結構
+  label_en: Fiscal expenditure structure
+  definition_zh: 財政支出結構以基建、社保與轉移支付合計占總支出比重，衡量財政脈衝的行業分佈。
+  definition_en: Fiscal expenditure structure measures the combined infrastructure, social-security, and transfer share of
+    total spending to show the sectoral impulse.

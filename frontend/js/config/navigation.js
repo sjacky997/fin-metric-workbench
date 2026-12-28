@@ -33,6 +33,18 @@
     { id: 'other', label_zh: '其他市場指標', label_en: 'Other market metrics' }
   ];
 
+  var macroGroups = [
+    { id: 'all', label_zh: '全部宏觀', label_en: 'All macro' },
+    { id: 'growth', label_zh: '經濟增長與實體活動', label_en: 'Growth and real activity' },
+    { id: 'prices', label_zh: '價格與通脹', label_en: 'Prices and inflation' },
+    { id: 'money', label_zh: '貨幣、信貸與流動性', label_en: 'Money, lending, and liquidity' },
+    { id: 'fiscal', label_zh: '財政政策', label_en: 'Fiscal policy' },
+    { id: 'labor', label_zh: '就業與勞動市場', label_en: 'Employment and labour' },
+    { id: 'trade', label_zh: '對外貿易與國際收支', label_en: 'Trade and international payments' },
+    { id: 'property', label_zh: '房地產與資產價格', label_en: 'Real estate and asset prices' },
+    { id: 'markets', label_zh: '金融市場與風險偏好', label_en: 'Financial markets and risk appetite' }
+  ];
+
   var technicalGroups = [
     { id: 'all', label_zh: '全部技術', label_en: 'All technical' },
     { id: 'trend', label_zh: '趨勢與均線', label_en: 'Trend & moving averages' },
@@ -174,6 +186,7 @@
     categories: categories,
     views: views,
     valuationGroups: valuationGroups,
+    macroGroups: macroGroups,
     technicalGroups: technicalGroups,
     caseTypes: caseTypes,
     headerLinks: headerLinks,
@@ -184,6 +197,9 @@
     getCategory: getCategory,
     getView: getView,
     getValuationGroup: getValuationGroup,
+    getMacroGroup: function (id) {
+      return findIn(macroGroups, id) || macroGroups[0];
+    },
     getTechnicalGroup: function (id) {
       return findIn(technicalGroups, id) || technicalGroups[0];
     },

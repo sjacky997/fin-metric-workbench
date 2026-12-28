@@ -1,0 +1,77 @@
+id: macro-export-growth
+slug: export-growth
+name_zh: 出口增速 · Export growth
+name_en: Export growth
+abbr: Export growth
+title_zh: 出口增速 · Export growth
+title_en: Export growth
+subtitle_zh: 月度 · 對外貿易與國際收支
+subtitle_en: Monthly · trade and international payments
+category: macro
+macro_group: trade
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 出口增速衡量外需變化，需區分美元與人民幣口徑及價格與量的貢獻。
+definition_en: Export growth measures external demand and should be read by currency basis and price-versus-volume contribution.
+inputs:
+- key: current_exports
+  label_zh: 本期出口
+  label_en: Current exports
+  unit: currency
+  placeholder_zh: 例如 105
+  placeholder_en: e.g. 105
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: prior_exports
+  label_zh: 上期出口
+  label_en: Prior exports
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (current_exports / prior_exports - 1) * 100
+  latex: (current\_exports  \div  prior\_exports - 1)  \times  100
+  logic_desc_zh: 以本期出口除以上期，減一後乘以 100。
+  logic_desc_en: Divide current by prior exports, subtract one, and multiply by 100.
+  edge_cases_zh: 上期出口不可為零；需注意幣種與價格因素。
+  edge_cases_en: Prior exports must not be zero; watch currency and prices.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 出口
+  - 外需
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-import-growth
+  - macro-trade-balance
+interpretation:
+  standard_zh: 沒有統一門檻；需看全球需求、匯率與基期。
+  standard_en: No universal threshold; global demand, currency, and base effects matter.
+  short_term_zh: 出口改善短期可能支持製造業與匯率。
+  short_term_en: Improving exports can support manufacturing and the currency short term.
+  long_term_zh: 長期需看產業升級與贸易夥伴需求。
+  long_term_en: Long-run analysis needs industrial upgrading and trading-partner demand.
+version: '1.0'
+status: active
+key_terms:
+- term: Export growth
+  label_zh: 出口增速
+  label_en: Export growth
+  definition_zh: 出口增速衡量外需變化，需區分美元與人民幣口徑及價格與量的貢獻。
+  definition_en: Export growth measures external demand and should be read by currency basis and price-versus-volume contribution.

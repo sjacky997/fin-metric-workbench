@@ -82,3 +82,16 @@ key_terms:
   definition_zh: 唐奇安通道以 N 期最高與最低價建立上下軌；此卡計算通道寬度，突破上軌或跌破下軌常用於趨勢。
   definition_en: Donchian channels use the N-period highest high and lowest low; this card calculates channel width. Breaks
     above the upper or below the lower band are commonly used for trend entries.
+signal_guide:
+- title_zh: 突破與假突破
+  title_en: Breakout and false breakout
+  points:
+  - point_zh: 突破 N 期高點為突破做多訊號，跌破 N 期低點為做空／止損訊號。
+    point_en: A break above the N-period high is a long breakout and below the N-period low a short or stop signal.
+  - point_zh: 突破後迅速收回區間內為假突破，常反向成為止損或反轉訊號。
+    point_en: A quick return inside the range after a breakout is a false breakout and can become a stop or reversal signal.
+- title_zh: 支撐／阻力回測
+  title_en: Support/resistance retest
+  points:
+  - point_zh: 突破後回測不破為確認；跌破後反彈不過為壓力確認。
+    point_en: A retest of a breakout that holds confirms it; a failed rebound after a breakdown confirms resistance.

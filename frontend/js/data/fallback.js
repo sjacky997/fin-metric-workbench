@@ -2,10 +2,1423 @@
   'use strict';
   global.FM_FALLBACK_DATA = {
   "meta": {
-    "indicator_count": 168,
+    "indicator_count": 237,
     "case_count": 3
   },
   "indicators": [
+    {
+      "id": "macro-70-city-new-home-price",
+      "slug": "70-city-new-home-price",
+      "name_zh": "70 大中城市新房價格指數 · 70-city new-home prices",
+      "name_en": "70-city new-home price index",
+      "abbr": "New home prices",
+      "title_zh": "70 大中城市新房價格指數 · 70-city new-home prices",
+      "title_en": "70-city new-home price index",
+      "subtitle_zh": "月度 · 房地產與資產價格",
+      "subtitle_en": "Monthly · real estate and asset prices",
+      "category": "macro",
+      "macro_group": "property",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "70 大中城市新房價格指數衡量新房價格變化，是房地產價格端的核心指標。",
+      "definition_en": "The 70-city new-home price index measures new-home price changes and is a core property price indicator.",
+      "inputs": [
+        {
+          "key": "current_index",
+          "label_zh": "本期新房價格指數",
+          "label_en": "Current new-home price index",
+          "unit": "number",
+          "placeholder_zh": "例如 102",
+          "placeholder_en": "e.g. 102",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "base_index",
+          "label_zh": "基期指數",
+          "label_en": "Base index",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_index / base_index - 1) * 100",
+        "latex": "(current\\_index  \\div  base\\_index - 1)  \\times  100",
+        "logic_desc_zh": "以本期指數除以基期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by base index, subtract one, and multiply by 100.",
+        "edge_cases_zh": "基期不可為零；需注意城市層級與統計口徑。",
+        "edge_cases_en": "Base must not be zero; watch city segments and coverage changes."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "房價",
+          "新房"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-70-city-resale-price",
+          "macro-mortgage-rate"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看一二線與三四線分化。",
+        "standard_en": "No universal threshold; watch divergence across city segments.",
+        "short_term_zh": "房價轉正短期可能支持地產鏈與財富效應。",
+        "short_term_en": "House prices turning positive can support the property chain and wealth effects short term.",
+        "long_term_zh": "長期需看人口、收入與庫存。",
+        "long_term_en": "Long-run analysis needs population, income, and inventory."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "New home prices",
+          "label_zh": "70 大中城市新房價格指數",
+          "label_en": "70-city new-home price index",
+          "definition_zh": "70 大中城市新房價格指數衡量新房價格變化，是房地產價格端的核心指標。",
+          "definition_en": "The 70-city new-home price index measures new-home price changes and is a core property price indicator."
+        }
+      ]
+    },
+    {
+      "id": "macro-70-city-resale-price",
+      "slug": "70-city-resale-price",
+      "name_zh": "70 大中城市二手房價格指數 · 70-city resale prices",
+      "name_en": "70-city resale price index",
+      "abbr": "Resale prices",
+      "title_zh": "70 大中城市二手房價格指數 · 70-city resale prices",
+      "title_en": "70-city resale price index",
+      "subtitle_zh": "月度 · 房地產與資產價格",
+      "subtitle_en": "Monthly · real estate and asset prices",
+      "category": "macro",
+      "macro_group": "property",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "70 大中城市二手房價格指數衡量二手房價格變化，二手房價格環比轉正通常被視為修復的先行信號。",
+      "definition_en": "The 70-city resale price index measures resale price changes; resale prices turning positive is often seen as a leading recovery signal.",
+      "inputs": [
+        {
+          "key": "current_index",
+          "label_zh": "本期二手房價指數",
+          "label_en": "Current resale price index",
+          "unit": "number",
+          "placeholder_zh": "例如 101",
+          "placeholder_en": "e.g. 101",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "base_index",
+          "label_zh": "基期指數",
+          "label_en": "Base index",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_index / base_index - 1) * 100",
+        "latex": "(current\\_index  \\div  base\\_index - 1)  \\times  100",
+        "logic_desc_zh": "以本期指數除以基期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by base index, subtract one, and multiply by 100.",
+        "edge_cases_zh": "基期不可為零；需注意城市與統計口徑。",
+        "edge_cases_en": "Base must not be zero; watch city coverage."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "二手房價",
+          "房價"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-70-city-new-home-price",
+          "macro-mortgage-rate"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；二手房價格通常比新房更敏感。",
+        "standard_en": "No universal threshold; resale prices are usually more sensitive than new-home prices.",
+        "short_term_zh": "二手房價轉正短期可能改善購房預期。",
+        "short_term_en": "Resale prices turning positive can improve purchase expectations short term.",
+        "long_term_zh": "長期需看人口與房價收入比。",
+        "long_term_en": "Long-run analysis needs population and price-to-income ratios."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Resale prices",
+          "label_zh": "70 大中城市二手房價格指數",
+          "label_en": "70-city resale price index",
+          "definition_zh": "70 大中城市二手房價格指數衡量二手房價格變化，二手房價格環比轉正通常被視為修復的先行信號。",
+          "definition_en": "The 70-city resale price index measures resale price changes; resale prices turning positive is often seen as a leading recovery signal."
+        }
+      ]
+    },
+    {
+      "id": "macro-average-hourly-earnings",
+      "slug": "average-hourly-earnings",
+      "name_zh": "平均時薪增速 · Average hourly earnings growth",
+      "name_en": "Average hourly earnings growth",
+      "abbr": "AHE growth",
+      "title_zh": "平均時薪增速 · Average hourly earnings growth",
+      "title_en": "Average hourly earnings growth",
+      "subtitle_zh": "月度／每週 · 就業與勞動市場",
+      "subtitle_en": "Monthly / weekly · employment and labour",
+      "category": "macro",
+      "macro_group": "labor",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "平均時薪增速衡量薪資通脹，與核心服務通脹密切相關。",
+      "definition_en": "Average hourly earnings growth measures wage inflation and is closely linked to core services inflation.",
+      "inputs": [
+        {
+          "key": "current_earnings",
+          "label_zh": "本期平均時薪",
+          "label_en": "Current average hourly earnings",
+          "unit": "currency",
+          "placeholder_zh": "例如 31",
+          "placeholder_en": "e.g. 31",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_earnings",
+          "label_zh": "上期平均時薪",
+          "label_en": "Prior average hourly earnings",
+          "unit": "currency",
+          "placeholder_zh": "例如 30",
+          "placeholder_en": "e.g. 30",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_earnings / prior_earnings - 1) * 100",
+        "latex": "(current\\_earnings  \\div  prior\\_earnings - 1)  \\times  100",
+        "logic_desc_zh": "以本期時薪除以上期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by prior hourly earnings, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期時薪不可為零；需注意構成與季節性。",
+        "edge_cases_en": "Prior earnings must not be zero; watch composition and seasonality."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "時薪",
+          "薪資通脹"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-core-cpi",
+          "macro-nonfarm-payrolls"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與生產率與服務通脹一起看。",
+        "standard_en": "No universal threshold; compare with productivity and services inflation.",
+        "short_term_zh": "時薪超預期短期可能推高服務通脹與利率預期。",
+        "short_term_en": "An earnings beat can raise services-inflation and rate expectations short term.",
+        "long_term_zh": "長期需看生產率與勞動供給。",
+        "long_term_en": "Long-run analysis needs productivity and labour supply."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "AHE growth",
+          "label_zh": "平均時薪增速",
+          "label_en": "Average hourly earnings growth",
+          "definition_zh": "平均時薪增速衡量薪資通脹，與核心服務通脹密切相關。",
+          "definition_en": "Average hourly earnings growth measures wage inflation and is closely linked to core services inflation."
+        }
+      ]
+    },
+    {
+      "id": "macro-bond-spread",
+      "slug": "bond-spread",
+      "name_zh": "信用利差 · Corporate bond spread",
+      "name_en": "Corporate bond spread",
+      "abbr": "Bond spread",
+      "title_zh": "信用利差 · Corporate bond spread",
+      "title_en": "Corporate bond spread",
+      "subtitle_zh": "每日／月度 · 金融市場與風險偏好",
+      "subtitle_en": "Daily / monthly · financial markets and risk appetite",
+      "category": "macro",
+      "macro_group": "markets",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "daily",
+      "definition_zh": "信用利差以企業債或城投債收益率減國債收益率，衡量違約風險與風險偏好。",
+      "definition_en": "The corporate bond spread subtracts government yields from corporate or local financing yields to measure default risk and risk appetite.",
+      "inputs": [
+        {
+          "key": "corporate_bond_yield",
+          "label_zh": "企業債收益率",
+          "label_en": "Corporate bond yield",
+          "unit": "percent",
+          "placeholder_zh": "例如 4.5",
+          "placeholder_en": "e.g. 4.5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "government_bond_yield",
+          "label_zh": "國債收益率",
+          "label_en": "Government bond yield",
+          "unit": "percent",
+          "placeholder_zh": "例如 3.0",
+          "placeholder_en": "e.g. 3.0",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "corporate_bond_yield - government_bond_yield",
+        "latex": "corporate\\_bond\\_yield - government\\_bond\\_yield",
+        "logic_desc_zh": "以企業債收益率減國債收益率。",
+        "logic_desc_en": "Subtract the government bond yield from the corporate bond yield.",
+        "edge_cases_zh": "需使用同一期限與同一信用等級。",
+        "edge_cases_en": "Use the same maturity and rating."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "信用利差",
+          "風險偏好"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-treasury-yield",
+          "macro-dxy"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；利差走闊通常代表風險偏好下降與融資收緊。",
+        "standard_en": "No universal threshold; widening spreads usually mean lower risk appetite and tighter financing.",
+        "short_term_zh": "利差快速走闊短期可能壓制風險資產。",
+        "short_term_en": "Rapid spread widening can pressure risk assets short term.",
+        "long_term_zh": "長期需看信用周期與違約率。",
+        "long_term_en": "Long-run analysis needs the lending cycle and default rates."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Bond spread",
+          "label_zh": "信用利差",
+          "label_en": "Corporate bond spread",
+          "definition_zh": "信用利差以企業債或城投債收益率減國債收益率，衡量違約風險與風險偏好。",
+          "definition_en": "The corporate bond spread subtracts government yields from corporate or local financing yields to measure default risk and risk appetite."
+        }
+      ]
+    },
+    {
+      "id": "macro-breakeven-inflation",
+      "slug": "breakeven-inflation",
+      "name_zh": "盈虧平衡通脹率 · Breakeven inflation",
+      "name_en": "Breakeven inflation",
+      "abbr": "Breakeven",
+      "title_zh": "盈虧平衡通脹率 · Breakeven inflation",
+      "title_en": "Breakeven inflation",
+      "subtitle_zh": "月度 · 價格與通脹",
+      "subtitle_en": "Monthly · prices and inflation",
+      "category": "macro",
+      "macro_group": "prices",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "盈虧平衡通脹率以名義與實際國債收益率之差，反映市場隱含的未來通脹路徑。",
+      "definition_en": "Breakeven inflation is the gap between nominal and real government bond yields, reflecting market-implied inflation.",
+      "inputs": [
+        {
+          "key": "nominal_yield",
+          "label_zh": "名義國債收益率",
+          "label_en": "Nominal government bond yield",
+          "unit": "percent",
+          "placeholder_zh": "例如 4",
+          "placeholder_en": "e.g. 4",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "real_yield",
+          "label_zh": "實際收益率",
+          "label_en": "Real yield",
+          "unit": "percent",
+          "placeholder_zh": "例如 1.5",
+          "placeholder_en": "e.g. 1.5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "nominal_yield - real_yield",
+        "latex": "nominal\\_yield - real\\_yield",
+        "logic_desc_zh": "以名義收益率減實際收益率。",
+        "logic_desc_en": "Subtract real yield from nominal yield.",
+        "edge_cases_zh": "需使用同一期限與同一市場的收益率。",
+        "edge_cases_en": "Use the same maturity and market for both yields."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "通脹預期",
+          "國債"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-treasury-yield",
+          "macro-core-cpi"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與歷史區間與通脹目標比較。",
+        "standard_en": "No universal threshold; compare with history and the inflation target.",
+        "short_term_zh": "盈虧平衡上升短期可能推高利率預期。",
+        "short_term_en": "Rising breakeven inflation can raise rate expectations short term.",
+        "long_term_zh": "長期需看流動性溢價與政策可信度。",
+        "long_term_en": "Long-run analysis needs liquidity premium and policy credibility."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Breakeven",
+          "label_zh": "盈虧平衡通脹率",
+          "label_en": "Breakeven inflation",
+          "definition_zh": "盈虧平衡通脹率以名義與實際國債收益率之差，反映市場隱含的未來通脹路徑。",
+          "definition_en": "Breakeven inflation is the gap between nominal and real government bond yields, reflecting market-implied inflation."
+        }
+      ]
+    },
+    {
+      "id": "macro-capacity-utilization",
+      "slug": "capacity-utilization",
+      "name_zh": "產能利用率 · Capacity utilisation",
+      "name_en": "Capacity utilisation",
+      "abbr": "Capacity util.",
+      "title_zh": "產能利用率 · Capacity utilisation",
+      "title_en": "Capacity utilisation",
+      "subtitle_zh": "月度／季度 · 經濟增長與實體活動",
+      "subtitle_en": "Monthly / quarterly · growth and real activity",
+      "category": "macro",
+      "macro_group": "growth",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "產能利用率以實際產出除以潛在產出，衡量工業部門的閒置程度，用於判斷周期與通脹壓力。",
+      "definition_en": "Capacity utilisation divides actual by potential output to gauge idle capacity, the cycle, and inflation pressure.",
+      "inputs": [
+        {
+          "key": "actual_output",
+          "label_zh": "實際產出",
+          "label_en": "Actual output",
+          "unit": "number",
+          "placeholder_zh": "例如 82",
+          "placeholder_en": "e.g. 82",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "potential_output",
+          "label_zh": "潛在產出",
+          "label_en": "Potential output",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "actual_output / potential_output * 100",
+        "latex": "actual\\_output  \\div  potential\\_output  \\times  100",
+        "logic_desc_zh": "以實際產出除以潛在產出，再乘以 100。",
+        "logic_desc_en": "Divide actual by potential output and multiply by 100.",
+        "edge_cases_zh": "潛在產出不可為零；需使用同一行業與期間口徑。",
+        "edge_cases_en": "Potential output must not be zero; use the same industry and period."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "產能",
+          "周期"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-industrial-production",
+          "macro-pmi"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以 80% 以上為偏緊、70%–80% 為正常、低於 70% 為偏鬆；行業差異大。",
+        "standard_en": "Above 80% is often tight, 70%–80% normal, and below 70% loose; industry differences are large.",
+        "short_term_zh": "利用率上升短期可能推高價格與投資需求。",
+        "short_term_en": "Rising utilisation can raise prices and investment demand short term.",
+        "long_term_zh": "長期需與新增產能比較；高利用率未必持續。",
+        "long_term_en": "Long-run analysis needs new capacity; high utilisation may not persist."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Capacity util.",
+          "label_zh": "產能利用率",
+          "label_en": "Capacity utilisation",
+          "definition_zh": "產能利用率以實際產出除以潛在產出，衡量工業部門的閒置程度，用於判斷周期與通脹壓力。",
+          "definition_en": "Capacity utilisation divides actual by potential output to gauge idle capacity, the cycle, and inflation pressure."
+        }
+      ]
+    },
+    {
+      "id": "macro-capital-financial-account",
+      "slug": "capital-financial-account",
+      "name_zh": "資本與金融帳戶差額 · Capital and financial account",
+      "name_en": "Capital and financial account",
+      "abbr": "Capital account",
+      "title_zh": "資本與金融帳戶差額 · Capital and financial account",
+      "title_en": "Capital and financial account",
+      "subtitle_zh": "月度 · 對外貿易與國際收支",
+      "subtitle_en": "Monthly · trade and international payments",
+      "category": "macro",
+      "macro_group": "trade",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "資本與金融帳戶差額以直接投資、證券投資與其他投資加總，判斷資本流動的性質。",
+      "definition_en": "The capital and financial account sums direct, portfolio, and other investment to identify the nature of capital flows.",
+      "inputs": [
+        {
+          "key": "direct_investment",
+          "label_zh": "直接投資",
+          "label_en": "Direct investment",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "portfolio_investment",
+          "label_zh": "證券投資",
+          "label_en": "Portfolio investment",
+          "unit": "currency",
+          "placeholder_zh": "例如 50",
+          "placeholder_en": "e.g. 50",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "other_investment",
+          "label_zh": "其他投資",
+          "label_en": "Other investment",
+          "unit": "currency",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "direct_investment + portfolio_investment + other_investment",
+        "latex": "direct\\_investment + portfolio\\_investment + other\\_investment",
+        "logic_desc_zh": "將三類投資相加。",
+        "logic_desc_en": "Add the three investment categories.",
+        "edge_cases_zh": "需注意方向與估值效應；不同國家口徑可能不同。",
+        "edge_cases_en": "Watch signs and valuation effects; bases differ across countries."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "資本帳",
+          "直接投資",
+          "證券投資"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-fx-reserves",
+          "macro-current-account-gdp"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "直接投資較穩定，證券投資較敏感；需看結構而非只看總量。",
+        "standard_en": "Direct investment is more stable and portfolio investment more sensitive; examine composition, not only the total.",
+        "short_term_zh": "證券投資流出短期可能加大匯率與流動性壓力。",
+        "short_term_en": "Portfolio outflows can increase currency and liquidity pressure short term.",
+        "long_term_zh": "長期需看投資環境與外部失衡。",
+        "long_term_en": "Long-run analysis needs the investment climate and external imbalance."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Capital account",
+          "label_zh": "資本與金融帳戶差額",
+          "label_en": "Capital and financial account",
+          "definition_zh": "資本與金融帳戶差額以直接投資、證券投資與其他投資加總，判斷資本流動的性質。",
+          "definition_en": "The capital and financial account sums direct, portfolio, and other investment to identify the nature of capital flows."
+        }
+      ]
+    },
+    {
+      "id": "macro-china-vix",
+      "slug": "china-vix",
+      "name_zh": "中國波指 · China VIX",
+      "name_en": "China VIX",
+      "abbr": "China VIX",
+      "title_zh": "中國波指 · China VIX",
+      "title_en": "China VIX",
+      "subtitle_zh": "每日／月度 · 金融市場與風險偏好",
+      "subtitle_en": "Daily / monthly · financial markets and risk appetite",
+      "category": "macro",
+      "macro_group": "markets",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "daily",
+      "definition_zh": "中國波指衡量 A 股市場的隱含波動率，是境內風險偏好的高頻指標。",
+      "definition_en": "China VIX measures implied volatility in A-shares and is a high-frequency domestic risk-appetite gauge.",
+      "inputs": [
+        {
+          "key": "china_vix",
+          "label_zh": "中國波指",
+          "label_en": "China VIX",
+          "unit": "number",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "china_vix",
+        "latex": "china\\_vix",
+        "logic_desc_zh": "直接使用中國波指。",
+        "logic_desc_en": "Use the China VIX directly.",
+        "edge_cases_zh": "需注意合約期限與流動性。",
+        "edge_cases_en": "Watch contract tenor and liquidity."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "中國波指",
+          "隱含波動"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-vix",
+          "macro-equity-risk-premium"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與歷史區間比較。",
+        "standard_en": "No universal threshold; compare with history.",
+        "short_term_zh": "波指上升短期可能壓制風險偏好。",
+        "short_term_en": "Rising VIX can pressure risk appetite short term.",
+        "long_term_zh": "長期需看波動率周期。",
+        "long_term_en": "Long-run analysis needs volatility cycles."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "China VIX",
+          "label_zh": "中國波指",
+          "label_en": "China VIX",
+          "definition_zh": "中國波指衡量 A 股市場的隱含波動率，是境內風險偏好的高頻指標。",
+          "definition_en": "China VIX measures implied volatility in A-shares and is a high-frequency domestic risk-appetite gauge."
+        }
+      ]
+    },
+    {
+      "id": "macro-commercial-housing-sales-area",
+      "slug": "commercial-housing-sales-area",
+      "name_zh": "商品房銷售面積 · Commercial housing sales area",
+      "name_en": "Commercial housing sales area",
+      "abbr": "Sales area",
+      "title_zh": "商品房銷售面積 · Commercial housing sales area",
+      "title_en": "Commercial housing sales area",
+      "subtitle_zh": "月度 · 房地產與資產價格",
+      "subtitle_en": "Monthly · real estate and asset prices",
+      "category": "macro",
+      "macro_group": "property",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "商品房銷售面積衡量房地產銷售的量，需區分城市層級與口徑。",
+      "definition_en": "Commercial housing sales area measures property sales volume and should be read by city segment and coverage.",
+      "inputs": [
+        {
+          "key": "current_area",
+          "label_zh": "本期銷售面積",
+          "label_en": "Current sales area",
+          "unit": "number",
+          "placeholder_zh": "例如 105",
+          "placeholder_en": "e.g. 105",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_area",
+          "label_zh": "上期銷售面積",
+          "label_en": "Prior sales area",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_area / prior_area - 1) * 100",
+        "latex": "(current\\_area  \\div  prior\\_area - 1)  \\times  100",
+        "logic_desc_zh": "以本期面積除以上期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by prior area, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期面積不可為零；需注意統計口徑與基期。",
+        "edge_cases_en": "Prior area must not be zero; watch coverage and base effects."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "房地產銷售",
+          "面積"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-commercial-housing-sales-value",
+          "macro-real-estate-investment-growth"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；銷售面積回升代表地產鏈需求改善。",
+        "standard_en": "No universal threshold; recovering sales area signals better property-chain demand.",
+        "short_term_zh": "銷售面積改善短期可能支持地產鏈。",
+        "short_term_en": "Improving sales area can support the property chain short term.",
+        "long_term_zh": "長期需看人口與城鎮化。",
+        "long_term_en": "Long-run analysis needs population and urbanisation."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Sales area",
+          "label_zh": "商品房銷售面積",
+          "label_en": "Commercial housing sales area",
+          "definition_zh": "商品房銷售面積衡量房地產銷售的量，需區分城市層級與口徑。",
+          "definition_en": "Commercial housing sales area measures property sales volume and should be read by city segment and coverage."
+        }
+      ]
+    },
+    {
+      "id": "macro-commercial-housing-sales-value",
+      "slug": "commercial-housing-sales-value",
+      "name_zh": "商品房銷售額 · Commercial housing sales value",
+      "name_en": "Commercial housing sales value",
+      "abbr": "Sales value",
+      "title_zh": "商品房銷售額 · Commercial housing sales value",
+      "title_en": "Commercial housing sales value",
+      "subtitle_zh": "月度 · 房地產與資產價格",
+      "subtitle_en": "Monthly · real estate and asset prices",
+      "category": "macro",
+      "macro_group": "property",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "商品房銷售額衡量房地產銷售的金額，與銷售面積一起可判斷價格與量的貢獻。",
+      "definition_en": "Commercial housing sales value measures property sales value and, with sales area, shows price and volume effects.",
+      "inputs": [
+        {
+          "key": "current_value",
+          "label_zh": "本期銷售額",
+          "label_en": "Current sales value",
+          "unit": "currency",
+          "placeholder_zh": "例如 105",
+          "placeholder_en": "e.g. 105",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_value",
+          "label_zh": "上期銷售額",
+          "label_en": "Prior sales value",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_value / prior_value - 1) * 100",
+        "latex": "(current\\_value  \\div  prior\\_value - 1)  \\times  100",
+        "logic_desc_zh": "以本期銷售額除以上期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by prior sales value, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期銷售額不可為零；需注意價格與區域結構。",
+        "edge_cases_en": "Prior sales value must not be zero; watch price and regional mix."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "房地產銷售",
+          "金額"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-commercial-housing-sales-area",
+          "macro-real-estate-investment-growth"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；金額與面積的差異反映均價變化。",
+        "standard_en": "No universal threshold; divergence from area reflects average price changes.",
+        "short_term_zh": "銷售額改善短期可能支持現金流與投資。",
+        "short_term_en": "Improving sales value can support cash flow and investment short term.",
+        "long_term_zh": "長期需看價格與銷售持續性。",
+        "long_term_en": "Long-run analysis needs price and sales durability."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Sales value",
+          "label_zh": "商品房銷售額",
+          "label_en": "Commercial housing sales value",
+          "definition_zh": "商品房銷售額衡量房地產銷售的金額，與銷售面積一起可判斷價格與量的貢獻。",
+          "definition_en": "Commercial housing sales value measures property sales value and, with sales area, shows price and volume effects."
+        }
+      ]
+    },
+    {
+      "id": "macro-completions",
+      "slug": "completions",
+      "name_zh": "竣工面積 · Completions",
+      "name_en": "Completions",
+      "abbr": "Completions",
+      "title_zh": "竣工面積 · Completions",
+      "title_en": "Completions",
+      "subtitle_zh": "月度 · 房地產與資產價格",
+      "subtitle_en": "Monthly · real estate and asset prices",
+      "category": "macro",
+      "macro_group": "property",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "竣工面積是供給鏈的後端，影響交付與地產銷售。",
+      "definition_en": "Completions are the back end of the supply chain and affect delivery and property sales.",
+      "inputs": [
+        {
+          "key": "completions_area",
+          "label_zh": "竣工面積",
+          "label_en": "Completions area",
+          "unit": "number",
+          "placeholder_zh": "例如 2,000",
+          "placeholder_en": "e.g. 2,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "completions_area",
+        "latex": "completions\\_area",
+        "logic_desc_zh": "直接使用竣工面積。",
+        "logic_desc_en": "Use completions area directly.",
+        "edge_cases_zh": "需使用同一口徑與期間。",
+        "edge_cases_en": "Use the same basis and period."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0,
+        "suffix_zh": "萬平方公尺",
+        "suffix_en": "10k sqm"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "竣工",
+          "交付"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-new-starts",
+          "macro-construction-area"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；竣工回升可能支持交付與家居需求。",
+        "standard_en": "No universal threshold; recovering completions can support delivery and home-furnishing demand.",
+        "short_term_zh": "竣工改善短期可能減少交付風險。",
+        "short_term_en": "Improving completions can reduce delivery risk short term.",
+        "long_term_zh": "長期需看新開工與施工的可持續性。",
+        "long_term_en": "Long-run analysis needs starts and construction sustainability."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Completions",
+          "label_zh": "竣工面積",
+          "label_en": "Completions",
+          "definition_zh": "竣工面積是供給鏈的後端，影響交付與地產銷售。",
+          "definition_en": "Completions are the back end of the supply chain and affect delivery and property sales."
+        }
+      ]
+    },
+    {
+      "id": "macro-construction-area",
+      "slug": "construction-area",
+      "name_zh": "施工面積 · Construction area",
+      "name_en": "Construction area",
+      "abbr": "Construction area",
+      "title_zh": "施工面積 · Construction area",
+      "title_en": "Construction area",
+      "subtitle_zh": "月度 · 房地產與資產價格",
+      "subtitle_en": "Monthly · real estate and asset prices",
+      "category": "macro",
+      "macro_group": "property",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "施工面積是供給鏈的中段，連接新開工與竣工。",
+      "definition_en": "Construction area is the middle of the supply chain, linking new starts and completions.",
+      "inputs": [
+        {
+          "key": "construction_area",
+          "label_zh": "施工面積",
+          "label_en": "Construction area",
+          "unit": "number",
+          "placeholder_zh": "例如 8,000",
+          "placeholder_en": "e.g. 8,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "construction_area",
+        "latex": "construction\\_area",
+        "logic_desc_zh": "直接使用施工面積。",
+        "logic_desc_en": "Use construction area directly.",
+        "edge_cases_zh": "需使用同一口徑與期間。",
+        "edge_cases_en": "Use the same basis and period."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0,
+        "suffix_zh": "萬平方公尺",
+        "suffix_en": "10k sqm"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "施工",
+          "房地產供給"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-new-starts",
+          "macro-completions"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與新開工和竣工一起看。",
+        "standard_en": "No universal threshold; read with new starts and completions.",
+        "short_term_zh": "施工面積回升短期可能支持建材需求。",
+        "short_term_en": "Recovering construction area can support materials demand short term.",
+        "long_term_zh": "長期需看竣工與交付。",
+        "long_term_en": "Long-run analysis needs completions and delivery."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Construction area",
+          "label_zh": "施工面積",
+          "label_en": "Construction area",
+          "definition_zh": "施工面積是供給鏈的中段，連接新開工與竣工。",
+          "definition_en": "Construction area is the middle of the supply chain, linking new starts and completions."
+        }
+      ]
+    },
+    {
+      "id": "macro-consumer-inflation-expectations",
+      "slug": "consumer-inflation-expectations",
+      "name_zh": "消費者通脹預期 · Consumer inflation expectations",
+      "name_en": "Consumer inflation expectations",
+      "abbr": "Inflation expectations",
+      "title_zh": "消費者通脹預期 · Consumer inflation expectations",
+      "title_en": "Consumer inflation expectations",
+      "subtitle_zh": "月度 · 價格與通脹",
+      "subtitle_en": "Monthly · prices and inflation",
+      "category": "macro",
+      "macro_group": "prices",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "消費者通脹預期以調查得到的未來通脹率衡量家庭對價格路徑的預期。",
+      "definition_en": "Consumer inflation expectations measure surveyed households expected future inflation.",
+      "inputs": [
+        {
+          "key": "expected_inflation",
+          "label_zh": "預期未來一年通脹率",
+          "label_en": "Expected one-year inflation",
+          "unit": "percent",
+          "placeholder_zh": "例如 2.5",
+          "placeholder_en": "e.g. 2.5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "expected_inflation",
+        "latex": "expected\\_inflation",
+        "logic_desc_zh": "直接使用調查預期值。",
+        "logic_desc_en": "Use the survey expectation directly.",
+        "edge_cases_zh": "調查口徑與期間需一致；預期可能偏離實際。",
+        "edge_cases_en": "Keep survey basis and period consistent; expectations can deviate from outcomes."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "通脹預期",
+          "調查"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-cpi",
+          "macro-breakeven-inflation"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；明顯高於實際通脹可能增加工資與價格壓力。",
+        "standard_en": "No universal threshold; expectations well above actual inflation can add wage and price pressure.",
+        "short_term_zh": "預期上升短期可能影響消費與議價。",
+        "short_term_en": "Rising expectations can affect spending and bargaining short term.",
+        "long_term_zh": "長期需看央行可信度與供給衝擊。",
+        "long_term_en": "Long-run analysis needs central-bank credibility and supply shocks."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Inflation expectations",
+          "label_zh": "消費者通脹預期",
+          "label_en": "Consumer inflation expectations",
+          "definition_zh": "消費者通脹預期以調查得到的未來通脹率衡量家庭對價格路徑的預期。",
+          "definition_en": "Consumer inflation expectations measure surveyed households expected future inflation."
+        }
+      ]
+    },
+    {
+      "id": "macro-core-cpi",
+      "slug": "core-cpi",
+      "name_zh": "核心 CPI · Core CPI",
+      "name_en": "Core CPI",
+      "abbr": "Core CPI",
+      "title_zh": "核心 CPI · Core CPI",
+      "title_en": "Core CPI",
+      "subtitle_zh": "月度 · 價格與通脹",
+      "subtitle_en": "Monthly · prices and inflation",
+      "category": "macro",
+      "macro_group": "prices",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "核心 CPI 剔除食品與能源，反映更具持續性的通脹趨勢。",
+      "definition_en": "Core CPI excludes food and energy to reflect more persistent inflation trends.",
+      "inputs": [
+        {
+          "key": "current_index",
+          "label_zh": "本期核心 CPI",
+          "label_en": "Current core CPI index",
+          "unit": "number",
+          "placeholder_zh": "例如 104",
+          "placeholder_en": "e.g. 104",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "base_index",
+          "label_zh": "基期指數",
+          "label_en": "Base index",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_index / base_index - 1) * 100",
+        "latex": "(current\\_index  \\div  base\\_index - 1)  \\times  100",
+        "logic_desc_zh": "以本期核心 CPI 除以基期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by base core CPI, subtract one, and multiply by 100.",
+        "edge_cases_zh": "基期不可為零；需使用同一籃子與季節調整。",
+        "edge_cases_en": "Base must not be zero; use the same basket and seasonal adjustment."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "核心CPI",
+          "通脹"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-cpi",
+          "macro-ppi"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "央行常見目標約 2%；持續高於目標代表通脹黏性，低於目標代表需求偏弱。",
+        "standard_en": "Central banks often target about 2%; persistent above-target readings mean sticky inflation and below-target readings weak demand.",
+        "short_term_zh": "核心 CPI 超預期短期可能推高利率預期。",
+        "short_term_en": "A core CPI beat can raise rate expectations short term.",
+        "long_term_zh": "長期需看服務與工資；核心通脹更能反映政策持續性。",
+        "long_term_en": "Long-run analysis needs services and wages; core inflation better reflects policy persistence."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Core CPI",
+          "label_zh": "核心 CPI",
+          "label_en": "Core CPI",
+          "definition_zh": "核心 CPI 剔除食品與能源，反映更具持續性的通脹趨勢。",
+          "definition_en": "Core CPI excludes food and energy to reflect more persistent inflation trends."
+        }
+      ]
+    },
+    {
+      "id": "macro-core-ppi",
+      "slug": "core-ppi",
+      "name_zh": "核心 PPI · Core PPI",
+      "name_en": "Core PPI",
+      "abbr": "Core PPI",
+      "title_zh": "核心 PPI · Core PPI",
+      "title_en": "Core PPI",
+      "subtitle_zh": "月度 · 價格與通脹",
+      "subtitle_en": "Monthly · prices and inflation",
+      "category": "macro",
+      "macro_group": "prices",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "核心 PPI 剔除大宗商品劇烈波動，用於區分需求驅動與供給衝擊。",
+      "definition_en": "Core PPI excludes volatile commodities to separate demand-driven from supply-driven price moves.",
+      "inputs": [
+        {
+          "key": "current_index",
+          "label_zh": "本期核心 PPI",
+          "label_en": "Current core PPI index",
+          "unit": "number",
+          "placeholder_zh": "例如 103",
+          "placeholder_en": "e.g. 103",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "base_index",
+          "label_zh": "基期指數",
+          "label_en": "Base index",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_index / base_index - 1) * 100",
+        "latex": "(current\\_index  \\div  base\\_index - 1)  \\times  100",
+        "logic_desc_zh": "以本期核心 PPI 除以基期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by base core PPI, subtract one, and multiply by 100.",
+        "edge_cases_zh": "基期不可為零；需使用同一籃子。",
+        "edge_cases_en": "Base must not be zero; use the same basket."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "核心PPI",
+          "上游價格"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-ppi",
+          "macro-ppi-cpi-scissors"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；核心 PPI 持續上升代表上游需求或成本壓力較持續。",
+        "standard_en": "No universal threshold; persistent increases indicate more durable upstream demand or expense pressure.",
+        "short_term_zh": "核心 PPI 上升短期可能壓縮中下游利潤。",
+        "short_term_en": "Rising core PPI can pressure downstream margins short term.",
+        "long_term_zh": "長期需看傳導至 CPI 的程度。",
+        "long_term_en": "Long-run analysis needs pass-through to CPI."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Core PPI",
+          "label_zh": "核心 PPI",
+          "label_en": "Core PPI",
+          "definition_zh": "核心 PPI 剔除大宗商品劇烈波動，用於區分需求驅動與供給衝擊。",
+          "definition_en": "Core PPI excludes volatile commodities to separate demand-driven from supply-driven price moves."
+        }
+      ]
+    },
     {
       "id": "macro-cpi",
       "slug": "cpi",
@@ -99,6 +1512,702 @@
           "label_en": "Consumer Price Index",
           "definition_zh": "衡量固定消費籃子價格變動的指數。",
           "definition_en": "An index that tracks price changes in a fixed basket of consumer goods and services."
+        }
+      ],
+      "macro_group": "prices"
+    },
+    {
+      "id": "macro-cpi-components",
+      "slug": "cpi-components",
+      "name_zh": "CPI 分項 · CPI components",
+      "name_en": "CPI components",
+      "abbr": "CPI basket",
+      "title_zh": "CPI 分項 · CPI components",
+      "title_en": "CPI components",
+      "subtitle_zh": "月度 · 價格與通脹",
+      "subtitle_en": "Monthly · prices and inflation",
+      "category": "macro",
+      "macro_group": "prices",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "CPI 分項以食品、非食品與服務的權重乘各自同比，得到加權貢獻，用於識別通脹來源。",
+      "definition_en": "CPI components weight food, non-food, and services YoY changes to show their contributions and identify inflation sources.",
+      "inputs": [
+        {
+          "key": "food_weight",
+          "label_zh": "食品權重",
+          "label_en": "Food weight",
+          "unit": "percent",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "food_yoy",
+          "label_zh": "食品同比",
+          "label_en": "Food YoY",
+          "unit": "percent",
+          "placeholder_zh": "例如 4",
+          "placeholder_en": "e.g. 4",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "non_food_weight",
+          "label_zh": "非食品權重",
+          "label_en": "Non-food weight",
+          "unit": "percent",
+          "placeholder_zh": "例如 60",
+          "placeholder_en": "e.g. 60",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "non_food_yoy",
+          "label_zh": "非食品同比",
+          "label_en": "Non-food YoY",
+          "unit": "percent",
+          "placeholder_zh": "例如 1",
+          "placeholder_en": "e.g. 1",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "services_weight",
+          "label_zh": "服務權重",
+          "label_en": "Services weight",
+          "unit": "percent",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "services_yoy",
+          "label_zh": "服務同比",
+          "label_en": "Services YoY",
+          "unit": "percent",
+          "placeholder_zh": "例如 2",
+          "placeholder_en": "e.g. 2",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "food_weight / 100 * food_yoy + non_food_weight / 100 * non_food_yoy + services_weight / 100 * services_yoy",
+        "latex": "food\\_weight  \\div  100  \\times  food\\_yoy + non\\_food\\_weight  \\div  100  \\times  non\\_food\\_yoy + services\\_weight  \\div  100  \\times  services\\_yoy",
+        "logic_desc_zh": "以三類權重乘各自同比後加總。",
+        "logic_desc_en": "Multiply each category weight by its YoY and sum.",
+        "edge_cases_zh": "權重合計應接近 100；需使用同一籃子口徑。",
+        "edge_cases_en": "Weights should sum close to 100; use the same basket."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "CPI分項",
+          "結構"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-cpi",
+          "macro-core-cpi"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一高標；需看哪一分項貢獻最大，例如食品、能源或服務。",
+        "standard_en": "No universal high mark; identify the largest contribution, such as food, energy, or services.",
+        "short_term_zh": "服務或食品貢獻上升短期可能改變政策預期。",
+        "short_term_en": "A rising services or food contribution can shift policy expectations short term.",
+        "long_term_zh": "長期需看服務價格黏性與食品周期。",
+        "long_term_en": "Long-run analysis needs service price stickiness and food cycles."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "CPI basket",
+          "label_zh": "CPI 分項",
+          "label_en": "CPI components",
+          "definition_zh": "CPI 分項以食品、非食品與服務的權重乘各自同比，得到加權貢獻，用於識別通脹來源。",
+          "definition_en": "CPI components weight food, non-food, and services YoY changes to show their contributions and identify inflation sources."
+        }
+      ]
+    },
+    {
+      "id": "macro-current-account-gdp",
+      "slug": "current-account-gdp",
+      "name_zh": "經常帳戶差額／GDP · Current account to GDP",
+      "name_en": "Current account to GDP",
+      "abbr": "CA/GDP",
+      "title_zh": "經常帳戶差額／GDP · Current account to GDP",
+      "title_en": "Current account to GDP",
+      "subtitle_zh": "月度 · 對外貿易與國際收支",
+      "subtitle_en": "Monthly · trade and international payments",
+      "category": "macro",
+      "macro_group": "trade",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "經常帳戶差額／GDP 衡量國際收支的結構性位置與外部失衡程度。",
+      "definition_en": "Current account to GDP measures the structural external position and imbalance.",
+      "inputs": [
+        {
+          "key": "current_account",
+          "label_zh": "經常帳戶差額",
+          "label_en": "Current account balance",
+          "unit": "currency",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "gdp",
+          "label_zh": "GDP",
+          "label_en": "GDP",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000",
+          "placeholder_en": "e.g. 1,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "current_account / gdp * 100",
+        "latex": "current\\_account  \\div  gdp  \\times  100",
+        "logic_desc_zh": "以經常帳戶差額除以 GDP，再乘以 100。",
+        "logic_desc_en": "Divide the current account balance by GDP and multiply by 100.",
+        "edge_cases_zh": "GDP 不可為零；需區分貨物、服務與初次收入。",
+        "edge_cases_en": "GDP must not be zero; separate goods, services, and primary income."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "經常帳",
+          "外部失衡"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-trade-balance",
+          "macro-gdp"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；順差過高或逆差過高都可能帶來外部壓力。",
+        "standard_en": "No universal threshold; very large surpluses or deficits can create external pressure.",
+        "short_term_zh": "順差擴大短期可能支持本幣。",
+        "short_term_en": "A wider surplus can support the currency short term.",
+        "long_term_zh": "長期需看儲蓄、投資與資本流動。",
+        "long_term_en": "Long-run analysis needs savings, investment, and capital flows."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "CA/GDP",
+          "label_zh": "經常帳戶差額／GDP",
+          "label_en": "Current account to GDP",
+          "definition_zh": "經常帳戶差額／GDP 衡量國際收支的結構性位置與外部失衡程度。",
+          "definition_en": "Current account to GDP measures the structural external position and imbalance."
+        }
+      ]
+    },
+    {
+      "id": "macro-disposable-income",
+      "slug": "disposable-income",
+      "name_zh": "居民人均可支配收入 · Per capita disposable income",
+      "name_en": "Per capita disposable income",
+      "abbr": "DPI",
+      "title_zh": "居民人均可支配收入 · Per capita disposable income",
+      "title_en": "Per capita disposable income",
+      "subtitle_zh": "月度／季度 · 經濟增長與實體活動",
+      "subtitle_en": "Monthly / quarterly · growth and real activity",
+      "category": "macro",
+      "macro_group": "growth",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "居民人均可支配收入以居民可支配收入總額除以人口，是消費的基礎變量。",
+      "definition_en": "Per capita disposable income divides total household disposable income by population and is a base variable for consumption.",
+      "inputs": [
+        {
+          "key": "disposable_income",
+          "label_zh": "居民可支配收入總額",
+          "label_en": "Total household disposable income",
+          "unit": "currency",
+          "placeholder_zh": "例如 500,000",
+          "placeholder_en": "e.g. 500,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "population",
+          "label_zh": "人口",
+          "label_en": "Population",
+          "unit": "number",
+          "placeholder_zh": "例如 1,400",
+          "placeholder_en": "e.g. 1,400",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "disposable_income / population",
+        "latex": "disposable\\_income  \\div  population",
+        "logic_desc_zh": "以可支配收入總額除以人口。",
+        "logic_desc_en": "Divide total disposable income by population.",
+        "edge_cases_zh": "人口不可為零；名義值需與 CPI 一起看實際增速。",
+        "edge_cases_en": "Population must not be zero; compare nominal income with CPI to get real growth."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "收入",
+          "消費"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-retail-sales",
+          "macro-gdp"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看實際增速與收入分配結構。",
+        "standard_en": "No universal threshold; look at real growth and income distribution.",
+        "short_term_zh": "收入改善短期可能支持消費傾向。",
+        "short_term_en": "Higher income can support consumption short term.",
+        "long_term_zh": "長期需看收入分配與社保；高收入不等於高消費。",
+        "long_term_en": "Long-run analysis needs distribution and social security; higher income need not raise consumption."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "DPI",
+          "label_zh": "居民人均可支配收入",
+          "label_en": "Per capita disposable income",
+          "definition_zh": "居民人均可支配收入以居民可支配收入總額除以人口，是消費的基礎變量。",
+          "definition_en": "Per capita disposable income divides total household disposable income by population and is a base variable for consumption."
+        }
+      ]
+    },
+    {
+      "id": "macro-dr007",
+      "slug": "dr007",
+      "name_zh": "DR007 · 銀行間回購利率",
+      "name_en": "DR007",
+      "abbr": "DR007",
+      "title_zh": "DR007 · 銀行間回購利率",
+      "title_en": "DR007",
+      "subtitle_zh": "月度／每日 · 貨幣、信貸與流動性",
+      "subtitle_en": "Monthly / daily · money, lending, and liquidity",
+      "category": "macro",
+      "macro_group": "money",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "daily",
+      "definition_zh": "DR007 是銀行間存款類機構質押式回購加權利率，衡量短期資金鬆緊。",
+      "definition_en": "DR007 is the weighted pledged repo rate among deposit-taking institutions, measuring short-term funding conditions.",
+      "inputs": [
+        {
+          "key": "dr007_rate",
+          "label_zh": "DR007 利率",
+          "label_en": "DR007 rate",
+          "unit": "percent",
+          "placeholder_zh": "例如 1.8",
+          "placeholder_en": "e.g. 1.8",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "dr007_rate",
+        "latex": "dr007\\_rate",
+        "logic_desc_zh": "直接使用 DR007 加權利率。",
+        "logic_desc_en": "Use the weighted DR007 rate directly.",
+        "edge_cases_zh": "需使用同一交易時段與口徑；不同日期不可直接比較。",
+        "edge_cases_en": "Use the same session and basis; different dates are not directly comparable."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "DR007",
+          "回購利率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-r007",
+          "macro-lpr"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與政策利率與歷史分位比較。",
+        "standard_en": "No universal threshold; compare with the policy rate and historical percentiles.",
+        "short_term_zh": "DR007 上升短期代表資金面偏緊。",
+        "short_term_en": "Rising DR007 signals tighter short-term funding.",
+        "long_term_zh": "長期需看政策傳導與銀行負債成本。",
+        "long_term_en": "Long-run analysis needs policy transmission and bank funding costs."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "DR007",
+          "label_zh": "DR007",
+          "label_en": "DR007",
+          "definition_zh": "DR007 是銀行間存款類機構質押式回購加權利率，衡量短期資金鬆緊。",
+          "definition_en": "DR007 is the weighted pledged repo rate among deposit-taking institutions, measuring short-term funding conditions."
+        }
+      ]
+    },
+    {
+      "id": "macro-dxy",
+      "slug": "dxy",
+      "name_zh": "美元指數 · US dollar index",
+      "name_en": "US dollar index",
+      "abbr": "DXY",
+      "title_zh": "美元指數 · US dollar index",
+      "title_en": "US dollar index",
+      "subtitle_zh": "月度 · 對外貿易與國際收支",
+      "subtitle_en": "Monthly · trade and international payments",
+      "category": "macro",
+      "macro_group": "trade",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "daily",
+      "definition_zh": "美元指數衡量美元對一籃子貨幣的綜合強弱，是全球美元流動性與風險偏好的刻度。",
+      "definition_en": "The US dollar index measures the dollar against a basket of currencies and is a gauge of global dollar liquidity and risk appetite.",
+      "inputs": [
+        {
+          "key": "dxy",
+          "label_zh": "美元指數",
+          "label_en": "US dollar index",
+          "unit": "number",
+          "placeholder_zh": "例如 105",
+          "placeholder_en": "e.g. 105",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "dxy",
+        "latex": "dxy",
+        "logic_desc_zh": "直接使用 DXY 指數。",
+        "logic_desc_en": "Use the DXY index directly.",
+        "edge_cases_zh": "需注意籃子構成與交易時段。",
+        "edge_cases_en": "Watch the basket composition and trading sessions."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "DXY",
+          "美元"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-exchange-rate",
+          "macro-us-china-10y-spread"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；美元走強通常壓抑新興市場與商品。",
+        "standard_en": "No universal threshold; a stronger dollar often pressures emerging markets and commodities.",
+        "short_term_zh": "DXY 快速上升短期可能加大新興市場資金流出壓力。",
+        "short_term_en": "A rapid DXY rise can increase emerging-market outflow pressure short term.",
+        "long_term_zh": "長期需看美國利率與全球風險偏好。",
+        "long_term_en": "Long-run analysis needs US rates and global risk appetite."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "DXY",
+          "label_zh": "美元指數",
+          "label_en": "US dollar index",
+          "definition_zh": "美元指數衡量美元對一籃子貨幣的綜合強弱，是全球美元流動性與風險偏好的刻度。",
+          "definition_en": "The US dollar index measures the dollar against a basket of currencies and is a gauge of global dollar liquidity and risk appetite."
+        }
+      ]
+    },
+    {
+      "id": "macro-equity-risk-premium",
+      "slug": "equity-risk-premium",
+      "name_zh": "股權風險溢價 · Equity risk premium",
+      "name_en": "Equity risk premium",
+      "abbr": "ERP",
+      "title_zh": "股權風險溢價 · Equity risk premium",
+      "title_en": "Equity risk premium",
+      "subtitle_zh": "每日／月度 · 金融市場與風險偏好",
+      "subtitle_en": "Daily / monthly · financial markets and risk appetite",
+      "category": "macro",
+      "macro_group": "markets",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "股權風險溢價以盈利收益率減無風險利率，衡量股票相對債券的吸引力。",
+      "definition_en": "The equity risk premium subtracts the risk-free rate from the earnings yield to measure equity attractiveness versus bonds.",
+      "inputs": [
+        {
+          "key": "earnings_yield",
+          "label_zh": "盈利收益率",
+          "label_en": "Earnings yield",
+          "unit": "percent",
+          "placeholder_zh": "例如 6",
+          "placeholder_en": "e.g. 6",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "risk_free_rate",
+          "label_zh": "無風險利率",
+          "label_en": "Risk-free rate",
+          "unit": "percent",
+          "placeholder_zh": "例如 3",
+          "placeholder_en": "e.g. 3",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "earnings_yield - risk_free_rate",
+        "latex": "earnings\\_yield - risk\\_free\\_rate",
+        "logic_desc_zh": "以盈利收益率減無風險利率。",
+        "logic_desc_en": "Subtract the risk-free rate from the earnings yield.",
+        "edge_cases_zh": "需使用同一時點與同一盈利定義；虧損公司不可用。",
+        "edge_cases_en": "Use the same date and earnings definition; not usable for loss-making companies."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "ERP",
+          "股債比較"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-pe",
+          "macro-real-interest-rate"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；ERP 越高代表股票相對便宜，但需看增長與風險。",
+        "standard_en": "No universal threshold; a higher ERP means cheaper equities, but growth and risk matter.",
+        "short_term_zh": "ERP 上升短期可能吸引股票配置。",
+        "short_term_en": "A rising ERP can attract equity allocation short term.",
+        "long_term_zh": "長期需看盈利增長與利率。",
+        "long_term_en": "Long-run analysis needs earnings growth and rates."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "ERP",
+          "label_zh": "股權風險溢價",
+          "label_en": "Equity risk premium",
+          "definition_zh": "股權風險溢價以盈利收益率減無風險利率，衡量股票相對債券的吸引力。",
+          "definition_en": "The equity risk premium subtracts the risk-free rate from the earnings yield to measure equity attractiveness versus bonds."
+        }
+      ]
+    },
+    {
+      "id": "macro-excess-reserve-ratio",
+      "slug": "excess-reserve-ratio",
+      "name_zh": "超額準備金率 · Excess reserve ratio",
+      "name_en": "Excess reserve ratio",
+      "abbr": "Excess reserves",
+      "title_zh": "超額準備金率 · Excess reserve ratio",
+      "title_en": "Excess reserve ratio",
+      "subtitle_zh": "月度／每日 · 貨幣、信貸與流動性",
+      "subtitle_en": "Monthly / daily · money, lending, and liquidity",
+      "category": "macro",
+      "macro_group": "money",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "超額準備金率以超額準備金除以存款，衡量銀行體系閒置流動性。",
+      "definition_en": "The excess reserve ratio divides excess reserves by deposits to measure idle banking-system liquidity.",
+      "inputs": [
+        {
+          "key": "excess_reserves",
+          "label_zh": "超額準備金",
+          "label_en": "Excess reserves",
+          "unit": "currency",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "deposits",
+          "label_zh": "存款",
+          "label_en": "Deposits",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000",
+          "placeholder_en": "e.g. 1,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "excess_reserves / deposits * 100",
+        "latex": "excess\\_reserves  \\div  deposits  \\times  100",
+        "logic_desc_zh": "以超額準備金除以存款，再乘以 100。",
+        "logic_desc_en": "Divide excess reserves by deposits and multiply by 100.",
+        "edge_cases_zh": "存款不可為零；需使用同一機構口徑。",
+        "edge_cases_en": "Deposits must not be zero; use the same institution basis."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "超額準備金",
+          "流動性"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-dr007",
+          "macro-omo-net-injection"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；上升代表銀行閒置流動性增加。",
+        "standard_en": "No universal threshold; a rise means more idle bank liquidity.",
+        "short_term_zh": "超額準備金上升短期可能代表資金供給寬鬆。",
+        "short_term_en": "Rising excess reserves can signal easier liquidity short term.",
+        "long_term_zh": "長期需看貸款需求與政策傳導。",
+        "long_term_en": "Long-run analysis needs loan demand and policy transmission."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Excess reserves",
+          "label_zh": "超額準備金率",
+          "label_en": "Excess reserve ratio",
+          "definition_zh": "超額準備金率以超額準備金除以存款，衡量銀行體系閒置流動性。",
+          "definition_en": "The excess reserve ratio divides excess reserves by deposits to measure idle banking-system liquidity."
         }
       ]
     },
@@ -205,6 +2314,737 @@
           "label_en": "Currency 2",
           "definition_zh": "報價的基準貨幣；即期匯率的分母。",
           "definition_en": "The base currency of the quote; the denominator of the spot rate."
+        }
+      ],
+      "macro_group": "trade"
+    },
+    {
+      "id": "macro-export-growth",
+      "slug": "export-growth",
+      "name_zh": "出口增速 · Export growth",
+      "name_en": "Export growth",
+      "abbr": "Export growth",
+      "title_zh": "出口增速 · Export growth",
+      "title_en": "Export growth",
+      "subtitle_zh": "月度 · 對外貿易與國際收支",
+      "subtitle_en": "Monthly · trade and international payments",
+      "category": "macro",
+      "macro_group": "trade",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "出口增速衡量外需變化，需區分美元與人民幣口徑及價格與量的貢獻。",
+      "definition_en": "Export growth measures external demand and should be read by currency basis and price-versus-volume contribution.",
+      "inputs": [
+        {
+          "key": "current_exports",
+          "label_zh": "本期出口",
+          "label_en": "Current exports",
+          "unit": "currency",
+          "placeholder_zh": "例如 105",
+          "placeholder_en": "e.g. 105",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_exports",
+          "label_zh": "上期出口",
+          "label_en": "Prior exports",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_exports / prior_exports - 1) * 100",
+        "latex": "(current\\_exports  \\div  prior\\_exports - 1)  \\times  100",
+        "logic_desc_zh": "以本期出口除以上期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by prior exports, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期出口不可為零；需注意幣種與價格因素。",
+        "edge_cases_en": "Prior exports must not be zero; watch currency and prices."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "出口",
+          "外需"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-import-growth",
+          "macro-trade-balance"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看全球需求、匯率與基期。",
+        "standard_en": "No universal threshold; global demand, currency, and base effects matter.",
+        "short_term_zh": "出口改善短期可能支持製造業與匯率。",
+        "short_term_en": "Improving exports can support manufacturing and the currency short term.",
+        "long_term_zh": "長期需看產業升級與贸易夥伴需求。",
+        "long_term_en": "Long-run analysis needs industrial upgrading and trading-partner demand."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Export growth",
+          "label_zh": "出口增速",
+          "label_en": "Export growth",
+          "definition_zh": "出口增速衡量外需變化，需區分美元與人民幣口徑及價格與量的貢獻。",
+          "definition_en": "Export growth measures external demand and should be read by currency basis and price-versus-volume contribution."
+        }
+      ]
+    },
+    {
+      "id": "macro-fiscal-deficit-ratio",
+      "slug": "fiscal-deficit-ratio",
+      "name_zh": "財政赤字率 · Fiscal deficit ratio",
+      "name_en": "Fiscal deficit ratio",
+      "abbr": "Deficit/GDP",
+      "title_zh": "財政赤字率 · Fiscal deficit ratio",
+      "title_en": "Fiscal deficit ratio",
+      "subtitle_zh": "月度／季度 · 財政政策",
+      "subtitle_en": "Monthly / quarterly · fiscal policy",
+      "category": "macro",
+      "macro_group": "fiscal",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "財政赤字率以赤字除以 GDP，衡量財政擴張或緊縮的總量刻度。",
+      "definition_en": "The fiscal deficit ratio divides the deficit by GDP to measure the overall fiscal stance.",
+      "inputs": [
+        {
+          "key": "fiscal_deficit",
+          "label_zh": "財政赤字",
+          "label_en": "Fiscal deficit",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "gdp",
+          "label_zh": "GDP",
+          "label_en": "GDP",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000",
+          "placeholder_en": "e.g. 1,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "fiscal_deficit / gdp * 100",
+        "latex": "fiscal\\_deficit  \\div  gdp  \\times  100",
+        "logic_desc_zh": "以財政赤字除以 GDP，再乘以 100。",
+        "logic_desc_en": "Divide the fiscal deficit by GDP and multiply by 100.",
+        "edge_cases_zh": "GDP 不可為零；需區分廣義與狹義赤字。",
+        "edge_cases_en": "GDP must not be zero; distinguish headline and broad deficits."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "赤字率",
+          "財政"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-gdp",
+          "macro-government-debt-gdp"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一口徑；一般以 3% 為國際參考，但需看經濟周期與債務。",
+        "standard_en": "No universal definition; 3% is an international reference, but the cycle and debt matter.",
+        "short_term_zh": "赤字率提高短期可能支持總需求。",
+        "short_term_en": "A higher deficit ratio can support demand short term.",
+        "long_term_zh": "長期需看債務可持續性與財政空間。",
+        "long_term_en": "Long-run analysis needs debt sustainability and fiscal space."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Deficit/GDP",
+          "label_zh": "財政赤字率",
+          "label_en": "Fiscal deficit ratio",
+          "definition_zh": "財政赤字率以赤字除以 GDP，衡量財政擴張或緊縮的總量刻度。",
+          "definition_en": "The fiscal deficit ratio divides the deficit by GDP to measure the overall fiscal stance."
+        }
+      ]
+    },
+    {
+      "id": "macro-fiscal-expenditure-growth",
+      "slug": "fiscal-expenditure-growth",
+      "name_zh": "財政支出增速 · Fiscal expenditure growth",
+      "name_en": "Fiscal expenditure growth",
+      "abbr": "Spending growth",
+      "title_zh": "財政支出增速 · Fiscal expenditure growth",
+      "title_en": "Fiscal expenditure growth",
+      "subtitle_zh": "月度／季度 · 財政政策",
+      "subtitle_en": "Monthly / quarterly · fiscal policy",
+      "category": "macro",
+      "macro_group": "fiscal",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "財政支出增速衡量政府支出的同比變化，支出方向決定財政脈衝對總需求的行業分佈。",
+      "definition_en": "Fiscal expenditure growth measures year-over-year spending, whose direction determines the sectoral demand impulse.",
+      "inputs": [
+        {
+          "key": "current_expenditure",
+          "label_zh": "本期財政支出",
+          "label_en": "Current fiscal expenditure",
+          "unit": "currency",
+          "placeholder_zh": "例如 700",
+          "placeholder_en": "e.g. 700",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_expenditure",
+          "label_zh": "上期財政支出",
+          "label_en": "Prior fiscal expenditure",
+          "unit": "currency",
+          "placeholder_zh": "例如 650",
+          "placeholder_en": "e.g. 650",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_expenditure / prior_expenditure - 1) * 100",
+        "latex": "(current\\_expenditure  \\div  prior\\_expenditure - 1)  \\times  100",
+        "logic_desc_zh": "以本期支出除以上期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by prior spending, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期支出不可為零；需使用同一預算口徑。",
+        "edge_cases_en": "Prior spending must not be zero; use the same budget basis."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "財政支出",
+          "基建"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-fiscal-revenue-growth",
+          "macro-fiscal-expenditure-structure"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看支出結構與資金到位速度。",
+        "standard_en": "No universal threshold; look at structure and disbursement speed.",
+        "short_term_zh": "支出加速短期可能支持基建與相關行業。",
+        "short_term_en": "Faster spending can support infrastructure and related sectors short term.",
+        "long_term_zh": "長期需看支出效率與債務成本。",
+        "long_term_en": "Long-run analysis needs spending efficiency and debt expense."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Spending growth",
+          "label_zh": "財政支出增速",
+          "label_en": "Fiscal expenditure growth",
+          "definition_zh": "財政支出增速衡量政府支出的同比變化，支出方向決定財政脈衝對總需求的行業分佈。",
+          "definition_en": "Fiscal expenditure growth measures year-over-year spending, whose direction determines the sectoral demand impulse."
+        }
+      ]
+    },
+    {
+      "id": "macro-fiscal-expenditure-structure",
+      "slug": "fiscal-expenditure-structure",
+      "name_zh": "財政支出結構 · Fiscal expenditure structure",
+      "name_en": "Fiscal expenditure structure",
+      "abbr": "Spending mix",
+      "title_zh": "財政支出結構 · Fiscal expenditure structure",
+      "title_en": "Fiscal expenditure structure",
+      "subtitle_zh": "月度／季度 · 財政政策",
+      "subtitle_en": "Monthly / quarterly · fiscal policy",
+      "category": "macro",
+      "macro_group": "fiscal",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "財政支出結構以基建、社保與轉移支付合計占總支出比重，衡量財政脈衝的行業分佈。",
+      "definition_en": "Fiscal expenditure structure measures the combined infrastructure, social-security, and transfer share of total spending to show the sectoral impulse.",
+      "inputs": [
+        {
+          "key": "infrastructure_expenditure",
+          "label_zh": "基建支出",
+          "label_en": "Infrastructure spending",
+          "unit": "currency",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "social_security_expenditure",
+          "label_zh": "社保支出",
+          "label_en": "Social security spending",
+          "unit": "currency",
+          "placeholder_zh": "例如 150",
+          "placeholder_en": "e.g. 150",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "transfer_payments",
+          "label_zh": "轉移支付",
+          "label_en": "Transfer payments",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_expenditure",
+          "label_zh": "財政支出總額",
+          "label_en": "Total fiscal expenditure",
+          "unit": "currency",
+          "placeholder_zh": "例如 700",
+          "placeholder_en": "e.g. 700",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(infrastructure_expenditure + social_security_expenditure + transfer_payments) / total_expenditure * 100",
+        "latex": "(infrastructure\\_expenditure + social\\_security\\_expenditure + transfer\\_payments)  \\div  total\\_expenditure  \\times  100",
+        "logic_desc_zh": "以三類支出相加，除以總支出，再乘以 100。",
+        "logic_desc_en": "Add the three categories, divide by total spending, and multiply by 100.",
+        "edge_cases_zh": "總支出不可為零；三項分類需與預算口徑一致。",
+        "edge_cases_en": "Total spending must not be zero; categories must match the budget basis."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "支出結構",
+          "財政"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-fiscal-expenditure-growth",
+          "macro-gdp"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；基建占比高代表投資脈衝，社保與轉移支付占比高代表消費與民生支持。",
+        "standard_en": "No universal threshold; a high infrastructure share means an investment impulse, while social security and transfers support consumption.",
+        "short_term_zh": "基建占比上升短期可能支持投資品需求。",
+        "short_term_en": "A rising infrastructure share can support investment demand short term.",
+        "long_term_zh": "長期需看支出效率與結構轉型。",
+        "long_term_en": "Long-run analysis needs spending efficiency and structural transition."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Spending mix",
+          "label_zh": "財政支出結構",
+          "label_en": "Fiscal expenditure structure",
+          "definition_zh": "財政支出結構以基建、社保與轉移支付合計占總支出比重，衡量財政脈衝的行業分佈。",
+          "definition_en": "Fiscal expenditure structure measures the combined infrastructure, social-security, and transfer share of total spending to show the sectoral impulse."
+        }
+      ]
+    },
+    {
+      "id": "macro-fiscal-revenue-growth",
+      "slug": "fiscal-revenue-growth",
+      "name_zh": "財政收入增速 · Fiscal revenue growth",
+      "name_en": "Fiscal revenue growth",
+      "abbr": "Revenue growth",
+      "title_zh": "財政收入增速 · Fiscal revenue growth",
+      "title_en": "Fiscal revenue growth",
+      "subtitle_zh": "月度／季度 · 財政政策",
+      "subtitle_en": "Monthly / quarterly · fiscal policy",
+      "category": "macro",
+      "macro_group": "fiscal",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "財政收入增速以稅收與非稅收入合計的同比變化，交叉驗證經濟活動與政策取向。",
+      "definition_en": "Fiscal revenue growth measures the year-over-year change in tax and non-tax revenue and cross-checks activity and policy.",
+      "inputs": [
+        {
+          "key": "current_tax",
+          "label_zh": "本期稅收",
+          "label_en": "Current tax revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 600",
+          "placeholder_en": "e.g. 600",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "current_non_tax",
+          "label_zh": "本期非稅收入",
+          "label_en": "Current non-tax revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_tax",
+          "label_zh": "上期稅收",
+          "label_en": "Prior tax revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 550",
+          "placeholder_en": "e.g. 550",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_non_tax",
+          "label_zh": "上期非稅收入",
+          "label_en": "Prior non-tax revenue",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "((current_tax + current_non_tax) / (prior_tax + prior_non_tax) - 1) * 100",
+        "latex": "((current\\_tax + current\\_non\\_tax)  \\div  (prior\\_tax + prior\\_non\\_tax) - 1)  \\times  100",
+        "logic_desc_zh": "以本期總收入除以上期總收入，減一後乘以 100。",
+        "logic_desc_en": "Divide current total revenue by prior total, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期總收入不可為零；需區分稅收與非稅收入。",
+        "edge_cases_en": "Prior revenue must not be zero; separate tax and non-tax revenue."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "財政收入",
+          "稅收"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-gdp",
+          "macro-fiscal-expenditure-growth"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；稅收增速與名義 GDP 的偏離可反映政策或經濟結構。",
+        "standard_en": "No universal threshold; divergence from nominal GDP can reflect policy or structure.",
+        "short_term_zh": "收入改善短期可能增加財政支出空間。",
+        "short_term_en": "Improving revenue can expand fiscal spending capacity short term.",
+        "long_term_zh": "長期需看稅基與支出效率。",
+        "long_term_en": "Long-run analysis needs the tax base and spending efficiency."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Revenue growth",
+          "label_zh": "財政收入增速",
+          "label_en": "Fiscal revenue growth",
+          "definition_zh": "財政收入增速以稅收與非稅收入合計的同比變化，交叉驗證經濟活動與政策取向。",
+          "definition_en": "Fiscal revenue growth measures the year-over-year change in tax and non-tax revenue and cross-checks activity and policy."
+        }
+      ]
+    },
+    {
+      "id": "macro-fixed-asset-investment",
+      "slug": "fixed-asset-investment",
+      "name_zh": "固定資產投資 · FAI",
+      "name_en": "Fixed asset investment",
+      "abbr": "FAI",
+      "title_zh": "固定資產投資 · FAI",
+      "title_en": "Fixed asset investment",
+      "subtitle_zh": "月度／季度 · 經濟增長與實體活動",
+      "subtitle_en": "Monthly / quarterly · growth and real activity",
+      "category": "macro",
+      "macro_group": "growth",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "固定資產投資以製造業、基建與房地產三類投資加總，用於觀察增長驅動來源。",
+      "definition_en": "Fixed asset investment sums manufacturing, infrastructure, and real estate investment to show the sources of growth.",
+      "inputs": [
+        {
+          "key": "manufacturing_investment",
+          "label_zh": "製造業投資",
+          "label_en": "Manufacturing investment",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "infrastructure_investment",
+          "label_zh": "基建投資",
+          "label_en": "Infrastructure investment",
+          "unit": "currency",
+          "placeholder_zh": "例如 80",
+          "placeholder_en": "e.g. 80",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "real_estate_investment",
+          "label_zh": "房地產投資",
+          "label_en": "Real estate investment",
+          "unit": "currency",
+          "placeholder_zh": "例如 120",
+          "placeholder_en": "e.g. 120",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "manufacturing_investment + infrastructure_investment + real_estate_investment",
+        "latex": "manufacturing\\_investment + infrastructure\\_investment + real\\_estate\\_investment",
+        "logic_desc_zh": "將三類投資相加。",
+        "logic_desc_en": "Add the three investment categories.",
+        "edge_cases_zh": "三項需使用同一期間與同一統計口徑。",
+        "edge_cases_en": "All three must use the same period and statistical basis."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "FAI",
+          "投資",
+          "基建"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-gdp",
+          "macro-industrial-production"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一標準；需比較三項占比與增速，判斷增長是製造、基建還是地產驅動。",
+        "standard_en": "No universal threshold; compare shares and growth of the three components to see the driver.",
+        "short_term_zh": "基建或地產投資加速短期可能支撐需求；製造業投資放緩代表企業信心轉弱。",
+        "short_term_en": "Accelerating infrastructure or property investment can support demand; slower manufacturing investment signals weaker business confidence.",
+        "long_term_zh": "長期需看投資回報與產能利用率；高投資不等於高質量增長。",
+        "long_term_en": "Long-run analysis needs returns and utilisation; high investment does not guarantee quality growth."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "FAI",
+          "label_zh": "固定資產投資",
+          "label_en": "Fixed asset investment",
+          "definition_zh": "固定資產投資以製造業、基建與房地產三類投資加總，用於觀察增長驅動來源。",
+          "definition_en": "Fixed asset investment sums manufacturing, infrastructure, and real estate investment to show the sources of growth."
+        }
+      ]
+    },
+    {
+      "id": "macro-fx-reserves",
+      "slug": "fx-reserves",
+      "name_zh": "外匯儲備變動 · FX reserves change",
+      "name_en": "FX reserves change",
+      "abbr": "FX reserves",
+      "title_zh": "外匯儲備變動 · FX reserves change",
+      "title_en": "FX reserves change",
+      "subtitle_zh": "月度 · 對外貿易與國際收支",
+      "subtitle_en": "Monthly · trade and international payments",
+      "category": "macro",
+      "macro_group": "trade",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "外匯儲備變動衡量央行干預能力與資本流動壓力。",
+      "definition_en": "The change in FX reserves measures intervention capacity and capital-flow pressure.",
+      "inputs": [
+        {
+          "key": "reserves_current",
+          "label_zh": "本期外匯儲備",
+          "label_en": "Current FX reserves",
+          "unit": "currency",
+          "placeholder_zh": "例如 3,200",
+          "placeholder_en": "e.g. 3,200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "reserves_prior",
+          "label_zh": "上期外匯儲備",
+          "label_en": "Prior FX reserves",
+          "unit": "currency",
+          "placeholder_zh": "例如 3,100",
+          "placeholder_en": "e.g. 3,100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "reserves_current - reserves_prior",
+        "latex": "reserves\\_current - reserves\\_prior",
+        "logic_desc_zh": "以本期儲備減上期儲備。",
+        "logic_desc_en": "Subtract prior reserves from current reserves.",
+        "edge_cases_zh": "需注意估值效應與匯率換算；儲備水平本身亦是重要變量。",
+        "edge_cases_en": "Watch valuation and currency translation effects; the level itself also matters."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "外匯儲備",
+          "資本流動"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-exchange-rate",
+          "macro-capital-financial-account"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "儲備下降代表干預或資本外流壓力增加；上升代表流入或增值。",
+        "standard_en": "Falling reserves indicate intervention or outflow pressure; rising reserves indicate inflows or valuation gains.",
+        "short_term_zh": "儲備快速下降短期可能提高匯率貶值壓力。",
+        "short_term_en": "A rapid reserve decline can increase depreciation pressure short term.",
+        "long_term_zh": "長期需看儲備充足率與資本流動結構。",
+        "long_term_en": "Long-run analysis needs reserve adequacy and capital-flow composition."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "FX reserves",
+          "label_zh": "外匯儲備變動",
+          "label_en": "FX reserves change",
+          "definition_zh": "外匯儲備變動衡量央行干預能力與資本流動壓力。",
+          "definition_en": "The change in FX reserves measures intervention capacity and capital-flow pressure."
         }
       ]
     },
@@ -314,6 +3154,1334 @@
           "definition_zh": "一段期間內最終產品與服務的市場價值。",
           "definition_en": "The market value of final goods and services produced in a period."
         }
+      ],
+      "macro_group": "growth"
+    },
+    {
+      "id": "macro-gdp-deflator",
+      "slug": "gdp-deflator",
+      "name_zh": "GDP 平減指數 · GDP deflator",
+      "name_en": "GDP deflator",
+      "abbr": "GDP deflator",
+      "title_zh": "GDP 平減指數 · GDP deflator",
+      "title_en": "GDP deflator",
+      "subtitle_zh": "月度／季度 · 經濟增長與實體活動",
+      "subtitle_en": "Monthly / quarterly · growth and real activity",
+      "category": "macro",
+      "macro_group": "growth",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "GDP 平減指數覆蓋全部經濟活動的價格變動，比 CPI 更全面反映通脹壓力。",
+      "definition_en": "The GDP deflator covers price changes across the whole economy and is a broader inflation gauge than CPI.",
+      "inputs": [
+        {
+          "key": "current_deflator",
+          "label_zh": "本期平減指數",
+          "label_en": "Current deflator",
+          "unit": "number",
+          "placeholder_zh": "例如 102",
+          "placeholder_en": "e.g. 102",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_deflator",
+          "label_zh": "上期平減指數",
+          "label_en": "Prior deflator",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_deflator / prior_deflator - 1) * 100",
+        "latex": "(current\\_deflator  \\div  prior\\_deflator - 1)  \\times  100",
+        "logic_desc_zh": "以本期平減指數除以上期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by prior deflator, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期平減指數不可為零；需使用同一基期。",
+        "edge_cases_en": "Prior deflator must not be zero; use the same base period."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "平減指數",
+          "通脹"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-gdp",
+          "macro-cpi"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與 CPI、PPI 與工資增長一起看。",
+        "standard_en": "No universal threshold; compare with CPI, PPI, and wages.",
+        "short_term_zh": "平減指數上升短期可能提高名義增長與政策收緊預期。",
+        "short_term_en": "A rising deflator can lift nominal growth and tightening expectations short term.",
+        "long_term_zh": "長期需看生產率與需求；平減指數與 CPI 的分歧反映結構差異。",
+        "long_term_en": "Long-run analysis needs productivity and demand; divergence from CPI reflects structural differences."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "GDP deflator",
+          "label_zh": "GDP 平減指數",
+          "label_en": "GDP deflator",
+          "definition_zh": "GDP 平減指數覆蓋全部經濟活動的價格變動，比 CPI 更全面反映通脹壓力。",
+          "definition_en": "The GDP deflator covers price changes across the whole economy and is a broader inflation gauge than CPI."
+        }
+      ]
+    },
+    {
+      "id": "macro-government-bond-net-financing",
+      "slug": "government-bond-net-financing",
+      "name_zh": "國債與地方債淨融資 · Government bond net financing",
+      "name_en": "Government bond net financing",
+      "abbr": "Net bond financing",
+      "title_zh": "國債與地方債淨融資 · Government bond net financing",
+      "title_en": "Government bond net financing",
+      "subtitle_zh": "月度／季度 · 財政政策",
+      "subtitle_en": "Monthly / quarterly · fiscal policy",
+      "category": "macro",
+      "macro_group": "fiscal",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "國債與地方債淨融資衡量政府債券供給對利率曲線和流動性的影響。",
+      "definition_en": "Government bond net financing measures the supply of government bonds and its effect on the yield curve and liquidity.",
+      "inputs": [
+        {
+          "key": "treasury_net_financing",
+          "label_zh": "國債淨融資",
+          "label_en": "Treasury net financing",
+          "unit": "currency",
+          "placeholder_zh": "例如 500",
+          "placeholder_en": "e.g. 500",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "local_net_financing",
+          "label_zh": "地方債淨融資",
+          "label_en": "Local bond net financing",
+          "unit": "currency",
+          "placeholder_zh": "例如 700",
+          "placeholder_en": "e.g. 700",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "treasury_net_financing + local_net_financing",
+        "latex": "treasury\\_net\\_financing + local\\_net\\_financing",
+        "logic_desc_zh": "將國債與地方債淨融資相加。",
+        "logic_desc_en": "Add treasury and local net financing.",
+        "edge_cases_zh": "需使用同一期間與同一口徑；需區分到期與再融資。",
+        "edge_cases_en": "Use the same period and basis; separate maturities and refinancing."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "政府債",
+          "利率曲線"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-special-bond-progress",
+          "macro-treasury-yield"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；供給增加可能推高長期利率。",
+        "standard_en": "No universal threshold; higher supply can lift long-term yields.",
+        "short_term_zh": "淨融資加速短期可能增加資產供給並壓制債券價格。",
+        "short_term_en": "Faster net financing can increase bond supply and weigh on prices short term.",
+        "long_term_zh": "長期需看赤字與債券需求結構。",
+        "long_term_en": "Long-run analysis needs deficits and bond demand structure."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Net bond financing",
+          "label_zh": "政府債券淨融資",
+          "label_en": "Government bond net financing",
+          "definition_zh": "國債與地方債淨融資衡量政府債券供給對利率曲線和流動性的影響。",
+          "definition_en": "Government bond net financing measures the supply of government bonds and its effect on the yield curve and liquidity."
+        }
+      ]
+    },
+    {
+      "id": "macro-government-debt-gdp",
+      "slug": "government-debt-gdp",
+      "name_zh": "政府債務餘額／GDP · Government debt to GDP",
+      "name_en": "Government debt to GDP",
+      "abbr": "Debt/GDP",
+      "title_zh": "政府債務餘額／GDP · Government debt to GDP",
+      "title_en": "Government debt to GDP",
+      "subtitle_zh": "月度／季度 · 財政政策",
+      "subtitle_en": "Monthly / quarterly · fiscal policy",
+      "category": "macro",
+      "macro_group": "fiscal",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "政府債務餘額／GDP 區分中央與地方債務，衡量財政空間與可持續性。",
+      "definition_en": "Government debt to GDP separates central and local debt to measure fiscal space and sustainability.",
+      "inputs": [
+        {
+          "key": "central_debt",
+          "label_zh": "中央政府債務",
+          "label_en": "Central government debt",
+          "unit": "currency",
+          "placeholder_zh": "例如 400",
+          "placeholder_en": "e.g. 400",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "local_debt",
+          "label_zh": "地方政府債務",
+          "label_en": "Local government debt",
+          "unit": "currency",
+          "placeholder_zh": "例如 300",
+          "placeholder_en": "e.g. 300",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "gdp",
+          "label_zh": "GDP",
+          "label_en": "GDP",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000",
+          "placeholder_en": "e.g. 1,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(central_debt + local_debt) / gdp * 100",
+        "latex": "(central\\_debt + local\\_debt)  \\div  gdp  \\times  100",
+        "logic_desc_zh": "以中央與地方債務相加，除以 GDP，再乘以 100。",
+        "logic_desc_en": "Add central and local debt, divide by GDP, and multiply by 100.",
+        "edge_cases_zh": "GDP 不可為零；需區分顯性與隱性債務。",
+        "edge_cases_en": "GDP must not be zero; distinguish explicit and implicit debt."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "政府槓桿",
+          "債務"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-fiscal-deficit-ratio",
+          "macro-gdp"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看利率、期限與增長率。",
+        "standard_en": "No universal threshold; rates, maturity, and growth matter.",
+        "short_term_zh": "債務率上升短期可能壓制財政空間。",
+        "short_term_en": "Rising debt can constrain fiscal space short term.",
+        "long_term_zh": "長期需看債務成本與增長差。",
+        "long_term_en": "Long-run analysis needs debt expense and the growth differential."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Debt/GDP",
+          "label_zh": "政府債務餘額／GDP",
+          "label_en": "Government debt to GDP",
+          "definition_zh": "政府債務餘額／GDP 區分中央與地方債務，衡量財政空間與可持續性。",
+          "definition_en": "Government debt to GDP separates central and local debt to measure fiscal space and sustainability."
+        }
+      ]
+    },
+    {
+      "id": "macro-import-growth",
+      "slug": "import-growth",
+      "name_zh": "進口增速 · Import growth",
+      "name_en": "Import growth",
+      "abbr": "Import growth",
+      "title_zh": "進口增速 · Import growth",
+      "title_en": "Import growth",
+      "subtitle_zh": "月度 · 對外貿易與國際收支",
+      "subtitle_en": "Monthly · trade and international payments",
+      "category": "macro",
+      "macro_group": "trade",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "進口增速衡量內需與輸入成本，需區分價格與量的貢獻。",
+      "definition_en": "Import growth measures domestic demand and input expense, and should separate price and volume effects.",
+      "inputs": [
+        {
+          "key": "current_imports",
+          "label_zh": "本期進口",
+          "label_en": "Current imports",
+          "unit": "currency",
+          "placeholder_zh": "例如 105",
+          "placeholder_en": "e.g. 105",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_imports",
+          "label_zh": "上期進口",
+          "label_en": "Prior imports",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_imports / prior_imports - 1) * 100",
+        "latex": "(current\\_imports  \\div  prior\\_imports - 1)  \\times  100",
+        "logic_desc_zh": "以本期進口除以上期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by prior imports, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期進口不可為零；需注意幣種與商品價格。",
+        "edge_cases_en": "Prior imports must not be zero; watch currency and commodity prices."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "進口",
+          "內需"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-export-growth",
+          "macro-trade-balance"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；進口上升可能代表內需強或價格高。",
+        "standard_en": "No universal threshold; higher imports can mean strong demand or higher prices.",
+        "short_term_zh": "進口改善短期可能支持內需與全球貿易。",
+        "short_term_en": "Improving imports can support domestic demand and global trade short term.",
+        "long_term_zh": "長期需看進口結構與國產替代。",
+        "long_term_en": "Long-run analysis needs import composition and local substitution."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Import growth",
+          "label_zh": "進口增速",
+          "label_en": "Import growth",
+          "definition_zh": "進口增速衡量內需與輸入成本，需區分價格與量的貢獻。",
+          "definition_en": "Import growth measures domestic demand and input expense, and should separate price and volume effects."
+        }
+      ]
+    },
+    {
+      "id": "macro-import-price-index",
+      "slug": "import-price-index",
+      "name_zh": "進口價格指數 · Import price index",
+      "name_en": "Import price index",
+      "abbr": "Import prices",
+      "title_zh": "進口價格指數 · Import price index",
+      "title_en": "Import price index",
+      "subtitle_zh": "月度 · 價格與通脹",
+      "subtitle_en": "Monthly · prices and inflation",
+      "category": "macro",
+      "macro_group": "prices",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "進口價格指數衡量輸入性通脹，與匯率及大宗商品價格聯動。",
+      "definition_en": "The import price index measures imported inflation and links to exchange rates and commodity prices.",
+      "inputs": [
+        {
+          "key": "current_index",
+          "label_zh": "本期進口價格指數",
+          "label_en": "Current import price index",
+          "unit": "number",
+          "placeholder_zh": "例如 104",
+          "placeholder_en": "e.g. 104",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "base_index",
+          "label_zh": "基期指數",
+          "label_en": "Base index",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_index / base_index - 1) * 100",
+        "latex": "(current\\_index  \\div  base\\_index - 1)  \\times  100",
+        "logic_desc_zh": "以本期指數除以基期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by base index, subtract one, and multiply by 100.",
+        "edge_cases_zh": "基期不可為零；需注意匯率與商品籃子。",
+        "edge_cases_en": "Base must not be zero; watch exchange rates and the commodity basket."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "進口價格",
+          "輸入性通脹"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-exchange-rate",
+          "macro-ppi"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；持續上升代表輸入性通脹壓力。",
+        "standard_en": "No universal threshold; persistent increases mean imported inflation pressure.",
+        "short_term_zh": "進口價格上升短期可能壓縮進口商毛利。",
+        "short_term_en": "Rising import prices can pressure importers margins short term.",
+        "long_term_zh": "長期需看匯率與大宗商品周期。",
+        "long_term_en": "Long-run analysis needs exchange rates and commodity cycles."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Import prices",
+          "label_zh": "進口價格指數",
+          "label_en": "Import price index",
+          "definition_zh": "進口價格指數衡量輸入性通脹，與匯率及大宗商品價格聯動。",
+          "definition_en": "The import price index measures imported inflation and links to exchange rates and commodity prices."
+        }
+      ]
+    },
+    {
+      "id": "macro-industrial-inventory",
+      "slug": "industrial-inventory",
+      "name_zh": "企業庫存 · Industrial finished goods inventory",
+      "name_en": "Industrial finished goods inventory",
+      "abbr": "Industrial inventory",
+      "title_zh": "企業庫存 · Industrial finished goods inventory",
+      "title_en": "Industrial finished goods inventory",
+      "subtitle_zh": "月度／季度 · 經濟增長與實體活動",
+      "subtitle_en": "Monthly / quarterly · growth and real activity",
+      "category": "macro",
+      "macro_group": "growth",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "工業產成品存貨的變化衡量庫存周期，可與 PMI 庫存分項相互印證。",
+      "definition_en": "The change in industrial finished goods inventory measures the inventory cycle and can be cross-checked with PMI inventories.",
+      "inputs": [
+        {
+          "key": "current_inventory",
+          "label_zh": "本期存貨",
+          "label_en": "Current inventory",
+          "unit": "currency",
+          "placeholder_zh": "例如 110",
+          "placeholder_en": "e.g. 110",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_inventory",
+          "label_zh": "上期存貨",
+          "label_en": "Prior inventory",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_inventory / prior_inventory - 1) * 100",
+        "latex": "(current\\_inventory  \\div  prior\\_inventory - 1)  \\times  100",
+        "logic_desc_zh": "以本期存貨除以上期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by prior inventory, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期存貨不可為零；需使用同一價格與季節調整口徑。",
+        "edge_cases_en": "Prior inventory must not be zero; use the same price and seasonal basis."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "庫存",
+          "周期"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-pmi",
+          "macro-industrial-production"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "存貨由去化轉補庫代表需求改善；由補庫轉去化代表需求轉弱。",
+        "standard_en": "A shift from destocking to restocking signals improving demand; the reverse signals weakening demand.",
+        "short_term_zh": "補庫短期可能支撐生產與價格。",
+        "short_term_en": "Restocking can support production and prices short term.",
+        "long_term_zh": "長期需看銷售與庫存銷比；高庫存可能壓毛利。",
+        "long_term_en": "Long-run analysis needs sales and inventory-to-sales ratios; high inventory can pressure margins."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Industrial inventory",
+          "label_zh": "企業庫存",
+          "label_en": "Industrial finished goods inventory",
+          "definition_zh": "工業產成品存貨的變化衡量庫存周期，可與 PMI 庫存分項相互印證。",
+          "definition_en": "The change in industrial finished goods inventory measures the inventory cycle and can be cross-checked with PMI inventories."
+        }
+      ]
+    },
+    {
+      "id": "macro-industrial-production",
+      "slug": "industrial-production",
+      "name_zh": "工業增加值 · Industrial production",
+      "name_en": "Industrial production",
+      "abbr": "IP",
+      "title_zh": "工業增加值 · Industrial production",
+      "title_en": "Industrial production",
+      "subtitle_zh": "月度／季度 · 經濟增長與實體活動",
+      "subtitle_en": "Monthly / quarterly · growth and real activity",
+      "category": "macro",
+      "macro_group": "growth",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "工業增加值衡量製造業、採礦業與公用事業的月度產出變化，是 GDP 的月度代理。",
+      "definition_en": "Industrial production measures monthly output in manufacturing, mining, and utilities as a monthly proxy for GDP.",
+      "inputs": [
+        {
+          "key": "current_output",
+          "label_zh": "本期產出",
+          "label_en": "Current output",
+          "unit": "number",
+          "placeholder_zh": "例如 105",
+          "placeholder_en": "e.g. 105",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_output",
+          "label_zh": "上期產出",
+          "label_en": "Prior output",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_output / prior_output - 1) * 100",
+        "latex": "(current\\_output  \\div  prior\\_output - 1)  \\times  100",
+        "logic_desc_zh": "以本期產出除以上期產出，減一後乘以 100。",
+        "logic_desc_en": "Divide current by prior output, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期產出不可為零；需使用同一季節調整口徑。",
+        "edge_cases_en": "Prior output must not be zero; use the same seasonal adjustment basis."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "工業增加值",
+          "實體活動"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-pmi",
+          "macro-gdp"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；連續回升代表實體活動改善，連續下降代表放緩。",
+        "standard_en": "No universal threshold; sustained gains indicate improving activity and sustained declines weakening activity.",
+        "short_term_zh": "當月超預期短期可能改善增長與盈利預期。",
+        "short_term_en": "A beat can improve growth and earnings expectations short term.",
+        "long_term_zh": "長期需與訂單、庫存與 PMI 交叉驗證。",
+        "long_term_en": "Long-run analysis should cross-check orders, inventories, and PMI."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "IP",
+          "label_zh": "工業增加值",
+          "label_en": "Industrial production",
+          "definition_zh": "工業增加值衡量製造業、採礦業與公用事業的月度產出變化，是 GDP 的月度代理。",
+          "definition_en": "Industrial production measures monthly output in manufacturing, mining, and utilities as a monthly proxy for GDP."
+        }
+      ]
+    },
+    {
+      "id": "macro-initial-claims",
+      "slug": "initial-claims",
+      "name_zh": "初請失業金人數（當週） · Initial jobless claims",
+      "name_en": "Initial jobless claims",
+      "abbr": "Initial claims",
+      "title_zh": "初請失業金人數（當週） · Initial jobless claims",
+      "title_en": "Initial jobless claims",
+      "subtitle_zh": "月度／每週 · 就業與勞動市場",
+      "subtitle_en": "Monthly / weekly · employment and labour",
+      "category": "macro",
+      "macro_group": "labor",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "weekly",
+      "definition_zh": "初請失業金人數是每週裁員信號，通常領先失業率變化。",
+      "definition_en": "Initial jobless claims are a weekly layoff signal that usually leads unemployment.",
+      "inputs": [
+        {
+          "key": "initial_claims",
+          "label_zh": "初請失業金人數",
+          "label_en": "Initial claims",
+          "unit": "number",
+          "placeholder_zh": "例如 220",
+          "placeholder_en": "e.g. 220",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "initial_claims",
+        "latex": "initial\\_claims",
+        "logic_desc_zh": "直接使用當週初請人數。",
+        "logic_desc_en": "Use weekly initial claims directly.",
+        "edge_cases_zh": "需注意季節調整與颶風等一次性因素。",
+        "edge_cases_en": "Watch seasonal adjustment and one-off events such as hurricanes."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0,
+        "suffix_zh": "千人",
+        "suffix_en": "k"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "初請",
+          "裁員"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-nonfarm-payrolls",
+          "macro-surveyed-unemployment"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看四週均值與歷史區間。",
+        "standard_en": "No universal threshold; use the four-week average and historical range.",
+        "short_term_zh": "初請上升短期可能提高經濟放緩預期。",
+        "short_term_en": "Rising claims can raise slowdown expectations short term.",
+        "long_term_zh": "長期需看續請與勞動需求。",
+        "long_term_en": "Long-run analysis needs continuing claims and labour demand."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Initial claims",
+          "label_zh": "初請失業金人數",
+          "label_en": "Initial jobless claims",
+          "definition_zh": "初請失業金人數是每週裁員信號，通常領先失業率變化。",
+          "definition_en": "Initial jobless claims are a weekly layoff signal that usually leads unemployment."
+        }
+      ]
+    },
+    {
+      "id": "macro-jolts",
+      "slug": "jolts",
+      "name_zh": "職位空缺數 · JOLTS job openings",
+      "name_en": "JOLTS job openings",
+      "abbr": "JOLTS",
+      "title_zh": "職位空缺數 · JOLTS job openings",
+      "title_en": "JOLTS job openings",
+      "subtitle_zh": "月度／每週 · 就業與勞動市場",
+      "subtitle_en": "Monthly / weekly · employment and labour",
+      "category": "macro",
+      "macro_group": "labor",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "職位空缺數衡量勞動需求，空缺／失業比值反映勞動市場緊張程度。",
+      "definition_en": "Job openings measure labour demand; the openings-to-unemployed ratio reflects labour-market tightness.",
+      "inputs": [
+        {
+          "key": "job_openings",
+          "label_zh": "職位空缺",
+          "label_en": "Job openings",
+          "unit": "number",
+          "placeholder_zh": "例如 9,000",
+          "placeholder_en": "e.g. 9,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "job_openings",
+        "latex": "job\\_openings",
+        "logic_desc_zh": "直接使用職位空缺數。",
+        "logic_desc_en": "Use job openings directly.",
+        "edge_cases_zh": "需使用同一調查與季節調整口徑。",
+        "edge_cases_en": "Use the same survey and seasonal adjustment basis."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0,
+        "suffix_zh": "千人",
+        "suffix_en": "k"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "JOLTS",
+          "勞動需求"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-nonfarm-payrolls",
+          "macro-surveyed-unemployment"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；空缺／失業比值高於 1 代表勞動市場偏緊。",
+        "standard_en": "No universal threshold; an openings-to-unemployed ratio above 1 indicates a tight labour market.",
+        "short_term_zh": "空缺下降短期可能緩和薪資壓力。",
+        "short_term_en": "Falling openings can ease wage pressure short term.",
+        "long_term_zh": "長期需看匹配效率與勞動供給。",
+        "long_term_en": "Long-run analysis needs matching efficiency and labour supply."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "JOLTS",
+          "label_zh": "職位空缺數",
+          "label_en": "JOLTS job openings",
+          "definition_zh": "職位空缺數衡量勞動需求，空缺／失業比值反映勞動市場緊張程度。",
+          "definition_en": "Job openings measure labour demand; the openings-to-unemployed ratio reflects labour-market tightness."
+        }
+      ]
+    },
+    {
+      "id": "macro-labor-force-participation",
+      "slug": "labor-force-participation",
+      "name_zh": "勞動參與率 · Labour force participation rate",
+      "name_en": "Labour force participation rate",
+      "abbr": "Participation",
+      "title_zh": "勞動參與率 · Labour force participation rate",
+      "title_en": "Labour force participation rate",
+      "subtitle_zh": "月度／每週 · 就業與勞動市場",
+      "subtitle_en": "Monthly / weekly · employment and labour",
+      "category": "macro",
+      "macro_group": "labor",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "勞動參與率以勞動力除以勞動年齡人口，用於區分失業率變化來自就業創造還是勞動力退出。",
+      "definition_en": "The participation rate divides the labour force by the working-age population to separate job creation from labour-force exit.",
+      "inputs": [
+        {
+          "key": "labor_force",
+          "label_zh": "勞動力",
+          "label_en": "Labour force",
+          "unit": "number",
+          "placeholder_zh": "例如 65",
+          "placeholder_en": "e.g. 65",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "working_age_population",
+          "label_zh": "勞動年齡人口",
+          "label_en": "Working-age population",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "labor_force / working_age_population * 100",
+        "latex": "labor\\_force  \\div  working\\_age\\_population  \\times  100",
+        "logic_desc_zh": "以勞動力除以勞動年齡人口，再乘以 100。",
+        "logic_desc_en": "Divide the labour force by the working-age population and multiply by 100.",
+        "edge_cases_zh": "勞動年齡人口不可為零；需使用同一口徑。",
+        "edge_cases_en": "Working-age population must not be zero; use the same basis."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "參與率",
+          "勞動供給"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-surveyed-unemployment",
+          "macro-nonfarm-payrolls"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看人口結構與參與率趨勢。",
+        "standard_en": "No universal threshold; population structure and trends matter.",
+        "short_term_zh": "參與率下降短期可能讓失業率看起來較低。",
+        "short_term_en": "A falling participation rate can make unemployment look lower short term.",
+        "long_term_zh": "長期需看人口老化與女性／移民參與。",
+        "long_term_en": "Long-run analysis needs ageing and female/immigration participation."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Participation",
+          "label_zh": "勞動參與率",
+          "label_en": "Labour force participation rate",
+          "definition_zh": "勞動參與率以勞動力除以勞動年齡人口，用於區分失業率變化來自就業創造還是勞動力退出。",
+          "definition_en": "The participation rate divides the labour force by the working-age population to separate job creation from labour-force exit."
+        }
+      ]
+    },
+    {
+      "id": "macro-loan-structure",
+      "slug": "loan-structure",
+      "name_zh": "信貸結構 · Loan structure",
+      "name_en": "Loan structure",
+      "abbr": "Loan structure",
+      "title_zh": "信貸結構 · Loan structure",
+      "title_en": "Loan structure",
+      "subtitle_zh": "月度／每日 · 貨幣、信貸與流動性",
+      "subtitle_en": "Monthly / daily · money, lending, and liquidity",
+      "category": "macro",
+      "macro_group": "money",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "信貸結構以企業中長期貸款占企業與居民中長期貸款的比重，區分信用擴張的部門來源。",
+      "definition_en": "Loan structure shows the corporate share of medium/long-term loans to separate the sectors driving lending.",
+      "inputs": [
+        {
+          "key": "corporate_medium_long_loans",
+          "label_zh": "企業中長期貸款",
+          "label_en": "Corporate medium/long-term loans",
+          "unit": "currency",
+          "placeholder_zh": "例如 300",
+          "placeholder_en": "e.g. 300",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "household_medium_long_loans",
+          "label_zh": "居民中長期貸款",
+          "label_en": "Household medium/long-term loans",
+          "unit": "currency",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "corporate_medium_long_loans / (corporate_medium_long_loans + household_medium_long_loans) * 100",
+        "latex": "corporate\\_medium\\_long\\_loans  \\div  (corporate\\_medium\\_long\\_loans + household\\_medium\\_long\\_loans)  \\times  100",
+        "logic_desc_zh": "以企業中長期貸款除以兩者之和，再乘以 100。",
+        "logic_desc_en": "Divide corporate medium/long-term loans by the total and multiply by 100.",
+        "edge_cases_zh": "兩者之和不可為零；需使用同一期間。",
+        "edge_cases_en": "The total must not be zero; use the same period."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "信貸",
+          "中長期貸款"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-social-financing",
+          "macro-m1-growth"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；企業占比上升通常代表投資意願較強，居民占比上升對應地產與消費。",
+        "standard_en": "No universal threshold; a rising corporate share suggests investment intent, while a rising household share points to property and consumption.",
+        "short_term_zh": "企業中長貸回升短期可能支持投資與周期。",
+        "short_term_en": "Recovering corporate medium/long-term loans can support investment and cyclicals short term.",
+        "long_term_zh": "長期需看貸款投向與還款能力。",
+        "long_term_en": "Long-run analysis needs loan destination and repayment capacity."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Loan structure",
+          "label_zh": "信貸結構",
+          "label_en": "Loan structure",
+          "definition_zh": "信貸結構以企業中長期貸款占企業與居民中長期貸款的比重，區分信用擴張的部門來源。",
+          "definition_en": "Loan structure shows the corporate share of medium/long-term loans to separate the sectors driving lending."
+        }
+      ]
+    },
+    {
+      "id": "macro-lpr",
+      "slug": "lpr",
+      "name_zh": "LPR · 貸款市場報價利率",
+      "name_en": "LPR",
+      "abbr": "LPR",
+      "title_zh": "LPR · 貸款市場報價利率",
+      "title_en": "LPR",
+      "subtitle_zh": "月度／每日 · 貨幣、信貸與流動性",
+      "subtitle_en": "Monthly / daily · money, lending, and liquidity",
+      "category": "macro",
+      "macro_group": "money",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "LPR 是政策利率向實體貸款利率傳導的中間變量。",
+      "definition_en": "LPR is the intermediate variable through which the policy rate transmits to real-economy lending rates.",
+      "inputs": [
+        {
+          "key": "lpr_rate",
+          "label_zh": "LPR 利率",
+          "label_en": "LPR rate",
+          "unit": "percent",
+          "placeholder_zh": "例如 3.5",
+          "placeholder_en": "e.g. 3.5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "lpr_rate",
+        "latex": "lpr\\_rate",
+        "logic_desc_zh": "直接使用 LPR 報價。",
+        "logic_desc_en": "Use the LPR quote directly.",
+        "edge_cases_zh": "需區分 1 年期與 5 年期以上；需使用同一期限。",
+        "edge_cases_en": "Distinguish 1-year and 5-year-plus tenors; use the same tenor."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "LPR",
+          "貸款利率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-policy-rate",
+          "macro-dr007"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與政策利率、存款利率與貸款需求比較。",
+        "standard_en": "No universal threshold; compare with policy and deposit rates and loan demand.",
+        "short_term_zh": "LPR 下調短期可能降低貸款成本與支持地產。",
+        "short_term_en": "An LPR cut can lower lending expense and support property short term.",
+        "long_term_zh": "長期需看銀行淨息差與傳導效率。",
+        "long_term_en": "Long-run analysis needs bank net interest margin and transmission."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "LPR",
+          "label_zh": "LPR",
+          "label_en": "Loan prime rate",
+          "definition_zh": "LPR 是政策利率向實體貸款利率傳導的中間變量。",
+          "definition_en": "LPR is the intermediate variable through which the policy rate transmits to real-economy lending rates."
+        }
+      ]
+    },
+    {
+      "id": "macro-m0-growth",
+      "slug": "m0-growth",
+      "name_zh": "M0 增速 · M0 growth",
+      "name_en": "M0 growth",
+      "abbr": "M0 growth",
+      "title_zh": "M0 增速 · M0 growth",
+      "title_en": "M0 growth",
+      "subtitle_zh": "月度／每日 · 貨幣、信貸與流動性",
+      "subtitle_en": "Monthly / daily · money, lending, and liquidity",
+      "category": "macro",
+      "macro_group": "money",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "M0 增速衡量流通中現金的同比變化。",
+      "definition_en": "M0 growth measures the year-over-year change in currency in circulation.",
+      "inputs": [
+        {
+          "key": "current_m0",
+          "label_zh": "本期 M0",
+          "label_en": "Current M0",
+          "unit": "currency",
+          "placeholder_zh": "例如 105",
+          "placeholder_en": "e.g. 105",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_m0",
+          "label_zh": "上期 M0",
+          "label_en": "Prior M0",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_m0 / prior_m0 - 1) * 100",
+        "latex": "(current\\_m0  \\div  prior\\_m0 - 1)  \\times  100",
+        "logic_desc_zh": "以本期 M0 除以上期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by prior M0, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期 M0 不可為零；需使用同一時點與口徑。",
+        "edge_cases_en": "Prior M0 must not be zero; use the same time point and basis."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "M0",
+          "貨幣"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-m1-growth",
+          "macro-m2-growth"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與消費、M1 與支付習慣一起看。",
+        "standard_en": "No universal threshold; view with consumption, M1, and payment habits.",
+        "short_term_zh": "M0 增速上升短期可能反映現金需求增加。",
+        "short_term_en": "Rising M0 growth can reflect higher cash demand short term.",
+        "long_term_zh": "長期需看電子支付與經濟活動。",
+        "long_term_en": "Long-run analysis needs digital payment trends and activity."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "M0 growth",
+          "label_zh": "M0 增速",
+          "label_en": "M0 growth",
+          "definition_zh": "M0 增速衡量流通中現金的同比變化。",
+          "definition_en": "M0 growth measures the year-over-year change in currency in circulation."
+        }
+      ]
+    },
+    {
+      "id": "macro-m1-growth",
+      "slug": "m1-growth",
+      "name_zh": "M1 增速 · M1 growth",
+      "name_en": "M1 growth",
+      "abbr": "M1 growth",
+      "title_zh": "M1 增速 · M1 growth",
+      "title_en": "M1 growth",
+      "subtitle_zh": "月度／每日 · 貨幣、信貸與流動性",
+      "subtitle_en": "Monthly / daily · money, lending, and liquidity",
+      "category": "macro",
+      "macro_group": "money",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "M1 增速反映企業活期存款與貨幣活化程度。",
+      "definition_en": "M1 growth reflects corporate demand deposits and money activation.",
+      "inputs": [
+        {
+          "key": "current_m1",
+          "label_zh": "本期 M1",
+          "label_en": "Current M1",
+          "unit": "currency",
+          "placeholder_zh": "例如 108",
+          "placeholder_en": "e.g. 108",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_m1",
+          "label_zh": "上期 M1",
+          "label_en": "Prior M1",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_m1 / prior_m1 - 1) * 100",
+        "latex": "(current\\_m1  \\div  prior\\_m1 - 1)  \\times  100",
+        "logic_desc_zh": "以本期 M1 除以上期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by prior M1, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期 M1 不可為零；需使用同一口徑。",
+        "edge_cases_en": "Prior M1 must not be zero; use the same basis."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "M1",
+          "活期存款"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-m1-m2-scissors",
+          "macro-m2-growth"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；M1 增速回升常與企業交易活動改善相關。",
+        "standard_en": "No universal threshold; recovering M1 growth is often linked to better corporate transactions.",
+        "short_term_zh": "M1 回升短期可能支持風險偏好與周期股。",
+        "short_term_en": "Recovering M1 can support risk appetite and cyclicals short term.",
+        "long_term_zh": "長期需看企業盈利與地產銷售。",
+        "long_term_en": "Long-run analysis needs corporate earnings and property sales."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "M1 growth",
+          "label_zh": "M1 增速",
+          "label_en": "M1 growth",
+          "definition_zh": "M1 增速反映企業活期存款與貨幣活化程度。",
+          "definition_en": "M1 growth reflects corporate demand deposits and money activation."
+        }
       ]
     },
     {
@@ -416,6 +4584,544 @@
           "label_en": "Broad money",
           "definition_zh": "通常為 M1 加上定期存款、儲蓄存款等準貨幣。",
           "definition_en": "Usually M1 plus term deposits, savings deposits, and other near money."
+        }
+      ],
+      "macro_group": "money"
+    },
+    {
+      "id": "macro-m2-growth",
+      "slug": "m2-growth",
+      "name_zh": "M2 增速 · M2 growth",
+      "name_en": "M2 growth",
+      "abbr": "M2 growth",
+      "title_zh": "M2 增速 · M2 growth",
+      "title_en": "M2 growth",
+      "subtitle_zh": "月度／每日 · 貨幣、信貸與流動性",
+      "subtitle_en": "Monthly / daily · money, lending, and liquidity",
+      "category": "macro",
+      "macro_group": "money",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "M2 增速衡量廣義貨幣供給的同比變化。",
+      "definition_en": "M2 growth measures the year-over-year change in broad money.",
+      "inputs": [
+        {
+          "key": "current_m2",
+          "label_zh": "本期 M2",
+          "label_en": "Current M2",
+          "unit": "currency",
+          "placeholder_zh": "例如 108",
+          "placeholder_en": "e.g. 108",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_m2",
+          "label_zh": "上期 M2",
+          "label_en": "Prior M2",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_m2 / prior_m2 - 1) * 100",
+        "latex": "(current\\_m2  \\div  prior\\_m2 - 1)  \\times  100",
+        "logic_desc_zh": "以本期 M2 除以上期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by prior M2, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期 M2 不可為零；需使用同一口徑。",
+        "edge_cases_en": "Prior M2 must not be zero; use the same basis."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "M2",
+          "廣義流動性"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-m1-growth",
+          "macro-social-financing"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與名義 GDP 與社融一起看。",
+        "standard_en": "No universal threshold; compare with nominal GDP and social financing.",
+        "short_term_zh": "M2 超預期短期可能支持流動性預期。",
+        "short_term_en": "An M2 beat can support liquidity expectations short term.",
+        "long_term_zh": "長期需看資金活化與資產價格。",
+        "long_term_en": "Long-run analysis needs money activation and asset prices."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "M2 growth",
+          "label_zh": "M2 增速",
+          "label_en": "M2 growth",
+          "definition_zh": "M2 增速衡量廣義貨幣供給的同比變化。",
+          "definition_en": "M2 growth measures the year-over-year change in broad money."
+        }
+      ]
+    },
+    {
+      "id": "macro-mortgage-rate",
+      "slug": "mortgage-rate",
+      "name_zh": "居民房貸利率（加權平均） · Weighted mortgage rate",
+      "name_en": "Weighted mortgage rate",
+      "abbr": "Mortgage rate",
+      "title_zh": "居民房貸利率（加權平均） · Weighted mortgage rate",
+      "title_en": "Weighted mortgage rate",
+      "subtitle_zh": "月度 · 房地產與資產價格",
+      "subtitle_en": "Monthly · real estate and asset prices",
+      "category": "macro",
+      "macro_group": "property",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "居民房貸利率是購房成本，與房價預期共同決定居民槓桿行為。",
+      "definition_en": "The mortgage rate is the expense of buying a home and, with price expectations, shapes household leverage.",
+      "inputs": [
+        {
+          "key": "weighted_mortgage_rate",
+          "label_zh": "加權平均房貸利率",
+          "label_en": "Weighted average mortgage rate",
+          "unit": "percent",
+          "placeholder_zh": "例如 3.8",
+          "placeholder_en": "e.g. 3.8",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "weighted_mortgage_rate",
+        "latex": "weighted\\_mortgage\\_rate",
+        "logic_desc_zh": "直接使用加權平均房貸利率。",
+        "logic_desc_en": "Use the weighted average mortgage rate directly.",
+        "edge_cases_zh": "需區分首套與二套、公積金與商業貸款。",
+        "edge_cases_en": "Separate first and second homes and policy versus commercial loans."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "房貸利率",
+          "購房成本"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-70-city-new-home-price",
+          "macro-lpr"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；利率下降通常支持購房需求。",
+        "standard_en": "No universal threshold; lower rates usually support housing demand.",
+        "short_term_zh": "房貸利率下降短期可能改善銷售。",
+        "short_term_en": "Lower mortgage rates can improve sales short term.",
+        "long_term_zh": "長期需看收入與房價收入比。",
+        "long_term_en": "Long-run analysis needs income and price-to-income ratios."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Mortgage rate",
+          "label_zh": "居民房貸利率",
+          "label_en": "Weighted mortgage rate",
+          "definition_zh": "居民房貸利率是購房成本，與房價預期共同決定居民槓桿行為。",
+          "definition_en": "The mortgage rate is the expense of buying a home and, with price expectations, shapes household leverage."
+        }
+      ]
+    },
+    {
+      "id": "macro-ncd",
+      "slug": "ncd",
+      "name_zh": "同業存單利率 · NCD rate",
+      "name_en": "NCD rate",
+      "abbr": "NCD",
+      "title_zh": "同業存單利率 · NCD rate",
+      "title_en": "NCD rate",
+      "subtitle_zh": "月度／每日 · 貨幣、信貸與流動性",
+      "subtitle_en": "Monthly / daily · money, lending, and liquidity",
+      "category": "macro",
+      "macro_group": "money",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "同業存單利率是銀行負債端成本的市場化定價，反映流動性預期。",
+      "definition_en": "The NCD rate is the market price of bank funding and reflects liquidity expectations.",
+      "inputs": [
+        {
+          "key": "ncd_rate",
+          "label_zh": "同業存單利率",
+          "label_en": "NCD rate",
+          "unit": "percent",
+          "placeholder_zh": "例如 2.2",
+          "placeholder_en": "e.g. 2.2",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "ncd_rate",
+        "latex": "ncd\\_rate",
+        "logic_desc_zh": "直接使用同業存單利率。",
+        "logic_desc_en": "Use the NCD rate directly.",
+        "edge_cases_zh": "需區分期限與評級；需使用同一時點。",
+        "edge_cases_en": "Distinguish tenor and rating; use the same date."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "NCD",
+          "銀行負債"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-dr007",
+          "macro-lpr"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與政策利率與銀行負債成本比較。",
+        "standard_en": "No universal threshold; compare with the policy rate and bank funding expense.",
+        "short_term_zh": "NCD 上升短期可能讓銀行負債成本增加。",
+        "short_term_en": "Rising NCD rates can raise bank funding expense short term.",
+        "long_term_zh": "長期需看銀行資產負債結構。",
+        "long_term_en": "Long-run analysis needs bank balance-sheet structure."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "NCD",
+          "label_zh": "同業存單利率",
+          "label_en": "NCD rate",
+          "definition_zh": "同業存單利率是銀行負債端成本的市場化定價，反映流動性預期。",
+          "definition_en": "The NCD rate is the market price of bank funding and reflects liquidity expectations."
+        }
+      ]
+    },
+    {
+      "id": "macro-new-starts",
+      "slug": "new-starts",
+      "name_zh": "新開工面積 · New starts",
+      "name_en": "New starts",
+      "abbr": "New starts",
+      "title_zh": "新開工面積 · New starts",
+      "title_en": "New starts",
+      "subtitle_zh": "月度 · 房地產與資產價格",
+      "subtitle_en": "Monthly · real estate and asset prices",
+      "category": "macro",
+      "macro_group": "property",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "新開工面積是房地產供給鏈的前端，通常領先施工與竣工。",
+      "definition_en": "New starts are the front end of the property supply chain and usually lead construction and completions.",
+      "inputs": [
+        {
+          "key": "new_starts_area",
+          "label_zh": "新開工面積",
+          "label_en": "New starts area",
+          "unit": "number",
+          "placeholder_zh": "例如 1,000",
+          "placeholder_en": "e.g. 1,000",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "new_starts_area",
+        "latex": "new\\_starts\\_area",
+        "logic_desc_zh": "直接使用新開工面積。",
+        "logic_desc_en": "Use new starts area directly.",
+        "edge_cases_zh": "需使用同一口徑與期間。",
+        "edge_cases_en": "Use the same basis and period."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0,
+        "suffix_zh": "萬平方公尺",
+        "suffix_en": "10k sqm"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "新開工",
+          "供給"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-construction-area",
+          "macro-completions"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；新開工回升通常領先施工與竣工。",
+        "standard_en": "No universal threshold; recovering starts usually lead construction and completions.",
+        "short_term_zh": "新開工回升短期可能支持遠期地產投資。",
+        "short_term_en": "Recovering starts can support future property investment short term.",
+        "long_term_zh": "長期需看銷售與土地供應。",
+        "long_term_en": "Long-run analysis needs sales and land supply."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "New starts",
+          "label_zh": "新開工面積",
+          "label_en": "New starts",
+          "definition_zh": "新開工面積是房地產供給鏈的前端，通常領先施工與竣工。",
+          "definition_en": "New starts are the front end of the property supply chain and usually lead construction and completions."
+        }
+      ]
+    },
+    {
+      "id": "macro-nonfarm-payrolls",
+      "slug": "nonfarm-payrolls",
+      "name_zh": "非農就業人數（美國） · Nonfarm payrolls",
+      "name_en": "Nonfarm payrolls",
+      "abbr": "NFP",
+      "title_zh": "非農就業人數（美國） · Nonfarm payrolls",
+      "title_en": "Nonfarm payrolls",
+      "subtitle_zh": "月度／每週 · 就業與勞動市場",
+      "subtitle_en": "Monthly / weekly · employment and labour",
+      "category": "macro",
+      "macro_group": "labor",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "非農就業人數變動是全球最重要的單一就業數據，對聯準會政策路徑影響顯著。",
+      "definition_en": "The nonfarm payroll change is the most closely watched single employment release and significantly affects Federal Reserve policy.",
+      "inputs": [
+        {
+          "key": "payroll_change",
+          "label_zh": "非農就業變動",
+          "label_en": "Nonfarm payroll change",
+          "unit": "number",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "payroll_change",
+        "latex": "payroll\\_change",
+        "logic_desc_zh": "直接使用月度非農就業變動。",
+        "logic_desc_en": "Use the monthly nonfarm payroll change directly.",
+        "edge_cases_zh": "單位通常為千人；需注意修訂值與基準調整。",
+        "edge_cases_en": "The unit is usually thousands; watch revisions and benchmark updates."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0,
+        "suffix_zh": "千人",
+        "suffix_en": "k"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "非農",
+          "美國就業"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-average-hourly-earnings",
+          "macro-initial-claims"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與失業率、時薪與參與率一起看。",
+        "standard_en": "No universal threshold; combine with unemployment, hourly earnings, and participation.",
+        "short_term_zh": "非農超預期短期可能推高利率與美元。",
+        "short_term_en": "A payroll beat can lift rates and the dollar short term.",
+        "long_term_zh": "長期需看薪資與勞動供給。",
+        "long_term_en": "Long-run analysis needs wages and labour supply."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "NFP",
+          "label_zh": "非農就業人數",
+          "label_en": "Nonfarm payrolls",
+          "definition_zh": "非農就業人數變動是全球最重要的單一就業數據，對聯準會政策路徑影響顯著。",
+          "definition_en": "The nonfarm payroll change is the most closely watched single employment release and significantly affects Federal Reserve policy."
+        }
+      ]
+    },
+    {
+      "id": "macro-omo-net-injection",
+      "slug": "omo-net-injection",
+      "name_zh": "央行公開市場操作淨投放 · OMO net injection",
+      "name_en": "OMO net injection",
+      "abbr": "OMO net",
+      "title_zh": "央行公開市場操作淨投放 · OMO net injection",
+      "title_en": "OMO net injection",
+      "subtitle_zh": "月度／每日 · 貨幣、信貸與流動性",
+      "subtitle_en": "Monthly / daily · money, lending, and liquidity",
+      "category": "macro",
+      "macro_group": "money",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "daily",
+      "definition_zh": "OMO 淨投放以投放減到期，衡量央行短期流動性調節方向。",
+      "definition_en": "OMO net injection subtracts maturities from injections to show short-term liquidity policy.",
+      "inputs": [
+        {
+          "key": "omo_injection",
+          "label_zh": "公開市場操作投放",
+          "label_en": "OMO injection",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "omo_maturity",
+          "label_zh": "公開市場操作到期",
+          "label_en": "OMO maturity",
+          "unit": "currency",
+          "placeholder_zh": "例如 80",
+          "placeholder_en": "e.g. 80",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "omo_injection - omo_maturity",
+        "latex": "omo\\_injection - omo\\_maturity",
+        "logic_desc_zh": "以投放減到期。",
+        "logic_desc_en": "Subtract maturities from injections.",
+        "edge_cases_zh": "需使用同一日期與同一工具範圍。",
+        "edge_cases_en": "Use the same date and instrument scope."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "OMO",
+          "流動性"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-dr007",
+          "macro-excess-reserve-ratio"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；淨投放為正代表流動性淨增加。",
+        "standard_en": "No universal threshold; positive net injection means liquidity has increased.",
+        "short_term_zh": "淨投放增加短期可能緩和資金面。",
+        "short_term_en": "Higher net injection can ease funding conditions short term.",
+        "long_term_zh": "長期需看政策利率與銀行信用投放。",
+        "long_term_en": "Long-run analysis needs policy rates and bank lending."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "OMO net",
+          "label_zh": "公開市場操作淨投放",
+          "label_en": "OMO net injection",
+          "definition_zh": "OMO 淨投放以投放減到期，衡量央行短期流動性調節方向。",
+          "definition_en": "OMO net injection subtracts maturities from injections to show short-term liquidity policy."
         }
       ]
     },
@@ -546,7 +5252,8 @@
           "definition_zh": "以 50 為榮枯線的景氣調查指數。",
           "definition_en": "A survey index with 50 as the line between contraction and expansion."
         }
-      ]
+      ],
+      "macro_group": "growth"
     },
     {
       "id": "macro-policy-rate",
@@ -645,7 +5352,8 @@
           "definition_zh": "名義利率扣除通脹後的利率。",
           "definition_en": "Nominal interest rate less inflation."
         }
-      ]
+      ],
+      "macro_group": "money"
     },
     {
       "id": "macro-ppi",
@@ -740,6 +5448,1446 @@
           "label_en": "Producer Price Index",
           "definition_zh": "衡量工業企業產品出廠價格變動的指數。",
           "definition_en": "An index that tracks changes in factory-gate prices."
+        }
+      ],
+      "macro_group": "prices"
+    },
+    {
+      "id": "macro-ppi-cpi-scissors",
+      "slug": "ppi-cpi-scissors",
+      "name_zh": "PPI-CPI 剪刀差 · PPI-CPI scissors",
+      "name_en": "PPI-CPI scissors",
+      "abbr": "PPI-CPI",
+      "title_zh": "PPI-CPI 剪刀差 · PPI-CPI scissors",
+      "title_en": "PPI-CPI scissors",
+      "subtitle_zh": "月度 · 價格與通脹",
+      "subtitle_en": "Monthly · prices and inflation",
+      "category": "macro",
+      "macro_group": "prices",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "PPI-CPI 剪刀差以兩者同比增速相減，衡量中下游企業的利潤空間。",
+      "definition_en": "The PPI-CPI scissors subtracts CPI growth from PPI growth to measure downstream margin pressure.",
+      "inputs": [
+        {
+          "key": "ppi_yoy",
+          "label_zh": "PPI 同比",
+          "label_en": "PPI YoY",
+          "unit": "percent",
+          "placeholder_zh": "例如 3",
+          "placeholder_en": "e.g. 3",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "cpi_yoy",
+          "label_zh": "CPI 同比",
+          "label_en": "CPI YoY",
+          "unit": "percent",
+          "placeholder_zh": "例如 1",
+          "placeholder_en": "e.g. 1",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "ppi_yoy - cpi_yoy",
+        "latex": "ppi\\_yoy - cpi\\_yoy",
+        "logic_desc_zh": "以 PPI 同比減 CPI 同比。",
+        "logic_desc_en": "Subtract CPI YoY from PPI YoY.",
+        "edge_cases_zh": "兩項需使用同一期間與同一對比口徑。",
+        "edge_cases_en": "Both must use the same period and comparison basis."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "剪刀差",
+          "利潤"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-ppi",
+          "macro-cpi"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "正值擴大代表上游漲價快於下游，利潤可能受擠壓；負值代表下游相對強。",
+        "standard_en": "A widening positive gap means upstream prices rise faster than downstream, pressuring margins; negative means downstream is relatively stronger.",
+        "short_term_zh": "剪刀差擴大短期可能壓縮中下游毛利。",
+        "short_term_en": "A widening spread can squeeze downstream gross margins short term.",
+        "long_term_zh": "長期需看成本轉嫁能力與需求。",
+        "long_term_en": "Long-run analysis needs pass-through ability and demand."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "PPI-CPI",
+          "label_zh": "PPI-CPI 剪刀差",
+          "label_en": "PPI-CPI scissors",
+          "definition_zh": "PPI-CPI 剪刀差以兩者同比增速相減，衡量中下游企業的利潤空間。",
+          "definition_en": "The PPI-CPI scissors subtracts CPI growth from PPI growth to measure downstream margin pressure."
+        }
+      ]
+    },
+    {
+      "id": "macro-price-to-income",
+      "slug": "price-to-income",
+      "name_zh": "房價收入比 · Price-to-income ratio",
+      "name_en": "Price-to-income ratio",
+      "abbr": "Price/income",
+      "title_zh": "房價收入比 · Price-to-income ratio",
+      "title_en": "Price-to-income ratio",
+      "subtitle_zh": "每日／月度 · 金融市場與風險偏好",
+      "subtitle_en": "Daily / monthly · financial markets and risk appetite",
+      "category": "macro",
+      "macro_group": "markets",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "房價收入比以平均房價除以家庭年收入，衡量購房負擔。",
+      "definition_en": "The price-to-income ratio divides average home price by annual household income to measure affordability.",
+      "inputs": [
+        {
+          "key": "average_home_price",
+          "label_zh": "平均房價",
+          "label_en": "Average home price",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000,000",
+          "placeholder_en": "e.g. 1,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "annual_household_income",
+          "label_zh": "家庭年收入",
+          "label_en": "Annual household income",
+          "unit": "currency",
+          "placeholder_zh": "例如 100,000",
+          "placeholder_en": "e.g. 100,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "average_home_price / annual_household_income",
+        "latex": "average\\_home\\_price  \\div  annual\\_household\\_income",
+        "logic_desc_zh": "以平均房價除以家庭年收入。",
+        "logic_desc_en": "Divide average home price by annual household income.",
+        "edge_cases_zh": "家庭年收入不可為零；需使用同一城市與同一時期。",
+        "edge_cases_en": "Household income must not be zero; use the same city and period."
+      },
+      "output": {
+        "unit": "times",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "房價收入比",
+          "房地產估值"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-mortgage-rate",
+          "macro-rental-yield"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；高比值代表購房負擔重。",
+        "standard_en": "No universal threshold; a high ratio means a heavy housing burden.",
+        "short_term_zh": "房價收入比上升短期可能壓制購房需求。",
+        "short_term_en": "Rising price-to-income can suppress housing demand short term.",
+        "long_term_zh": "長期需看收入增長與人口。",
+        "long_term_en": "Long-run analysis needs income growth and population."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Price/income",
+          "label_zh": "房價收入比",
+          "label_en": "Price-to-income ratio",
+          "definition_zh": "房價收入比以平均房價除以家庭年收入，衡量購房負擔。",
+          "definition_en": "The price-to-income ratio divides average home price by annual household income to measure affordability."
+        }
+      ]
+    },
+    {
+      "id": "macro-r007",
+      "slug": "r007",
+      "name_zh": "R007 · 銀行間回購利率",
+      "name_en": "R007",
+      "abbr": "R007",
+      "title_zh": "R007 · 銀行間回購利率",
+      "title_en": "R007",
+      "subtitle_zh": "月度／每日 · 貨幣、信貸與流動性",
+      "subtitle_en": "Monthly / daily · money, lending, and liquidity",
+      "category": "macro",
+      "macro_group": "money",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "daily",
+      "definition_zh": "R007 是銀行間質押式回購加權利率，覆蓋更廣泛的參與機構。",
+      "definition_en": "R007 is the weighted interbank pledged repo rate across a broader set of participants.",
+      "inputs": [
+        {
+          "key": "r007_rate",
+          "label_zh": "R007 利率",
+          "label_en": "R007 rate",
+          "unit": "percent",
+          "placeholder_zh": "例如 2.0",
+          "placeholder_en": "e.g. 2.0",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "r007_rate",
+        "latex": "r007\\_rate",
+        "logic_desc_zh": "直接使用 R007 加權利率。",
+        "logic_desc_en": "Use the weighted R007 rate directly.",
+        "edge_cases_zh": "需使用同一交易時段與口徑。",
+        "edge_cases_en": "Use the same session and basis."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "R007",
+          "回購利率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-dr007",
+          "macro-lpr"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；與 DR007 的利差可反映非銀行機構資金壓力。",
+        "standard_en": "No universal threshold; the DR007-R007 spread can reflect non-bank funding pressure.",
+        "short_term_zh": "R007 與 DR007 利差擴大短期可能代表流動性分層。",
+        "short_term_en": "A wider R007-DR007 spread can signal liquidity segmentation short term.",
+        "long_term_zh": "長期需看金融體系槓桿與監管。",
+        "long_term_en": "Long-run analysis needs financial leverage and regulation."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "R007",
+          "label_zh": "R007",
+          "label_en": "R007",
+          "definition_zh": "R007 是銀行間質押式回購加權利率，覆蓋更廣泛的參與機構。",
+          "definition_en": "R007 is the weighted interbank pledged repo rate across a broader set of participants."
+        }
+      ]
+    },
+    {
+      "id": "macro-real-estate-inventory-broad",
+      "slug": "real-estate-inventory-broad",
+      "name_zh": "房地產廣義庫存 · Broad inventory",
+      "name_en": "Broad real estate inventory",
+      "abbr": "Broad inventory",
+      "title_zh": "房地產廣義庫存 · Broad inventory",
+      "title_en": "Broad real estate inventory",
+      "subtitle_zh": "月度 · 房地產與資產價格",
+      "subtitle_en": "Monthly · real estate and asset prices",
+      "category": "macro",
+      "macro_group": "property",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "廣義房地產庫存包含未開工與在建等，衡量更全面的供需壓力。",
+      "definition_en": "Broad real estate inventory includes land and ongoing projects for a more complete supply-pressure view.",
+      "inputs": [
+        {
+          "key": "broad_inventory_months",
+          "label_zh": "廣義庫存去化月數",
+          "label_en": "Broad inventory months",
+          "unit": "number",
+          "placeholder_zh": "例如 30",
+          "placeholder_en": "e.g. 30",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "broad_inventory_months",
+        "latex": "broad\\_inventory\\_months",
+        "logic_desc_zh": "直接使用去化月數。",
+        "logic_desc_en": "Use months of supply directly.",
+        "edge_cases_zh": "需使用同一城市口徑與統計期間。",
+        "edge_cases_en": "Use the same city coverage and period."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "個月",
+        "suffix_en": "months"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "房地產庫存",
+          "去化"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-real-estate-inventory-narrow",
+          "macro-new-starts"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；高廣義庫存壓制新開工。",
+        "standard_en": "No universal threshold; high broad inventory suppresses new starts.",
+        "short_term_zh": "廣義庫存下降短期可能支持地產投資。",
+        "short_term_en": "Falling broad inventory can support property investment short term.",
+        "long_term_zh": "長期需看去化與人口需求。",
+        "long_term_en": "Long-run analysis needs clearing and demographic demand."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Broad inventory",
+          "label_zh": "房地產廣義庫存",
+          "label_en": "Broad real estate inventory",
+          "definition_zh": "廣義房地產庫存包含未開工與在建等，衡量更全面的供需壓力。",
+          "definition_en": "Broad real estate inventory includes land and ongoing projects for a more complete supply-pressure view."
+        }
+      ]
+    },
+    {
+      "id": "macro-real-estate-inventory-narrow",
+      "slug": "real-estate-inventory-narrow",
+      "name_zh": "房地產狹義庫存 · Narrow inventory",
+      "name_en": "Narrow real estate inventory",
+      "abbr": "Narrow inventory",
+      "title_zh": "房地產狹義庫存 · Narrow inventory",
+      "title_en": "Narrow real estate inventory",
+      "subtitle_zh": "月度 · 房地產與資產價格",
+      "subtitle_en": "Monthly · real estate and asset prices",
+      "category": "macro",
+      "macro_group": "property",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "狹義房地產庫存以已竣工未售庫存計，衡量去化週期。",
+      "definition_en": "Narrow real estate inventory uses completed unsold stock to measure months of supply.",
+      "inputs": [
+        {
+          "key": "narrow_inventory_months",
+          "label_zh": "狹義庫存去化月數",
+          "label_en": "Narrow inventory months",
+          "unit": "number",
+          "placeholder_zh": "例如 18",
+          "placeholder_en": "e.g. 18",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "narrow_inventory_months",
+        "latex": "narrow\\_inventory\\_months",
+        "logic_desc_zh": "直接使用去化月數。",
+        "logic_desc_en": "Use months of supply directly.",
+        "edge_cases_zh": "需使用同一城市口徑與統計期間。",
+        "edge_cases_en": "Use the same city coverage and period."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 1,
+        "suffix_zh": "個月",
+        "suffix_en": "months"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "房地產庫存",
+          "去化"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-real-estate-inventory-broad",
+          "macro-commercial-housing-sales-area"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；去化月數越高代表供需壓力越大。",
+        "standard_en": "No universal threshold; higher months of supply mean more pressure.",
+        "short_term_zh": "庫存下降短期可能支持房價預期。",
+        "short_term_en": "Falling inventory can support price expectations short term.",
+        "long_term_zh": "長期需看銷售與新開工。",
+        "long_term_en": "Long-run analysis needs sales and starts."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Narrow inventory",
+          "label_zh": "房地產狹義庫存",
+          "label_en": "Narrow real estate inventory",
+          "definition_zh": "狹義房地產庫存以已竣工未售庫存計，衡量去化週期。",
+          "definition_en": "Narrow real estate inventory uses completed unsold stock to measure months of supply."
+        }
+      ]
+    },
+    {
+      "id": "macro-real-estate-investment-growth",
+      "slug": "real-estate-investment-growth",
+      "name_zh": "房地產開發投資增速 · Real estate investment growth",
+      "name_en": "Real estate investment growth",
+      "abbr": "Property investment",
+      "title_zh": "房地產開發投資增速 · Real estate investment growth",
+      "title_en": "Real estate investment growth",
+      "subtitle_zh": "月度 · 房地產與資產價格",
+      "subtitle_en": "Monthly · real estate and asset prices",
+      "category": "macro",
+      "macro_group": "property",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "房地產開發投資增速衡量投資端對 GDP 的直接拉動。",
+      "definition_en": "Real estate investment growth measures the direct investment contribution to GDP.",
+      "inputs": [
+        {
+          "key": "current_investment",
+          "label_zh": "本期房地產投資",
+          "label_en": "Current real estate investment",
+          "unit": "currency",
+          "placeholder_zh": "例如 110",
+          "placeholder_en": "e.g. 110",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_investment",
+          "label_zh": "上期房地產投資",
+          "label_en": "Prior real estate investment",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_investment / prior_investment - 1) * 100",
+        "latex": "(current\\_investment  \\div  prior\\_investment - 1)  \\times  100",
+        "logic_desc_zh": "以本期投資除以上期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by prior investment, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期投資不可為零；需注意土地購置與建安投資口徑。",
+        "edge_cases_en": "Prior investment must not be zero; watch land and construction components."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "房地產投資",
+          "GDP"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-fixed-asset-investment",
+          "macro-commercial-housing-sales-value"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看銷售與新開工。",
+        "standard_en": "No universal threshold; compare with sales and new starts.",
+        "short_term_zh": "投資加速短期可能支持建築與建材需求。",
+        "short_term_en": "Faster investment can support construction and materials demand short term.",
+        "long_term_zh": "長期需看銷售與庫存去化。",
+        "long_term_en": "Long-run analysis needs sales and inventory clearing."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Property investment",
+          "label_zh": "房地產開發投資增速",
+          "label_en": "Real estate investment growth",
+          "definition_zh": "房地產開發投資增速衡量投資端對 GDP 的直接拉動。",
+          "definition_en": "Real estate investment growth measures the direct investment contribution to GDP."
+        }
+      ]
+    },
+    {
+      "id": "macro-real-interest-rate",
+      "slug": "real-interest-rate",
+      "name_zh": "實際利率 · Real interest rate",
+      "name_en": "Real interest rate",
+      "abbr": "Real rate",
+      "title_zh": "實際利率 · Real interest rate",
+      "title_en": "Real interest rate",
+      "subtitle_zh": "每日／月度 · 金融市場與風險偏好",
+      "subtitle_en": "Daily / monthly · financial markets and risk appetite",
+      "category": "macro",
+      "macro_group": "markets",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "實際利率以名義利率減通脹預期，是貨幣政策真實鬆緊與估值貼現的刻度。",
+      "definition_en": "The real interest rate subtracts expected inflation from nominal rates and gauges the true stance of policy and valuation discounting.",
+      "inputs": [
+        {
+          "key": "nominal_yield",
+          "label_zh": "名義利率",
+          "label_en": "Nominal yield",
+          "unit": "percent",
+          "placeholder_zh": "例如 4",
+          "placeholder_en": "e.g. 4",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "expected_inflation",
+          "label_zh": "通脹預期",
+          "label_en": "Expected inflation",
+          "unit": "percent",
+          "placeholder_zh": "例如 2",
+          "placeholder_en": "e.g. 2",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "nominal_yield - expected_inflation",
+        "latex": "nominal\\_yield - expected\\_inflation",
+        "logic_desc_zh": "以名義利率減通脹預期。",
+        "logic_desc_en": "Subtract expected inflation from the nominal yield.",
+        "edge_cases_zh": "需使用同一期限與同一通脹預期口徑。",
+        "edge_cases_en": "Use the same maturity and inflation-expectation basis."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "實際利率",
+          "估值"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-policy-rate",
+          "macro-breakeven-inflation"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；實際利率上升通常壓抑風險資產估值。",
+        "standard_en": "No universal threshold; higher real rates usually pressure risk-asset valuations.",
+        "short_term_zh": "實際利率快速上升短期可能壓制成長股。",
+        "short_term_en": "A rapid rise in real rates can pressure growth stocks short term.",
+        "long_term_zh": "長期需看自然利率與增長。",
+        "long_term_en": "Long-run analysis needs the neutral rate and growth."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Real rate",
+          "label_zh": "實際利率",
+          "label_en": "Real interest rate",
+          "definition_zh": "實際利率以名義利率減通脹預期，是貨幣政策真實鬆緊與估值貼現的刻度。",
+          "definition_en": "The real interest rate subtracts expected inflation from nominal rates and gauges the true stance of policy and valuation discounting."
+        }
+      ]
+    },
+    {
+      "id": "macro-rental-yield",
+      "slug": "rental-yield",
+      "name_zh": "租金回報率 · Rental yield",
+      "name_en": "Rental yield",
+      "abbr": "Rental yield",
+      "title_zh": "租金回報率 · Rental yield",
+      "title_en": "Rental yield",
+      "subtitle_zh": "每日／月度 · 金融市場與風險偏好",
+      "subtitle_en": "Daily / monthly · financial markets and risk appetite",
+      "category": "macro",
+      "macro_group": "markets",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "租金回報率以年租金除以房價，衡量房地產估值的基本面錨。",
+      "definition_en": "Rental yield divides annual rent by home price and is a fundamental property-valuation anchor.",
+      "inputs": [
+        {
+          "key": "annual_rent",
+          "label_zh": "年租金",
+          "label_en": "Annual rent",
+          "unit": "currency",
+          "placeholder_zh": "例如 30,000",
+          "placeholder_en": "e.g. 30,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "home_price",
+          "label_zh": "房價",
+          "label_en": "Home price",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,000,000",
+          "placeholder_en": "e.g. 1,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "annual_rent / home_price * 100",
+        "latex": "annual\\_rent  \\div  home\\_price  \\times  100",
+        "logic_desc_zh": "以年租金除以房價，再乘以 100。",
+        "logic_desc_en": "Divide annual rent by home price and multiply by 100.",
+        "edge_cases_zh": "房價不可為零；需使用同一城市與同一時期。",
+        "edge_cases_en": "Home price must not be zero; use the same city and period."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "租金回報",
+          "房地產估值"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-price-to-income",
+          "macro-mortgage-rate"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與無風險利率與房價收入比比較。",
+        "standard_en": "No universal threshold; compare with the risk-free rate and price-to-income.",
+        "short_term_zh": "租金回報上升短期可能吸引投資需求。",
+        "short_term_en": "Rising rental yield can attract investment demand short term.",
+        "long_term_zh": "長期需看租金增長與利率。",
+        "long_term_en": "Long-run analysis needs rent growth and rates."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Rental yield",
+          "label_zh": "租金回報率",
+          "label_en": "Rental yield",
+          "definition_zh": "租金回報率以年租金除以房價，衡量房地產估值的基本面錨。",
+          "definition_en": "Rental yield divides annual rent by home price and is a fundamental property-valuation anchor."
+        }
+      ]
+    },
+    {
+      "id": "macro-retail-sales",
+      "slug": "retail-sales",
+      "name_zh": "社會消費品零售總額 · Retail sales",
+      "name_en": "Retail sales",
+      "abbr": "Retail sales",
+      "title_zh": "社會消費品零售總額 · Retail sales",
+      "title_en": "Retail sales",
+      "subtitle_zh": "月度／季度 · 經濟增長與實體活動",
+      "subtitle_en": "Monthly / quarterly · growth and real activity",
+      "category": "macro",
+      "macro_group": "growth",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "社會消費品零售總額衡量居民與社會集團消費品銷售的月度變化，對應家庭消費活動。",
+      "definition_en": "Retail sales measure monthly changes in consumer goods sales and correspond to household consumption.",
+      "inputs": [
+        {
+          "key": "current_sales",
+          "label_zh": "本期零售額",
+          "label_en": "Current retail sales",
+          "unit": "currency",
+          "placeholder_zh": "例如 105",
+          "placeholder_en": "e.g. 105",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "prior_sales",
+          "label_zh": "上期零售額",
+          "label_en": "Prior retail sales",
+          "unit": "currency",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_sales / prior_sales - 1) * 100",
+        "latex": "(current\\_sales  \\div  prior\\_sales - 1)  \\times  100",
+        "logic_desc_zh": "以本期零售額除以上期，減一後乘以 100。",
+        "logic_desc_en": "Divide current by prior retail sales, subtract one, and multiply by 100.",
+        "edge_cases_zh": "上期零售額不可為零；需注意價格因素與口徑調整。",
+        "edge_cases_en": "Prior sales must not be zero; watch prices and coverage changes."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "社零",
+          "消費"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-gdp",
+          "macro-disposable-income"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與收入、就業與消費者信心一起看。",
+        "standard_en": "No universal threshold; combine with income, employment, and consumer confidence.",
+        "short_term_zh": "零售改善短期可能支持消費與服務業盈利。",
+        "short_term_en": "Improving retail sales can support consumer and service earnings short term.",
+        "long_term_zh": "長期需看收入增長與儲蓄率；消費升級或降級會改變結構。",
+        "long_term_en": "Long-run analysis needs income growth and savings; consumption upgrading or downgrading changes mix."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Retail sales",
+          "label_zh": "社會消費品零售總額",
+          "label_en": "Retail sales",
+          "definition_zh": "社會消費品零售總額衡量居民與社會集團消費品銷售的月度變化，對應家庭消費活動。",
+          "definition_en": "Retail sales measure monthly changes in consumer goods sales and correspond to household consumption."
+        }
+      ]
+    },
+    {
+      "id": "macro-social-financing",
+      "slug": "social-financing",
+      "name_zh": "社會融資規模 · Total social financing",
+      "name_en": "Total social financing",
+      "abbr": "TSF",
+      "title_zh": "社會融資規模 · Total social financing",
+      "title_en": "Total social financing",
+      "subtitle_zh": "月度／每日 · 貨幣、信貸與流動性",
+      "subtitle_en": "Monthly / daily · money, lending, and liquidity",
+      "category": "macro",
+      "macro_group": "money",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "社會融資規模以貸款、直接融資與其他融資加總，衡量實體經濟從金融體系獲得的資金總量。",
+      "definition_en": "Total social financing sums loans, direct financing, and other funding to measure funds received by the real economy.",
+      "inputs": [
+        {
+          "key": "new_rmb_loans",
+          "label_zh": "新增人民幣貸款",
+          "label_en": "New RMB loans",
+          "unit": "currency",
+          "placeholder_zh": "例如 500",
+          "placeholder_en": "e.g. 500",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "new_fc_loans",
+          "label_zh": "新增外幣貸款",
+          "label_en": "New foreign-currency loans",
+          "unit": "currency",
+          "placeholder_zh": "例如 20",
+          "placeholder_en": "e.g. 20",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "direct_financing",
+          "label_zh": "直接融資",
+          "label_en": "Direct financing",
+          "unit": "currency",
+          "placeholder_zh": "例如 150",
+          "placeholder_en": "e.g. 150",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "other_financing",
+          "label_zh": "其他融資",
+          "label_en": "Other financing",
+          "unit": "currency",
+          "placeholder_zh": "例如 30",
+          "placeholder_en": "e.g. 30",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "new_rmb_loans + new_fc_loans + direct_financing + other_financing",
+        "latex": "new\\_rmb\\_loans + new\\_fc\\_loans + direct\\_financing + other\\_financing",
+        "logic_desc_zh": "將四類融資相加。",
+        "logic_desc_en": "Add the four financing components.",
+        "edge_cases_zh": "四項需使用同一期間與同一口徑；需注意地方債置換影響。",
+        "edge_cases_en": "All four must use the same period and basis; watch local bond swap effects."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "社融",
+          "融資"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-m2-growth",
+          "macro-loan-structure"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與 M2 增速、貸款結構與名義 GDP 比較。",
+        "standard_en": "No universal threshold; compare with M2 growth, loan structure, and nominal GDP.",
+        "short_term_zh": "社融超預期短期可能支持信用與需求預期。",
+        "short_term_en": "A social-financing beat can support lending and demand expectations short term.",
+        "long_term_zh": "長期需看資金是否進入實體與投資回報。",
+        "long_term_en": "Long-run analysis needs funds reaching the real economy and investment returns."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "TSF",
+          "label_zh": "社會融資規模",
+          "label_en": "Total social financing",
+          "definition_zh": "社會融資規模以貸款、直接融資與其他融資加總，衡量實體經濟從金融體系獲得的資金總量。",
+          "definition_en": "Total social financing sums loans, direct financing, and other funding to measure funds received by the real economy."
+        }
+      ]
+    },
+    {
+      "id": "macro-special-bond-progress",
+      "slug": "special-bond-progress",
+      "name_zh": "專項債發行進度 · Special bond issuance progress",
+      "name_en": "Special bond issuance progress",
+      "abbr": "Special bond progress",
+      "title_zh": "專項債發行進度 · Special bond issuance progress",
+      "title_en": "Special bond issuance progress",
+      "subtitle_zh": "月度／季度 · 財政政策",
+      "subtitle_en": "Monthly / quarterly · fiscal policy",
+      "category": "macro",
+      "macro_group": "fiscal",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "專項債發行進度以已發行金額除以年度額度，發行節奏影響基建投資的月度節奏。",
+      "definition_en": "Special bond issuance progress divides issued bonds by the annual quota and affects the monthly infrastructure impulse.",
+      "inputs": [
+        {
+          "key": "issued_special_bonds",
+          "label_zh": "已發行專項債",
+          "label_en": "Issued special bonds",
+          "unit": "currency",
+          "placeholder_zh": "例如 2,000",
+          "placeholder_en": "e.g. 2,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "annual_quota",
+          "label_zh": "年度額度",
+          "label_en": "Annual quota",
+          "unit": "currency",
+          "placeholder_zh": "例如 3,000",
+          "placeholder_en": "e.g. 3,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "issued_special_bonds / annual_quota * 100",
+        "latex": "issued\\_special\\_bonds  \\div  annual\\_quota  \\times  100",
+        "logic_desc_zh": "以已發行專項債除以年度額度，再乘以 100。",
+        "logic_desc_en": "Divide issued special bonds by the annual quota and multiply by 100.",
+        "edge_cases_zh": "年度額度不可為零；需區分發行與實際使用。",
+        "edge_cases_en": "Annual quota must not be zero; distinguish issuance from actual use."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "專項債",
+          "基建"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-fiscal-expenditure-growth",
+          "macro-fiscal-expenditure-structure"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "進度快於往年通常代表財政前置，慢於往年可能拖累基建。",
+        "standard_en": "Faster progress than usual suggests front-loaded fiscal policy; slower progress can drag infrastructure.",
+        "short_term_zh": "發行加速短期可能支持基建投資。",
+        "short_term_en": "Faster issuance can support infrastructure investment short term.",
+        "long_term_zh": "長期需看資金落地與項目回報。",
+        "long_term_en": "Long-run analysis needs disbursement and project returns."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Special bond progress",
+          "label_zh": "專項債發行進度",
+          "label_en": "Special bond issuance progress",
+          "definition_zh": "專項債發行進度以已發行金額除以年度額度，發行節奏影響基建投資的月度節奏。",
+          "definition_en": "Special bond issuance progress divides issued bonds by the annual quota and affects the monthly infrastructure impulse."
+        }
+      ]
+    },
+    {
+      "id": "macro-surveyed-unemployment",
+      "slug": "surveyed-unemployment",
+      "name_zh": "調查失業率 · Surveyed unemployment rate",
+      "name_en": "Surveyed unemployment rate",
+      "abbr": "Unemployment",
+      "title_zh": "調查失業率 · Surveyed unemployment rate",
+      "title_en": "Surveyed unemployment rate",
+      "subtitle_zh": "月度／每週 · 就業與勞動市場",
+      "subtitle_en": "Monthly / weekly · employment and labour",
+      "category": "macro",
+      "macro_group": "labor",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "調查失業率以失業人數除以勞動力，是中國就業狀況的月度核心指標。",
+      "definition_en": "The surveyed unemployment rate divides unemployed persons by the labour force and is a core monthly China labour indicator.",
+      "inputs": [
+        {
+          "key": "unemployed",
+          "label_zh": "失業人數",
+          "label_en": "Unemployed persons",
+          "unit": "number",
+          "placeholder_zh": "例如 5",
+          "placeholder_en": "e.g. 5",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "labor_force",
+          "label_zh": "勞動力",
+          "label_en": "Labour force",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "unemployed / labor_force * 100",
+        "latex": "unemployed  \\div  labor\\_force  \\times  100",
+        "logic_desc_zh": "以失業人數除以勞動力，再乘以 100。",
+        "logic_desc_en": "Divide unemployed persons by the labour force and multiply by 100.",
+        "edge_cases_zh": "勞動力不可為零；需使用同一調查口徑。",
+        "edge_cases_en": "Labour force must not be zero; use the same survey basis."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "失業率",
+          "就業"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-nonfarm-payrolls",
+          "macro-labor-force-participation"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需看年齡、城鎮化與農民工分項。",
+        "standard_en": "No universal threshold; age, urbanisation, and migrant-worker segments matter.",
+        "short_term_zh": "失業率上升短期可能增加政策寬鬆預期。",
+        "short_term_en": "Rising unemployment can raise easing expectations short term.",
+        "long_term_zh": "長期需看勞動參與與結構性失業。",
+        "long_term_en": "Long-run analysis needs participation and structural unemployment."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Unemployment",
+          "label_zh": "調查失業率",
+          "label_en": "Surveyed unemployment rate",
+          "definition_zh": "調查失業率以失業人數除以勞動力，是中國就業狀況的月度核心指標。",
+          "definition_en": "The surveyed unemployment rate divides unemployed persons by the labour force and is a core monthly China labour indicator."
+        }
+      ]
+    },
+    {
+      "id": "macro-term-spread-10y-2y",
+      "slug": "term-spread-10y-2y",
+      "name_zh": "10Y-2Y 期限利差 · 10Y-2Y term spread",
+      "name_en": "10Y-2Y term spread",
+      "abbr": "10Y-2Y",
+      "title_zh": "10Y-2Y 期限利差 · 10Y-2Y term spread",
+      "title_en": "10Y-2Y term spread",
+      "subtitle_zh": "每日／月度 · 金融市場與風險偏好",
+      "subtitle_en": "Daily / monthly · financial markets and risk appetite",
+      "category": "macro",
+      "macro_group": "markets",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "daily",
+      "definition_zh": "10Y-2Y 期限利差與 10Y-1Y 互補，不同期限組合對衰退預警含義不同。",
+      "definition_en": "The 10Y-2Y term spread complements 10Y-1Y; different combinations carry different recession-warning signals.",
+      "inputs": [
+        {
+          "key": "ten_year_yield",
+          "label_zh": "10 年期收益率",
+          "label_en": "10-year yield",
+          "unit": "percent",
+          "placeholder_zh": "例如 4.0",
+          "placeholder_en": "e.g. 4.0",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "two_year_yield",
+          "label_zh": "2 年期收益率",
+          "label_en": "2-year yield",
+          "unit": "percent",
+          "placeholder_zh": "例如 3.5",
+          "placeholder_en": "e.g. 3.5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "ten_year_yield - two_year_yield",
+        "latex": "ten\\_year\\_yield - two\\_year\\_yield",
+        "logic_desc_zh": "以 10 年期收益率減 2 年期收益率。",
+        "logic_desc_en": "Subtract the 2-year yield from the 10-year yield.",
+        "edge_cases_zh": "需使用同一國家與同一時點。",
+        "edge_cases_en": "Use the same country and date."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2,
+        "suffix_zh": "個百分點",
+        "suffix_en": "pp"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "期限利差",
+          "曲線"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-treasury-yield",
+          "macro-term-spread-10y-3m"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "利差轉負（倒掛）歷史上常被視為衰退警訊；沒有統一門檻。",
+        "standard_en": "An inverted spread has historically been a recession warning; no universal threshold.",
+        "short_term_zh": "利差快速收窄或倒掛短期可能壓制風險偏好。",
+        "short_term_en": "Rapid narrowing or inversion can pressure risk appetite short term.",
+        "long_term_zh": "長期需看倒掛持續時間與增長。",
+        "long_term_en": "Long-run analysis needs inversion duration and growth."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "10Y-2Y",
+          "label_zh": "10Y-2Y 期限利差",
+          "label_en": "10Y-2Y term spread",
+          "definition_zh": "10Y-2Y 期限利差與 10Y-1Y 互補，不同期限組合對衰退預警含義不同。",
+          "definition_en": "The 10Y-2Y term spread complements 10Y-1Y; different combinations carry different recession-warning signals."
+        }
+      ]
+    },
+    {
+      "id": "macro-term-spread-10y-3m",
+      "slug": "term-spread-10y-3m",
+      "name_zh": "10Y-3M 期限利差 · 10Y-3M term spread",
+      "name_en": "10Y-3M term spread",
+      "abbr": "10Y-3M",
+      "title_zh": "10Y-3M 期限利差 · 10Y-3M term spread",
+      "title_en": "10Y-3M term spread",
+      "subtitle_zh": "每日／月度 · 金融市場與風險偏好",
+      "subtitle_en": "Daily / monthly · financial markets and risk appetite",
+      "category": "macro",
+      "macro_group": "markets",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "daily",
+      "definition_zh": "10Y-3M 期限利差以長短期收益率差衡量曲線形態，對衰退預警含義不同。",
+      "definition_en": "The 10Y-3M term spread measures the curve shape and has a different recession-warning signal.",
+      "inputs": [
+        {
+          "key": "ten_year_yield",
+          "label_zh": "10 年期收益率",
+          "label_en": "10-year yield",
+          "unit": "percent",
+          "placeholder_zh": "例如 4.0",
+          "placeholder_en": "e.g. 4.0",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "three_month_yield",
+          "label_zh": "3 個月收益率",
+          "label_en": "3-month yield",
+          "unit": "percent",
+          "placeholder_zh": "例如 4.5",
+          "placeholder_en": "e.g. 4.5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "ten_year_yield - three_month_yield",
+        "latex": "ten\\_year\\_yield - three\\_month\\_yield",
+        "logic_desc_zh": "以 10 年期收益率減 3 個月收益率。",
+        "logic_desc_en": "Subtract the 3-month yield from the 10-year yield.",
+        "edge_cases_zh": "需使用同一國家與同一時點。",
+        "edge_cases_en": "Use the same country and date."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2,
+        "suffix_zh": "個百分點",
+        "suffix_en": "pp"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "期限利差",
+          "曲線"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-treasury-yield",
+          "macro-term-spread-10y-2y"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "利差轉負或快速收窄常被視為警訊；沒有統一門檻。",
+        "standard_en": "A negative or rapidly narrowing spread is often a warning; no universal threshold.",
+        "short_term_zh": "短端上升導致利差收窄，短期可能壓制估值。",
+        "short_term_en": "A rising front end narrowing the spread can pressure valuations short term.",
+        "long_term_zh": "長期需看實際利率與增長。",
+        "long_term_en": "Long-run analysis needs real rates and growth."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "10Y-3M",
+          "label_zh": "10Y-3M 期限利差",
+          "label_en": "10Y-3M term spread",
+          "definition_zh": "10Y-3M 期限利差以長短期收益率差衡量曲線形態，對衰退預警含義不同。",
+          "definition_en": "The 10Y-3M term spread measures the curve shape and has a different recession-warning signal."
+        }
+      ]
+    },
+    {
+      "id": "macro-trade-balance",
+      "slug": "trade-balance",
+      "name_zh": "貿易差額 · Trade balance",
+      "name_en": "Trade balance",
+      "abbr": "Trade balance",
+      "title_zh": "貿易差額 · Trade balance",
+      "title_en": "Trade balance",
+      "subtitle_zh": "月度 · 對外貿易與國際收支",
+      "subtitle_en": "Monthly · trade and international payments",
+      "category": "macro",
+      "macro_group": "trade",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "貿易差額以出口減進口，是淨出口對 GDP 的直接貢獻，也是外匯流動的基礎。",
+      "definition_en": "The trade balance is exports minus imports, the direct net-export contribution to GDP and a base for foreign-exchange flows.",
+      "inputs": [
+        {
+          "key": "exports",
+          "label_zh": "出口",
+          "label_en": "Exports",
+          "unit": "currency",
+          "placeholder_zh": "例如 500",
+          "placeholder_en": "e.g. 500",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "imports",
+          "label_zh": "進口",
+          "label_en": "Imports",
+          "unit": "currency",
+          "placeholder_zh": "例如 450",
+          "placeholder_en": "e.g. 450",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "exports - imports",
+        "latex": "exports - imports",
+        "logic_desc_zh": "以出口減進口。",
+        "logic_desc_en": "Subtract imports from exports.",
+        "edge_cases_zh": "需使用同一幣種與海關口徑；需注意轉口貿易。",
+        "edge_cases_en": "Use the same currency and customs basis; watch re-exports."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 0,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "貿易差額",
+          "淨出口"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-export-growth",
+          "macro-import-growth"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "順差擴大代表外需較強；逆差擴大代表進口需求或能源價格壓力。",
+        "standard_en": "A larger surplus indicates stronger external demand; a larger deficit indicates import demand or energy pressure.",
+        "short_term_zh": "順差超預期短期可能支持本幣與出口鏈。",
+        "short_term_en": "A trade surplus beat can support the currency and exporters short term.",
+        "long_term_zh": "長期需看貿易結構與全球需求。",
+        "long_term_en": "Long-run analysis needs export composition and global demand."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Trade balance",
+          "label_zh": "貿易差額",
+          "label_en": "Trade balance",
+          "definition_zh": "貿易差額以出口減進口，是淨出口對 GDP 的直接貢獻，也是外匯流動的基礎。",
+          "definition_en": "The trade balance is exports minus imports, the direct net-export contribution to GDP and a base for foreign-exchange flows."
         }
       ]
     },
@@ -836,6 +6984,277 @@
           "label_en": "Term spread",
           "definition_zh": "長短期利率之間的差距。",
           "definition_en": "The gap between long- and short-term yields."
+        }
+      ],
+      "macro_group": "markets"
+    },
+    {
+      "id": "macro-urban-new-jobs",
+      "slug": "urban-new-jobs",
+      "name_zh": "城鎮新增就業 · Urban new jobs",
+      "name_en": "Urban new jobs",
+      "abbr": "Urban jobs",
+      "title_zh": "城鎮新增就業 · Urban new jobs",
+      "title_en": "Urban new jobs",
+      "subtitle_zh": "月度／每週 · 就業與勞動市場",
+      "subtitle_en": "Monthly / weekly · employment and labour",
+      "category": "macro",
+      "macro_group": "labor",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "城鎮新增就業是中國年度政策目標口徑，代表政策就業底線。",
+      "definition_en": "Urban new jobs are the Chinese annual policy-target series and represent the policy employment floor.",
+      "inputs": [
+        {
+          "key": "new_jobs",
+          "label_zh": "城鎮新增就業",
+          "label_en": "Urban new jobs",
+          "unit": "number",
+          "placeholder_zh": "例如 1,200",
+          "placeholder_en": "e.g. 1,200",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "new_jobs",
+        "latex": "new\\_jobs",
+        "logic_desc_zh": "直接使用年度城鎮新增就業。",
+        "logic_desc_en": "Use annual urban new jobs directly.",
+        "edge_cases_zh": "單位通常為萬人；需注意年度目標與累計進度。",
+        "edge_cases_en": "The unit is usually tens of thousands; watch annual targets and cumulative progress."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 0,
+        "suffix_zh": "萬人",
+        "suffix_en": "10k"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "城鎮就業",
+          "政策目標"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-surveyed-unemployment",
+          "macro-gdp"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "沒有統一門檻；需與調查失業率一起看。",
+        "standard_en": "No universal threshold; compare with surveyed unemployment.",
+        "short_term_zh": "新增就業低於目標短期可能增加政策支持預期。",
+        "short_term_en": "New jobs below target can raise policy-support expectations short term.",
+        "long_term_zh": "長期需看就業質量與青年失業。",
+        "long_term_en": "Long-run analysis needs job quality and youth unemployment."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Urban jobs",
+          "label_zh": "城鎮新增就業",
+          "label_en": "Urban new jobs",
+          "definition_zh": "城鎮新增就業是中國年度政策目標口徑，代表政策就業底線。",
+          "definition_en": "Urban new jobs are the Chinese annual policy-target series and represent the policy employment floor."
+        }
+      ]
+    },
+    {
+      "id": "macro-us-china-10y-spread",
+      "slug": "us-china-10y-spread",
+      "name_zh": "中美 10 年期利差 · China-US 10-year yield spread",
+      "name_en": "China-US 10-year yield spread",
+      "abbr": "US-China 10Y",
+      "title_zh": "中美 10 年期利差 · China-US 10-year yield spread",
+      "title_en": "China-US 10-year yield spread",
+      "subtitle_zh": "月度 · 對外貿易與國際收支",
+      "subtitle_en": "Monthly · trade and international payments",
+      "category": "macro",
+      "macro_group": "trade",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "中美 10 年期利差以中國收益率減美國收益率，是匯率壓力與跨境資本流動的重要驅動。",
+      "definition_en": "The China-US 10-year spread subtracts the US yield from the China yield and is a key driver of currency pressure and cross-border flows.",
+      "inputs": [
+        {
+          "key": "china_10y",
+          "label_zh": "中國 10 年期收益率",
+          "label_en": "China 10-year yield",
+          "unit": "percent",
+          "placeholder_zh": "例如 2.5",
+          "placeholder_en": "e.g. 2.5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "us_10y",
+          "label_zh": "美國 10 年期收益率",
+          "label_en": "US 10-year yield",
+          "unit": "percent",
+          "placeholder_zh": "例如 4.0",
+          "placeholder_en": "e.g. 4.0",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "china_10y - us_10y",
+        "latex": "china\\_10y - us\\_10y",
+        "logic_desc_zh": "以中國 10 年期收益率減美國 10 年期收益率。",
+        "logic_desc_en": "Subtract the US 10-year yield from the China 10-year yield.",
+        "edge_cases_zh": "需使用同一期限與同一時點；需注意稅收與流動性溢價。",
+        "edge_cases_en": "Use the same maturity and time point; tax and liquidity premia matter."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2,
+        "suffix_zh": "個百分點",
+        "suffix_en": "pp"
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "中美利差",
+          "匯率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-exchange-rate",
+          "macro-dxy"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "利差縮窄或轉負通常增加人民幣貶值與資本外流壓力。",
+        "standard_en": "A narrower or negative spread usually increases yuan depreciation and outflow pressure.",
+        "short_term_zh": "利差快速收窄短期可能壓制人民幣與外資流入。",
+        "short_term_en": "A rapid spread narrowing can pressure the yuan and foreign inflows short term.",
+        "long_term_zh": "長期需看中美增長差與利率周期。",
+        "long_term_en": "Long-run analysis needs growth differentials and rate cycles."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "US-China 10Y",
+          "label_zh": "中美 10 年期利差",
+          "label_en": "China-US 10-year yield spread",
+          "definition_zh": "中美 10 年期利差以中國收益率減美國收益率，是匯率壓力與跨境資本流動的重要驅動。",
+          "definition_en": "The China-US 10-year spread subtracts the US yield from the China yield and is a key driver of currency pressure and cross-border flows."
+        }
+      ]
+    },
+    {
+      "id": "macro-vix",
+      "slug": "vix",
+      "name_zh": "VIX · 市場隱含波動率",
+      "name_en": "VIX",
+      "abbr": "VIX",
+      "title_zh": "VIX · 市場隱含波動率",
+      "title_en": "VIX",
+      "subtitle_zh": "每日／月度 · 金融市場與風險偏好",
+      "subtitle_en": "Daily / monthly · financial markets and risk appetite",
+      "category": "macro",
+      "macro_group": "markets",
+      "sector_tags": [],
+      "indicator_types": [
+        "macro"
+      ],
+      "frequency": "daily",
+      "definition_zh": "VIX 衡量美股市場隱含波動率，是風險偏好的高頻情緒指標。",
+      "definition_en": "VIX measures implied volatility in US equities and is a high-frequency risk-appetite gauge.",
+      "inputs": [
+        {
+          "key": "vix",
+          "label_zh": "VIX 指數",
+          "label_en": "VIX index",
+          "unit": "number",
+          "placeholder_zh": "例如 18",
+          "placeholder_en": "e.g. 18",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "vix",
+        "latex": "vix",
+        "logic_desc_zh": "直接使用 VIX 指數。",
+        "logic_desc_en": "Use the VIX index directly.",
+        "edge_cases_zh": "需注意隱含波動率不等於實際波動。",
+        "edge_cases_en": "Implied volatility is not realised volatility."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "官方統計口徑"
+        ],
+        "adjustment_zh": "宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。",
+        "adjustment_en": "Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries or periods can change comparisons."
+      },
+      "ui": {
+        "thumbnail_type": "trend",
+        "tags": [
+          "VIX",
+          "風險偏好"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "macro-china-vix",
+          "macro-bond-spread"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以 20 以下為平靜、20–30 為警戒、30 以上為高波動；沒有絕對門檻。",
+        "standard_en": "Below 20 is often calm, 20–30 alert, and above 30 high volatility; no absolute threshold.",
+        "short_term_zh": "VIX 跳升短期通常對應風險資產回調。",
+        "short_term_en": "A VIX spike usually accompanies risk-asset pullbacks short term.",
+        "long_term_zh": "長期需看波動率均值回歸與危機持續性。",
+        "long_term_en": "Long-run analysis needs volatility mean reversion and crisis persistence."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "VIX",
+          "label_zh": "VIX",
+          "label_en": "VIX",
+          "definition_zh": "VIX 衡量美股市場隱含波動率，是風險偏好的高頻情緒指標。",
+          "definition_en": "VIX measures implied volatility in US equities and is a high-frequency risk-appetite gauge."
         }
       ]
     },
@@ -12789,6 +19208,22 @@
           "definition_zh": "ADL 累積上漲與下跌家數的差距，衡量市場寬度；常與成交量搭配。",
           "definition_en": "ADL accumulates the difference between advancing and declining issues to measure market breadth, often with volume."
         }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "市場寬度",
+          "title_en": "Market breadth",
+          "points": [
+            {
+              "point_zh": "ADL 與指數同步確認上漲內部結構；指數創新高但 ADL 未確認，為寬度背離。",
+              "point_en": "ADL confirming the index shows healthy internal structure; a new index high without ADL confirmation is breadth divergence."
+            },
+            {
+              "point_zh": "漲跌家數達極端值常為情緒過熱或恐慌的逆向訊號。",
+              "point_en": "Extreme advance-decline readings can be contrarian signals of overheated or panicked sentiment."
+            }
+          ]
+        }
       ]
     },
     {
@@ -12911,6 +19346,28 @@
           "label_en": "Average Directional Index / Directional Movement Index",
           "definition_zh": "ADX 衡量趨勢強度，DMI 的 +DI 與 −DI 衡量上升與下跌方向；此公式以 +DI、−DI 與前期 ADX 計算最新 ADX。",
           "definition_en": "ADX measures trend strength, while DMI +DI and −DI measure upward and downward direction; this formula updates ADX from +DI, −DI, and the prior ADX."
+        }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "趨勢強度",
+          "title_en": "Trend strength",
+          "points": [
+            {
+              "point_zh": "ADX > 25 表示趨勢明確；> 40～50 為強趨勢；ADX 自高位回落代表趨勢減弱。",
+              "point_en": "ADX above 25 means a clear trend; above 40–50 a strong trend; falling from high levels means weakening trend."
+            }
+          ]
+        },
+        {
+          "title_zh": "方向交叉",
+          "title_en": "Directional crossover",
+          "points": [
+            {
+              "point_zh": "+DI 上穿 -DI 偏多；-DI 上穿 +DI 偏空。",
+              "point_en": "+DI crossing above -DI is bullish; -DI crossing above +DI is bearish."
+            }
+          ]
         }
       ]
     },
@@ -13119,7 +19576,19 @@
           "definition_en": "A smoothed average of daily true ranges."
         }
       ],
-      "technical_group": "volatility"
+      "technical_group": "volatility",
+      "signal_guide": [
+        {
+          "title_zh": "波動狀態",
+          "title_en": "Volatility state",
+          "points": [
+            {
+              "point_zh": "ATR 跳升代表波動放大、止損需放寬；ATR 持續萎縮代表觀望或醞釀突破。",
+              "point_en": "A jump in ATR means larger volatility and wider stops; persistently falling ATR means caution or a coiled move."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "technical-awesome-oscillator",
@@ -13344,6 +19813,130 @@
       ]
     },
     {
+      "id": "technical-bollinger-percent-b",
+      "slug": "bollinger-percent-b",
+      "name_zh": "Bollinger %B · 布林帶位置",
+      "name_en": "Bollinger %B",
+      "abbr": "%B",
+      "title_zh": "Bollinger %B · 布林帶位置",
+      "title_en": "Bollinger %B",
+      "subtitle_zh": "每日 · 價格在布林帶中的位置",
+      "subtitle_en": "Daily · price position within Bollinger bands",
+      "category": "technical",
+      "technical_group": "volatility",
+      "sector_tags": [],
+      "indicator_types": [
+        "volatility"
+      ],
+      "frequency": "daily",
+      "definition_zh": "Bollinger %B 以價格相對布林帶上下軌的位置，衡量價格在通道中的相對強弱。",
+      "definition_en": "Bollinger %B measures price relative to the upper and lower bands within the channel.",
+      "inputs": [
+        {
+          "key": "price",
+          "label_zh": "價格",
+          "label_en": "Price",
+          "unit": "currency",
+          "placeholder_zh": "例如 105",
+          "placeholder_en": "e.g. 105",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "lower_band",
+          "label_zh": "下軌",
+          "label_en": "Lower band",
+          "unit": "currency",
+          "placeholder_zh": "例如 95",
+          "placeholder_en": "e.g. 95",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "upper_band",
+          "label_zh": "上軌",
+          "label_en": "Upper band",
+          "unit": "currency",
+          "placeholder_zh": "例如 110",
+          "placeholder_en": "e.g. 110",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(price - lower_band) / (upper_band - lower_band)",
+        "latex": "(price - lower\\_band)  \\div  (upper\\_band - lower\\_band)",
+        "logic_desc_zh": "以價格減下軌，除以上軌減下軌。",
+        "logic_desc_en": "Subtract the lower band from price and divide by the upper-minus-lower range.",
+        "edge_cases_zh": "上下軌差距不可為零；需使用同一期間與同一價格序列。",
+        "edge_cases_en": "The band range must not be zero; use the same period and price series."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 3
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格序列為基礎；不同資料源的復權與交易時段處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price series; adjusted prices and trading sessions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "flow",
+        "tags": [
+          "%B",
+          "布林帶",
+          "通道"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-bollinger-width",
+          "technical-keltner"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "%B 大於 1 代表突破或觸及上軌，低於 0 代表跌破或觸及下軌；0.5 為中軌附近。",
+        "standard_en": "%B above 1 means price is at or above the upper band and below 0 at or below the lower band; 0.5 is near the middle.",
+        "short_term_zh": "由軌外回到帶內短期可能代表均值回歸；持續在軌外代表趨勢強。",
+        "short_term_en": "Re-entry from outside the band can mean mean reversion; staying outside can indicate trend strength.",
+        "long_term_zh": "長期需配合帶寬與趨勢；極端 %B 不代表立即反轉。",
+        "long_term_en": "Long-run use needs band width and trend; extreme %B does not imply immediate reversal."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "%B",
+          "label_zh": "布林帶位置",
+          "label_en": "Bollinger %B",
+          "definition_zh": "Bollinger %B 以價格相對布林帶上下軌的位置，衡量價格在通道中的相對強弱。",
+          "definition_en": "Bollinger %B measures price relative to the upper and lower bands within the channel."
+        }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "通道位置",
+          "title_en": "Channel position",
+          "points": [
+            {
+              "point_zh": "%B > 1 表示價格突破或觸及上軌（偏超買）；%B < 0 表示跌破或觸及下軌（偏超賣）；0.5 為中軌附近。",
+              "point_en": "%B above 1 means price is at or above the upper band (overbought); below 0 at or below the lower band (oversold); 0.5 is near the middle."
+            },
+            {
+              "point_zh": "價格由軌外回到帶內，常為均值回歸訊號；持續在軌外代表趨勢強。",
+              "point_en": "Re-entry from outside the band is often mean reversion; remaining outside signals trend strength."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "technical-bollinger-width",
       "slug": "bollinger-width",
       "name_zh": "布林帶寬度 · Bollinger band width",
@@ -13449,7 +20042,33 @@
           "definition_en": "Price bands formed by a moving average plus and minus standard deviations."
         }
       ],
-      "technical_group": "volatility"
+      "technical_group": "volatility",
+      "signal_guide": [
+        {
+          "title_zh": "擠壓與擴張",
+          "title_en": "Squeeze and expansion",
+          "points": [
+            {
+              "point_zh": "帶寬收窄（Squeeze）代表波動壓縮，預示變盤；帶寬擴張代表趨勢加速。",
+              "point_en": "Narrowing band width (squeeze) means compressed volatility and a potential move; expansion means trend acceleration."
+            },
+            {
+              "point_zh": "價格突破上軌偏強勢但易過熱；跌破下軌偏弱勢但易超賣；由軌外回到帶內常為均值回歸。",
+              "point_en": "A break above the upper band is strong but can be overbought; below the lower band is weak but can be oversold; re-entry can mean mean reversion."
+            }
+          ]
+        },
+        {
+          "title_zh": "TTM Squeeze",
+          "title_en": "TTM Squeeze",
+          "points": [
+            {
+              "point_zh": "布林帶收口並落入肯特納通道內，後續突破方向常伴隨波動擴張。",
+              "point_en": "When Bollinger bands contract inside Keltner channels, a subsequent breakout often brings volatility expansion."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "technical-cci",
@@ -13559,6 +20178,22 @@
           "label_en": "Commodity Channel Index",
           "definition_zh": "CCI 衡量典型價格相對其移動平均與平均偏差的位置，用於識別趨勢強度與極端區間。",
           "definition_en": "CCI measures typical price relative to its moving average and mean deviation to identify trend strength and extremes."
+        }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "超買／超賣",
+          "title_en": "Overbought / oversold",
+          "points": [
+            {
+              "point_zh": "CCI > +100 進入強勢／超買區，< -100 進入弱勢／超賣區；> +200 或 < -200 為極端區。",
+              "point_en": "CCI above +100 is strong/overbought and below -100 weak/oversold; above +200 or below -200 is extreme."
+            },
+            {
+              "point_zh": "CCI 由極端區回落可能代表均值回歸；突破 ±100 也可能代表趨勢啟動。",
+              "point_en": "A pullback from an extreme can signal mean reversion; a break through ±100 can also mark a trend start."
+            }
+          ]
         }
       ]
     },
@@ -13782,6 +20417,18 @@
           "definition_zh": "CHOP 以 ATR 累加相對高低區間的比例，判斷市場處於趨勢或區間震盪。",
           "definition_en": "CHOP uses the ratio of summed ATR to the high-low range to judge whether the market is trending or choppy."
         }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "趨勢／區間",
+          "title_en": "Trend / range",
+          "points": [
+            {
+              "point_zh": "CHOP > 61.8 偏區間震盪，適合均值回歸；< 38.2 偏趨勢行情，適合順勢。",
+              "point_en": "CHOP above 61.8 is choppy and suits mean reversion; below 38.2 is trending and suits trend-following."
+            }
+          ]
+        }
       ]
     },
     {
@@ -13880,6 +20527,18 @@
           "label_en": "Chaikin Money Flow",
           "definition_zh": "CMF 以資金流量成交量累加除以成交量，衡量期間內的買賣壓力。",
           "definition_en": "CMF divides accumulated money-flow volume by volume to measure buying and selling pressure over a period."
+        }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "資金流向",
+          "title_en": "Money flow",
+          "points": [
+            {
+              "point_zh": "CMF > 0 偏買壓、< 0 偏賣壓；由負轉正或由正轉負為資金流向轉折。",
+              "point_en": "CMF above 0 indicates buying pressure and below 0 selling pressure; crossing zero marks a money-flow turn."
+            }
+          ]
         }
       ]
     },
@@ -13980,6 +20639,18 @@
           "definition_zh": "CMO 以期間上漲與下跌動能的比例衡量動量，範圍約 −100 到 +100。",
           "definition_en": "CMO measures momentum from the ratio of gains and losses over a period, broadly between -100 and +100."
         }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "超買／超賣",
+          "title_en": "Overbought / oversold",
+          "points": [
+            {
+              "point_zh": "CMO > +50 為超買，< -50 為超賣；> +70 或 < -70 為極端。",
+              "point_en": "CMO above +50 is overbought and below -50 oversold; above +70 or below -70 is extreme."
+            }
+          ]
+        }
       ]
     },
     {
@@ -14079,6 +20750,32 @@
           "label_en": "Donchian Channels",
           "definition_zh": "唐奇安通道以 N 期最高與最低價建立上下軌；此卡計算通道寬度，突破上軌或跌破下軌常用於趨勢。",
           "definition_en": "Donchian channels use the N-period highest high and lowest low; this card calculates channel width. Breaks above the upper or below the lower band are commonly used for trend entries."
+        }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "突破與假突破",
+          "title_en": "Breakout and false breakout",
+          "points": [
+            {
+              "point_zh": "突破 N 期高點為突破做多訊號，跌破 N 期低點為做空／止損訊號。",
+              "point_en": "A break above the N-period high is a long breakout and below the N-period low a short or stop signal."
+            },
+            {
+              "point_zh": "突破後迅速收回區間內為假突破，常反向成為止損或反轉訊號。",
+              "point_en": "A quick return inside the range after a breakout is a false breakout and can become a stop or reversal signal."
+            }
+          ]
+        },
+        {
+          "title_zh": "支撐／阻力回測",
+          "title_en": "Support/resistance retest",
+          "points": [
+            {
+              "point_zh": "突破後回測不破為確認；跌破後反彈不過為壓力確認。",
+              "point_en": "A retest of a breakout that holds confirms it; a failed rebound after a breakdown confirms resistance."
+            }
+          ]
         }
       ]
     },
@@ -14288,7 +20985,23 @@
           "definition_en": "A moving average that weights recent prices more heavily."
         }
       ],
-      "technical_group": "trend"
+      "technical_group": "trend",
+      "signal_guide": [
+        {
+          "title_zh": "交叉",
+          "title_en": "Crossover",
+          "points": [
+            {
+              "point_zh": "短期 EMA 上穿長期 EMA 為金叉，下穿為死叉；EMA 對轉折較敏感。",
+              "point_en": "A shorter EMA crossing above a longer EMA is a golden cross and a downside cross a death cross; EMA is more responsive."
+            },
+            {
+              "point_zh": "短期壓在長期之上為多頭排列，反之為空頭排列。",
+              "point_en": "Short EMAs above long EMAs form a bullish alignment; the reverse is bearish."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "technical-envelopes",
@@ -14499,6 +21212,28 @@
           "definition_zh": "斐波那契回撤以黃金分割比例計算潛在支撐與阻力；此卡計算指定比例的水平。",
           "definition_en": "Fibonacci retracement uses golden-ratio ratios to calculate potential support and resistance; this card calculates a selected level."
         }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "回撤支撐阻力",
+          "title_en": "Retracement support/resistance",
+          "points": [
+            {
+              "point_zh": "38.2%、50%、61.8% 為常見回撤支撐／阻力；跌破 61.8% 常削弱原趨勢。",
+              "point_en": "38.2%, 50%, and 61.8% are common retracement support/resistance levels; a break below 61.8% often weakens the trend."
+            }
+          ]
+        },
+        {
+          "title_zh": "支撐／阻力回測",
+          "title_en": "Support/resistance retest",
+          "points": [
+            {
+              "point_zh": "回撤位附近出現反彈可作支撐確認；跌破後反彈不過該位可作壓力確認。",
+              "point_en": "A bounce near a retracement level confirms support; a failed rebound after a break confirms resistance."
+            }
+          ]
+        }
       ]
     },
     {
@@ -14630,6 +21365,18 @@
           "label_en": "Finite Volume Element",
           "definition_zh": "FVE 以典型價格變化乘成交量，再以平均成交量與價格波動標準化，衡量買賣壓力。",
           "definition_en": "FVE multiplies typical-price change by volume and normalises by average volume and price volatility to measure pressure."
+        }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "買賣壓力",
+          "title_en": "Buying/selling pressure",
+          "points": [
+            {
+              "point_zh": "FVE 正值代表買方主導，負值代表賣方主導；由負轉正或由正轉負為壓力轉折。",
+              "point_en": "Positive FVE indicates buyer dominance and negative seller dominance; a zero cross marks a pressure turn."
+            }
+          ]
         }
       ]
     },
@@ -14929,6 +21676,22 @@
           "definition_zh": "一目均衡表由轉換線、基準線、先行帶 A、先行帶 B 與遲行線五條線構成；此卡計算轉換線與基準線的差距。",
           "definition_en": "Ichimoku consists of the Tenkan-sen, Kijun-sen, Senkou Span A, Senkou Span B, and Chikou Span; this card calculates the Tenkan minus Kijun spread."
         }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "趨勢確認",
+          "title_en": "Trend confirmation",
+          "points": [
+            {
+              "point_zh": "價格突破雲層、轉換線／基準線交叉、遲行線穿越價格，均為趨勢確認訊號。",
+              "point_en": "A break through the cloud, a Tenkan/Kijun cross, and a Chikou cross of price are trend-confirmation signals."
+            },
+            {
+              "point_zh": "價格在雲帶上方偏多，下方偏空；雲帶厚度可作支撐阻力。",
+              "point_en": "Price above the cloud is bullish and below it bearish; cloud thickness offers support and resistance."
+            }
+          ]
+        }
       ]
     },
     {
@@ -15031,6 +21794,38 @@
           "definition_zh": "KDJ 是隨機指標變體，K 與 D 為平滑後的隨機值，J 等於 3K − 2D，對轉折更敏感。",
           "definition_en": "KDJ is a stochastic variant: K and D are smoothed stochastic values and J equals 3K - 2D, making it more sensitive to turns."
         }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "超買／超賣",
+          "title_en": "Overbought / oversold",
+          "points": [
+            {
+              "point_zh": "K、D > 80 為超買，< 20 為超賣；J > 100 或 < 0 為極端區。",
+              "point_en": "K or D above 80 is overbought and below 20 oversold; J above 100 or below 0 is an extreme."
+            }
+          ]
+        },
+        {
+          "title_zh": "交叉",
+          "title_en": "Crossover",
+          "points": [
+            {
+              "point_zh": "K 上穿 D 為金叉，下穿為死叉；J 線更敏感，但假訊號也更多。",
+              "point_en": "K crossing above D is a golden cross and below D a death cross; J is more sensitive but produces more false signals."
+            }
+          ]
+        },
+        {
+          "title_zh": "背離",
+          "title_en": "Divergence",
+          "points": [
+            {
+              "point_zh": "價格創新高／低而 KDJ 未確認，代表動能背離。",
+              "point_en": "A new price high or low not confirmed by KDJ is a momentum divergence."
+            }
+          ]
+        }
       ]
     },
     {
@@ -15130,6 +21925,18 @@
           "label_en": "Keltner Channels",
           "definition_zh": "肯特納通道以 EMA 為中軌，加減 ATR 倍數形成上下軌；此卡計算通道寬度。",
           "definition_en": "Keltner Channels use an EMA as the midline with ATR-based upper and lower bands; this card calculates channel width."
+        }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "通道突破",
+          "title_en": "Channel breakout",
+          "points": [
+            {
+              "point_zh": "價格突破上軌／下軌為趨勢突破訊號；回踩中軌為趨勢延續觀察點。",
+              "point_en": "A break above or below the channel is a trend breakout; a pullback to the midline is a trend-continuation observation."
+            }
+          ]
         }
       ]
     },
@@ -15254,6 +22061,18 @@
           "definition_zh": "KST 以四個不同期間的 ROC 按 1、2、3、4 加權，確認趨勢周期與動能。",
           "definition_en": "KST weights four ROC periods by 1, 2, 3, and 4 to confirm trend cycles and momentum."
         }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "趨勢確認",
+          "title_en": "Trend confirmation",
+          "points": [
+            {
+              "point_zh": "KST 上穿零軸偏多、下穿偏空；與自身訊號線交叉可作確認。",
+              "point_en": "KST crossing above zero is bullish and below zero bearish; crosses of its signal line add confirmation."
+            }
+          ]
+        }
       ]
     },
     {
@@ -15352,7 +22171,19 @@
           "definition_en": "Average price over a period."
         }
       ],
-      "technical_group": "momentum"
+      "technical_group": "momentum",
+      "signal_guide": [
+        {
+          "title_zh": "超買／超賣（BIAS）",
+          "title_en": "Overbought / oversold (BIAS)",
+          "points": [
+            {
+              "point_zh": "價格偏離均線過大即為超買／超賣；短線常見 +8%～+10% 超買、-8%～-10% 超賣，需依波動與週期調整。",
+              "point_en": "A large deviation from the moving average can be overbought or oversold; +8% to +10% and -8% to -10% are common short-term references, adjusted for volatility and period."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "technical-macd",
@@ -15457,7 +22288,33 @@
           "definition_en": "A moving average that weights recent prices more heavily."
         }
       ],
-      "technical_group": "momentum"
+      "technical_group": "momentum",
+      "signal_guide": [
+        {
+          "title_zh": "交叉與零軸",
+          "title_en": "Crossover and zero",
+          "points": [
+            {
+              "point_zh": "DIF 上穿 DEA 為金叉、下穿為死叉；DIF／DEA 在零軸上方偏多、下方偏空。",
+              "point_en": "DIF crossing above DEA is a golden cross and below DEA a death cross; DIF/DEA above zero is more bullish and below zero more bearish."
+            },
+            {
+              "point_zh": "MACD 柱狀圖由綠翻紅或由紅翻綠，代表短線動能轉折。",
+              "point_en": "The histogram flipping from green to red or red to green signals a short-term momentum turn."
+            }
+          ]
+        },
+        {
+          "title_zh": "背離",
+          "title_en": "Divergence",
+          "points": [
+            {
+              "point_zh": "價格創新高但 MACD 未創新高為頂背離；價格創新低但 MACD 未創新低為底背離。",
+              "point_en": "A new price high without a new MACD high is bearish divergence; a new price low without a new MACD low is bullish divergence."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "technical-macd-histogram",
@@ -15555,7 +22412,23 @@
           "definition_en": "The difference between a fast and slow EMA."
         }
       ],
-      "technical_group": "momentum"
+      "technical_group": "momentum",
+      "signal_guide": [
+        {
+          "title_zh": "動能轉折",
+          "title_en": "Momentum turn",
+          "points": [
+            {
+              "point_zh": "柱狀圖由負轉正代表短線動能轉強；由正轉負代表轉弱。",
+              "point_en": "The histogram turning positive signals strengthening short-term momentum; turning negative signals weakening."
+            },
+            {
+              "point_zh": "柱狀圖與價格背離時，提示動能可能衰竭。",
+              "point_en": "Divergence between histogram and price can signal fading momentum."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "technical-market-facilitation-index",
@@ -15764,6 +22637,18 @@
           "definition_zh": "Mass Index 以高低區間的 EMA 與其再平滑的比率累加，觀察區間擴張後的反轉警訊。",
           "definition_en": "Mass Index sums the ratio of an EMA of the high-low range to a further EMA, watching for reversal warnings after range expansion."
         }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "反轉警訊",
+          "title_en": "Reversal warning",
+          "points": [
+            {
+              "point_zh": "Mass Index > 27 後回落常作為趨勢反轉警訊；需配合價格確認。",
+              "point_en": "Mass Index above 27 followed by a drop is often a reversal warning; confirm with price."
+            }
+          ]
+        }
       ]
     },
     {
@@ -15862,6 +22747,28 @@
           "label_en": "Money Flow Index",
           "definition_zh": "MFI 以正負資金流計算價量結合的動能，用於判斷買賣壓力。",
           "definition_en": "MFI combines price and volume into a money-flow oscillator to gauge buying and selling pressure."
+        }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "超買／超賣",
+          "title_en": "Overbought / oversold",
+          "points": [
+            {
+              "point_zh": "MFI > 80 為超買，< 20 為超賣；價量結合，比單一價格指標更嚴格。",
+              "point_en": "MFI above 80 is overbought and below 20 oversold; combining price and volume makes it stricter than a price-only oscillator."
+            }
+          ]
+        },
+        {
+          "title_zh": "背離",
+          "title_en": "Divergence",
+          "points": [
+            {
+              "point_zh": "MFI 與價格背離代表資金動能衰竭；高位回落尤其值得留意。",
+              "point_en": "MFI divergence from price signals fading money-flow momentum; a pullback from high levels deserves attention."
+            }
+          ]
         }
       ]
     },
@@ -16171,6 +23078,22 @@
           "definition_zh": "OBV 依價格方向累積成交量，用於觀察量能是否支持價格趨勢。",
           "definition_en": "OBV accumulates volume by price direction to see whether volume supports the price trend."
         }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "量價確認與背離",
+          "title_en": "Volume-price confirmation and divergence",
+          "points": [
+            {
+              "point_zh": "OBV 與價格同步創新高為量價確認；未同步為背離訊號。",
+              "point_en": "OBV making new highs with price confirms volume; failure to confirm is divergence."
+            },
+            {
+              "point_zh": "價格上漲但 OBV 未同步放大或走低，代表上漲缺乏資金確認。",
+              "point_en": "Price rising while OBV fails to rise or falls means the advance lacks money-flow confirmation."
+            }
+          ]
+        }
       ]
     },
     {
@@ -16281,6 +23204,32 @@
           "label_en": "Pivot Points",
           "definition_zh": "Pivot Points 以前一日高、低、收盤計算樞軸點，再衍生支撐與阻力位，常用於日內交易。",
           "definition_en": "Pivot Points use the prior high, low, and close to calculate a pivot and derived support and resistance levels, often for intraday trading."
+        }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "樞軸與支撐阻力",
+          "title_en": "Pivot and support/resistance",
+          "points": [
+            {
+              "point_zh": "價格在樞軸線上方偏多、下方偏空；觸及 R1／S1、R2／S2 為支撐阻力反應點。",
+              "point_en": "Price above pivot is bullish and below it bearish; R1/S1 and R2/S2 are support/resistance reaction levels."
+            }
+          ]
+        },
+        {
+          "title_zh": "突破與缺口",
+          "title_en": "Breakout and gaps",
+          "points": [
+            {
+              "point_zh": "突破頸線、箱體上緣或前高為多頭突破；跌破支撐為空頭確認。",
+              "point_en": "A break of a neckline, box top, or prior high is a bullish breakout; a break below support is bearish confirmation."
+            },
+            {
+              "point_zh": "跳空突破且不回補偏強；缺口快速回補常為動能不足；假突破後迅速收回區間常成反向訊號。",
+              "point_en": "A gap breakout that holds is strong; a quick gap fill suggests weak momentum; a false breakout that returns into the range can be a reversal signal."
+            }
+          ]
         }
       ]
     },
@@ -16577,7 +23526,37 @@
           "definition_en": "Relative strength of average gains and losses."
         }
       ],
-      "technical_group": "momentum"
+      "technical_group": "momentum",
+      "signal_guide": [
+        {
+          "title_zh": "超買／超賣",
+          "title_en": "Overbought / oversold",
+          "points": [
+            {
+              "point_zh": "RSI > 70 為超買，> 80 為嚴重超買；< 30 為超賣，< 20 為嚴重超賣。",
+              "point_en": "RSI above 70 is overbought and above 80 severely overbought; below 30 is oversold and below 20 severely oversold."
+            },
+            {
+              "point_zh": "RSI = 50 為多空分界；50 上方偏多，下方偏空。",
+              "point_en": "RSI 50 is the long-short divide; above 50 is more bullish and below 50 more bearish."
+            }
+          ]
+        },
+        {
+          "title_zh": "背離",
+          "title_en": "Divergence",
+          "points": [
+            {
+              "point_zh": "價格創新高但 RSI 未創新高，為頂背離；價格創新低但 RSI 未創新低，為底背離。",
+              "point_en": "Price making a new high while RSI fails to do so is bearish divergence; price making a new low while RSI fails to do so is bullish divergence."
+            },
+            {
+              "point_zh": "上升趨勢中價格回調低點抬高、RSI 低點降低，為隱藏背離，屬趨勢延續觀察。",
+              "point_en": "In an uptrend, higher price lows with lower RSI lows form hidden divergence, a trend-continuation observation."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "technical-rvi",
@@ -16787,6 +23766,18 @@
           "definition_zh": "Parabolic SAR 以加速因子與極值點逐步移動止損位，提供趨勢方向與反轉價位。",
           "definition_en": "Parabolic SAR steps a stop level using an acceleration factor and the extreme point to show trend direction and reversal levels."
         }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "反轉",
+          "title_en": "Reversal",
+          "points": [
+            {
+              "point_zh": "價格由下向上穿越 SAR 點為翻多；由上向下穿越為翻空；SAR 亦作追蹤止損。",
+              "point_en": "Price crossing above SAR flips bullish and crossing below flips bearish; SAR also serves as a trailing stop."
+            }
+          ]
+        }
       ]
     },
     {
@@ -16885,7 +23876,23 @@
           "definition_en": "Arithmetic average of closing prices over a period."
         }
       ],
-      "technical_group": "trend"
+      "technical_group": "trend",
+      "signal_guide": [
+        {
+          "title_zh": "交叉",
+          "title_en": "Crossover",
+          "points": [
+            {
+              "point_zh": "短期均線上穿長期均線（如 5/20、50/200）為金叉；下穿為死叉。",
+              "point_en": "A shorter moving average crossing above a longer one (e.g. 5/20, 50/200) is a golden cross; a downside cross is a death cross."
+            },
+            {
+              "point_zh": "短期均線在長期均線之上且依序排列為多頭排列；反之為空頭排列。",
+              "point_en": "Short averages above long averages in sequence form a bullish alignment; the reverse is bearish."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "technical-stochastic-k",
@@ -16995,7 +24002,153 @@
           "definition_en": "Position of the close within the period high-low range."
         }
       ],
-      "technical_group": "momentum"
+      "technical_group": "momentum",
+      "signal_guide": [
+        {
+          "title_zh": "超買／超賣",
+          "title_en": "Overbought / oversold",
+          "points": [
+            {
+              "point_zh": "%K 或 %D > 80 為超買區，< 20 為超賣區。",
+              "point_en": "%K or %D above 80 is overbought and below 20 oversold."
+            },
+            {
+              "point_zh": "%K 上穿 %D 可視為短期轉強，下穿為轉弱；需配合趨勢。",
+              "point_en": "%K crossing above %D can be read as short-term strengthening and a downside cross as weakening; confirm with trend."
+            }
+          ]
+        },
+        {
+          "title_zh": "背離",
+          "title_en": "Divergence",
+          "points": [
+            {
+              "point_zh": "價格創新高但 %K 未創新高，或價格創新低但 %K 未創新低，代表動能背離。",
+              "point_en": "A new price high without a new %K high, or a new price low without a new %K low, is a momentum divergence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technical-stochastic-rsi",
+      "slug": "stochastic-rsi",
+      "name_zh": "Stochastic RSI · 隨機相對強弱",
+      "name_en": "Stochastic RSI",
+      "abbr": "Stoch RSI",
+      "title_zh": "Stochastic RSI · 隨機相對強弱",
+      "title_en": "Stochastic RSI",
+      "subtitle_zh": "每日 · RSI 的隨機化",
+      "subtitle_en": "Daily · RSI normalised to its range",
+      "category": "technical",
+      "technical_group": "momentum",
+      "sector_tags": [],
+      "indicator_types": [
+        "momentum"
+      ],
+      "frequency": "daily",
+      "definition_zh": "Stochastic RSI 以目前 RSI 在期間高低區間中的位置，將 RSI 標準化到 0 至 1。",
+      "definition_en": "Stochastic RSI normalises the current RSI to its period range between 0 and 1.",
+      "inputs": [
+        {
+          "key": "rsi_current",
+          "label_zh": "目前 RSI",
+          "label_en": "Current RSI",
+          "unit": "number",
+          "placeholder_zh": "例如 65",
+          "placeholder_en": "e.g. 65",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "rsi_low",
+          "label_zh": "期間最低 RSI",
+          "label_en": "Lowest RSI in period",
+          "unit": "number",
+          "placeholder_zh": "例如 30",
+          "placeholder_en": "e.g. 30",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "rsi_high",
+          "label_zh": "期間最高 RSI",
+          "label_en": "Highest RSI in period",
+          "unit": "number",
+          "placeholder_zh": "例如 80",
+          "placeholder_en": "e.g. 80",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(rsi_current - rsi_low) / (rsi_high - rsi_low)",
+        "latex": "\\frac{rsi\\_current - rsi\\_low}{rsi\\_high - rsi\\_low}",
+        "logic_desc_zh": "以目前 RSI 減期間最低 RSI，除以最高與最低之差。",
+        "logic_desc_en": "Subtract the period low from current RSI and divide by the high-low range.",
+        "edge_cases_zh": "RSI 高低差不可為零；期間需一致。",
+        "edge_cases_en": "The RSI high-low range must not be zero; the period must match."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 3
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "技術指標以價格序列為基礎；不同資料源的復權與交易時段處理會影響結果。",
+        "adjustment_en": "Technical indicators depend on the price series; adjusted prices and trading sessions can change the result."
+      },
+      "ui": {
+        "thumbnail_type": "flow",
+        "tags": [
+          "StochRSI",
+          "RSI",
+          "隨機"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "technical-rsi",
+          "technical-stochastic-k"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "大於 0.8 為超買、低於 0.2 為超賣；對短期轉折更敏感。",
+        "standard_en": "Above 0.8 is overbought and below 0.2 oversold; it is more sensitive to short-term turns.",
+        "short_term_zh": "由高位回落短期可能代表動能減弱；由低位回升則可能轉強。",
+        "short_term_en": "Falling from a high reading can mean fading momentum; rising from a low can mean strengthening.",
+        "long_term_zh": "長期需配合 RSI 與趨勢；頻繁極端讀數在震盪市更常見。",
+        "long_term_en": "Long-run use should combine RSI and trend; repeated extremes are more common in ranges."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Stoch RSI",
+          "label_zh": "隨機相對強弱",
+          "label_en": "Stochastic RSI",
+          "definition_zh": "Stochastic RSI 以目前 RSI 在期間高低區間中的位置，將 RSI 標準化到 0 至 1。",
+          "definition_en": "Stochastic RSI normalises the current RSI to its period range between 0 and 1."
+        }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "超買／超賣",
+          "title_en": "Overbought / oversold",
+          "points": [
+            {
+              "point_zh": "取值 0～1；> 0.8 為超買，< 0.2 為超賣；對短期轉折更敏感。",
+              "point_en": "Range 0–1; above 0.8 is overbought and below 0.2 oversold; it is more sensitive to short-term turns."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "technical-supertrend",
@@ -17106,6 +24259,18 @@
           "definition_zh": "SuperTrend 以中間價加減 ATR 倍數建立趨勢止損線，價格在線上方看多、下方看空。",
           "definition_en": "SuperTrend builds a trailing trend line from the midpoint plus or minus an ATR multiple; price above it is bullish and below it is bearish."
         }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "趨勢翻轉",
+          "title_en": "Trend flip",
+          "points": [
+            {
+              "point_zh": "價格突破 SuperTrend 線的方向翻轉，同時給出多空與移動止損。",
+              "point_en": "A break of the SuperTrend line flips direction and provides both a long/short signal and a trailing stop."
+            }
+          ]
+        }
       ]
     },
     {
@@ -17203,6 +24368,18 @@
           "label_en": "TRIX",
           "definition_zh": "TRIX 對價格做三次 EMA 平滑，再計算本期與前期的變化率，用以捕捉中長期趨勢。",
           "definition_en": "TRIX applies three EMA smoothings and then calculates the percentage change versus the prior period to capture medium- to long-term trends."
+        }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "零軸",
+          "title_en": "Zero line",
+          "points": [
+            {
+              "point_zh": "TRIX 上穿零軸偏多、下穿偏空；TRIX 與價格背離可用於觀察動能衰竭。",
+              "point_en": "TRIX crossing above zero is bullish and below zero bearish; divergence from price can signal fading momentum."
+            }
+          ]
         }
       ]
     },
@@ -17313,6 +24490,18 @@
           "label_en": "Ultimate Oscillator",
           "definition_zh": "終極震盪器以 7、14、28 期買壓比率加權，減少單一週期誤判。",
           "definition_en": "The Ultimate Oscillator weights 7-, 14-, and 28-period buying-pressure ratios to reduce single-period false signals."
+        }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "超買／超賣",
+          "title_en": "Overbought / oversold",
+          "points": [
+            {
+              "point_zh": "> 70 為超買，< 30 為超賣；多週期加權降低單一週期誤判。",
+              "point_en": "Above 70 is overbought and below 30 oversold; multi-period weighting reduces single-period false signals."
+            }
+          ]
         }
       ]
     },
@@ -17813,7 +25002,19 @@
         "long_term_zh": "長期量能趨勢可輔助判斷資金參與度，但需配合價格結構。",
         "long_term_en": "Long-run volume trends can help gauge participation, but need price structure for context."
       },
-      "technical_group": "volume"
+      "technical_group": "volume",
+      "signal_guide": [
+        {
+          "title_zh": "量能門檻",
+          "title_en": "Volume thresholds",
+          "points": [
+            {
+              "point_zh": "量比 > 1.5～2 為放量，< 0.5～0.8 為縮量；放量突破偏有效，放量滯漲偏警訊。",
+              "point_en": "A volume ratio above 1.5–2 is expansion and below 0.5–0.8 contraction; expansion on a breakout is constructive, expansion with stalling price is a warning."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "technical-vortex",
@@ -17922,6 +25123,18 @@
           "label_en": "Vortex",
           "definition_zh": "Vortex 以正負方向移動與真實波幅計算 VI+ 與 VI−，判斷趨勢方向與反轉。",
           "definition_en": "Vortex uses positive and negative directional movement with true range to calculate VI+ and VI− for trend direction and reversals."
+        }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "趨勢交叉",
+          "title_en": "Trend crossover",
+          "points": [
+            {
+              "point_zh": "Vortex 兩線交叉確認趨勢方向與反轉；差值由負轉正偏多。",
+              "point_en": "A Vortex line crossover confirms trend direction and reversal; a spread turning positive is bullish."
+            }
+          ]
         }
       ]
     },
@@ -18033,6 +25246,18 @@
           "definition_zh": "VPT 以成交量乘以價格變化率累加，衡量量價動能。",
           "definition_en": "VPT accumulates volume multiplied by price-change percentage to measure volume-price momentum."
         }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "量價趨勢",
+          "title_en": "Volume-price trend",
+          "points": [
+            {
+              "point_zh": "VPT 與價格同向確認量價趨勢；與價格背離時提示內部動能轉弱。",
+              "point_en": "VPT moving with price confirms volume-price trend; divergence from price signals weakening internal momentum."
+            }
+          ]
+        }
       ]
     },
     {
@@ -18132,6 +25357,18 @@
           "label_en": "Volume Weighted Average Price",
           "definition_zh": "VWAP 以成交量加權計算平均價格，常作為日內交易的參考基準。",
           "definition_en": "VWAP weights average price by volume and is commonly used as an intraday reference."
+        }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "日內強弱",
+          "title_en": "Intraday strength",
+          "points": [
+            {
+              "point_zh": "價格站上 VWAP 偏多方控盤，跌破偏空方控盤；日內回踩 VWAP 不破為支撐確認。",
+              "point_en": "Price above VWAP is bullish control and below it bearish; an intraday retest of VWAP that holds confirms support."
+            }
+          ]
         }
       ]
     },
@@ -18342,6 +25579,18 @@
           "definition_zh": "Williams %R 衡量收盤價相對期間高低區間的位置，方向與隨機指標相反。",
           "definition_en": "Williams %R measures the close within the period high-low range and moves inversely to the stochastic oscillator."
         }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "超買／超賣",
+          "title_en": "Overbought / oversold",
+          "points": [
+            {
+              "point_zh": "高於 -20 為超買，低於 -80 為超賣；方向與隨機指標相反。",
+              "point_en": "Above -20 is overbought and below -80 oversold; it moves inversely to the stochastic oscillator."
+            }
+          ]
+        }
       ]
     },
     {
@@ -18539,6 +25788,22 @@
           "label_en": "ZigZag",
           "definition_zh": "ZigZag 過濾小波動，只保留超過設定閾值的轉折點；此卡計算兩個轉折點之間的幅度。",
           "definition_en": "ZigZag filters small moves and keeps only turns above a threshold; this card calculates the move between two pivots."
+        }
+      ],
+      "signal_guide": [
+        {
+          "title_zh": "趨勢結構",
+          "title_en": "Trend structure",
+          "points": [
+            {
+              "point_zh": "ZigZag 用於確認大級別轉折點與趨勢結構，過濾小波動；閾值過低會增加假轉折。",
+              "point_en": "ZigZag confirms major turns and trend structure while filtering noise; too low a threshold adds false turns."
+            },
+            {
+              "point_zh": "價格創新高但量能或寬度未確認時，需留意假突破與結構轉弱。",
+              "point_en": "A new high without volume or breadth confirmation needs watching for false breakouts and weakening structure."
+            }
+          ]
         }
       ]
     }

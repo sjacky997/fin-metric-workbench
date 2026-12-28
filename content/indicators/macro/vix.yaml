@@ -1,0 +1,68 @@
+id: macro-vix
+slug: vix
+name_zh: VIX · 市場隱含波動率
+name_en: VIX
+abbr: VIX
+title_zh: VIX · 市場隱含波動率
+title_en: VIX
+subtitle_zh: 每日／月度 · 金融市場與風險偏好
+subtitle_en: Daily / monthly · financial markets and risk appetite
+category: macro
+macro_group: markets
+sector_tags: []
+indicator_types:
+- macro
+frequency: daily
+definition_zh: VIX 衡量美股市場隱含波動率，是風險偏好的高頻情緒指標。
+definition_en: VIX measures implied volatility in US equities and is a high-frequency risk-appetite gauge.
+inputs:
+- key: vix
+  label_zh: VIX 指數
+  label_en: VIX index
+  unit: number
+  placeholder_zh: 例如 18
+  placeholder_en: e.g. 18
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: vix
+  latex: vix
+  logic_desc_zh: 直接使用 VIX 指數。
+  logic_desc_en: Use the VIX index directly.
+  edge_cases_zh: 需注意隱含波動率不等於實際波動。
+  edge_cases_en: Implied volatility is not realised volatility.
+output:
+  unit: number
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - VIX
+  - 風險偏好
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-china-vix
+  - macro-bond-spread
+interpretation:
+  standard_zh: 一般以 20 以下為平靜、20–30 為警戒、30 以上為高波動；沒有絕對門檻。
+  standard_en: Below 20 is often calm, 20–30 alert, and above 30 high volatility; no absolute threshold.
+  short_term_zh: VIX 跳升短期通常對應風險資產回調。
+  short_term_en: A VIX spike usually accompanies risk-asset pullbacks short term.
+  long_term_zh: 長期需看波動率均值回歸與危機持續性。
+  long_term_en: Long-run analysis needs volatility mean reversion and crisis persistence.
+version: '1.0'
+status: active
+key_terms:
+- term: VIX
+  label_zh: VIX
+  label_en: VIX
+  definition_zh: VIX 衡量美股市場隱含波動率，是風險偏好的高頻情緒指標。
+  definition_en: VIX measures implied volatility in US equities and is a high-frequency risk-appetite gauge.

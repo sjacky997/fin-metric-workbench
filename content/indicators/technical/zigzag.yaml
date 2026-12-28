@@ -80,3 +80,11 @@ key_terms:
   definition_zh: ZigZag 過濾小波動，只保留超過設定閾值的轉折點；此卡計算兩個轉折點之間的幅度。
   definition_en: ZigZag filters small moves and keeps only turns above a threshold; this card calculates the move between
     two pivots.
+signal_guide:
+- title_zh: 趨勢結構
+  title_en: Trend structure
+  points:
+  - point_zh: ZigZag 用於確認大級別轉折點與趨勢結構，過濾小波動；閾值過低會增加假轉折。
+    point_en: ZigZag confirms major turns and trend structure while filtering noise; too low a threshold adds false turns.
+  - point_zh: 價格創新高但量能或寬度未確認時，需留意假突破與結構轉弱。
+    point_en: A new high without volume or breadth confirmation needs watching for false breakouts and weakening structure.

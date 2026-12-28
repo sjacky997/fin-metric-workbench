@@ -1,0 +1,70 @@
+id: macro-new-starts
+slug: new-starts
+name_zh: 新開工面積 · New starts
+name_en: New starts
+abbr: New starts
+title_zh: 新開工面積 · New starts
+title_en: New starts
+subtitle_zh: 月度 · 房地產與資產價格
+subtitle_en: Monthly · real estate and asset prices
+category: macro
+macro_group: property
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 新開工面積是房地產供給鏈的前端，通常領先施工與竣工。
+definition_en: New starts are the front end of the property supply chain and usually lead construction and completions.
+inputs:
+- key: new_starts_area
+  label_zh: 新開工面積
+  label_en: New starts area
+  unit: number
+  placeholder_zh: 例如 1,000
+  placeholder_en: e.g. 1,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: new_starts_area
+  latex: new\_starts\_area
+  logic_desc_zh: 直接使用新開工面積。
+  logic_desc_en: Use new starts area directly.
+  edge_cases_zh: 需使用同一口徑與期間。
+  edge_cases_en: Use the same basis and period.
+output:
+  unit: number
+  precision: 0
+  suffix_zh: 萬平方公尺
+  suffix_en: 10k sqm
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 新開工
+  - 供給
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-construction-area
+  - macro-completions
+interpretation:
+  standard_zh: 沒有統一門檻；新開工回升通常領先施工與竣工。
+  standard_en: No universal threshold; recovering starts usually lead construction and completions.
+  short_term_zh: 新開工回升短期可能支持遠期地產投資。
+  short_term_en: Recovering starts can support future property investment short term.
+  long_term_zh: 長期需看銷售與土地供應。
+  long_term_en: Long-run analysis needs sales and land supply.
+version: '1.0'
+status: active
+key_terms:
+- term: New starts
+  label_zh: 新開工面積
+  label_en: New starts
+  definition_zh: 新開工面積是房地產供給鏈的前端，通常領先施工與竣工。
+  definition_en: New starts are the front end of the property supply chain and usually lead construction and completions.

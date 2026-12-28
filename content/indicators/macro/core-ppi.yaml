@@ -1,0 +1,77 @@
+id: macro-core-ppi
+slug: core-ppi
+name_zh: 核心 PPI · Core PPI
+name_en: Core PPI
+abbr: Core PPI
+title_zh: 核心 PPI · Core PPI
+title_en: Core PPI
+subtitle_zh: 月度 · 價格與通脹
+subtitle_en: Monthly · prices and inflation
+category: macro
+macro_group: prices
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 核心 PPI 剔除大宗商品劇烈波動，用於區分需求驅動與供給衝擊。
+definition_en: Core PPI excludes volatile commodities to separate demand-driven from supply-driven price moves.
+inputs:
+- key: current_index
+  label_zh: 本期核心 PPI
+  label_en: Current core PPI index
+  unit: number
+  placeholder_zh: 例如 103
+  placeholder_en: e.g. 103
+  required: true
+  step: any
+  input_mode: decimal
+- key: base_index
+  label_zh: 基期指數
+  label_en: Base index
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: (current_index / base_index - 1) * 100
+  latex: (current\_index  \div  base\_index - 1)  \times  100
+  logic_desc_zh: 以本期核心 PPI 除以基期，減一後乘以 100。
+  logic_desc_en: Divide current by base core PPI, subtract one, and multiply by 100.
+  edge_cases_zh: 基期不可為零；需使用同一籃子。
+  edge_cases_en: Base must not be zero; use the same basket.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 核心PPI
+  - 上游價格
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-ppi
+  - macro-ppi-cpi-scissors
+interpretation:
+  standard_zh: 沒有統一門檻；核心 PPI 持續上升代表上游需求或成本壓力較持續。
+  standard_en: No universal threshold; persistent increases indicate more durable upstream demand or expense pressure.
+  short_term_zh: 核心 PPI 上升短期可能壓縮中下游利潤。
+  short_term_en: Rising core PPI can pressure downstream margins short term.
+  long_term_zh: 長期需看傳導至 CPI 的程度。
+  long_term_en: Long-run analysis needs pass-through to CPI.
+version: '1.0'
+status: active
+key_terms:
+- term: Core PPI
+  label_zh: 核心 PPI
+  label_en: Core PPI
+  definition_zh: 核心 PPI 剔除大宗商品劇烈波動，用於區分需求驅動與供給衝擊。
+  definition_en: Core PPI excludes volatile commodities to separate demand-driven from supply-driven price moves.

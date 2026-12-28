@@ -1,0 +1,79 @@
+id: macro-special-bond-progress
+slug: special-bond-progress
+name_zh: 專項債發行進度 · Special bond issuance progress
+name_en: Special bond issuance progress
+abbr: Special bond progress
+title_zh: 專項債發行進度 · Special bond issuance progress
+title_en: Special bond issuance progress
+subtitle_zh: 月度／季度 · 財政政策
+subtitle_en: Monthly / quarterly · fiscal policy
+category: macro
+macro_group: fiscal
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 專項債發行進度以已發行金額除以年度額度，發行節奏影響基建投資的月度節奏。
+definition_en: Special bond issuance progress divides issued bonds by the annual quota and affects the monthly infrastructure
+  impulse.
+inputs:
+- key: issued_special_bonds
+  label_zh: 已發行專項債
+  label_en: Issued special bonds
+  unit: currency
+  placeholder_zh: 例如 2,000
+  placeholder_en: e.g. 2,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: annual_quota
+  label_zh: 年度額度
+  label_en: Annual quota
+  unit: currency
+  placeholder_zh: 例如 3,000
+  placeholder_en: e.g. 3,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: issued_special_bonds / annual_quota * 100
+  latex: issued\_special\_bonds  \div  annual\_quota  \times  100
+  logic_desc_zh: 以已發行專項債除以年度額度，再乘以 100。
+  logic_desc_en: Divide issued special bonds by the annual quota and multiply by 100.
+  edge_cases_zh: 年度額度不可為零；需區分發行與實際使用。
+  edge_cases_en: Annual quota must not be zero; distinguish issuance from actual use.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 專項債
+  - 基建
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-fiscal-expenditure-growth
+  - macro-fiscal-expenditure-structure
+interpretation:
+  standard_zh: 進度快於往年通常代表財政前置，慢於往年可能拖累基建。
+  standard_en: Faster progress than usual suggests front-loaded fiscal policy; slower progress can drag infrastructure.
+  short_term_zh: 發行加速短期可能支持基建投資。
+  short_term_en: Faster issuance can support infrastructure investment short term.
+  long_term_zh: 長期需看資金落地與項目回報。
+  long_term_en: Long-run analysis needs disbursement and project returns.
+version: '1.0'
+status: active
+key_terms:
+- term: Special bond progress
+  label_zh: 專項債發行進度
+  label_en: Special bond issuance progress
+  definition_zh: 專項債發行進度以已發行金額除以年度額度，發行節奏影響基建投資的月度節奏。
+  definition_en: Special bond issuance progress divides issued bonds by the annual quota and affects the monthly infrastructure
+    impulse.

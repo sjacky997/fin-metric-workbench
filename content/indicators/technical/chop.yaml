@@ -98,3 +98,9 @@ key_terms:
   label_en: Choppiness Index
   definition_zh: CHOP 以 ATR 累加相對高低區間的比例，判斷市場處於趨勢或區間震盪。
   definition_en: CHOP uses the ratio of summed ATR to the high-low range to judge whether the market is trending or choppy.
+signal_guide:
+- title_zh: 趨勢／區間
+  title_en: Trend / range
+  points:
+  - point_zh: CHOP > 61.8 偏區間震盪，適合均值回歸；< 38.2 偏趨勢行情，適合順勢。
+    point_en: CHOP above 61.8 is choppy and suits mean reversion; below 38.2 is trending and suits trend-following.

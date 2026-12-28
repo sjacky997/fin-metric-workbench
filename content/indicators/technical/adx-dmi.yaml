@@ -103,3 +103,14 @@ key_terms:
   definition_zh: ADX 衡量趨勢強度，DMI 的 +DI 與 −DI 衡量上升與下跌方向；此公式以 +DI、−DI 與前期 ADX 計算最新 ADX。
   definition_en: ADX measures trend strength, while DMI +DI and −DI measure upward and downward direction; this formula updates
     ADX from +DI, −DI, and the prior ADX.
+signal_guide:
+- title_zh: 趨勢強度
+  title_en: Trend strength
+  points:
+  - point_zh: ADX > 25 表示趨勢明確；> 40～50 為強趨勢；ADX 自高位回落代表趨勢減弱。
+    point_en: ADX above 25 means a clear trend; above 40–50 a strong trend; falling from high levels means weakening trend.
+- title_zh: 方向交叉
+  title_en: Directional crossover
+  points:
+  - point_zh: +DI 上穿 -DI 偏多；-DI 上穿 +DI 偏空。
+    point_en: +DI crossing above -DI is bullish; -DI crossing above +DI is bearish.

@@ -1,0 +1,80 @@
+id: macro-trade-balance
+slug: trade-balance
+name_zh: 貿易差額 · Trade balance
+name_en: Trade balance
+abbr: Trade balance
+title_zh: 貿易差額 · Trade balance
+title_en: Trade balance
+subtitle_zh: 月度 · 對外貿易與國際收支
+subtitle_en: Monthly · trade and international payments
+category: macro
+macro_group: trade
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 貿易差額以出口減進口，是淨出口對 GDP 的直接貢獻，也是外匯流動的基礎。
+definition_en: The trade balance is exports minus imports, the direct net-export contribution to GDP and a base for foreign-exchange
+  flows.
+inputs:
+- key: exports
+  label_zh: 出口
+  label_en: Exports
+  unit: currency
+  placeholder_zh: 例如 500
+  placeholder_en: e.g. 500
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: imports
+  label_zh: 進口
+  label_en: Imports
+  unit: currency
+  placeholder_zh: 例如 450
+  placeholder_en: e.g. 450
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: exports - imports
+  latex: exports - imports
+  logic_desc_zh: 以出口減進口。
+  logic_desc_en: Subtract imports from exports.
+  edge_cases_zh: 需使用同一幣種與海關口徑；需注意轉口貿易。
+  edge_cases_en: Use the same currency and customs basis; watch re-exports.
+output:
+  unit: currency
+  precision: 0
+  currency: USD
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 貿易差額
+  - 淨出口
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-export-growth
+  - macro-import-growth
+interpretation:
+  standard_zh: 順差擴大代表外需較強；逆差擴大代表進口需求或能源價格壓力。
+  standard_en: A larger surplus indicates stronger external demand; a larger deficit indicates import demand or energy pressure.
+  short_term_zh: 順差超預期短期可能支持本幣與出口鏈。
+  short_term_en: A trade surplus beat can support the currency and exporters short term.
+  long_term_zh: 長期需看貿易結構與全球需求。
+  long_term_en: Long-run analysis needs export composition and global demand.
+version: '1.0'
+status: active
+key_terms:
+- term: Trade balance
+  label_zh: 貿易差額
+  label_en: Trade balance
+  definition_zh: 貿易差額以出口減進口，是淨出口對 GDP 的直接貢獻，也是外匯流動的基礎。
+  definition_en: The trade balance is exports minus imports, the direct net-export contribution to GDP and a base for foreign-exchange
+    flows.

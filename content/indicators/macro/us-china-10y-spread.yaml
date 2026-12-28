@@ -1,0 +1,81 @@
+id: macro-us-china-10y-spread
+slug: us-china-10y-spread
+name_zh: 中美 10 年期利差 · China-US 10-year yield spread
+name_en: China-US 10-year yield spread
+abbr: US-China 10Y
+title_zh: 中美 10 年期利差 · China-US 10-year yield spread
+title_en: China-US 10-year yield spread
+subtitle_zh: 月度 · 對外貿易與國際收支
+subtitle_en: Monthly · trade and international payments
+category: macro
+macro_group: trade
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 中美 10 年期利差以中國收益率減美國收益率，是匯率壓力與跨境資本流動的重要驅動。
+definition_en: The China-US 10-year spread subtracts the US yield from the China yield and is a key driver of currency pressure
+  and cross-border flows.
+inputs:
+- key: china_10y
+  label_zh: 中國 10 年期收益率
+  label_en: China 10-year yield
+  unit: percent
+  placeholder_zh: 例如 2.5
+  placeholder_en: e.g. 2.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: us_10y
+  label_zh: 美國 10 年期收益率
+  label_en: US 10-year yield
+  unit: percent
+  placeholder_zh: 例如 4.0
+  placeholder_en: e.g. 4.0
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: china_10y - us_10y
+  latex: china\_10y - us\_10y
+  logic_desc_zh: 以中國 10 年期收益率減美國 10 年期收益率。
+  logic_desc_en: Subtract the US 10-year yield from the China 10-year yield.
+  edge_cases_zh: 需使用同一期限與同一時點；需注意稅收與流動性溢價。
+  edge_cases_en: Use the same maturity and time point; tax and liquidity premia matter.
+output:
+  unit: number
+  precision: 2
+  suffix_zh: 個百分點
+  suffix_en: pp
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 中美利差
+  - 匯率
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-exchange-rate
+  - macro-dxy
+interpretation:
+  standard_zh: 利差縮窄或轉負通常增加人民幣貶值與資本外流壓力。
+  standard_en: A narrower or negative spread usually increases yuan depreciation and outflow pressure.
+  short_term_zh: 利差快速收窄短期可能壓制人民幣與外資流入。
+  short_term_en: A rapid spread narrowing can pressure the yuan and foreign inflows short term.
+  long_term_zh: 長期需看中美增長差與利率周期。
+  long_term_en: Long-run analysis needs growth differentials and rate cycles.
+version: '1.0'
+status: active
+key_terms:
+- term: US-China 10Y
+  label_zh: 中美 10 年期利差
+  label_en: China-US 10-year yield spread
+  definition_zh: 中美 10 年期利差以中國收益率減美國收益率，是匯率壓力與跨境資本流動的重要驅動。
+  definition_en: The China-US 10-year spread subtracts the US yield from the China yield and is a key driver of currency pressure
+    and cross-border flows.

@@ -1,0 +1,80 @@
+id: macro-government-bond-net-financing
+slug: government-bond-net-financing
+name_zh: 國債與地方債淨融資 · Government bond net financing
+name_en: Government bond net financing
+abbr: Net bond financing
+title_zh: 國債與地方債淨融資 · Government bond net financing
+title_en: Government bond net financing
+subtitle_zh: 月度／季度 · 財政政策
+subtitle_en: Monthly / quarterly · fiscal policy
+category: macro
+macro_group: fiscal
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 國債與地方債淨融資衡量政府債券供給對利率曲線和流動性的影響。
+definition_en: Government bond net financing measures the supply of government bonds and its effect on the yield curve and
+  liquidity.
+inputs:
+- key: treasury_net_financing
+  label_zh: 國債淨融資
+  label_en: Treasury net financing
+  unit: currency
+  placeholder_zh: 例如 500
+  placeholder_en: e.g. 500
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: local_net_financing
+  label_zh: 地方債淨融資
+  label_en: Local bond net financing
+  unit: currency
+  placeholder_zh: 例如 700
+  placeholder_en: e.g. 700
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: treasury_net_financing + local_net_financing
+  latex: treasury\_net\_financing + local\_net\_financing
+  logic_desc_zh: 將國債與地方債淨融資相加。
+  logic_desc_en: Add treasury and local net financing.
+  edge_cases_zh: 需使用同一期間與同一口徑；需區分到期與再融資。
+  edge_cases_en: Use the same period and basis; separate maturities and refinancing.
+output:
+  unit: currency
+  precision: 0
+  currency: USD
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 政府債
+  - 利率曲線
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-special-bond-progress
+  - macro-treasury-yield
+interpretation:
+  standard_zh: 沒有統一門檻；供給增加可能推高長期利率。
+  standard_en: No universal threshold; higher supply can lift long-term yields.
+  short_term_zh: 淨融資加速短期可能增加資產供給並壓制債券價格。
+  short_term_en: Faster net financing can increase bond supply and weigh on prices short term.
+  long_term_zh: 長期需看赤字與債券需求結構。
+  long_term_en: Long-run analysis needs deficits and bond demand structure.
+version: '1.0'
+status: active
+key_terms:
+- term: Net bond financing
+  label_zh: 政府債券淨融資
+  label_en: Government bond net financing
+  definition_zh: 國債與地方債淨融資衡量政府債券供給對利率曲線和流動性的影響。
+  definition_en: Government bond net financing measures the supply of government bonds and its effect on the yield curve and
+    liquidity.

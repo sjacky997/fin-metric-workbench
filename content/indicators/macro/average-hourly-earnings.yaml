@@ -1,0 +1,77 @@
+id: macro-average-hourly-earnings
+slug: average-hourly-earnings
+name_zh: 平均時薪增速 · Average hourly earnings growth
+name_en: Average hourly earnings growth
+abbr: AHE growth
+title_zh: 平均時薪增速 · Average hourly earnings growth
+title_en: Average hourly earnings growth
+subtitle_zh: 月度／每週 · 就業與勞動市場
+subtitle_en: Monthly / weekly · employment and labour
+category: macro
+macro_group: labor
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 平均時薪增速衡量薪資通脹，與核心服務通脹密切相關。
+definition_en: Average hourly earnings growth measures wage inflation and is closely linked to core services inflation.
+inputs:
+- key: current_earnings
+  label_zh: 本期平均時薪
+  label_en: Current average hourly earnings
+  unit: currency
+  placeholder_zh: 例如 31
+  placeholder_en: e.g. 31
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: prior_earnings
+  label_zh: 上期平均時薪
+  label_en: Prior average hourly earnings
+  unit: currency
+  placeholder_zh: 例如 30
+  placeholder_en: e.g. 30
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (current_earnings / prior_earnings - 1) * 100
+  latex: (current\_earnings  \div  prior\_earnings - 1)  \times  100
+  logic_desc_zh: 以本期時薪除以上期，減一後乘以 100。
+  logic_desc_en: Divide current by prior hourly earnings, subtract one, and multiply by 100.
+  edge_cases_zh: 上期時薪不可為零；需注意構成與季節性。
+  edge_cases_en: Prior earnings must not be zero; watch composition and seasonality.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 時薪
+  - 薪資通脹
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-core-cpi
+  - macro-nonfarm-payrolls
+interpretation:
+  standard_zh: 沒有統一門檻；需與生產率與服務通脹一起看。
+  standard_en: No universal threshold; compare with productivity and services inflation.
+  short_term_zh: 時薪超預期短期可能推高服務通脹與利率預期。
+  short_term_en: An earnings beat can raise services-inflation and rate expectations short term.
+  long_term_zh: 長期需看生產率與勞動供給。
+  long_term_en: Long-run analysis needs productivity and labour supply.
+version: '1.0'
+status: active
+key_terms:
+- term: AHE growth
+  label_zh: 平均時薪增速
+  label_en: Average hourly earnings growth
+  definition_zh: 平均時薪增速衡量薪資通脹，與核心服務通脹密切相關。
+  definition_en: Average hourly earnings growth measures wage inflation and is closely linked to core services inflation.

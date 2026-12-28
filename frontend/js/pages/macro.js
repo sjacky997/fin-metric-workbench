@@ -25,6 +25,32 @@
       t(FM.config.navigation.pageTitles.macro.zh, FM.config.navigation.pageTitles.macro.en);
   }
 
+  function renderGroupPills() {
+    var container = byId('macro-group-pills');
+    if (!container) {
+      return;
+    }
+    var current = state.get().macroGroup;
+    var language = state.get().lang;
+    container.innerHTML = FM.config.navigation.macroGroups.map(function (group) {
+      var selected = group.id === current;
+      var label = language === 'en' ? group.label_en : group.label_zh;
+      return '<button type="button" class="pill' + (selected ? ' is-active' : '') + '" data-macro-group="' +
+        FM.utils.format.escapeHtml(group.id) + '" aria-pressed="' + selected + '">' +
+        FM.utils.format.escapeHtml(label) + '</button>';
+    }).join('');
+  }
+
+  function visibleItems() {
+    var group = state.get().macroGroup;
+    if (!group || group === 'all') {
+      return items;
+    }
+    return items.filter(function (item) {
+      return item.macro_group === group;
+    });
+  }
+
   function updateSource() {
     var node = byId('macro-data-source');
     if (!node) {
@@ -42,14 +68,15 @@
   function updateCount() {
     var node = byId('macro-result-count');
     if (node) {
-      node.textContent = t('共 ' + items.length + ' 個指標', items.length + (items.length === 1 ? ' indicator' : ' indicators'));
+      var visible = visibleItems();
+      node.textContent = t('共 ' + visible.length + ' 個指標', visible.length + (visible.length === 1 ? ' indicator' : ' indicators'));
     }
   }
 
   function renderCards() {
     var node = byId('macro-grid');
     if (node) {
-      node.innerHTML = FM.components.indicatorCard.render(items);
+      node.innerHTML = FM.components.indicatorCard.render(visibleItems());
     }
   }
 
@@ -93,7 +120,11 @@
   }
 
   function updateUrl() {
-    state.replaceQuery({ q: state.get().q ? state.get().q : null, view: state.get().view });
+    state.replaceQuery({
+      q: state.get().q ? state.get().q : null,
+      view: state.get().view,
+      group: state.get().macroGroup !== 'all' ? state.get().macroGroup : null
+    });
   }
 
   function applySearch(value, immediate) {
@@ -122,6 +153,7 @@
       return;
     }
     updateTitle();
+    renderGroupPills();
     var search = byId('macro-search-input');
     var form = byId('macro-search-form');
     if (search) {
@@ -138,13 +170,32 @@
         }
       });
     }
+    var pills = byId('macro-group-pills');
+    if (pills) {
+      pills.addEventListener('click', function (event) {
+        var button = event.target && event.target.closest ? event.target.closest('[data-macro-group]') : null;
+        if (!button) {
+          return;
+        }
+        var next = button.getAttribute('data-macro-group');
+        if (state.get().macroGroup === next) {
+          return;
+        }
+        state.set('macroGroup', next);
+        updateUrl();
+        renderGroupPills();
+        renderCards();
+        updateCount();
+      });
+    }
     state.subscribe(function (next, changedKey) {
       if (changedKey === 'lang') {
+        renderGroupPills();
         renderCards();
         updateCount();
         updateSource();
         updateTitle();
-      } else if (changedKey === 'view' || changedKey === 'layout') {
+      } else if (changedKey === 'view' || changedKey === 'layout' || changedKey === 'macroGroup') {
         updateUrl();
         renderCards();
       }

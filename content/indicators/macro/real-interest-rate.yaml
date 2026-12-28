@@ -1,0 +1,79 @@
+id: macro-real-interest-rate
+slug: real-interest-rate
+name_zh: 實際利率 · Real interest rate
+name_en: Real interest rate
+abbr: Real rate
+title_zh: 實際利率 · Real interest rate
+title_en: Real interest rate
+subtitle_zh: 每日／月度 · 金融市場與風險偏好
+subtitle_en: Daily / monthly · financial markets and risk appetite
+category: macro
+macro_group: markets
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 實際利率以名義利率減通脹預期，是貨幣政策真實鬆緊與估值貼現的刻度。
+definition_en: The real interest rate subtracts expected inflation from nominal rates and gauges the true stance of policy
+  and valuation discounting.
+inputs:
+- key: nominal_yield
+  label_zh: 名義利率
+  label_en: Nominal yield
+  unit: percent
+  placeholder_zh: 例如 4
+  placeholder_en: e.g. 4
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: expected_inflation
+  label_zh: 通脹預期
+  label_en: Expected inflation
+  unit: percent
+  placeholder_zh: 例如 2
+  placeholder_en: e.g. 2
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: nominal_yield - expected_inflation
+  latex: nominal\_yield - expected\_inflation
+  logic_desc_zh: 以名義利率減通脹預期。
+  logic_desc_en: Subtract expected inflation from the nominal yield.
+  edge_cases_zh: 需使用同一期限與同一通脹預期口徑。
+  edge_cases_en: Use the same maturity and inflation-expectation basis.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 實際利率
+  - 估值
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-policy-rate
+  - macro-breakeven-inflation
+interpretation:
+  standard_zh: 沒有統一門檻；實際利率上升通常壓抑風險資產估值。
+  standard_en: No universal threshold; higher real rates usually pressure risk-asset valuations.
+  short_term_zh: 實際利率快速上升短期可能壓制成長股。
+  short_term_en: A rapid rise in real rates can pressure growth stocks short term.
+  long_term_zh: 長期需看自然利率與增長。
+  long_term_en: Long-run analysis needs the neutral rate and growth.
+version: '1.0'
+status: active
+key_terms:
+- term: Real rate
+  label_zh: 實際利率
+  label_en: Real interest rate
+  definition_zh: 實際利率以名義利率減通脹預期，是貨幣政策真實鬆緊與估值貼現的刻度。
+  definition_en: The real interest rate subtracts expected inflation from nominal rates and gauges the true stance of policy
+    and valuation discounting.

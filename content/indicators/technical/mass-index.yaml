@@ -81,3 +81,9 @@ key_terms:
   definition_zh: Mass Index 以高低區間的 EMA 與其再平滑的比率累加，觀察區間擴張後的反轉警訊。
   definition_en: Mass Index sums the ratio of an EMA of the high-low range to a further EMA, watching for reversal warnings
     after range expansion.
+signal_guide:
+- title_zh: 反轉警訊
+  title_en: Reversal warning
+  points:
+  - point_zh: Mass Index > 27 後回落常作為趨勢反轉警訊；需配合價格確認。
+    point_en: Mass Index above 27 followed by a drop is often a reversal warning; confirm with price.

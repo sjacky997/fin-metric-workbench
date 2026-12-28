@@ -1,0 +1,78 @@
+id: macro-loan-structure
+slug: loan-structure
+name_zh: 信貸結構 · Loan structure
+name_en: Loan structure
+abbr: Loan structure
+title_zh: 信貸結構 · Loan structure
+title_en: Loan structure
+subtitle_zh: 月度／每日 · 貨幣、信貸與流動性
+subtitle_en: Monthly / daily · money, lending, and liquidity
+category: macro
+macro_group: money
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 信貸結構以企業中長期貸款占企業與居民中長期貸款的比重，區分信用擴張的部門來源。
+definition_en: Loan structure shows the corporate share of medium/long-term loans to separate the sectors driving lending.
+inputs:
+- key: corporate_medium_long_loans
+  label_zh: 企業中長期貸款
+  label_en: Corporate medium/long-term loans
+  unit: currency
+  placeholder_zh: 例如 300
+  placeholder_en: e.g. 300
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: household_medium_long_loans
+  label_zh: 居民中長期貸款
+  label_en: Household medium/long-term loans
+  unit: currency
+  placeholder_zh: 例如 200
+  placeholder_en: e.g. 200
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: corporate_medium_long_loans / (corporate_medium_long_loans + household_medium_long_loans) * 100
+  latex: corporate\_medium\_long\_loans  \div  (corporate\_medium\_long\_loans + household\_medium\_long\_loans)  \times  100
+  logic_desc_zh: 以企業中長期貸款除以兩者之和，再乘以 100。
+  logic_desc_en: Divide corporate medium/long-term loans by the total and multiply by 100.
+  edge_cases_zh: 兩者之和不可為零；需使用同一期間。
+  edge_cases_en: The total must not be zero; use the same period.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 信貸
+  - 中長期貸款
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-social-financing
+  - macro-m1-growth
+interpretation:
+  standard_zh: 沒有統一門檻；企業占比上升通常代表投資意願較強，居民占比上升對應地產與消費。
+  standard_en: No universal threshold; a rising corporate share suggests investment intent, while a rising household share
+    points to property and consumption.
+  short_term_zh: 企業中長貸回升短期可能支持投資與周期。
+  short_term_en: Recovering corporate medium/long-term loans can support investment and cyclicals short term.
+  long_term_zh: 長期需看貸款投向與還款能力。
+  long_term_en: Long-run analysis needs loan destination and repayment capacity.
+version: '1.0'
+status: active
+key_terms:
+- term: Loan structure
+  label_zh: 信貸結構
+  label_en: Loan structure
+  definition_zh: 信貸結構以企業中長期貸款占企業與居民中長期貸款的比重，區分信用擴張的部門來源。
+  definition_en: Loan structure shows the corporate share of medium/long-term loans to separate the sectors driving lending.

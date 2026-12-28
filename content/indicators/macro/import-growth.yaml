@@ -1,0 +1,77 @@
+id: macro-import-growth
+slug: import-growth
+name_zh: 進口增速 · Import growth
+name_en: Import growth
+abbr: Import growth
+title_zh: 進口增速 · Import growth
+title_en: Import growth
+subtitle_zh: 月度 · 對外貿易與國際收支
+subtitle_en: Monthly · trade and international payments
+category: macro
+macro_group: trade
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 進口增速衡量內需與輸入成本，需區分價格與量的貢獻。
+definition_en: Import growth measures domestic demand and input expense, and should separate price and volume effects.
+inputs:
+- key: current_imports
+  label_zh: 本期進口
+  label_en: Current imports
+  unit: currency
+  placeholder_zh: 例如 105
+  placeholder_en: e.g. 105
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: prior_imports
+  label_zh: 上期進口
+  label_en: Prior imports
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (current_imports / prior_imports - 1) * 100
+  latex: (current\_imports  \div  prior\_imports - 1)  \times  100
+  logic_desc_zh: 以本期進口除以上期，減一後乘以 100。
+  logic_desc_en: Divide current by prior imports, subtract one, and multiply by 100.
+  edge_cases_zh: 上期進口不可為零；需注意幣種與商品價格。
+  edge_cases_en: Prior imports must not be zero; watch currency and commodity prices.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 進口
+  - 內需
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-export-growth
+  - macro-trade-balance
+interpretation:
+  standard_zh: 沒有統一門檻；進口上升可能代表內需強或價格高。
+  standard_en: No universal threshold; higher imports can mean strong demand or higher prices.
+  short_term_zh: 進口改善短期可能支持內需與全球貿易。
+  short_term_en: Improving imports can support domestic demand and global trade short term.
+  long_term_zh: 長期需看進口結構與國產替代。
+  long_term_en: Long-run analysis needs import composition and local substitution.
+version: '1.0'
+status: active
+key_terms:
+- term: Import growth
+  label_zh: 進口增速
+  label_en: Import growth
+  definition_zh: 進口增速衡量內需與輸入成本，需區分價格與量的貢獻。
+  definition_en: Import growth measures domestic demand and input expense, and should separate price and volume effects.

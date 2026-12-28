@@ -15,21 +15,21 @@ def test_catalogue_count() -> None:
     response = client().get("/api/v1/indicators")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["total"] == 168
-    assert len(payload["items"]) == 168
-    assert payload["items"][0]["id"] == "macro-cpi"
+    assert payload["total"] == 237
+    assert len(payload["items"]) == 237
+    assert any(item["id"] == "macro-cpi" for item in payload["items"])
 
 
 def test_category_filter() -> None:
     response = client().get("/api/v1/indicators", params={"category": "macro"})
     assert response.status_code == 200
-    assert response.json()["total"] == 8
+    assert response.json()["total"] == 75
 
 
 def test_technical_and_type_filters() -> None:
     technical = client().get("/api/v1/indicators", params={"category": "technical"})
     assert technical.status_code == 200
-    assert technical.json()["total"] == 56
+    assert technical.json()["total"] == 58
 
     valuation = client().get("/api/v1/indicators", params={"category": "valuation"})
     assert valuation.status_code == 200
@@ -49,6 +49,13 @@ def test_technical_and_type_filters() -> None:
     trend = client().get("/api/v1/indicators", params={"type": "trend"})
     assert trend.status_code == 200
     assert trend.json()["total"] == 16
+
+    momentum = client().get("/api/v1/indicators", params={"type": "momentum"})
+    assert momentum.status_code == 200
+    assert momentum.json()["total"] == 14
+
+    rsi = client().get("/api/v1/indicators/technical-rsi").json()["item"]
+    assert rsi["signal_guide"] and rsi["signal_guide"][0]["points"]
 
     composite = client().get("/api/v1/indicators", params={"type": "composite"})
     assert composite.status_code == 200
@@ -92,7 +99,7 @@ def test_search_and_type_filters() -> None:
 def test_standard_filter() -> None:
     response = client().get("/api/v1/indicators", params={"standard": "official"})
     assert response.status_code == 200
-    assert response.json()["total"] == 8
+    assert response.json()["total"] == 75
 
 
 def test_detail_and_missing_detail() -> None:

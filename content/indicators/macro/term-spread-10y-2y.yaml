@@ -1,0 +1,79 @@
+id: macro-term-spread-10y-2y
+slug: term-spread-10y-2y
+name_zh: 10Y-2Y 期限利差 · 10Y-2Y term spread
+name_en: 10Y-2Y term spread
+abbr: 10Y-2Y
+title_zh: 10Y-2Y 期限利差 · 10Y-2Y term spread
+title_en: 10Y-2Y term spread
+subtitle_zh: 每日／月度 · 金融市場與風險偏好
+subtitle_en: Daily / monthly · financial markets and risk appetite
+category: macro
+macro_group: markets
+sector_tags: []
+indicator_types:
+- macro
+frequency: daily
+definition_zh: 10Y-2Y 期限利差與 10Y-1Y 互補，不同期限組合對衰退預警含義不同。
+definition_en: The 10Y-2Y term spread complements 10Y-1Y; different combinations carry different recession-warning signals.
+inputs:
+- key: ten_year_yield
+  label_zh: 10 年期收益率
+  label_en: 10-year yield
+  unit: percent
+  placeholder_zh: 例如 4.0
+  placeholder_en: e.g. 4.0
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: two_year_yield
+  label_zh: 2 年期收益率
+  label_en: 2-year yield
+  unit: percent
+  placeholder_zh: 例如 3.5
+  placeholder_en: e.g. 3.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: ten_year_yield - two_year_yield
+  latex: ten\_year\_yield - two\_year\_yield
+  logic_desc_zh: 以 10 年期收益率減 2 年期收益率。
+  logic_desc_en: Subtract the 2-year yield from the 10-year yield.
+  edge_cases_zh: 需使用同一國家與同一時點。
+  edge_cases_en: Use the same country and date.
+output:
+  unit: number
+  precision: 2
+  suffix_zh: 個百分點
+  suffix_en: pp
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 期限利差
+  - 曲線
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-treasury-yield
+  - macro-term-spread-10y-3m
+interpretation:
+  standard_zh: 利差轉負（倒掛）歷史上常被視為衰退警訊；沒有統一門檻。
+  standard_en: An inverted spread has historically been a recession warning; no universal threshold.
+  short_term_zh: 利差快速收窄或倒掛短期可能壓制風險偏好。
+  short_term_en: Rapid narrowing or inversion can pressure risk appetite short term.
+  long_term_zh: 長期需看倒掛持續時間與增長。
+  long_term_en: Long-run analysis needs inversion duration and growth.
+version: '1.0'
+status: active
+key_terms:
+- term: 10Y-2Y
+  label_zh: 10Y-2Y 期限利差
+  label_en: 10Y-2Y term spread
+  definition_zh: 10Y-2Y 期限利差與 10Y-1Y 互補，不同期限組合對衰退預警含義不同。
+  definition_en: The 10Y-2Y term spread complements 10Y-1Y; different combinations carry different recession-warning signals.

@@ -1,0 +1,79 @@
+id: macro-term-spread-10y-3m
+slug: term-spread-10y-3m
+name_zh: 10Y-3M 期限利差 · 10Y-3M term spread
+name_en: 10Y-3M term spread
+abbr: 10Y-3M
+title_zh: 10Y-3M 期限利差 · 10Y-3M term spread
+title_en: 10Y-3M term spread
+subtitle_zh: 每日／月度 · 金融市場與風險偏好
+subtitle_en: Daily / monthly · financial markets and risk appetite
+category: macro
+macro_group: markets
+sector_tags: []
+indicator_types:
+- macro
+frequency: daily
+definition_zh: 10Y-3M 期限利差以長短期收益率差衡量曲線形態，對衰退預警含義不同。
+definition_en: The 10Y-3M term spread measures the curve shape and has a different recession-warning signal.
+inputs:
+- key: ten_year_yield
+  label_zh: 10 年期收益率
+  label_en: 10-year yield
+  unit: percent
+  placeholder_zh: 例如 4.0
+  placeholder_en: e.g. 4.0
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: three_month_yield
+  label_zh: 3 個月收益率
+  label_en: 3-month yield
+  unit: percent
+  placeholder_zh: 例如 4.5
+  placeholder_en: e.g. 4.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: ten_year_yield - three_month_yield
+  latex: ten\_year\_yield - three\_month\_yield
+  logic_desc_zh: 以 10 年期收益率減 3 個月收益率。
+  logic_desc_en: Subtract the 3-month yield from the 10-year yield.
+  edge_cases_zh: 需使用同一國家與同一時點。
+  edge_cases_en: Use the same country and date.
+output:
+  unit: number
+  precision: 2
+  suffix_zh: 個百分點
+  suffix_en: pp
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 期限利差
+  - 曲線
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-treasury-yield
+  - macro-term-spread-10y-2y
+interpretation:
+  standard_zh: 利差轉負或快速收窄常被視為警訊；沒有統一門檻。
+  standard_en: A negative or rapidly narrowing spread is often a warning; no universal threshold.
+  short_term_zh: 短端上升導致利差收窄，短期可能壓制估值。
+  short_term_en: A rising front end narrowing the spread can pressure valuations short term.
+  long_term_zh: 長期需看實際利率與增長。
+  long_term_en: Long-run analysis needs real rates and growth.
+version: '1.0'
+status: active
+key_terms:
+- term: 10Y-3M
+  label_zh: 10Y-3M 期限利差
+  label_en: 10Y-3M term spread
+  definition_zh: 10Y-3M 期限利差以長短期收益率差衡量曲線形態，對衰退預警含義不同。
+  definition_en: The 10Y-3M term spread measures the curve shape and has a different recession-warning signal.

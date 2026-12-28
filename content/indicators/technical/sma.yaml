@@ -80,3 +80,12 @@ key_terms:
   definition_zh: 一段期間收盤價的算術平均。
   definition_en: Arithmetic average of closing prices over a period.
 technical_group: trend
+signal_guide:
+- title_zh: 交叉
+  title_en: Crossover
+  points:
+  - point_zh: 短期均線上穿長期均線（如 5/20、50/200）為金叉；下穿為死叉。
+    point_en: A shorter moving average crossing above a longer one (e.g. 5/20, 50/200) is a golden cross; a downside cross
+      is a death cross.
+  - point_zh: 短期均線在長期均線之上且依序排列為多頭排列；反之為空頭排列。
+    point_en: Short averages above long averages in sequence form a bullish alignment; the reverse is bearish.

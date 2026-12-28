@@ -1,0 +1,68 @@
+id: macro-ncd
+slug: ncd
+name_zh: 同業存單利率 · NCD rate
+name_en: NCD rate
+abbr: NCD
+title_zh: 同業存單利率 · NCD rate
+title_en: NCD rate
+subtitle_zh: 月度／每日 · 貨幣、信貸與流動性
+subtitle_en: Monthly / daily · money, lending, and liquidity
+category: macro
+macro_group: money
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 同業存單利率是銀行負債端成本的市場化定價，反映流動性預期。
+definition_en: The NCD rate is the market price of bank funding and reflects liquidity expectations.
+inputs:
+- key: ncd_rate
+  label_zh: 同業存單利率
+  label_en: NCD rate
+  unit: percent
+  placeholder_zh: 例如 2.2
+  placeholder_en: e.g. 2.2
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: ncd_rate
+  latex: ncd\_rate
+  logic_desc_zh: 直接使用同業存單利率。
+  logic_desc_en: Use the NCD rate directly.
+  edge_cases_zh: 需區分期限與評級；需使用同一時點。
+  edge_cases_en: Distinguish tenor and rating; use the same date.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - NCD
+  - 銀行負債
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-dr007
+  - macro-lpr
+interpretation:
+  standard_zh: 沒有統一門檻；需與政策利率與銀行負債成本比較。
+  standard_en: No universal threshold; compare with the policy rate and bank funding expense.
+  short_term_zh: NCD 上升短期可能讓銀行負債成本增加。
+  short_term_en: Rising NCD rates can raise bank funding expense short term.
+  long_term_zh: 長期需看銀行資產負債結構。
+  long_term_en: Long-run analysis needs bank balance-sheet structure.
+version: '1.0'
+status: active
+key_terms:
+- term: NCD
+  label_zh: 同業存單利率
+  label_en: NCD rate
+  definition_zh: 同業存單利率是銀行負債端成本的市場化定價，反映流動性預期。
+  definition_en: The NCD rate is the market price of bank funding and reflects liquidity expectations.

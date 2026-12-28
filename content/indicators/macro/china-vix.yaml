@@ -1,0 +1,68 @@
+id: macro-china-vix
+slug: china-vix
+name_zh: 中國波指 · China VIX
+name_en: China VIX
+abbr: China VIX
+title_zh: 中國波指 · China VIX
+title_en: China VIX
+subtitle_zh: 每日／月度 · 金融市場與風險偏好
+subtitle_en: Daily / monthly · financial markets and risk appetite
+category: macro
+macro_group: markets
+sector_tags: []
+indicator_types:
+- macro
+frequency: daily
+definition_zh: 中國波指衡量 A 股市場的隱含波動率，是境內風險偏好的高頻指標。
+definition_en: China VIX measures implied volatility in A-shares and is a high-frequency domestic risk-appetite gauge.
+inputs:
+- key: china_vix
+  label_zh: 中國波指
+  label_en: China VIX
+  unit: number
+  placeholder_zh: 例如 20
+  placeholder_en: e.g. 20
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: china_vix
+  latex: china\_vix
+  logic_desc_zh: 直接使用中國波指。
+  logic_desc_en: Use the China VIX directly.
+  edge_cases_zh: 需注意合約期限與流動性。
+  edge_cases_en: Watch contract tenor and liquidity.
+output:
+  unit: number
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 中國波指
+  - 隱含波動
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-vix
+  - macro-equity-risk-premium
+interpretation:
+  standard_zh: 沒有統一門檻；需與歷史區間比較。
+  standard_en: No universal threshold; compare with history.
+  short_term_zh: 波指上升短期可能壓制風險偏好。
+  short_term_en: Rising VIX can pressure risk appetite short term.
+  long_term_zh: 長期需看波動率周期。
+  long_term_en: Long-run analysis needs volatility cycles.
+version: '1.0'
+status: active
+key_terms:
+- term: China VIX
+  label_zh: 中國波指
+  label_en: China VIX
+  definition_zh: 中國波指衡量 A 股市場的隱含波動率，是境內風險偏好的高頻指標。
+  definition_en: China VIX measures implied volatility in A-shares and is a high-frequency domestic risk-appetite gauge.

@@ -107,3 +107,9 @@ key_terms:
   definition_zh: FVE 以典型價格變化乘成交量，再以平均成交量與價格波動標準化，衡量買賣壓力。
   definition_en: FVE multiplies typical-price change by volume and normalises by average volume and price volatility to measure
     pressure.
+signal_guide:
+- title_zh: 買賣壓力
+  title_en: Buying/selling pressure
+  points:
+  - point_zh: FVE 正值代表買方主導，負值代表賣方主導；由負轉正或由正轉負為壓力轉折。
+    point_en: Positive FVE indicates buyer dominance and negative seller dominance; a zero cross marks a pressure turn.

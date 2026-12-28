@@ -1,0 +1,68 @@
+id: macro-mortgage-rate
+slug: mortgage-rate
+name_zh: 居民房貸利率（加權平均） · Weighted mortgage rate
+name_en: Weighted mortgage rate
+abbr: Mortgage rate
+title_zh: 居民房貸利率（加權平均） · Weighted mortgage rate
+title_en: Weighted mortgage rate
+subtitle_zh: 月度 · 房地產與資產價格
+subtitle_en: Monthly · real estate and asset prices
+category: macro
+macro_group: property
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 居民房貸利率是購房成本，與房價預期共同決定居民槓桿行為。
+definition_en: The mortgage rate is the expense of buying a home and, with price expectations, shapes household leverage.
+inputs:
+- key: weighted_mortgage_rate
+  label_zh: 加權平均房貸利率
+  label_en: Weighted average mortgage rate
+  unit: percent
+  placeholder_zh: 例如 3.8
+  placeholder_en: e.g. 3.8
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: weighted_mortgage_rate
+  latex: weighted\_mortgage\_rate
+  logic_desc_zh: 直接使用加權平均房貸利率。
+  logic_desc_en: Use the weighted average mortgage rate directly.
+  edge_cases_zh: 需區分首套與二套、公積金與商業貸款。
+  edge_cases_en: Separate first and second homes and policy versus commercial loans.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 房貸利率
+  - 購房成本
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-70-city-new-home-price
+  - macro-lpr
+interpretation:
+  standard_zh: 沒有統一門檻；利率下降通常支持購房需求。
+  standard_en: No universal threshold; lower rates usually support housing demand.
+  short_term_zh: 房貸利率下降短期可能改善銷售。
+  short_term_en: Lower mortgage rates can improve sales short term.
+  long_term_zh: 長期需看收入與房價收入比。
+  long_term_en: Long-run analysis needs income and price-to-income ratios.
+version: '1.0'
+status: active
+key_terms:
+- term: Mortgage rate
+  label_zh: 居民房貸利率
+  label_en: Weighted mortgage rate
+  definition_zh: 居民房貸利率是購房成本，與房價預期共同決定居民槓桿行為。
+  definition_en: The mortgage rate is the expense of buying a home and, with price expectations, shapes household leverage.

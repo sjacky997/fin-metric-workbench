@@ -78,3 +78,9 @@ key_terms:
   label_en: Chande Momentum Oscillator
   definition_zh: CMO 以期間上漲與下跌動能的比例衡量動量，範圍約 −100 到 +100。
   definition_en: CMO measures momentum from the ratio of gains and losses over a period, broadly between -100 and +100.
+signal_guide:
+- title_zh: 超買／超賣
+  title_en: Overbought / oversold
+  points:
+  - point_zh: CMO > +50 為超買，< -50 為超賣；> +70 或 < -70 為極端。
+    point_en: CMO above +50 is overbought and below -50 oversold; above +70 or below -70 is extreme.

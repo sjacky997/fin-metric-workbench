@@ -82,3 +82,11 @@ key_terms:
   definition_zh: 一目均衡表由轉換線、基準線、先行帶 A、先行帶 B 與遲行線五條線構成；此卡計算轉換線與基準線的差距。
   definition_en: Ichimoku consists of the Tenkan-sen, Kijun-sen, Senkou Span A, Senkou Span B, and Chikou Span; this card
     calculates the Tenkan minus Kijun spread.
+signal_guide:
+- title_zh: 趨勢確認
+  title_en: Trend confirmation
+  points:
+  - point_zh: 價格突破雲層、轉換線／基準線交叉、遲行線穿越價格，均為趨勢確認訊號。
+    point_en: A break through the cloud, a Tenkan/Kijun cross, and a Chikou cross of price are trend-confirmation signals.
+  - point_zh: 價格在雲帶上方偏多，下方偏空；雲帶厚度可作支撐阻力。
+    point_en: Price above the cloud is bullish and below it bearish; cloud thickness offers support and resistance.

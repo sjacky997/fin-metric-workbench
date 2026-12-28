@@ -89,3 +89,9 @@ key_terms:
   definition_zh: Vortex 以正負方向移動與真實波幅計算 VI+ 與 VI−，判斷趨勢方向與反轉。
   definition_en: Vortex uses positive and negative directional movement with true range to calculate VI+ and VI− for trend
     direction and reversals.
+signal_guide:
+- title_zh: 趨勢交叉
+  title_en: Trend crossover
+  points:
+  - point_zh: Vortex 兩線交叉確認趨勢方向與反轉；差值由負轉正偏多。
+    point_en: A Vortex line crossover confirms trend direction and reversal; a spread turning positive is bullish.

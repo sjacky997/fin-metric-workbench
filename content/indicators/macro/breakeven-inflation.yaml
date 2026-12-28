@@ -1,0 +1,78 @@
+id: macro-breakeven-inflation
+slug: breakeven-inflation
+name_zh: 盈虧平衡通脹率 · Breakeven inflation
+name_en: Breakeven inflation
+abbr: Breakeven
+title_zh: 盈虧平衡通脹率 · Breakeven inflation
+title_en: Breakeven inflation
+subtitle_zh: 月度 · 價格與通脹
+subtitle_en: Monthly · prices and inflation
+category: macro
+macro_group: prices
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 盈虧平衡通脹率以名義與實際國債收益率之差，反映市場隱含的未來通脹路徑。
+definition_en: Breakeven inflation is the gap between nominal and real government bond yields, reflecting market-implied inflation.
+inputs:
+- key: nominal_yield
+  label_zh: 名義國債收益率
+  label_en: Nominal government bond yield
+  unit: percent
+  placeholder_zh: 例如 4
+  placeholder_en: e.g. 4
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: real_yield
+  label_zh: 實際收益率
+  label_en: Real yield
+  unit: percent
+  placeholder_zh: 例如 1.5
+  placeholder_en: e.g. 1.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: nominal_yield - real_yield
+  latex: nominal\_yield - real\_yield
+  logic_desc_zh: 以名義收益率減實際收益率。
+  logic_desc_en: Subtract real yield from nominal yield.
+  edge_cases_zh: 需使用同一期限與同一市場的收益率。
+  edge_cases_en: Use the same maturity and market for both yields.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 通脹預期
+  - 國債
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-treasury-yield
+  - macro-core-cpi
+interpretation:
+  standard_zh: 沒有統一門檻；需與歷史區間與通脹目標比較。
+  standard_en: No universal threshold; compare with history and the inflation target.
+  short_term_zh: 盈虧平衡上升短期可能推高利率預期。
+  short_term_en: Rising breakeven inflation can raise rate expectations short term.
+  long_term_zh: 長期需看流動性溢價與政策可信度。
+  long_term_en: Long-run analysis needs liquidity premium and policy credibility.
+version: '1.0'
+status: active
+key_terms:
+- term: Breakeven
+  label_zh: 盈虧平衡通脹率
+  label_en: Breakeven inflation
+  definition_zh: 盈虧平衡通脹率以名義與實際國債收益率之差，反映市場隱含的未來通脹路徑。
+  definition_en: Breakeven inflation is the gap between nominal and real government bond yields, reflecting market-implied
+    inflation.

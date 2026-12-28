@@ -80,3 +80,9 @@ key_terms:
   definition_zh: TRIX 對價格做三次 EMA 平滑，再計算本期與前期的變化率，用以捕捉中長期趨勢。
   definition_en: TRIX applies three EMA smoothings and then calculates the percentage change versus the prior period to capture
     medium- to long-term trends.
+signal_guide:
+- title_zh: 零軸
+  title_en: Zero line
+  points:
+  - point_zh: TRIX 上穿零軸偏多、下穿偏空；TRIX 與價格背離可用於觀察動能衰竭。
+    point_en: TRIX crossing above zero is bullish and below zero bearish; divergence from price can signal fading momentum.

@@ -89,3 +89,9 @@ key_terms:
   definition_zh: 終極震盪器以 7、14、28 期買壓比率加權，減少單一週期誤判。
   definition_en: The Ultimate Oscillator weights 7-, 14-, and 28-period buying-pressure ratios to reduce single-period false
     signals.
+signal_guide:
+- title_zh: 超買／超賣
+  title_en: Overbought / oversold
+  points:
+  - point_zh: '> 70 為超買，< 30 為超賣；多週期加權降低單一週期誤判。'
+    point_en: Above 70 is overbought and below 30 oversold; multi-period weighting reduces single-period false signals.

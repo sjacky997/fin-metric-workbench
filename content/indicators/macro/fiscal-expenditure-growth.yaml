@@ -1,0 +1,79 @@
+id: macro-fiscal-expenditure-growth
+slug: fiscal-expenditure-growth
+name_zh: 財政支出增速 · Fiscal expenditure growth
+name_en: Fiscal expenditure growth
+abbr: Spending growth
+title_zh: 財政支出增速 · Fiscal expenditure growth
+title_en: Fiscal expenditure growth
+subtitle_zh: 月度／季度 · 財政政策
+subtitle_en: Monthly / quarterly · fiscal policy
+category: macro
+macro_group: fiscal
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 財政支出增速衡量政府支出的同比變化，支出方向決定財政脈衝對總需求的行業分佈。
+definition_en: Fiscal expenditure growth measures year-over-year spending, whose direction determines the sectoral demand
+  impulse.
+inputs:
+- key: current_expenditure
+  label_zh: 本期財政支出
+  label_en: Current fiscal expenditure
+  unit: currency
+  placeholder_zh: 例如 700
+  placeholder_en: e.g. 700
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: prior_expenditure
+  label_zh: 上期財政支出
+  label_en: Prior fiscal expenditure
+  unit: currency
+  placeholder_zh: 例如 650
+  placeholder_en: e.g. 650
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (current_expenditure / prior_expenditure - 1) * 100
+  latex: (current\_expenditure  \div  prior\_expenditure - 1)  \times  100
+  logic_desc_zh: 以本期支出除以上期，減一後乘以 100。
+  logic_desc_en: Divide current by prior spending, subtract one, and multiply by 100.
+  edge_cases_zh: 上期支出不可為零；需使用同一預算口徑。
+  edge_cases_en: Prior spending must not be zero; use the same budget basis.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 財政支出
+  - 基建
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-fiscal-revenue-growth
+  - macro-fiscal-expenditure-structure
+interpretation:
+  standard_zh: 沒有統一門檻；需看支出結構與資金到位速度。
+  standard_en: No universal threshold; look at structure and disbursement speed.
+  short_term_zh: 支出加速短期可能支持基建與相關行業。
+  short_term_en: Faster spending can support infrastructure and related sectors short term.
+  long_term_zh: 長期需看支出效率與債務成本。
+  long_term_en: Long-run analysis needs spending efficiency and debt expense.
+version: '1.0'
+status: active
+key_terms:
+- term: Spending growth
+  label_zh: 財政支出增速
+  label_en: Fiscal expenditure growth
+  definition_zh: 財政支出增速衡量政府支出的同比變化，支出方向決定財政脈衝對總需求的行業分佈。
+  definition_en: Fiscal expenditure growth measures year-over-year spending, whose direction determines the sectoral demand
+    impulse.

@@ -80,3 +80,19 @@ key_terms:
   definition_zh: 平均上漲動能與平均下跌動能的相對強度。
   definition_en: Relative strength of average gains and losses.
 technical_group: momentum
+signal_guide:
+- title_zh: 超買／超賣
+  title_en: Overbought / oversold
+  points:
+  - point_zh: RSI > 70 為超買，> 80 為嚴重超買；< 30 為超賣，< 20 為嚴重超賣。
+    point_en: RSI above 70 is overbought and above 80 severely overbought; below 30 is oversold and below 20 severely oversold.
+  - point_zh: RSI = 50 為多空分界；50 上方偏多，下方偏空。
+    point_en: RSI 50 is the long-short divide; above 50 is more bullish and below 50 more bearish.
+- title_zh: 背離
+  title_en: Divergence
+  points:
+  - point_zh: 價格創新高但 RSI 未創新高，為頂背離；價格創新低但 RSI 未創新低，為底背離。
+    point_en: Price making a new high while RSI fails to do so is bearish divergence; price making a new low while RSI fails
+      to do so is bullish divergence.
+  - point_zh: 上升趨勢中價格回調低點抬高、RSI 低點降低，為隱藏背離，屬趨勢延續觀察。
+    point_en: In an uptrend, higher price lows with lower RSI lows form hidden divergence, a trend-continuation observation.

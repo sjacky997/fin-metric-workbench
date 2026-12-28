@@ -1,0 +1,79 @@
+id: macro-industrial-inventory
+slug: industrial-inventory
+name_zh: 企業庫存 · Industrial finished goods inventory
+name_en: Industrial finished goods inventory
+abbr: Industrial inventory
+title_zh: 企業庫存 · Industrial finished goods inventory
+title_en: Industrial finished goods inventory
+subtitle_zh: 月度／季度 · 經濟增長與實體活動
+subtitle_en: Monthly / quarterly · growth and real activity
+category: macro
+macro_group: growth
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 工業產成品存貨的變化衡量庫存周期，可與 PMI 庫存分項相互印證。
+definition_en: The change in industrial finished goods inventory measures the inventory cycle and can be cross-checked with
+  PMI inventories.
+inputs:
+- key: current_inventory
+  label_zh: 本期存貨
+  label_en: Current inventory
+  unit: currency
+  placeholder_zh: 例如 110
+  placeholder_en: e.g. 110
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: prior_inventory
+  label_zh: 上期存貨
+  label_en: Prior inventory
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (current_inventory / prior_inventory - 1) * 100
+  latex: (current\_inventory  \div  prior\_inventory - 1)  \times  100
+  logic_desc_zh: 以本期存貨除以上期，減一後乘以 100。
+  logic_desc_en: Divide current by prior inventory, subtract one, and multiply by 100.
+  edge_cases_zh: 上期存貨不可為零；需使用同一價格與季節調整口徑。
+  edge_cases_en: Prior inventory must not be zero; use the same price and seasonal basis.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 庫存
+  - 周期
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-pmi
+  - macro-industrial-production
+interpretation:
+  standard_zh: 存貨由去化轉補庫代表需求改善；由補庫轉去化代表需求轉弱。
+  standard_en: A shift from destocking to restocking signals improving demand; the reverse signals weakening demand.
+  short_term_zh: 補庫短期可能支撐生產與價格。
+  short_term_en: Restocking can support production and prices short term.
+  long_term_zh: 長期需看銷售與庫存銷比；高庫存可能壓毛利。
+  long_term_en: Long-run analysis needs sales and inventory-to-sales ratios; high inventory can pressure margins.
+version: '1.0'
+status: active
+key_terms:
+- term: Industrial inventory
+  label_zh: 企業庫存
+  label_en: Industrial finished goods inventory
+  definition_zh: 工業產成品存貨的變化衡量庫存周期，可與 PMI 庫存分項相互印證。
+  definition_en: The change in industrial finished goods inventory measures the inventory cycle and can be cross-checked with
+    PMI inventories.

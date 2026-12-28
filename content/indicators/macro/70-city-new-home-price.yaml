@@ -1,0 +1,77 @@
+id: macro-70-city-new-home-price
+slug: 70-city-new-home-price
+name_zh: 70 大中城市新房價格指數 · 70-city new-home prices
+name_en: 70-city new-home price index
+abbr: New home prices
+title_zh: 70 大中城市新房價格指數 · 70-city new-home prices
+title_en: 70-city new-home price index
+subtitle_zh: 月度 · 房地產與資產價格
+subtitle_en: Monthly · real estate and asset prices
+category: macro
+macro_group: property
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 70 大中城市新房價格指數衡量新房價格變化，是房地產價格端的核心指標。
+definition_en: The 70-city new-home price index measures new-home price changes and is a core property price indicator.
+inputs:
+- key: current_index
+  label_zh: 本期新房價格指數
+  label_en: Current new-home price index
+  unit: number
+  placeholder_zh: 例如 102
+  placeholder_en: e.g. 102
+  required: true
+  step: any
+  input_mode: decimal
+- key: base_index
+  label_zh: 基期指數
+  label_en: Base index
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: (current_index / base_index - 1) * 100
+  latex: (current\_index  \div  base\_index - 1)  \times  100
+  logic_desc_zh: 以本期指數除以基期，減一後乘以 100。
+  logic_desc_en: Divide current by base index, subtract one, and multiply by 100.
+  edge_cases_zh: 基期不可為零；需注意城市層級與統計口徑。
+  edge_cases_en: Base must not be zero; watch city segments and coverage changes.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 房價
+  - 新房
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-70-city-resale-price
+  - macro-mortgage-rate
+interpretation:
+  standard_zh: 沒有統一門檻；需看一二線與三四線分化。
+  standard_en: No universal threshold; watch divergence across city segments.
+  short_term_zh: 房價轉正短期可能支持地產鏈與財富效應。
+  short_term_en: House prices turning positive can support the property chain and wealth effects short term.
+  long_term_zh: 長期需看人口、收入與庫存。
+  long_term_en: Long-run analysis needs population, income, and inventory.
+version: '1.0'
+status: active
+key_terms:
+- term: New home prices
+  label_zh: 70 大中城市新房價格指數
+  label_en: 70-city new-home price index
+  definition_zh: 70 大中城市新房價格指數衡量新房價格變化，是房地產價格端的核心指標。
+  definition_en: The 70-city new-home price index measures new-home price changes and is a core property price indicator.

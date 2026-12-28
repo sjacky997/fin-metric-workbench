@@ -1,0 +1,91 @@
+id: macro-fixed-asset-investment
+slug: fixed-asset-investment
+name_zh: 固定資產投資 · FAI
+name_en: Fixed asset investment
+abbr: FAI
+title_zh: 固定資產投資 · FAI
+title_en: Fixed asset investment
+subtitle_zh: 月度／季度 · 經濟增長與實體活動
+subtitle_en: Monthly / quarterly · growth and real activity
+category: macro
+macro_group: growth
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 固定資產投資以製造業、基建與房地產三類投資加總，用於觀察增長驅動來源。
+definition_en: Fixed asset investment sums manufacturing, infrastructure, and real estate investment to show the sources of
+  growth.
+inputs:
+- key: manufacturing_investment
+  label_zh: 製造業投資
+  label_en: Manufacturing investment
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: infrastructure_investment
+  label_zh: 基建投資
+  label_en: Infrastructure investment
+  unit: currency
+  placeholder_zh: 例如 80
+  placeholder_en: e.g. 80
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: real_estate_investment
+  label_zh: 房地產投資
+  label_en: Real estate investment
+  unit: currency
+  placeholder_zh: 例如 120
+  placeholder_en: e.g. 120
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: manufacturing_investment + infrastructure_investment + real_estate_investment
+  latex: manufacturing\_investment + infrastructure\_investment + real\_estate\_investment
+  logic_desc_zh: 將三類投資相加。
+  logic_desc_en: Add the three investment categories.
+  edge_cases_zh: 三項需使用同一期間與同一統計口徑。
+  edge_cases_en: All three must use the same period and statistical basis.
+output:
+  unit: currency
+  precision: 0
+  currency: USD
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - FAI
+  - 投資
+  - 基建
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-gdp
+  - macro-industrial-production
+interpretation:
+  standard_zh: 沒有統一標準；需比較三項占比與增速，判斷增長是製造、基建還是地產驅動。
+  standard_en: No universal threshold; compare shares and growth of the three components to see the driver.
+  short_term_zh: 基建或地產投資加速短期可能支撐需求；製造業投資放緩代表企業信心轉弱。
+  short_term_en: Accelerating infrastructure or property investment can support demand; slower manufacturing investment signals
+    weaker business confidence.
+  long_term_zh: 長期需看投資回報與產能利用率；高投資不等於高質量增長。
+  long_term_en: Long-run analysis needs returns and utilisation; high investment does not guarantee quality growth.
+version: '1.0'
+status: active
+key_terms:
+- term: FAI
+  label_zh: 固定資產投資
+  label_en: Fixed asset investment
+  definition_zh: 固定資產投資以製造業、基建與房地產三類投資加總，用於觀察增長驅動來源。
+  definition_en: Fixed asset investment sums manufacturing, infrastructure, and real estate investment to show the sources
+    of growth.

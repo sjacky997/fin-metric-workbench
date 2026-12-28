@@ -1,0 +1,70 @@
+id: macro-real-estate-inventory-broad
+slug: real-estate-inventory-broad
+name_zh: 房地產廣義庫存 · Broad inventory
+name_en: Broad real estate inventory
+abbr: Broad inventory
+title_zh: 房地產廣義庫存 · Broad inventory
+title_en: Broad real estate inventory
+subtitle_zh: 月度 · 房地產與資產價格
+subtitle_en: Monthly · real estate and asset prices
+category: macro
+macro_group: property
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 廣義房地產庫存包含未開工與在建等，衡量更全面的供需壓力。
+definition_en: Broad real estate inventory includes land and ongoing projects for a more complete supply-pressure view.
+inputs:
+- key: broad_inventory_months
+  label_zh: 廣義庫存去化月數
+  label_en: Broad inventory months
+  unit: number
+  placeholder_zh: 例如 30
+  placeholder_en: e.g. 30
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: broad_inventory_months
+  latex: broad\_inventory\_months
+  logic_desc_zh: 直接使用去化月數。
+  logic_desc_en: Use months of supply directly.
+  edge_cases_zh: 需使用同一城市口徑與統計期間。
+  edge_cases_en: Use the same city coverage and period.
+output:
+  unit: number
+  precision: 1
+  suffix_zh: 個月
+  suffix_en: months
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 房地產庫存
+  - 去化
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-real-estate-inventory-narrow
+  - macro-new-starts
+interpretation:
+  standard_zh: 沒有統一門檻；高廣義庫存壓制新開工。
+  standard_en: No universal threshold; high broad inventory suppresses new starts.
+  short_term_zh: 廣義庫存下降短期可能支持地產投資。
+  short_term_en: Falling broad inventory can support property investment short term.
+  long_term_zh: 長期需看去化與人口需求。
+  long_term_en: Long-run analysis needs clearing and demographic demand.
+version: '1.0'
+status: active
+key_terms:
+- term: Broad inventory
+  label_zh: 房地產廣義庫存
+  label_en: Broad real estate inventory
+  definition_zh: 廣義房地產庫存包含未開工與在建等，衡量更全面的供需壓力。
+  definition_en: Broad real estate inventory includes land and ongoing projects for a more complete supply-pressure view.

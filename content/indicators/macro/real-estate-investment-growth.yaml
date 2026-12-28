@@ -1,0 +1,77 @@
+id: macro-real-estate-investment-growth
+slug: real-estate-investment-growth
+name_zh: 房地產開發投資增速 · Real estate investment growth
+name_en: Real estate investment growth
+abbr: Property investment
+title_zh: 房地產開發投資增速 · Real estate investment growth
+title_en: Real estate investment growth
+subtitle_zh: 月度 · 房地產與資產價格
+subtitle_en: Monthly · real estate and asset prices
+category: macro
+macro_group: property
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 房地產開發投資增速衡量投資端對 GDP 的直接拉動。
+definition_en: Real estate investment growth measures the direct investment contribution to GDP.
+inputs:
+- key: current_investment
+  label_zh: 本期房地產投資
+  label_en: Current real estate investment
+  unit: currency
+  placeholder_zh: 例如 110
+  placeholder_en: e.g. 110
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: prior_investment
+  label_zh: 上期房地產投資
+  label_en: Prior real estate investment
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (current_investment / prior_investment - 1) * 100
+  latex: (current\_investment  \div  prior\_investment - 1)  \times  100
+  logic_desc_zh: 以本期投資除以上期，減一後乘以 100。
+  logic_desc_en: Divide current by prior investment, subtract one, and multiply by 100.
+  edge_cases_zh: 上期投資不可為零；需注意土地購置與建安投資口徑。
+  edge_cases_en: Prior investment must not be zero; watch land and construction components.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 房地產投資
+  - GDP
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-fixed-asset-investment
+  - macro-commercial-housing-sales-value
+interpretation:
+  standard_zh: 沒有統一門檻；需看銷售與新開工。
+  standard_en: No universal threshold; compare with sales and new starts.
+  short_term_zh: 投資加速短期可能支持建築與建材需求。
+  short_term_en: Faster investment can support construction and materials demand short term.
+  long_term_zh: 長期需看銷售與庫存去化。
+  long_term_en: Long-run analysis needs sales and inventory clearing.
+version: '1.0'
+status: active
+key_terms:
+- term: Property investment
+  label_zh: 房地產開發投資增速
+  label_en: Real estate investment growth
+  definition_zh: 房地產開發投資增速衡量投資端對 GDP 的直接拉動。
+  definition_en: Real estate investment growth measures the direct investment contribution to GDP.

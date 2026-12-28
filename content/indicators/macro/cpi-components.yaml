@@ -1,0 +1,115 @@
+id: macro-cpi-components
+slug: cpi-components
+name_zh: CPI 分項 · CPI components
+name_en: CPI components
+abbr: CPI basket
+title_zh: CPI 分項 · CPI components
+title_en: CPI components
+subtitle_zh: 月度 · 價格與通脹
+subtitle_en: Monthly · prices and inflation
+category: macro
+macro_group: prices
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: CPI 分項以食品、非食品與服務的權重乘各自同比，得到加權貢獻，用於識別通脹來源。
+definition_en: CPI components weight food, non-food, and services YoY changes to show their contributions and identify inflation
+  sources.
+inputs:
+- key: food_weight
+  label_zh: 食品權重
+  label_en: Food weight
+  unit: percent
+  placeholder_zh: 例如 20
+  placeholder_en: e.g. 20
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: food_yoy
+  label_zh: 食品同比
+  label_en: Food YoY
+  unit: percent
+  placeholder_zh: 例如 4
+  placeholder_en: e.g. 4
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: non_food_weight
+  label_zh: 非食品權重
+  label_en: Non-food weight
+  unit: percent
+  placeholder_zh: 例如 60
+  placeholder_en: e.g. 60
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: non_food_yoy
+  label_zh: 非食品同比
+  label_en: Non-food YoY
+  unit: percent
+  placeholder_zh: 例如 1
+  placeholder_en: e.g. 1
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: services_weight
+  label_zh: 服務權重
+  label_en: Services weight
+  unit: percent
+  placeholder_zh: 例如 20
+  placeholder_en: e.g. 20
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: services_yoy
+  label_zh: 服務同比
+  label_en: Services YoY
+  unit: percent
+  placeholder_zh: 例如 2
+  placeholder_en: e.g. 2
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: food_weight / 100 * food_yoy + non_food_weight / 100 * non_food_yoy + services_weight / 100 * services_yoy
+  latex: food\_weight  \div  100  \times  food\_yoy + non\_food\_weight  \div  100  \times  non\_food\_yoy + services\_weight  \div  100  \times  services\_yoy
+  logic_desc_zh: 以三類權重乘各自同比後加總。
+  logic_desc_en: Multiply each category weight by its YoY and sum.
+  edge_cases_zh: 權重合計應接近 100；需使用同一籃子口徑。
+  edge_cases_en: Weights should sum close to 100; use the same basket.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - CPI分項
+  - 結構
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-cpi
+  - macro-core-cpi
+interpretation:
+  standard_zh: 沒有統一高標；需看哪一分項貢獻最大，例如食品、能源或服務。
+  standard_en: No universal high mark; identify the largest contribution, such as food, energy, or services.
+  short_term_zh: 服務或食品貢獻上升短期可能改變政策預期。
+  short_term_en: A rising services or food contribution can shift policy expectations short term.
+  long_term_zh: 長期需看服務價格黏性與食品周期。
+  long_term_en: Long-run analysis needs service price stickiness and food cycles.
+version: '1.0'
+status: active
+key_terms:
+- term: CPI basket
+  label_zh: CPI 分項
+  label_en: CPI components
+  definition_zh: CPI 分項以食品、非食品與服務的權重乘各自同比，得到加權貢獻，用於識別通脹來源。
+  definition_en: CPI components weight food, non-food, and services YoY changes to show their contributions and identify inflation
+    sources.

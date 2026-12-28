@@ -87,3 +87,4 @@ key_terms:
   label_en: Currency 2
   definition_zh: 報價的基準貨幣；即期匯率的分母。
   definition_en: The base currency of the quote; the denominator of the spot rate.
+macro_group: trade

@@ -1,0 +1,68 @@
+id: macro-consumer-inflation-expectations
+slug: consumer-inflation-expectations
+name_zh: 消費者通脹預期 · Consumer inflation expectations
+name_en: Consumer inflation expectations
+abbr: Inflation expectations
+title_zh: 消費者通脹預期 · Consumer inflation expectations
+title_en: Consumer inflation expectations
+subtitle_zh: 月度 · 價格與通脹
+subtitle_en: Monthly · prices and inflation
+category: macro
+macro_group: prices
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 消費者通脹預期以調查得到的未來通脹率衡量家庭對價格路徑的預期。
+definition_en: Consumer inflation expectations measure surveyed households expected future inflation.
+inputs:
+- key: expected_inflation
+  label_zh: 預期未來一年通脹率
+  label_en: Expected one-year inflation
+  unit: percent
+  placeholder_zh: 例如 2.5
+  placeholder_en: e.g. 2.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: expected_inflation
+  latex: expected\_inflation
+  logic_desc_zh: 直接使用調查預期值。
+  logic_desc_en: Use the survey expectation directly.
+  edge_cases_zh: 調查口徑與期間需一致；預期可能偏離實際。
+  edge_cases_en: Keep survey basis and period consistent; expectations can deviate from outcomes.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 通脹預期
+  - 調查
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-cpi
+  - macro-breakeven-inflation
+interpretation:
+  standard_zh: 沒有統一門檻；明顯高於實際通脹可能增加工資與價格壓力。
+  standard_en: No universal threshold; expectations well above actual inflation can add wage and price pressure.
+  short_term_zh: 預期上升短期可能影響消費與議價。
+  short_term_en: Rising expectations can affect spending and bargaining short term.
+  long_term_zh: 長期需看央行可信度與供給衝擊。
+  long_term_en: Long-run analysis needs central-bank credibility and supply shocks.
+version: '1.0'
+status: active
+key_terms:
+- term: Inflation expectations
+  label_zh: 消費者通脹預期
+  label_en: Consumer inflation expectations
+  definition_zh: 消費者通脹預期以調查得到的未來通脹率衡量家庭對價格路徑的預期。
+  definition_en: Consumer inflation expectations measure surveyed households expected future inflation.

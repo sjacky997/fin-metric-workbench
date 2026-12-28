@@ -89,3 +89,17 @@ key_terms:
   definition_zh: 收盤價在期間高低區間中的位置。
   definition_en: Position of the close within the period high-low range.
 technical_group: momentum
+signal_guide:
+- title_zh: 超買／超賣
+  title_en: Overbought / oversold
+  points:
+  - point_zh: '%K 或 %D > 80 為超買區，< 20 為超賣區。'
+    point_en: '%K or %D above 80 is overbought and below 20 oversold.'
+  - point_zh: '%K 上穿 %D 可視為短期轉強，下穿為轉弱；需配合趨勢。'
+    point_en: '%K crossing above %D can be read as short-term strengthening and a downside cross as weakening; confirm with
+      trend.'
+- title_zh: 背離
+  title_en: Divergence
+  points:
+  - point_zh: 價格創新高但 %K 未創新高，或價格創新低但 %K 未創新低，代表動能背離。
+    point_en: A new price high without a new %K high, or a new price low without a new %K low, is a momentum divergence.

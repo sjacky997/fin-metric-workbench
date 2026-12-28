@@ -1,0 +1,80 @@
+id: macro-disposable-income
+slug: disposable-income
+name_zh: 居民人均可支配收入 · Per capita disposable income
+name_en: Per capita disposable income
+abbr: DPI
+title_zh: 居民人均可支配收入 · Per capita disposable income
+title_en: Per capita disposable income
+subtitle_zh: 月度／季度 · 經濟增長與實體活動
+subtitle_en: Monthly / quarterly · growth and real activity
+category: macro
+macro_group: growth
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 居民人均可支配收入以居民可支配收入總額除以人口，是消費的基礎變量。
+definition_en: Per capita disposable income divides total household disposable income by population and is a base variable
+  for consumption.
+inputs:
+- key: disposable_income
+  label_zh: 居民可支配收入總額
+  label_en: Total household disposable income
+  unit: currency
+  placeholder_zh: 例如 500,000
+  placeholder_en: e.g. 500,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: population
+  label_zh: 人口
+  label_en: Population
+  unit: number
+  placeholder_zh: 例如 1,400
+  placeholder_en: e.g. 1,400
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: disposable_income / population
+  latex: disposable\_income  \div  population
+  logic_desc_zh: 以可支配收入總額除以人口。
+  logic_desc_en: Divide total disposable income by population.
+  edge_cases_zh: 人口不可為零；名義值需與 CPI 一起看實際增速。
+  edge_cases_en: Population must not be zero; compare nominal income with CPI to get real growth.
+output:
+  unit: currency
+  precision: 0
+  currency: USD
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 收入
+  - 消費
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-retail-sales
+  - macro-gdp
+interpretation:
+  standard_zh: 沒有統一門檻；需看實際增速與收入分配結構。
+  standard_en: No universal threshold; look at real growth and income distribution.
+  short_term_zh: 收入改善短期可能支持消費傾向。
+  short_term_en: Higher income can support consumption short term.
+  long_term_zh: 長期需看收入分配與社保；高收入不等於高消費。
+  long_term_en: Long-run analysis needs distribution and social security; higher income need not raise consumption.
+version: '1.0'
+status: active
+key_terms:
+- term: DPI
+  label_zh: 居民人均可支配收入
+  label_en: Per capita disposable income
+  definition_zh: 居民人均可支配收入以居民可支配收入總額除以人口，是消費的基礎變量。
+  definition_en: Per capita disposable income divides total household disposable income by population and is a base variable
+    for consumption.

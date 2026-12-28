@@ -90,3 +90,11 @@ key_terms:
   definition_zh: CCI 衡量典型價格相對其移動平均與平均偏差的位置，用於識別趨勢強度與極端區間。
   definition_en: CCI measures typical price relative to its moving average and mean deviation to identify trend strength and
     extremes.
+signal_guide:
+- title_zh: 超買／超賣
+  title_en: Overbought / oversold
+  points:
+  - point_zh: CCI > +100 進入強勢／超買區，< -100 進入弱勢／超賣區；> +200 或 < -200 為極端區。
+    point_en: CCI above +100 is strong/overbought and below -100 weak/oversold; above +200 or below -200 is extreme.
+  - point_zh: CCI 由極端區回落可能代表均值回歸；突破 ±100 也可能代表趨勢啟動。
+    point_en: A pullback from an extreme can signal mean reversion; a break through ±100 can also mark a trend start.

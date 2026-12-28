@@ -81,3 +81,11 @@ key_terms:
   definition_zh: 快慢 EMA 的差值。
   definition_en: The difference between a fast and slow EMA.
 technical_group: momentum
+signal_guide:
+- title_zh: 動能轉折
+  title_en: Momentum turn
+  points:
+  - point_zh: 柱狀圖由負轉正代表短線動能轉強；由正轉負代表轉弱。
+    point_en: The histogram turning positive signals strengthening short-term momentum; turning negative signals weakening.
+  - point_zh: 柱狀圖與價格背離時，提示動能可能衰竭。
+    point_en: Divergence between histogram and price can signal fading momentum.

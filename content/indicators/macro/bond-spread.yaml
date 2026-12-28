@@ -1,0 +1,79 @@
+id: macro-bond-spread
+slug: bond-spread
+name_zh: 信用利差 · Corporate bond spread
+name_en: Corporate bond spread
+abbr: Bond spread
+title_zh: 信用利差 · Corporate bond spread
+title_en: Corporate bond spread
+subtitle_zh: 每日／月度 · 金融市場與風險偏好
+subtitle_en: Daily / monthly · financial markets and risk appetite
+category: macro
+macro_group: markets
+sector_tags: []
+indicator_types:
+- macro
+frequency: daily
+definition_zh: 信用利差以企業債或城投債收益率減國債收益率，衡量違約風險與風險偏好。
+definition_en: The corporate bond spread subtracts government yields from corporate or local financing yields to measure default
+  risk and risk appetite.
+inputs:
+- key: corporate_bond_yield
+  label_zh: 企業債收益率
+  label_en: Corporate bond yield
+  unit: percent
+  placeholder_zh: 例如 4.5
+  placeholder_en: e.g. 4.5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: government_bond_yield
+  label_zh: 國債收益率
+  label_en: Government bond yield
+  unit: percent
+  placeholder_zh: 例如 3.0
+  placeholder_en: e.g. 3.0
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: corporate_bond_yield - government_bond_yield
+  latex: corporate\_bond\_yield - government\_bond\_yield
+  logic_desc_zh: 以企業債收益率減國債收益率。
+  logic_desc_en: Subtract the government bond yield from the corporate bond yield.
+  edge_cases_zh: 需使用同一期限與同一信用等級。
+  edge_cases_en: Use the same maturity and rating.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 信用利差
+  - 風險偏好
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-treasury-yield
+  - macro-dxy
+interpretation:
+  standard_zh: 沒有統一門檻；利差走闊通常代表風險偏好下降與融資收緊。
+  standard_en: No universal threshold; widening spreads usually mean lower risk appetite and tighter financing.
+  short_term_zh: 利差快速走闊短期可能壓制風險資產。
+  short_term_en: Rapid spread widening can pressure risk assets short term.
+  long_term_zh: 長期需看信用周期與違約率。
+  long_term_en: Long-run analysis needs the lending cycle and default rates.
+version: '1.0'
+status: active
+key_terms:
+- term: Bond spread
+  label_zh: 信用利差
+  label_en: Corporate bond spread
+  definition_zh: 信用利差以企業債或城投債收益率減國債收益率，衡量違約風險與風險偏好。
+  definition_en: The corporate bond spread subtracts government yields from corporate or local financing yields to measure
+    default risk and risk appetite.

@@ -1,0 +1,70 @@
+id: macro-jolts
+slug: jolts
+name_zh: 職位空缺數 · JOLTS job openings
+name_en: JOLTS job openings
+abbr: JOLTS
+title_zh: 職位空缺數 · JOLTS job openings
+title_en: JOLTS job openings
+subtitle_zh: 月度／每週 · 就業與勞動市場
+subtitle_en: Monthly / weekly · employment and labour
+category: macro
+macro_group: labor
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 職位空缺數衡量勞動需求，空缺／失業比值反映勞動市場緊張程度。
+definition_en: Job openings measure labour demand; the openings-to-unemployed ratio reflects labour-market tightness.
+inputs:
+- key: job_openings
+  label_zh: 職位空缺
+  label_en: Job openings
+  unit: number
+  placeholder_zh: 例如 9,000
+  placeholder_en: e.g. 9,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: job_openings
+  latex: job\_openings
+  logic_desc_zh: 直接使用職位空缺數。
+  logic_desc_en: Use job openings directly.
+  edge_cases_zh: 需使用同一調查與季節調整口徑。
+  edge_cases_en: Use the same survey and seasonal adjustment basis.
+output:
+  unit: number
+  precision: 0
+  suffix_zh: 千人
+  suffix_en: k
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - JOLTS
+  - 勞動需求
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-nonfarm-payrolls
+  - macro-surveyed-unemployment
+interpretation:
+  standard_zh: 沒有統一門檻；空缺／失業比值高於 1 代表勞動市場偏緊。
+  standard_en: No universal threshold; an openings-to-unemployed ratio above 1 indicates a tight labour market.
+  short_term_zh: 空缺下降短期可能緩和薪資壓力。
+  short_term_en: Falling openings can ease wage pressure short term.
+  long_term_zh: 長期需看匹配效率與勞動供給。
+  long_term_en: Long-run analysis needs matching efficiency and labour supply.
+version: '1.0'
+status: active
+key_terms:
+- term: JOLTS
+  label_zh: 職位空缺數
+  label_en: JOLTS job openings
+  definition_zh: 職位空缺數衡量勞動需求，空缺／失業比值反映勞動市場緊張程度。
+  definition_en: Job openings measure labour demand; the openings-to-unemployed ratio reflects labour-market tightness.

@@ -86,3 +86,9 @@ key_terms:
   label_en: Williams %R
   definition_zh: Williams %R 衡量收盤價相對期間高低區間的位置，方向與隨機指標相反。
   definition_en: Williams %R measures the close within the period high-low range and moves inversely to the stochastic oscillator.
+signal_guide:
+- title_zh: 超買／超賣
+  title_en: Overbought / oversold
+  points:
+  - point_zh: 高於 -20 為超買，低於 -80 為超賣；方向與隨機指標相反。
+    point_en: Above -20 is overbought and below -80 oversold; it moves inversely to the stochastic oscillator.

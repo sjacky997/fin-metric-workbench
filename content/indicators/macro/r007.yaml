@@ -1,0 +1,68 @@
+id: macro-r007
+slug: r007
+name_zh: R007 · 銀行間回購利率
+name_en: R007
+abbr: R007
+title_zh: R007 · 銀行間回購利率
+title_en: R007
+subtitle_zh: 月度／每日 · 貨幣、信貸與流動性
+subtitle_en: Monthly / daily · money, lending, and liquidity
+category: macro
+macro_group: money
+sector_tags: []
+indicator_types:
+- macro
+frequency: daily
+definition_zh: R007 是銀行間質押式回購加權利率，覆蓋更廣泛的參與機構。
+definition_en: R007 is the weighted interbank pledged repo rate across a broader set of participants.
+inputs:
+- key: r007_rate
+  label_zh: R007 利率
+  label_en: R007 rate
+  unit: percent
+  placeholder_zh: 例如 2.0
+  placeholder_en: e.g. 2.0
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: r007_rate
+  latex: r007\_rate
+  logic_desc_zh: 直接使用 R007 加權利率。
+  logic_desc_en: Use the weighted R007 rate directly.
+  edge_cases_zh: 需使用同一交易時段與口徑。
+  edge_cases_en: Use the same session and basis.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - R007
+  - 回購利率
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-dr007
+  - macro-lpr
+interpretation:
+  standard_zh: 沒有統一門檻；與 DR007 的利差可反映非銀行機構資金壓力。
+  standard_en: No universal threshold; the DR007-R007 spread can reflect non-bank funding pressure.
+  short_term_zh: R007 與 DR007 利差擴大短期可能代表流動性分層。
+  short_term_en: A wider R007-DR007 spread can signal liquidity segmentation short term.
+  long_term_zh: 長期需看金融體系槓桿與監管。
+  long_term_en: Long-run analysis needs financial leverage and regulation.
+version: '1.0'
+status: active
+key_terms:
+- term: R007
+  label_zh: R007
+  label_en: R007
+  definition_zh: R007 是銀行間質押式回購加權利率，覆蓋更廣泛的參與機構。
+  definition_en: R007 is the weighted interbank pledged repo rate across a broader set of participants.

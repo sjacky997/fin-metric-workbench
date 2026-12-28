@@ -1,0 +1,97 @@
+id: macro-fiscal-revenue-growth
+slug: fiscal-revenue-growth
+name_zh: 財政收入增速 · Fiscal revenue growth
+name_en: Fiscal revenue growth
+abbr: Revenue growth
+title_zh: 財政收入增速 · Fiscal revenue growth
+title_en: Fiscal revenue growth
+subtitle_zh: 月度／季度 · 財政政策
+subtitle_en: Monthly / quarterly · fiscal policy
+category: macro
+macro_group: fiscal
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 財政收入增速以稅收與非稅收入合計的同比變化，交叉驗證經濟活動與政策取向。
+definition_en: Fiscal revenue growth measures the year-over-year change in tax and non-tax revenue and cross-checks activity
+  and policy.
+inputs:
+- key: current_tax
+  label_zh: 本期稅收
+  label_en: Current tax revenue
+  unit: currency
+  placeholder_zh: 例如 600
+  placeholder_en: e.g. 600
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: current_non_tax
+  label_zh: 本期非稅收入
+  label_en: Current non-tax revenue
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: prior_tax
+  label_zh: 上期稅收
+  label_en: Prior tax revenue
+  unit: currency
+  placeholder_zh: 例如 550
+  placeholder_en: e.g. 550
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: prior_non_tax
+  label_zh: 上期非稅收入
+  label_en: Prior non-tax revenue
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: ((current_tax + current_non_tax) / (prior_tax + prior_non_tax) - 1) * 100
+  latex: ((current\_tax + current\_non\_tax)  \div  (prior\_tax + prior\_non\_tax) - 1)  \times  100
+  logic_desc_zh: 以本期總收入除以上期總收入，減一後乘以 100。
+  logic_desc_en: Divide current total revenue by prior total, subtract one, and multiply by 100.
+  edge_cases_zh: 上期總收入不可為零；需區分稅收與非稅收入。
+  edge_cases_en: Prior revenue must not be zero; separate tax and non-tax revenue.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 財政收入
+  - 稅收
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-gdp
+  - macro-fiscal-expenditure-growth
+interpretation:
+  standard_zh: 沒有統一門檻；稅收增速與名義 GDP 的偏離可反映政策或經濟結構。
+  standard_en: No universal threshold; divergence from nominal GDP can reflect policy or structure.
+  short_term_zh: 收入改善短期可能增加財政支出空間。
+  short_term_en: Improving revenue can expand fiscal spending capacity short term.
+  long_term_zh: 長期需看稅基與支出效率。
+  long_term_en: Long-run analysis needs the tax base and spending efficiency.
+version: '1.0'
+status: active
+key_terms:
+- term: Revenue growth
+  label_zh: 財政收入增速
+  label_en: Fiscal revenue growth
+  definition_zh: 財政收入增速以稅收與非稅收入合計的同比變化，交叉驗證經濟活動與政策取向。
+  definition_en: Fiscal revenue growth measures the year-over-year change in tax and non-tax revenue and cross-checks activity
+    and policy.

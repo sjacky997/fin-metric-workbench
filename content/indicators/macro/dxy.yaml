@@ -1,0 +1,70 @@
+id: macro-dxy
+slug: dxy
+name_zh: 美元指數 · US dollar index
+name_en: US dollar index
+abbr: DXY
+title_zh: 美元指數 · US dollar index
+title_en: US dollar index
+subtitle_zh: 月度 · 對外貿易與國際收支
+subtitle_en: Monthly · trade and international payments
+category: macro
+macro_group: trade
+sector_tags: []
+indicator_types:
+- macro
+frequency: daily
+definition_zh: 美元指數衡量美元對一籃子貨幣的綜合強弱，是全球美元流動性與風險偏好的刻度。
+definition_en: The US dollar index measures the dollar against a basket of currencies and is a gauge of global dollar liquidity
+  and risk appetite.
+inputs:
+- key: dxy
+  label_zh: 美元指數
+  label_en: US dollar index
+  unit: number
+  placeholder_zh: 例如 105
+  placeholder_en: e.g. 105
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: dxy
+  latex: dxy
+  logic_desc_zh: 直接使用 DXY 指數。
+  logic_desc_en: Use the DXY index directly.
+  edge_cases_zh: 需注意籃子構成與交易時段。
+  edge_cases_en: Watch the basket composition and trading sessions.
+output:
+  unit: number
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - DXY
+  - 美元
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-exchange-rate
+  - macro-us-china-10y-spread
+interpretation:
+  standard_zh: 沒有統一門檻；美元走強通常壓抑新興市場與商品。
+  standard_en: No universal threshold; a stronger dollar often pressures emerging markets and commodities.
+  short_term_zh: DXY 快速上升短期可能加大新興市場資金流出壓力。
+  short_term_en: A rapid DXY rise can increase emerging-market outflow pressure short term.
+  long_term_zh: 長期需看美國利率與全球風險偏好。
+  long_term_en: Long-run analysis needs US rates and global risk appetite.
+version: '1.0'
+status: active
+key_terms:
+- term: DXY
+  label_zh: 美元指數
+  label_en: US dollar index
+  definition_zh: 美元指數衡量美元對一籃子貨幣的綜合強弱，是全球美元流動性與風險偏好的刻度。
+  definition_en: The US dollar index measures the dollar against a basket of currencies and is a gauge of global dollar liquidity
+    and risk appetite.

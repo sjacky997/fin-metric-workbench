@@ -1,0 +1,72 @@
+id: macro-nonfarm-payrolls
+slug: nonfarm-payrolls
+name_zh: 非農就業人數（美國） · Nonfarm payrolls
+name_en: Nonfarm payrolls
+abbr: NFP
+title_zh: 非農就業人數（美國） · Nonfarm payrolls
+title_en: Nonfarm payrolls
+subtitle_zh: 月度／每週 · 就業與勞動市場
+subtitle_en: Monthly / weekly · employment and labour
+category: macro
+macro_group: labor
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 非農就業人數變動是全球最重要的單一就業數據，對聯準會政策路徑影響顯著。
+definition_en: The nonfarm payroll change is the most closely watched single employment release and significantly affects
+  Federal Reserve policy.
+inputs:
+- key: payroll_change
+  label_zh: 非農就業變動
+  label_en: Nonfarm payroll change
+  unit: number
+  placeholder_zh: 例如 200
+  placeholder_en: e.g. 200
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: payroll_change
+  latex: payroll\_change
+  logic_desc_zh: 直接使用月度非農就業變動。
+  logic_desc_en: Use the monthly nonfarm payroll change directly.
+  edge_cases_zh: 單位通常為千人；需注意修訂值與基準調整。
+  edge_cases_en: The unit is usually thousands; watch revisions and benchmark updates.
+output:
+  unit: number
+  precision: 0
+  suffix_zh: 千人
+  suffix_en: k
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 非農
+  - 美國就業
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-average-hourly-earnings
+  - macro-initial-claims
+interpretation:
+  standard_zh: 沒有統一門檻；需與失業率、時薪與參與率一起看。
+  standard_en: No universal threshold; combine with unemployment, hourly earnings, and participation.
+  short_term_zh: 非農超預期短期可能推高利率與美元。
+  short_term_en: A payroll beat can lift rates and the dollar short term.
+  long_term_zh: 長期需看薪資與勞動供給。
+  long_term_en: Long-run analysis needs wages and labour supply.
+version: '1.0'
+status: active
+key_terms:
+- term: NFP
+  label_zh: 非農就業人數
+  label_en: Nonfarm payrolls
+  definition_zh: 非農就業人數變動是全球最重要的單一就業數據，對聯準會政策路徑影響顯著。
+  definition_en: The nonfarm payroll change is the most closely watched single employment release and significantly affects
+    Federal Reserve policy.

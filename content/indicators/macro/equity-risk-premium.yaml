@@ -1,0 +1,79 @@
+id: macro-equity-risk-premium
+slug: equity-risk-premium
+name_zh: 股權風險溢價 · Equity risk premium
+name_en: Equity risk premium
+abbr: ERP
+title_zh: 股權風險溢價 · Equity risk premium
+title_en: Equity risk premium
+subtitle_zh: 每日／月度 · 金融市場與風險偏好
+subtitle_en: Daily / monthly · financial markets and risk appetite
+category: macro
+macro_group: markets
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 股權風險溢價以盈利收益率減無風險利率，衡量股票相對債券的吸引力。
+definition_en: The equity risk premium subtracts the risk-free rate from the earnings yield to measure equity attractiveness
+  versus bonds.
+inputs:
+- key: earnings_yield
+  label_zh: 盈利收益率
+  label_en: Earnings yield
+  unit: percent
+  placeholder_zh: 例如 6
+  placeholder_en: e.g. 6
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: risk_free_rate
+  label_zh: 無風險利率
+  label_en: Risk-free rate
+  unit: percent
+  placeholder_zh: 例如 3
+  placeholder_en: e.g. 3
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: earnings_yield - risk_free_rate
+  latex: earnings\_yield - risk\_free\_rate
+  logic_desc_zh: 以盈利收益率減無風險利率。
+  logic_desc_en: Subtract the risk-free rate from the earnings yield.
+  edge_cases_zh: 需使用同一時點與同一盈利定義；虧損公司不可用。
+  edge_cases_en: Use the same date and earnings definition; not usable for loss-making companies.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - ERP
+  - 股債比較
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-pe
+  - macro-real-interest-rate
+interpretation:
+  standard_zh: 沒有統一門檻；ERP 越高代表股票相對便宜，但需看增長與風險。
+  standard_en: No universal threshold; a higher ERP means cheaper equities, but growth and risk matter.
+  short_term_zh: ERP 上升短期可能吸引股票配置。
+  short_term_en: A rising ERP can attract equity allocation short term.
+  long_term_zh: 長期需看盈利增長與利率。
+  long_term_en: Long-run analysis needs earnings growth and rates.
+version: '1.0'
+status: active
+key_terms:
+- term: ERP
+  label_zh: 股權風險溢價
+  label_en: Equity risk premium
+  definition_zh: 股權風險溢價以盈利收益率減無風險利率，衡量股票相對債券的吸引力。
+  definition_en: The equity risk premium subtracts the risk-free rate from the earnings yield to measure equity attractiveness
+    versus bonds.

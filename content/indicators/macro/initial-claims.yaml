@@ -1,0 +1,70 @@
+id: macro-initial-claims
+slug: initial-claims
+name_zh: 初請失業金人數（當週） · Initial jobless claims
+name_en: Initial jobless claims
+abbr: Initial claims
+title_zh: 初請失業金人數（當週） · Initial jobless claims
+title_en: Initial jobless claims
+subtitle_zh: 月度／每週 · 就業與勞動市場
+subtitle_en: Monthly / weekly · employment and labour
+category: macro
+macro_group: labor
+sector_tags: []
+indicator_types:
+- macro
+frequency: weekly
+definition_zh: 初請失業金人數是每週裁員信號，通常領先失業率變化。
+definition_en: Initial jobless claims are a weekly layoff signal that usually leads unemployment.
+inputs:
+- key: initial_claims
+  label_zh: 初請失業金人數
+  label_en: Initial claims
+  unit: number
+  placeholder_zh: 例如 220
+  placeholder_en: e.g. 220
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: initial_claims
+  latex: initial\_claims
+  logic_desc_zh: 直接使用當週初請人數。
+  logic_desc_en: Use weekly initial claims directly.
+  edge_cases_zh: 需注意季節調整與颶風等一次性因素。
+  edge_cases_en: Watch seasonal adjustment and one-off events such as hurricanes.
+output:
+  unit: number
+  precision: 0
+  suffix_zh: 千人
+  suffix_en: k
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 初請
+  - 裁員
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-nonfarm-payrolls
+  - macro-surveyed-unemployment
+interpretation:
+  standard_zh: 沒有統一門檻；需看四週均值與歷史區間。
+  standard_en: No universal threshold; use the four-week average and historical range.
+  short_term_zh: 初請上升短期可能提高經濟放緩預期。
+  short_term_en: Rising claims can raise slowdown expectations short term.
+  long_term_zh: 長期需看續請與勞動需求。
+  long_term_en: Long-run analysis needs continuing claims and labour demand.
+version: '1.0'
+status: active
+key_terms:
+- term: Initial claims
+  label_zh: 初請失業金人數
+  label_en: Initial jobless claims
+  definition_zh: 初請失業金人數是每週裁員信號，通常領先失業率變化。
+  definition_en: Initial jobless claims are a weekly layoff signal that usually leads unemployment.

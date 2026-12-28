@@ -1,0 +1,77 @@
+id: macro-excess-reserve-ratio
+slug: excess-reserve-ratio
+name_zh: 超額準備金率 · Excess reserve ratio
+name_en: Excess reserve ratio
+abbr: Excess reserves
+title_zh: 超額準備金率 · Excess reserve ratio
+title_en: Excess reserve ratio
+subtitle_zh: 月度／每日 · 貨幣、信貸與流動性
+subtitle_en: Monthly / daily · money, lending, and liquidity
+category: macro
+macro_group: money
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 超額準備金率以超額準備金除以存款，衡量銀行體系閒置流動性。
+definition_en: The excess reserve ratio divides excess reserves by deposits to measure idle banking-system liquidity.
+inputs:
+- key: excess_reserves
+  label_zh: 超額準備金
+  label_en: Excess reserves
+  unit: currency
+  placeholder_zh: 例如 20
+  placeholder_en: e.g. 20
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: deposits
+  label_zh: 存款
+  label_en: Deposits
+  unit: currency
+  placeholder_zh: 例如 1,000
+  placeholder_en: e.g. 1,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: excess_reserves / deposits * 100
+  latex: excess\_reserves  \div  deposits  \times  100
+  logic_desc_zh: 以超額準備金除以存款，再乘以 100。
+  logic_desc_en: Divide excess reserves by deposits and multiply by 100.
+  edge_cases_zh: 存款不可為零；需使用同一機構口徑。
+  edge_cases_en: Deposits must not be zero; use the same institution basis.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 超額準備金
+  - 流動性
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-dr007
+  - macro-omo-net-injection
+interpretation:
+  standard_zh: 沒有統一門檻；上升代表銀行閒置流動性增加。
+  standard_en: No universal threshold; a rise means more idle bank liquidity.
+  short_term_zh: 超額準備金上升短期可能代表資金供給寬鬆。
+  short_term_en: Rising excess reserves can signal easier liquidity short term.
+  long_term_zh: 長期需看貸款需求與政策傳導。
+  long_term_en: Long-run analysis needs loan demand and policy transmission.
+version: '1.0'
+status: active
+key_terms:
+- term: Excess reserves
+  label_zh: 超額準備金率
+  label_en: Excess reserve ratio
+  definition_zh: 超額準備金率以超額準備金除以存款，衡量銀行體系閒置流動性。
+  definition_en: The excess reserve ratio divides excess reserves by deposits to measure idle banking-system liquidity.

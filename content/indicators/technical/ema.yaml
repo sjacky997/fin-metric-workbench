@@ -88,3 +88,12 @@ key_terms:
   definition_zh: 近期價格權重較高的移動平均。
   definition_en: A moving average that weights recent prices more heavily.
 technical_group: trend
+signal_guide:
+- title_zh: 交叉
+  title_en: Crossover
+  points:
+  - point_zh: 短期 EMA 上穿長期 EMA 為金叉，下穿為死叉；EMA 對轉折較敏感。
+    point_en: A shorter EMA crossing above a longer EMA is a golden cross and a downside cross a death cross; EMA is more
+      responsive.
+  - point_zh: 短期壓在長期之上為多頭排列，反之為空頭排列。
+    point_en: Short EMAs above long EMAs form a bullish alignment; the reverse is bearish.

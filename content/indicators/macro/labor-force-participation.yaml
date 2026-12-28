@@ -1,0 +1,79 @@
+id: macro-labor-force-participation
+slug: labor-force-participation
+name_zh: 勞動參與率 · Labour force participation rate
+name_en: Labour force participation rate
+abbr: Participation
+title_zh: 勞動參與率 · Labour force participation rate
+title_en: Labour force participation rate
+subtitle_zh: 月度／每週 · 就業與勞動市場
+subtitle_en: Monthly / weekly · employment and labour
+category: macro
+macro_group: labor
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 勞動參與率以勞動力除以勞動年齡人口，用於區分失業率變化來自就業創造還是勞動力退出。
+definition_en: The participation rate divides the labour force by the working-age population to separate job creation from
+  labour-force exit.
+inputs:
+- key: labor_force
+  label_zh: 勞動力
+  label_en: Labour force
+  unit: number
+  placeholder_zh: 例如 65
+  placeholder_en: e.g. 65
+  required: true
+  step: any
+  input_mode: decimal
+- key: working_age_population
+  label_zh: 勞動年齡人口
+  label_en: Working-age population
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: labor_force / working_age_population * 100
+  latex: labor\_force  \div  working\_age\_population  \times  100
+  logic_desc_zh: 以勞動力除以勞動年齡人口，再乘以 100。
+  logic_desc_en: Divide the labour force by the working-age population and multiply by 100.
+  edge_cases_zh: 勞動年齡人口不可為零；需使用同一口徑。
+  edge_cases_en: Working-age population must not be zero; use the same basis.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 參與率
+  - 勞動供給
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-surveyed-unemployment
+  - macro-nonfarm-payrolls
+interpretation:
+  standard_zh: 沒有統一門檻；需看人口結構與參與率趨勢。
+  standard_en: No universal threshold; population structure and trends matter.
+  short_term_zh: 參與率下降短期可能讓失業率看起來較低。
+  short_term_en: A falling participation rate can make unemployment look lower short term.
+  long_term_zh: 長期需看人口老化與女性／移民參與。
+  long_term_en: Long-run analysis needs ageing and female/immigration participation.
+version: '1.0'
+status: active
+key_terms:
+- term: Participation
+  label_zh: 勞動參與率
+  label_en: Labour force participation rate
+  definition_zh: 勞動參與率以勞動力除以勞動年齡人口，用於區分失業率變化來自就業創造還是勞動力退出。
+  definition_en: The participation rate divides the labour force by the working-age population to separate job creation from
+    labour-force exit.

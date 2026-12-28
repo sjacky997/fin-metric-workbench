@@ -22,7 +22,7 @@ CASES = CONTENT / "cases"
 
 CATEGORIES = {"macro", "general", "sector", "valuation", "technical"}
 UNITS = {"number", "currency", "percent", "times", "ratio"}
-FREQUENCIES = {"daily", "monthly", "quarterly", "yearly"}
+FREQUENCIES = {"daily", "weekly", "monthly", "quarterly", "yearly"}
 FUNCTIONS = {"sqrt", "abs", "min", "max", "pow", "round", "floor", "ceil", "gt", "gte", "lt", "lte", "eq", "neq", "log10"}
 IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 ALLOWED_FORMULA = re.compile(r"^[0-9A-Za-z_+\-*/().,\s]+$")
@@ -171,6 +171,11 @@ def validate_indicator(path: Path, seen_ids: dict[str, Path], errors: list[str])
         if group not in {"trend", "momentum", "volatility", "volume", "composite"}:
             fail(errors, f"{rel}: technical indicator needs a valid technical_group")
 
+    if item.get("category") == "macro":
+        group = item.get("macro_group")
+        if group not in {"growth", "prices", "money", "fiscal", "labor", "trade", "property", "markets"}:
+            fail(errors, f"{rel}: macro indicator needs a valid macro_group")
+
     for key_term in item.get("key_terms") or []:
         if not isinstance(key_term, dict):
             fail(errors, f"{rel}: each key_terms entry must be a mapping")
@@ -178,6 +183,21 @@ def validate_indicator(path: Path, seen_ids: dict[str, Path], errors: list[str])
         for field in ("term", "label_zh", "label_en", "definition_zh", "definition_en"):
             if not key_term.get(field):
                 fail(errors, f"{rel}: key term missing {field}")
+
+    for section in item.get("signal_guide") or []:
+        if not isinstance(section, dict):
+            fail(errors, f"{rel}: each signal section must be a mapping")
+            continue
+        for field in ("title_zh", "title_en", "points"):
+            if not section.get(field):
+                fail(errors, f"{rel}: signal section missing {field}")
+        for point in section.get("points") or []:
+            if not isinstance(point, dict):
+                fail(errors, f"{rel}: each signal point must be a mapping")
+                continue
+            for field in ("point_zh", "point_en"):
+                if not point.get(field):
+                    fail(errors, f"{rel}: signal point missing {field}")
 
     for threshold in item.get("industry_thresholds") or []:
         if not isinstance(threshold, dict):

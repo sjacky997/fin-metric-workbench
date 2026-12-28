@@ -1,0 +1,78 @@
+id: macro-commercial-housing-sales-value
+slug: commercial-housing-sales-value
+name_zh: 商品房銷售額 · Commercial housing sales value
+name_en: Commercial housing sales value
+abbr: Sales value
+title_zh: 商品房銷售額 · Commercial housing sales value
+title_en: Commercial housing sales value
+subtitle_zh: 月度 · 房地產與資產價格
+subtitle_en: Monthly · real estate and asset prices
+category: macro
+macro_group: property
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 商品房銷售額衡量房地產銷售的金額，與銷售面積一起可判斷價格與量的貢獻。
+definition_en: Commercial housing sales value measures property sales value and, with sales area, shows price and volume effects.
+inputs:
+- key: current_value
+  label_zh: 本期銷售額
+  label_en: Current sales value
+  unit: currency
+  placeholder_zh: 例如 105
+  placeholder_en: e.g. 105
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: prior_value
+  label_zh: 上期銷售額
+  label_en: Prior sales value
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (current_value / prior_value - 1) * 100
+  latex: (current\_value  \div  prior\_value - 1)  \times  100
+  logic_desc_zh: 以本期銷售額除以上期，減一後乘以 100。
+  logic_desc_en: Divide current by prior sales value, subtract one, and multiply by 100.
+  edge_cases_zh: 上期銷售額不可為零；需注意價格與區域結構。
+  edge_cases_en: Prior sales value must not be zero; watch price and regional mix.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 房地產銷售
+  - 金額
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-commercial-housing-sales-area
+  - macro-real-estate-investment-growth
+interpretation:
+  standard_zh: 沒有統一門檻；金額與面積的差異反映均價變化。
+  standard_en: No universal threshold; divergence from area reflects average price changes.
+  short_term_zh: 銷售額改善短期可能支持現金流與投資。
+  short_term_en: Improving sales value can support cash flow and investment short term.
+  long_term_zh: 長期需看價格與銷售持續性。
+  long_term_en: Long-run analysis needs price and sales durability.
+version: '1.0'
+status: active
+key_terms:
+- term: Sales value
+  label_zh: 商品房銷售額
+  label_en: Commercial housing sales value
+  definition_zh: 商品房銷售額衡量房地產銷售的金額，與銷售面積一起可判斷價格與量的貢獻。
+  definition_en: Commercial housing sales value measures property sales value and, with sales area, shows price and volume
+    effects.

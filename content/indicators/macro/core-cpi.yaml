@@ -1,0 +1,78 @@
+id: macro-core-cpi
+slug: core-cpi
+name_zh: 核心 CPI · Core CPI
+name_en: Core CPI
+abbr: Core CPI
+title_zh: 核心 CPI · Core CPI
+title_en: Core CPI
+subtitle_zh: 月度 · 價格與通脹
+subtitle_en: Monthly · prices and inflation
+category: macro
+macro_group: prices
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 核心 CPI 剔除食品與能源，反映更具持續性的通脹趨勢。
+definition_en: Core CPI excludes food and energy to reflect more persistent inflation trends.
+inputs:
+- key: current_index
+  label_zh: 本期核心 CPI
+  label_en: Current core CPI index
+  unit: number
+  placeholder_zh: 例如 104
+  placeholder_en: e.g. 104
+  required: true
+  step: any
+  input_mode: decimal
+- key: base_index
+  label_zh: 基期指數
+  label_en: Base index
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: (current_index / base_index - 1) * 100
+  latex: (current\_index  \div  base\_index - 1)  \times  100
+  logic_desc_zh: 以本期核心 CPI 除以基期，減一後乘以 100。
+  logic_desc_en: Divide current by base core CPI, subtract one, and multiply by 100.
+  edge_cases_zh: 基期不可為零；需使用同一籃子與季節調整。
+  edge_cases_en: Base must not be zero; use the same basket and seasonal adjustment.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 核心CPI
+  - 通脹
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-cpi
+  - macro-ppi
+interpretation:
+  standard_zh: 央行常見目標約 2%；持續高於目標代表通脹黏性，低於目標代表需求偏弱。
+  standard_en: Central banks often target about 2%; persistent above-target readings mean sticky inflation and below-target
+    readings weak demand.
+  short_term_zh: 核心 CPI 超預期短期可能推高利率預期。
+  short_term_en: A core CPI beat can raise rate expectations short term.
+  long_term_zh: 長期需看服務與工資；核心通脹更能反映政策持續性。
+  long_term_en: Long-run analysis needs services and wages; core inflation better reflects policy persistence.
+version: '1.0'
+status: active
+key_terms:
+- term: Core CPI
+  label_zh: 核心 CPI
+  label_en: Core CPI
+  definition_zh: 核心 CPI 剔除食品與能源，反映更具持續性的通脹趨勢。
+  definition_en: Core CPI excludes food and energy to reflect more persistent inflation trends.

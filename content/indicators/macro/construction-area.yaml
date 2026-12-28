@@ -1,0 +1,70 @@
+id: macro-construction-area
+slug: construction-area
+name_zh: 施工面積 · Construction area
+name_en: Construction area
+abbr: Construction area
+title_zh: 施工面積 · Construction area
+title_en: Construction area
+subtitle_zh: 月度 · 房地產與資產價格
+subtitle_en: Monthly · real estate and asset prices
+category: macro
+macro_group: property
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 施工面積是供給鏈的中段，連接新開工與竣工。
+definition_en: Construction area is the middle of the supply chain, linking new starts and completions.
+inputs:
+- key: construction_area
+  label_zh: 施工面積
+  label_en: Construction area
+  unit: number
+  placeholder_zh: 例如 8,000
+  placeholder_en: e.g. 8,000
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: construction_area
+  latex: construction\_area
+  logic_desc_zh: 直接使用施工面積。
+  logic_desc_en: Use construction area directly.
+  edge_cases_zh: 需使用同一口徑與期間。
+  edge_cases_en: Use the same basis and period.
+output:
+  unit: number
+  precision: 0
+  suffix_zh: 萬平方公尺
+  suffix_en: 10k sqm
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 施工
+  - 房地產供給
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-new-starts
+  - macro-completions
+interpretation:
+  standard_zh: 沒有統一門檻；需與新開工和竣工一起看。
+  standard_en: No universal threshold; read with new starts and completions.
+  short_term_zh: 施工面積回升短期可能支持建材需求。
+  short_term_en: Recovering construction area can support materials demand short term.
+  long_term_zh: 長期需看竣工與交付。
+  long_term_en: Long-run analysis needs completions and delivery.
+version: '1.0'
+status: active
+key_terms:
+- term: Construction area
+  label_zh: 施工面積
+  label_en: Construction area
+  definition_zh: 施工面積是供給鏈的中段，連接新開工與竣工。
+  definition_en: Construction area is the middle of the supply chain, linking new starts and completions.

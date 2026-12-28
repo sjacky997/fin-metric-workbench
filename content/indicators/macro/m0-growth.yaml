@@ -1,0 +1,77 @@
+id: macro-m0-growth
+slug: m0-growth
+name_zh: M0 增速 · M0 growth
+name_en: M0 growth
+abbr: M0 growth
+title_zh: M0 增速 · M0 growth
+title_en: M0 growth
+subtitle_zh: 月度／每日 · 貨幣、信貸與流動性
+subtitle_en: Monthly / daily · money, lending, and liquidity
+category: macro
+macro_group: money
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: M0 增速衡量流通中現金的同比變化。
+definition_en: M0 growth measures the year-over-year change in currency in circulation.
+inputs:
+- key: current_m0
+  label_zh: 本期 M0
+  label_en: Current M0
+  unit: currency
+  placeholder_zh: 例如 105
+  placeholder_en: e.g. 105
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: prior_m0
+  label_zh: 上期 M0
+  label_en: Prior M0
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (current_m0 / prior_m0 - 1) * 100
+  latex: (current\_m0  \div  prior\_m0 - 1)  \times  100
+  logic_desc_zh: 以本期 M0 除以上期，減一後乘以 100。
+  logic_desc_en: Divide current by prior M0, subtract one, and multiply by 100.
+  edge_cases_zh: 上期 M0 不可為零；需使用同一時點與口徑。
+  edge_cases_en: Prior M0 must not be zero; use the same time point and basis.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - M0
+  - 貨幣
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-m1-growth
+  - macro-m2-growth
+interpretation:
+  standard_zh: 沒有統一門檻；需與消費、M1 與支付習慣一起看。
+  standard_en: No universal threshold; view with consumption, M1, and payment habits.
+  short_term_zh: M0 增速上升短期可能反映現金需求增加。
+  short_term_en: Rising M0 growth can reflect higher cash demand short term.
+  long_term_zh: 長期需看電子支付與經濟活動。
+  long_term_en: Long-run analysis needs digital payment trends and activity.
+version: '1.0'
+status: active
+key_terms:
+- term: M0 growth
+  label_zh: M0 增速
+  label_en: M0 growth
+  definition_zh: M0 增速衡量流通中現金的同比變化。
+  definition_en: M0 growth measures the year-over-year change in currency in circulation.

@@ -24,6 +24,7 @@
 
   var frequencies = [
     { id: 'daily', label_zh: '每日', label_en: 'Daily' },
+    { id: 'weekly', label_zh: '每週', label_en: 'Weekly' },
     { id: 'monthly', label_zh: '每月', label_en: 'Monthly' },
     { id: 'quarterly', label_zh: '每季', label_en: 'Quarterly' },
     { id: 'yearly', label_zh: '每年', label_en: 'Yearly' }

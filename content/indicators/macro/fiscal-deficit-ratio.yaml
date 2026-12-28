@@ -1,0 +1,77 @@
+id: macro-fiscal-deficit-ratio
+slug: fiscal-deficit-ratio
+name_zh: 財政赤字率 · Fiscal deficit ratio
+name_en: Fiscal deficit ratio
+abbr: Deficit/GDP
+title_zh: 財政赤字率 · Fiscal deficit ratio
+title_en: Fiscal deficit ratio
+subtitle_zh: 月度／季度 · 財政政策
+subtitle_en: Monthly / quarterly · fiscal policy
+category: macro
+macro_group: fiscal
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 財政赤字率以赤字除以 GDP，衡量財政擴張或緊縮的總量刻度。
+definition_en: The fiscal deficit ratio divides the deficit by GDP to measure the overall fiscal stance.
+inputs:
+- key: fiscal_deficit
+  label_zh: 財政赤字
+  label_en: Fiscal deficit
+  unit: currency
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: gdp
+  label_zh: GDP
+  label_en: GDP
+  unit: currency
+  placeholder_zh: 例如 1,000
+  placeholder_en: e.g. 1,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: fiscal_deficit / gdp * 100
+  latex: fiscal\_deficit  \div  gdp  \times  100
+  logic_desc_zh: 以財政赤字除以 GDP，再乘以 100。
+  logic_desc_en: Divide the fiscal deficit by GDP and multiply by 100.
+  edge_cases_zh: GDP 不可為零；需區分廣義與狹義赤字。
+  edge_cases_en: GDP must not be zero; distinguish headline and broad deficits.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 赤字率
+  - 財政
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-gdp
+  - macro-government-debt-gdp
+interpretation:
+  standard_zh: 沒有統一口徑；一般以 3% 為國際參考，但需看經濟周期與債務。
+  standard_en: No universal definition; 3% is an international reference, but the cycle and debt matter.
+  short_term_zh: 赤字率提高短期可能支持總需求。
+  short_term_en: A higher deficit ratio can support demand short term.
+  long_term_zh: 長期需看債務可持續性與財政空間。
+  long_term_en: Long-run analysis needs debt sustainability and fiscal space.
+version: '1.0'
+status: active
+key_terms:
+- term: Deficit/GDP
+  label_zh: 財政赤字率
+  label_en: Fiscal deficit ratio
+  definition_zh: 財政赤字率以赤字除以 GDP，衡量財政擴張或緊縮的總量刻度。
+  definition_en: The fiscal deficit ratio divides the deficit by GDP to measure the overall fiscal stance.

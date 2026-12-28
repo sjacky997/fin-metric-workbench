@@ -88,3 +88,9 @@ key_terms:
   definition_zh: 平滑後的平均每日真實波幅。
   definition_en: A smoothed average of daily true ranges.
 technical_group: volatility
+signal_guide:
+- title_zh: 波動狀態
+  title_en: Volatility state
+  points:
+  - point_zh: ATR 跳升代表波動放大、止損需放寬；ATR 持續萎縮代表觀望或醞釀突破。
+    point_en: A jump in ATR means larger volatility and wider stops; persistently falling ATR means caution or a coiled move.

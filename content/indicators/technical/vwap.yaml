@@ -79,3 +79,9 @@ key_terms:
   label_en: Volume Weighted Average Price
   definition_zh: VWAP 以成交量加權計算平均價格，常作為日內交易的參考基準。
   definition_en: VWAP weights average price by volume and is commonly used as an intraday reference.
+signal_guide:
+- title_zh: 日內強弱
+  title_en: Intraday strength
+  points:
+  - point_zh: 價格站上 VWAP 偏多方控盤，跌破偏空方控盤；日內回踩 VWAP 不破為支撐確認。
+    point_en: Price above VWAP is bullish control and below it bearish; an intraday retest of VWAP that holds confirms support.

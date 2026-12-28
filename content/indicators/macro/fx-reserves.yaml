@@ -1,0 +1,78 @@
+id: macro-fx-reserves
+slug: fx-reserves
+name_zh: 外匯儲備變動 · FX reserves change
+name_en: FX reserves change
+abbr: FX reserves
+title_zh: 外匯儲備變動 · FX reserves change
+title_en: FX reserves change
+subtitle_zh: 月度 · 對外貿易與國際收支
+subtitle_en: Monthly · trade and international payments
+category: macro
+macro_group: trade
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 外匯儲備變動衡量央行干預能力與資本流動壓力。
+definition_en: The change in FX reserves measures intervention capacity and capital-flow pressure.
+inputs:
+- key: reserves_current
+  label_zh: 本期外匯儲備
+  label_en: Current FX reserves
+  unit: currency
+  placeholder_zh: 例如 3,200
+  placeholder_en: e.g. 3,200
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: reserves_prior
+  label_zh: 上期外匯儲備
+  label_en: Prior FX reserves
+  unit: currency
+  placeholder_zh: 例如 3,100
+  placeholder_en: e.g. 3,100
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: reserves_current - reserves_prior
+  latex: reserves\_current - reserves\_prior
+  logic_desc_zh: 以本期儲備減上期儲備。
+  logic_desc_en: Subtract prior reserves from current reserves.
+  edge_cases_zh: 需注意估值效應與匯率換算；儲備水平本身亦是重要變量。
+  edge_cases_en: Watch valuation and currency translation effects; the level itself also matters.
+output:
+  unit: currency
+  precision: 0
+  currency: USD
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 外匯儲備
+  - 資本流動
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-exchange-rate
+  - macro-capital-financial-account
+interpretation:
+  standard_zh: 儲備下降代表干預或資本外流壓力增加；上升代表流入或增值。
+  standard_en: Falling reserves indicate intervention or outflow pressure; rising reserves indicate inflows or valuation gains.
+  short_term_zh: 儲備快速下降短期可能提高匯率貶值壓力。
+  short_term_en: A rapid reserve decline can increase depreciation pressure short term.
+  long_term_zh: 長期需看儲備充足率與資本流動結構。
+  long_term_en: Long-run analysis needs reserve adequacy and capital-flow composition.
+version: '1.0'
+status: active
+key_terms:
+- term: FX reserves
+  label_zh: 外匯儲備變動
+  label_en: FX reserves change
+  definition_zh: 外匯儲備變動衡量央行干預能力與資本流動壓力。
+  definition_en: The change in FX reserves measures intervention capacity and capital-flow pressure.

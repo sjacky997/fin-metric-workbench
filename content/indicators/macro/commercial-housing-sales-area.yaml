@@ -1,0 +1,77 @@
+id: macro-commercial-housing-sales-area
+slug: commercial-housing-sales-area
+name_zh: 商品房銷售面積 · Commercial housing sales area
+name_en: Commercial housing sales area
+abbr: Sales area
+title_zh: 商品房銷售面積 · Commercial housing sales area
+title_en: Commercial housing sales area
+subtitle_zh: 月度 · 房地產與資產價格
+subtitle_en: Monthly · real estate and asset prices
+category: macro
+macro_group: property
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 商品房銷售面積衡量房地產銷售的量，需區分城市層級與口徑。
+definition_en: Commercial housing sales area measures property sales volume and should be read by city segment and coverage.
+inputs:
+- key: current_area
+  label_zh: 本期銷售面積
+  label_en: Current sales area
+  unit: number
+  placeholder_zh: 例如 105
+  placeholder_en: e.g. 105
+  required: true
+  step: any
+  input_mode: decimal
+- key: prior_area
+  label_zh: 上期銷售面積
+  label_en: Prior sales area
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: (current_area / prior_area - 1) * 100
+  latex: (current\_area  \div  prior\_area - 1)  \times  100
+  logic_desc_zh: 以本期面積除以上期，減一後乘以 100。
+  logic_desc_en: Divide current by prior area, subtract one, and multiply by 100.
+  edge_cases_zh: 上期面積不可為零；需注意統計口徑與基期。
+  edge_cases_en: Prior area must not be zero; watch coverage and base effects.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 房地產銷售
+  - 面積
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-commercial-housing-sales-value
+  - macro-real-estate-investment-growth
+interpretation:
+  standard_zh: 沒有統一門檻；銷售面積回升代表地產鏈需求改善。
+  standard_en: No universal threshold; recovering sales area signals better property-chain demand.
+  short_term_zh: 銷售面積改善短期可能支持地產鏈。
+  short_term_en: Improving sales area can support the property chain short term.
+  long_term_zh: 長期需看人口與城鎮化。
+  long_term_en: Long-run analysis needs population and urbanisation.
+version: '1.0'
+status: active
+key_terms:
+- term: Sales area
+  label_zh: 商品房銷售面積
+  label_en: Commercial housing sales area
+  definition_zh: 商品房銷售面積衡量房地產銷售的量，需區分城市層級與口徑。
+  definition_en: Commercial housing sales area measures property sales volume and should be read by city segment and coverage.

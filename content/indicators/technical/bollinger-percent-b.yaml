@@ -1,0 +1,96 @@
+id: technical-bollinger-percent-b
+slug: bollinger-percent-b
+name_zh: Bollinger %B · 布林帶位置
+name_en: Bollinger %B
+abbr: '%B'
+title_zh: Bollinger %B · 布林帶位置
+title_en: Bollinger %B
+subtitle_zh: 每日 · 價格在布林帶中的位置
+subtitle_en: Daily · price position within Bollinger bands
+category: technical
+technical_group: volatility
+sector_tags: []
+indicator_types:
+- volatility
+frequency: daily
+definition_zh: Bollinger %B 以價格相對布林帶上下軌的位置，衡量價格在通道中的相對強弱。
+definition_en: Bollinger %B measures price relative to the upper and lower bands within the channel.
+inputs:
+- key: price
+  label_zh: 價格
+  label_en: Price
+  unit: currency
+  placeholder_zh: 例如 105
+  placeholder_en: e.g. 105
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: lower_band
+  label_zh: 下軌
+  label_en: Lower band
+  unit: currency
+  placeholder_zh: 例如 95
+  placeholder_en: e.g. 95
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: upper_band
+  label_zh: 上軌
+  label_en: Upper band
+  unit: currency
+  placeholder_zh: 例如 110
+  placeholder_en: e.g. 110
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (price - lower_band) / (upper_band - lower_band)
+  latex: (price - lower\_band)  \div  (upper\_band - lower\_band)
+  logic_desc_zh: 以價格減下軌，除以上軌減下軌。
+  logic_desc_en: Subtract the lower band from price and divide by the upper-minus-lower range.
+  edge_cases_zh: 上下軌差距不可為零；需使用同一期間與同一價格序列。
+  edge_cases_en: The band range must not be zero; use the same period and price series.
+output:
+  unit: number
+  precision: 3
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 技術指標以價格序列為基礎；不同資料源的復權與交易時段處理會影響結果。
+  adjustment_en: Technical indicators depend on the price series; adjusted prices and trading sessions can change the result.
+ui:
+  thumbnail_type: flow
+  tags:
+  - '%B'
+  - 布林帶
+  - 通道
+relations:
+  macro_factors: []
+  related_indicators:
+  - technical-bollinger-width
+  - technical-keltner
+interpretation:
+  standard_zh: '%B 大於 1 代表突破或觸及上軌，低於 0 代表跌破或觸及下軌；0.5 為中軌附近。'
+  standard_en: '%B above 1 means price is at or above the upper band and below 0 at or below the lower band; 0.5 is near the
+    middle.'
+  short_term_zh: 由軌外回到帶內短期可能代表均值回歸；持續在軌外代表趨勢強。
+  short_term_en: Re-entry from outside the band can mean mean reversion; staying outside can indicate trend strength.
+  long_term_zh: 長期需配合帶寬與趨勢；極端 %B 不代表立即反轉。
+  long_term_en: Long-run use needs band width and trend; extreme %B does not imply immediate reversal.
+version: '1.0'
+status: active
+key_terms:
+- term: '%B'
+  label_zh: 布林帶位置
+  label_en: Bollinger %B
+  definition_zh: Bollinger %B 以價格相對布林帶上下軌的位置，衡量價格在通道中的相對強弱。
+  definition_en: Bollinger %B measures price relative to the upper and lower bands within the channel.
+signal_guide:
+- title_zh: 通道位置
+  title_en: Channel position
+  points:
+  - point_zh: '%B > 1 表示價格突破或觸及上軌（偏超買）；%B < 0 表示跌破或觸及下軌（偏超賣）；0.5 為中軌附近。'
+    point_en: '%B above 1 means price is at or above the upper band (overbought); below 0 at or below the lower band (oversold);
+      0.5 is near the middle.'
+  - point_zh: 價格由軌外回到帶內，常為均值回歸訊號；持續在軌外代表趨勢強。
+    point_en: Re-entry from outside the band is often mean reversion; remaining outside signals trend strength.

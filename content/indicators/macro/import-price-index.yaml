@@ -1,0 +1,77 @@
+id: macro-import-price-index
+slug: import-price-index
+name_zh: 進口價格指數 · Import price index
+name_en: Import price index
+abbr: Import prices
+title_zh: 進口價格指數 · Import price index
+title_en: Import price index
+subtitle_zh: 月度 · 價格與通脹
+subtitle_en: Monthly · prices and inflation
+category: macro
+macro_group: prices
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 進口價格指數衡量輸入性通脹，與匯率及大宗商品價格聯動。
+definition_en: The import price index measures imported inflation and links to exchange rates and commodity prices.
+inputs:
+- key: current_index
+  label_zh: 本期進口價格指數
+  label_en: Current import price index
+  unit: number
+  placeholder_zh: 例如 104
+  placeholder_en: e.g. 104
+  required: true
+  step: any
+  input_mode: decimal
+- key: base_index
+  label_zh: 基期指數
+  label_en: Base index
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: (current_index / base_index - 1) * 100
+  latex: (current\_index  \div  base\_index - 1)  \times  100
+  logic_desc_zh: 以本期指數除以基期，減一後乘以 100。
+  logic_desc_en: Divide current by base index, subtract one, and multiply by 100.
+  edge_cases_zh: 基期不可為零；需注意匯率與商品籃子。
+  edge_cases_en: Base must not be zero; watch exchange rates and the commodity basket.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: trend
+  tags:
+  - 進口價格
+  - 輸入性通脹
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-exchange-rate
+  - macro-ppi
+interpretation:
+  standard_zh: 沒有統一門檻；持續上升代表輸入性通脹壓力。
+  standard_en: No universal threshold; persistent increases mean imported inflation pressure.
+  short_term_zh: 進口價格上升短期可能壓縮進口商毛利。
+  short_term_en: Rising import prices can pressure importers margins short term.
+  long_term_zh: 長期需看匯率與大宗商品周期。
+  long_term_en: Long-run analysis needs exchange rates and commodity cycles.
+version: '1.0'
+status: active
+key_terms:
+- term: Import prices
+  label_zh: 進口價格指數
+  label_en: Import price index
+  definition_zh: 進口價格指數衡量輸入性通脹，與匯率及大宗商品價格聯動。
+  definition_en: The import price index measures imported inflation and links to exchange rates and commodity prices.

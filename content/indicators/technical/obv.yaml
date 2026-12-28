@@ -87,3 +87,11 @@ key_terms:
   label_en: On-Balance Volume
   definition_zh: OBV 依價格方向累積成交量，用於觀察量能是否支持價格趨勢。
   definition_en: OBV accumulates volume by price direction to see whether volume supports the price trend.
+signal_guide:
+- title_zh: 量價確認與背離
+  title_en: Volume-price confirmation and divergence
+  points:
+  - point_zh: OBV 與價格同步創新高為量價確認；未同步為背離訊號。
+    point_en: OBV making new highs with price confirms volume; failure to confirm is divergence.
+  - point_zh: 價格上漲但 OBV 未同步放大或走低，代表上漲缺乏資金確認。
+    point_en: Price rising while OBV fails to rise or falls means the advance lacks money-flow confirmation.

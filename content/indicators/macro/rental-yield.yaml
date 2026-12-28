@@ -1,0 +1,77 @@
+id: macro-rental-yield
+slug: rental-yield
+name_zh: 租金回報率 · Rental yield
+name_en: Rental yield
+abbr: Rental yield
+title_zh: 租金回報率 · Rental yield
+title_en: Rental yield
+subtitle_zh: 每日／月度 · 金融市場與風險偏好
+subtitle_en: Daily / monthly · financial markets and risk appetite
+category: macro
+macro_group: markets
+sector_tags: []
+indicator_types:
+- macro
+frequency: monthly
+definition_zh: 租金回報率以年租金除以房價，衡量房地產估值的基本面錨。
+definition_en: Rental yield divides annual rent by home price and is a fundamental property-valuation anchor.
+inputs:
+- key: annual_rent
+  label_zh: 年租金
+  label_en: Annual rent
+  unit: currency
+  placeholder_zh: 例如 30,000
+  placeholder_en: e.g. 30,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: home_price
+  label_zh: 房價
+  label_en: Home price
+  unit: currency
+  placeholder_zh: 例如 1,000,000
+  placeholder_en: e.g. 1,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: annual_rent / home_price * 100
+  latex: annual\_rent  \div  home\_price  \times  100
+  logic_desc_zh: 以年租金除以房價，再乘以 100。
+  logic_desc_en: Divide annual rent by home price and multiply by 100.
+  edge_cases_zh: 房價不可為零；需使用同一城市與同一時期。
+  edge_cases_en: Home price must not be zero; use the same city and period.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 官方統計口徑
+  adjustment_zh: 宏觀指標需使用同一機構、同一基期與同一季節調整口徑；不同國家或期間的修訂值可能改變比較結果。
+  adjustment_en: Use the same institution, base period, and seasonal adjustment for macro series; revisions across countries
+    or periods can change comparisons.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 租金回報
+  - 房地產估值
+relations:
+  macro_factors: []
+  related_indicators:
+  - macro-price-to-income
+  - macro-mortgage-rate
+interpretation:
+  standard_zh: 沒有統一門檻；需與無風險利率與房價收入比比較。
+  standard_en: No universal threshold; compare with the risk-free rate and price-to-income.
+  short_term_zh: 租金回報上升短期可能吸引投資需求。
+  short_term_en: Rising rental yield can attract investment demand short term.
+  long_term_zh: 長期需看租金增長與利率。
+  long_term_en: Long-run analysis needs rent growth and rates.
+version: '1.0'
+status: active
+key_terms:
+- term: Rental yield
+  label_zh: 租金回報率
+  label_en: Rental yield
+  definition_zh: 租金回報率以年租金除以房價，衡量房地產估值的基本面錨。
+  definition_en: Rental yield divides annual rent by home price and is a fundamental property-valuation anchor.

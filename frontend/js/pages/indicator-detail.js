@@ -306,6 +306,30 @@
       '</section>';
   }
 
+  function signalsHtml(item) {
+    var sections = item && item.signal_guide;
+    if (!sections || !sections.length) {
+      return '';
+    }
+    var language = state.get().lang;
+    return '<section class="panel signal-panel">' +
+      '<div class="section-heading">' +
+        '<div>' +
+          '<h2>' + esc(t('訊號解讀', 'Signal guide')) + '</h2>' +
+          '<p class="section-heading__hint">' + esc(t('以下為一般技術訊號，需配合趨勢、成交量與風險管理使用。', 'Technical signals are general references and should be combined with trend, volume, and risk management.')) + '</p>' +
+        '</div>' +
+      '</div>' +
+      sections.map(function (section) {
+        var title = language === 'en' ? section.title_en : section.title_zh;
+        var points = (section.points || []).map(function (point) {
+          var text = language === 'en' ? point.point_en : point.point_zh;
+          return '<li>' + esc(text) + '</li>';
+        }).join('');
+        return '<div class="signal-section"><h3>' + esc(title) + '</h3><ul>' + points + '</ul></div>';
+      }).join('') +
+      '</section>';
+  }
+
   function thresholdsHtml(item) {
     var rows = item && item.industry_thresholds;
     if (!rows || !rows.length) {
@@ -347,6 +371,7 @@
         diagramHtml(indicator) +
         termsHtml(indicator) +
         interpretationHtml(indicator) +
+        signalsHtml(indicator) +
         thresholdsHtml(indicator) +
         '<div id="detail-encyclopedia-formula"></div>' +
         infoHtml(indicator) +
