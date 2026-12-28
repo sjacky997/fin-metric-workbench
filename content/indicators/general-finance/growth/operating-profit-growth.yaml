@@ -70,6 +70,9 @@ interpretation:
   short_term_en: Accelerating growth can support earnings expectations; slowing works in reverse.
   long_term_zh: 長期需看可持續性與再投資；高增速可能來自低基期。
   long_term_en: Long-run analysis needs durability and reinvestment; high growth can come from a low base.
+  data_zh: 歷史參考：可比較 2008 年、2020 年與 2022 年等不同周期；本指標沒有統一門檻，請以歷史區間、同業與現金流口徑判讀。
+  data_en: 'Historical reference: compare the 2008, 2020, and 2022 cycles. This metric has no universal threshold; use historical
+    ranges, peers, and cash-flow definitions.'
 version: '1.0'
 status: active
 key_terms:

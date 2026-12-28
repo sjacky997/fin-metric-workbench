@@ -68,6 +68,10 @@ interpretation:
   short_term_en: A rapid rise in real rates can pressure growth stocks short term.
   long_term_zh: 長期需看自然利率與增長。
   long_term_en: Long-run analysis needs the neutral rate and growth.
+  data_zh: 歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。
+  data_en: 'Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022
+    rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period
+    comparisons.'
 version: '1.0'
 status: active
 key_terms:

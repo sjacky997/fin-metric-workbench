@@ -35,7 +35,9 @@
           "placeholder_en": "e.g. 102",
           "required": true,
           "step": "any",
-          "input_mode": "decimal"
+          "input_mode": "decimal",
+          "note_zh": "70 個大中城市當月新建商品住宅銷售價格指數；以某年某月為基期（通常為 100），由國家統計局按月公布。",
+          "note_en": "The current-month 70-city new-home sales price index; the base period is usually 100 and the index is published monthly by the National Bureau of Statistics."
         },
         {
           "key": "base_index",
@@ -46,16 +48,22 @@
           "placeholder_en": "e.g. 100",
           "required": true,
           "step": "any",
-          "input_mode": "decimal"
+          "input_mode": "decimal",
+          "note_zh": "用來比較的基期指數；若計同比，填入去年同月；若計定基，填入固定基期月份。",
+          "note_en": "The comparison base index; use the same month last year for year-over-year change, or the fixed base period for a fixed-base comparison."
         }
       ],
       "formula": {
         "expression": "(current_index / base_index - 1) * 100",
         "latex": "(current\\_index  \\div  base\\_index - 1)  \\times  100",
-        "logic_desc_zh": "以本期指數除以基期，減一後乘以 100。",
-        "logic_desc_en": "Divide current by base index, subtract one, and multiply by 100.",
+        "logic_desc_zh": "以 70 大中城市當月新建商品住宅價格指數（current_index）除以基期指數（base_index），減一後乘以 100，得到相對基期的變動率；若 base_index 使用去年同月，結果即同比變動率。",
+        "logic_desc_en": "Divide the current 70-city new-home price index (current_index) by the base index (base_index), subtract one, and multiply by 100 to obtain the change from the base; if the base is the same month last year, the result is the year-over-year change.",
         "edge_cases_zh": "基期不可為零；需注意城市層級與統計口徑。",
-        "edge_cases_en": "Base must not be zero; watch city segments and coverage changes."
+        "edge_cases_en": "Base must not be zero; watch city segments and coverage changes.",
+        "lhs_zh": "新房價格變動率",
+        "lhs_en": "New home price change",
+        "output_note_zh": "輸出是相對基期的百分比變化，不是房價水準。",
+        "output_note_en": "The output is the percentage change from the base, not the price level."
       },
       "output": {
         "unit": "percent",
@@ -88,7 +96,9 @@
         "short_term_zh": "房價轉正短期可能支持地產鏈與財富效應。",
         "short_term_en": "House prices turning positive can support the property chain and wealth effects short term.",
         "long_term_zh": "長期需看人口、收入與庫存。",
-        "long_term_en": "Long-run analysis needs population, income, and inventory."
+        "long_term_en": "Long-run analysis needs population, income, and inventory.",
+        "data_zh": "歷史參考：2021 年 9 月，70 城新房價格環比上漲城市 27 個、下跌 36 個、持平 7 個；2022 年 1 月，一線城市新房價格環比由上月 -0.1% 轉為 +0.6%，二線由 -0.3% 轉為 +0.1%。2025 年 12 月，70 城新房價格環比總體下降、同比降幅擴大，一線環比跌幅收窄，二線與三線同比分別約 -2.5% 與 -3.7%。資料來源：國家統計局。",
+        "data_en": "Historical reference: in September 2021, 27 of 70 cities had higher month-on-month new-home prices, 36 lower and 7 unchanged; in January 2022, first-line month-on-month prices moved from -0.1% to +0.6%, while second-line moved from -0.3% to +0.1%. In December 2025, 70-city new-home prices fell month on month with a wider year-on-year decline; first-line declines narrowed while second- and third-line year-on-year changes were about -2.5% and -3.7%. Source: National Bureau of Statistics."
       },
       "version": "1.0",
       "status": "active",
@@ -131,7 +141,9 @@
           "placeholder_en": "e.g. 101",
           "required": true,
           "step": "any",
-          "input_mode": "decimal"
+          "input_mode": "decimal",
+          "note_zh": "70 個大中城市當月二手住宅銷售價格指數；由國家統計局按月公布。",
+          "note_en": "The current-month 70-city resale housing price index, published monthly by the National Bureau of Statistics."
         },
         {
           "key": "base_index",
@@ -142,16 +154,22 @@
           "placeholder_en": "e.g. 100",
           "required": true,
           "step": "any",
-          "input_mode": "decimal"
+          "input_mode": "decimal",
+          "note_zh": "用來比較的基期指數；若計同比，填入去年同月；若計定基，填入固定基期月份。",
+          "note_en": "The comparison base index; use the same month last year for year-over-year change, or the fixed base period for a fixed-base comparison."
         }
       ],
       "formula": {
         "expression": "(current_index / base_index - 1) * 100",
         "latex": "(current\\_index  \\div  base\\_index - 1)  \\times  100",
-        "logic_desc_zh": "以本期指數除以基期，減一後乘以 100。",
-        "logic_desc_en": "Divide current by base index, subtract one, and multiply by 100.",
+        "logic_desc_zh": "以 70 大中城市當月二手房價格指數（current_index）除以基期指數（base_index），減一後乘以 100，得到相對基期的變動率；若 base_index 使用去年同月，結果即同比變動率。",
+        "logic_desc_en": "Divide the current 70-city resale price index (current_index) by the base index (base_index), subtract one, and multiply by 100 to obtain the change from the base; if the base is the same month last year, the result is the year-over-year change.",
         "edge_cases_zh": "基期不可為零；需注意城市與統計口徑。",
-        "edge_cases_en": "Base must not be zero; watch city coverage."
+        "edge_cases_en": "Base must not be zero; watch city coverage.",
+        "lhs_zh": "二手房價格變動率",
+        "lhs_en": "Resale price change",
+        "output_note_zh": "輸出是相對基期的百分比變化，不是二手房價格水準。",
+        "output_note_en": "The output is the percentage change from the base, not the resale price level."
       },
       "output": {
         "unit": "percent",
@@ -184,7 +202,9 @@
         "short_term_zh": "二手房價轉正短期可能改善購房預期。",
         "short_term_en": "Resale prices turning positive can improve purchase expectations short term.",
         "long_term_zh": "長期需看人口與房價收入比。",
-        "long_term_en": "Long-run analysis needs population and price-to-income ratios."
+        "long_term_en": "Long-run analysis needs population and price-to-income ratios.",
+        "data_zh": "歷史參考：2021 年 9 月，70 城二手房價格環比下跌城市超過 7 成；2025 年 12 月，70 城二手房價格環比總體下降。歷史上二手房價格通常比新房價格更早反映需求轉弱。資料來源：國家統計局。",
+        "data_en": "Historical reference: in September 2021, more than 70% of the 70 cities had lower month-on-month resale prices; in December 2025, resale prices fell overall on a month-on-month basis. Resale prices have historically turned softer earlier than new-home prices. Source: National Bureau of Statistics."
       },
       "version": "1.0",
       "status": "active",
@@ -280,7 +300,9 @@
         "short_term_zh": "時薪超預期短期可能推高服務通脹與利率預期。",
         "short_term_en": "An earnings beat can raise services-inflation and rate expectations short term.",
         "long_term_zh": "長期需看生產率與勞動供給。",
-        "long_term_en": "Long-run analysis needs productivity and labour supply."
+        "long_term_en": "Long-run analysis needs productivity and labour supply.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -376,7 +398,9 @@
         "short_term_zh": "利差快速走闊短期可能壓制風險資產。",
         "short_term_en": "Rapid spread widening can pressure risk assets short term.",
         "long_term_zh": "長期需看信用周期與違約率。",
-        "long_term_en": "Long-run analysis needs the lending cycle and default rates."
+        "long_term_en": "Long-run analysis needs the lending cycle and default rates.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -472,7 +496,9 @@
         "short_term_zh": "盈虧平衡上升短期可能推高利率預期。",
         "short_term_en": "Rising breakeven inflation can raise rate expectations short term.",
         "long_term_zh": "長期需看流動性溢價與政策可信度。",
-        "long_term_en": "Long-run analysis needs liquidity premium and policy credibility."
+        "long_term_en": "Long-run analysis needs liquidity premium and policy credibility.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -762,7 +788,9 @@
         "short_term_zh": "波指上升短期可能壓制風險偏好。",
         "short_term_en": "Rising VIX can pressure risk appetite short term.",
         "long_term_zh": "長期需看波動率周期。",
-        "long_term_en": "Long-run analysis needs volatility cycles."
+        "long_term_en": "Long-run analysis needs volatility cycles.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -858,7 +886,9 @@
         "short_term_zh": "銷售面積改善短期可能支持地產鏈。",
         "short_term_en": "Improving sales area can support the property chain short term.",
         "long_term_zh": "長期需看人口與城鎮化。",
-        "long_term_en": "Long-run analysis needs population and urbanisation."
+        "long_term_en": "Long-run analysis needs population and urbanisation.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -954,7 +984,9 @@
         "short_term_zh": "銷售額改善短期可能支持現金流與投資。",
         "short_term_en": "Improving sales value can support cash flow and investment short term.",
         "long_term_zh": "長期需看價格與銷售持續性。",
-        "long_term_en": "Long-run analysis needs price and sales durability."
+        "long_term_en": "Long-run analysis needs price and sales durability.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -1041,7 +1073,9 @@
         "short_term_zh": "竣工改善短期可能減少交付風險。",
         "short_term_en": "Improving completions can reduce delivery risk short term.",
         "long_term_zh": "長期需看新開工與施工的可持續性。",
-        "long_term_en": "Long-run analysis needs starts and construction sustainability."
+        "long_term_en": "Long-run analysis needs starts and construction sustainability.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -1128,7 +1162,9 @@
         "short_term_zh": "施工面積回升短期可能支持建材需求。",
         "short_term_en": "Recovering construction area can support materials demand short term.",
         "long_term_zh": "長期需看竣工與交付。",
-        "long_term_en": "Long-run analysis needs completions and delivery."
+        "long_term_en": "Long-run analysis needs completions and delivery.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -1213,7 +1249,9 @@
         "short_term_zh": "預期上升短期可能影響消費與議價。",
         "short_term_en": "Rising expectations can affect spending and bargaining short term.",
         "long_term_zh": "長期需看央行可信度與供給衝擊。",
-        "long_term_en": "Long-run analysis needs central-bank credibility and supply shocks."
+        "long_term_en": "Long-run analysis needs central-bank credibility and supply shocks.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -1405,7 +1443,9 @@
         "short_term_zh": "核心 PPI 上升短期可能壓縮中下游利潤。",
         "short_term_en": "Rising core PPI can pressure downstream margins short term.",
         "long_term_zh": "長期需看傳導至 CPI 的程度。",
-        "long_term_en": "Long-run analysis needs pass-through to CPI."
+        "long_term_en": "Long-run analysis needs pass-through to CPI.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -1642,7 +1682,9 @@
         "short_term_zh": "服務或食品貢獻上升短期可能改變政策預期。",
         "short_term_en": "A rising services or food contribution can shift policy expectations short term.",
         "long_term_zh": "長期需看服務價格黏性與食品周期。",
-        "long_term_en": "Long-run analysis needs service price stickiness and food cycles."
+        "long_term_en": "Long-run analysis needs service price stickiness and food cycles.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -1738,7 +1780,9 @@
         "short_term_zh": "順差擴大短期可能支持本幣。",
         "short_term_en": "A wider surplus can support the currency short term.",
         "long_term_zh": "長期需看儲蓄、投資與資本流動。",
-        "long_term_en": "Long-run analysis needs savings, investment, and capital flows."
+        "long_term_en": "Long-run analysis needs savings, investment, and capital flows.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -1835,7 +1879,9 @@
         "short_term_zh": "收入改善短期可能支持消費傾向。",
         "short_term_en": "Higher income can support consumption short term.",
         "long_term_zh": "長期需看收入分配與社保；高收入不等於高消費。",
-        "long_term_en": "Long-run analysis needs distribution and social security; higher income need not raise consumption."
+        "long_term_en": "Long-run analysis needs distribution and social security; higher income need not raise consumption.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -1920,7 +1966,9 @@
         "short_term_zh": "DR007 上升短期代表資金面偏緊。",
         "short_term_en": "Rising DR007 signals tighter short-term funding.",
         "long_term_zh": "長期需看政策傳導與銀行負債成本。",
-        "long_term_en": "Long-run analysis needs policy transmission and bank funding costs."
+        "long_term_en": "Long-run analysis needs policy transmission and bank funding costs.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -2005,7 +2053,9 @@
         "short_term_zh": "DXY 快速上升短期可能加大新興市場資金流出壓力。",
         "short_term_en": "A rapid DXY rise can increase emerging-market outflow pressure short term.",
         "long_term_zh": "長期需看美國利率與全球風險偏好。",
-        "long_term_en": "Long-run analysis needs US rates and global risk appetite."
+        "long_term_en": "Long-run analysis needs US rates and global risk appetite.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -2101,7 +2151,9 @@
         "short_term_zh": "ERP 上升短期可能吸引股票配置。",
         "short_term_en": "A rising ERP can attract equity allocation short term.",
         "long_term_zh": "長期需看盈利增長與利率。",
-        "long_term_en": "Long-run analysis needs earnings growth and rates."
+        "long_term_en": "Long-run analysis needs earnings growth and rates.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -2197,7 +2249,9 @@
         "short_term_zh": "超額準備金上升短期可能代表資金供給寬鬆。",
         "short_term_en": "Rising excess reserves can signal easier liquidity short term.",
         "long_term_zh": "長期需看貸款需求與政策傳導。",
-        "long_term_en": "Long-run analysis needs loan demand and policy transmission."
+        "long_term_en": "Long-run analysis needs loan demand and policy transmission.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -2400,7 +2454,9 @@
         "short_term_zh": "出口改善短期可能支持製造業與匯率。",
         "short_term_en": "Improving exports can support manufacturing and the currency short term.",
         "long_term_zh": "長期需看產業升級與贸易夥伴需求。",
-        "long_term_en": "Long-run analysis needs industrial upgrading and trading-partner demand."
+        "long_term_en": "Long-run analysis needs industrial upgrading and trading-partner demand.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -2496,7 +2552,9 @@
         "short_term_zh": "赤字率提高短期可能支持總需求。",
         "short_term_en": "A higher deficit ratio can support demand short term.",
         "long_term_zh": "長期需看債務可持續性與財政空間。",
-        "long_term_en": "Long-run analysis needs debt sustainability and fiscal space."
+        "long_term_en": "Long-run analysis needs debt sustainability and fiscal space.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -2592,7 +2650,9 @@
         "short_term_zh": "支出加速短期可能支持基建與相關行業。",
         "short_term_en": "Faster spending can support infrastructure and related sectors short term.",
         "long_term_zh": "長期需看支出效率與債務成本。",
-        "long_term_en": "Long-run analysis needs spending efficiency and debt expense."
+        "long_term_en": "Long-run analysis needs spending efficiency and debt expense.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -2710,7 +2770,9 @@
         "short_term_zh": "基建占比上升短期可能支持投資品需求。",
         "short_term_en": "A rising infrastructure share can support investment demand short term.",
         "long_term_zh": "長期需看支出效率與結構轉型。",
-        "long_term_en": "Long-run analysis needs spending efficiency and structural transition."
+        "long_term_en": "Long-run analysis needs spending efficiency and structural transition.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -2828,7 +2890,9 @@
         "short_term_zh": "收入改善短期可能增加財政支出空間。",
         "short_term_en": "Improving revenue can expand fiscal spending capacity short term.",
         "long_term_zh": "長期需看稅基與支出效率。",
-        "long_term_en": "Long-run analysis needs the tax base and spending efficiency."
+        "long_term_en": "Long-run analysis needs the tax base and spending efficiency.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -2937,7 +3001,9 @@
         "short_term_zh": "基建或地產投資加速短期可能支撐需求；製造業投資放緩代表企業信心轉弱。",
         "short_term_en": "Accelerating infrastructure or property investment can support demand; slower manufacturing investment signals weaker business confidence.",
         "long_term_zh": "長期需看投資回報與產能利用率；高投資不等於高質量增長。",
-        "long_term_en": "Long-run analysis needs returns and utilisation; high investment does not guarantee quality growth."
+        "long_term_en": "Long-run analysis needs returns and utilisation; high investment does not guarantee quality growth.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -3239,7 +3305,9 @@
         "short_term_zh": "平減指數上升短期可能提高名義增長與政策收緊預期。",
         "short_term_en": "A rising deflator can lift nominal growth and tightening expectations short term.",
         "long_term_zh": "長期需看生產率與需求；平減指數與 CPI 的分歧反映結構差異。",
-        "long_term_en": "Long-run analysis needs productivity and demand; divergence from CPI reflects structural differences."
+        "long_term_en": "Long-run analysis needs productivity and demand; divergence from CPI reflects structural differences.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -3336,7 +3404,9 @@
         "short_term_zh": "淨融資加速短期可能增加資產供給並壓制債券價格。",
         "short_term_en": "Faster net financing can increase bond supply and weigh on prices short term.",
         "long_term_zh": "長期需看赤字與債券需求結構。",
-        "long_term_en": "Long-run analysis needs deficits and bond demand structure."
+        "long_term_en": "Long-run analysis needs deficits and bond demand structure.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -3443,7 +3513,9 @@
         "short_term_zh": "債務率上升短期可能壓制財政空間。",
         "short_term_en": "Rising debt can constrain fiscal space short term.",
         "long_term_zh": "長期需看債務成本與增長差。",
-        "long_term_en": "Long-run analysis needs debt expense and the growth differential."
+        "long_term_en": "Long-run analysis needs debt expense and the growth differential.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -3539,7 +3611,9 @@
         "short_term_zh": "進口改善短期可能支持內需與全球貿易。",
         "short_term_en": "Improving imports can support domestic demand and global trade short term.",
         "long_term_zh": "長期需看進口結構與國產替代。",
-        "long_term_en": "Long-run analysis needs import composition and local substitution."
+        "long_term_en": "Long-run analysis needs import composition and local substitution.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -3635,7 +3709,9 @@
         "short_term_zh": "進口價格上升短期可能壓縮進口商毛利。",
         "short_term_en": "Rising import prices can pressure importers margins short term.",
         "long_term_zh": "長期需看匯率與大宗商品周期。",
-        "long_term_en": "Long-run analysis needs exchange rates and commodity cycles."
+        "long_term_en": "Long-run analysis needs exchange rates and commodity cycles.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -3827,7 +3903,9 @@
         "short_term_zh": "當月超預期短期可能改善增長與盈利預期。",
         "short_term_en": "A beat can improve growth and earnings expectations short term.",
         "long_term_zh": "長期需與訂單、庫存與 PMI 交叉驗證。",
-        "long_term_en": "Long-run analysis should cross-check orders, inventories, and PMI."
+        "long_term_en": "Long-run analysis should cross-check orders, inventories, and PMI.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -3914,7 +3992,9 @@
         "short_term_zh": "初請上升短期可能提高經濟放緩預期。",
         "short_term_en": "Rising claims can raise slowdown expectations short term.",
         "long_term_zh": "長期需看續請與勞動需求。",
-        "long_term_en": "Long-run analysis needs continuing claims and labour demand."
+        "long_term_en": "Long-run analysis needs continuing claims and labour demand.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -4001,7 +4081,9 @@
         "short_term_zh": "空缺下降短期可能緩和薪資壓力。",
         "short_term_en": "Falling openings can ease wage pressure short term.",
         "long_term_zh": "長期需看匹配效率與勞動供給。",
-        "long_term_en": "Long-run analysis needs matching efficiency and labour supply."
+        "long_term_en": "Long-run analysis needs matching efficiency and labour supply.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -4097,7 +4179,9 @@
         "short_term_zh": "參與率下降短期可能讓失業率看起來較低。",
         "short_term_en": "A falling participation rate can make unemployment look lower short term.",
         "long_term_zh": "長期需看人口老化與女性／移民參與。",
-        "long_term_en": "Long-run analysis needs ageing and female/immigration participation."
+        "long_term_en": "Long-run analysis needs ageing and female/immigration participation.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -4193,7 +4277,9 @@
         "short_term_zh": "企業中長貸回升短期可能支持投資與周期。",
         "short_term_en": "Recovering corporate medium/long-term loans can support investment and cyclicals short term.",
         "long_term_zh": "長期需看貸款投向與還款能力。",
-        "long_term_en": "Long-run analysis needs loan destination and repayment capacity."
+        "long_term_en": "Long-run analysis needs loan destination and repayment capacity.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -4278,7 +4364,9 @@
         "short_term_zh": "LPR 下調短期可能降低貸款成本與支持地產。",
         "short_term_en": "An LPR cut can lower lending expense and support property short term.",
         "long_term_zh": "長期需看銀行淨息差與傳導效率。",
-        "long_term_en": "Long-run analysis needs bank net interest margin and transmission."
+        "long_term_en": "Long-run analysis needs bank net interest margin and transmission.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -4374,7 +4462,9 @@
         "short_term_zh": "M0 增速上升短期可能反映現金需求增加。",
         "short_term_en": "Rising M0 growth can reflect higher cash demand short term.",
         "long_term_zh": "長期需看電子支付與經濟活動。",
-        "long_term_en": "Long-run analysis needs digital payment trends and activity."
+        "long_term_en": "Long-run analysis needs digital payment trends and activity.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -4470,7 +4560,9 @@
         "short_term_zh": "M1 回升短期可能支持風險偏好與周期股。",
         "short_term_en": "Recovering M1 can support risk appetite and cyclicals short term.",
         "long_term_zh": "長期需看企業盈利與地產銷售。",
-        "long_term_en": "Long-run analysis needs corporate earnings and property sales."
+        "long_term_en": "Long-run analysis needs corporate earnings and property sales.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -4670,7 +4762,9 @@
         "short_term_zh": "M2 超預期短期可能支持流動性預期。",
         "short_term_en": "An M2 beat can support liquidity expectations short term.",
         "long_term_zh": "長期需看資金活化與資產價格。",
-        "long_term_en": "Long-run analysis needs money activation and asset prices."
+        "long_term_en": "Long-run analysis needs money activation and asset prices.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -4755,7 +4849,9 @@
         "short_term_zh": "房貸利率下降短期可能改善銷售。",
         "short_term_en": "Lower mortgage rates can improve sales short term.",
         "long_term_zh": "長期需看收入與房價收入比。",
-        "long_term_en": "Long-run analysis needs income and price-to-income ratios."
+        "long_term_en": "Long-run analysis needs income and price-to-income ratios.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -4840,7 +4936,9 @@
         "short_term_zh": "NCD 上升短期可能讓銀行負債成本增加。",
         "short_term_en": "Rising NCD rates can raise bank funding expense short term.",
         "long_term_zh": "長期需看銀行資產負債結構。",
-        "long_term_en": "Long-run analysis needs bank balance-sheet structure."
+        "long_term_en": "Long-run analysis needs bank balance-sheet structure.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -4927,7 +5025,9 @@
         "short_term_zh": "新開工回升短期可能支持遠期地產投資。",
         "short_term_en": "Recovering starts can support future property investment short term.",
         "long_term_zh": "長期需看銷售與土地供應。",
-        "long_term_en": "Long-run analysis needs sales and land supply."
+        "long_term_en": "Long-run analysis needs sales and land supply.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -5014,7 +5114,9 @@
         "short_term_zh": "非農超預期短期可能推高利率與美元。",
         "short_term_en": "A payroll beat can lift rates and the dollar short term.",
         "long_term_zh": "長期需看薪資與勞動供給。",
-        "long_term_en": "Long-run analysis needs wages and labour supply."
+        "long_term_en": "Long-run analysis needs wages and labour supply.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -5111,7 +5213,9 @@
         "short_term_zh": "淨投放增加短期可能緩和資金面。",
         "short_term_en": "Higher net injection can ease funding conditions short term.",
         "long_term_zh": "長期需看政策利率與銀行信用投放。",
-        "long_term_en": "Long-run analysis needs policy rates and bank lending."
+        "long_term_en": "Long-run analysis needs policy rates and bank lending.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -5630,7 +5734,9 @@
         "short_term_zh": "房價收入比上升短期可能壓制購房需求。",
         "short_term_en": "Rising price-to-income can suppress housing demand short term.",
         "long_term_zh": "長期需看收入增長與人口。",
-        "long_term_en": "Long-run analysis needs income growth and population."
+        "long_term_en": "Long-run analysis needs income growth and population.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -5715,7 +5821,9 @@
         "short_term_zh": "R007 與 DR007 利差擴大短期可能代表流動性分層。",
         "short_term_en": "A wider R007-DR007 spread can signal liquidity segmentation short term.",
         "long_term_zh": "長期需看金融體系槓桿與監管。",
-        "long_term_en": "Long-run analysis needs financial leverage and regulation."
+        "long_term_en": "Long-run analysis needs financial leverage and regulation.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -5802,7 +5910,9 @@
         "short_term_zh": "廣義庫存下降短期可能支持地產投資。",
         "short_term_en": "Falling broad inventory can support property investment short term.",
         "long_term_zh": "長期需看去化與人口需求。",
-        "long_term_en": "Long-run analysis needs clearing and demographic demand."
+        "long_term_en": "Long-run analysis needs clearing and demographic demand.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -5889,7 +5999,9 @@
         "short_term_zh": "庫存下降短期可能支持房價預期。",
         "short_term_en": "Falling inventory can support price expectations short term.",
         "long_term_zh": "長期需看銷售與新開工。",
-        "long_term_en": "Long-run analysis needs sales and starts."
+        "long_term_en": "Long-run analysis needs sales and starts.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -5985,7 +6097,9 @@
         "short_term_zh": "投資加速短期可能支持建築與建材需求。",
         "short_term_en": "Faster investment can support construction and materials demand short term.",
         "long_term_zh": "長期需看銷售與庫存去化。",
-        "long_term_en": "Long-run analysis needs sales and inventory clearing."
+        "long_term_en": "Long-run analysis needs sales and inventory clearing.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -6081,7 +6195,9 @@
         "short_term_zh": "實際利率快速上升短期可能壓制成長股。",
         "short_term_en": "A rapid rise in real rates can pressure growth stocks short term.",
         "long_term_zh": "長期需看自然利率與增長。",
-        "long_term_en": "Long-run analysis needs the neutral rate and growth."
+        "long_term_en": "Long-run analysis needs the neutral rate and growth.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -6177,7 +6293,9 @@
         "short_term_zh": "租金回報上升短期可能吸引投資需求。",
         "short_term_en": "Rising rental yield can attract investment demand short term.",
         "long_term_zh": "長期需看租金增長與利率。",
-        "long_term_en": "Long-run analysis needs rent growth and rates."
+        "long_term_en": "Long-run analysis needs rent growth and rates.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -6273,7 +6391,9 @@
         "short_term_zh": "零售改善短期可能支持消費與服務業盈利。",
         "short_term_en": "Improving retail sales can support consumer and service earnings short term.",
         "long_term_zh": "長期需看收入增長與儲蓄率；消費升級或降級會改變結構。",
-        "long_term_en": "Long-run analysis needs income growth and savings; consumption upgrading or downgrading changes mix."
+        "long_term_en": "Long-run analysis needs income growth and savings; consumption upgrading or downgrading changes mix.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -6392,7 +6512,9 @@
         "short_term_zh": "社融超預期短期可能支持信用與需求預期。",
         "short_term_en": "A social-financing beat can support lending and demand expectations short term.",
         "long_term_zh": "長期需看資金是否進入實體與投資回報。",
-        "long_term_en": "Long-run analysis needs funds reaching the real economy and investment returns."
+        "long_term_en": "Long-run analysis needs funds reaching the real economy and investment returns.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -6584,7 +6706,9 @@
         "short_term_zh": "失業率上升短期可能增加政策寬鬆預期。",
         "short_term_en": "Rising unemployment can raise easing expectations short term.",
         "long_term_zh": "長期需看勞動參與與結構性失業。",
-        "long_term_en": "Long-run analysis needs participation and structural unemployment."
+        "long_term_en": "Long-run analysis needs participation and structural unemployment.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -6682,7 +6806,9 @@
         "short_term_zh": "利差快速收窄或倒掛短期可能壓制風險偏好。",
         "short_term_en": "Rapid narrowing or inversion can pressure risk appetite short term.",
         "long_term_zh": "長期需看倒掛持續時間與增長。",
-        "long_term_en": "Long-run analysis needs inversion duration and growth."
+        "long_term_en": "Long-run analysis needs inversion duration and growth.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -6780,7 +6906,9 @@
         "short_term_zh": "短端上升導致利差收窄，短期可能壓制估值。",
         "short_term_en": "A rising front end narrowing the spread can pressure valuations short term.",
         "long_term_zh": "長期需看實際利率與增長。",
-        "long_term_en": "Long-run analysis needs real rates and growth."
+        "long_term_en": "Long-run analysis needs real rates and growth.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -7061,7 +7189,9 @@
         "short_term_zh": "新增就業低於目標短期可能增加政策支持預期。",
         "short_term_en": "New jobs below target can raise policy-support expectations short term.",
         "long_term_zh": "長期需看就業質量與青年失業。",
-        "long_term_en": "Long-run analysis needs job quality and youth unemployment."
+        "long_term_en": "Long-run analysis needs job quality and youth unemployment.",
+        "data_zh": "歷史參考：可比較 2008 年金融危機、2020 年疫情衝擊與 2022 年利率上升期間的同類數據；本指標沒有統一門檻，請以原始機構的歷史序列、分項與同期比較判讀。",
+        "data_en": "Historical reference: compare the same indicator across the 2008 crisis, the 2020 pandemic shock, and the 2022 rate-rise period. This metric has no universal threshold; use the official historical series, components, and same-period comparisons."
       },
       "version": "1.0",
       "status": "active",
@@ -7938,7 +8068,9 @@
         "short_term_zh": "EPS 超預期短期可能支持股價；低於預期則相反。",
         "short_term_en": "An EPS beat can support the share price; a miss works in reverse.",
         "long_term_zh": "長期需看每股盈利增長是否被股本稀釋。",
-        "long_term_en": "Long-run analysis needs EPS growth and share dilution."
+        "long_term_en": "Long-run analysis needs EPS growth and share dilution.",
+        "data_zh": "歷史參考：可比較 2008 年、2020 年與 2022 年等不同周期；本指標沒有統一門檻，請以歷史區間、同業與現金流口徑判讀。",
+        "data_en": "Historical reference: compare the 2008, 2020, and 2022 cycles. This metric has no universal threshold; use historical ranges, peers, and cash-flow definitions."
       },
       "version": "1.0",
       "status": "active",
@@ -8298,7 +8430,9 @@
         "short_term_zh": "比率上升短期可能壓低 FCF；下降可能代表投資收縮。",
         "short_term_en": "A rising ratio can lower FCF short term; a decline can indicate investment contraction.",
         "long_term_zh": "長期需看增長回報與產能；高 Capex 不一定創造價值。",
-        "long_term_en": "Long-run analysis needs growth returns and capacity; high capex need not create value."
+        "long_term_en": "Long-run analysis needs growth returns and capacity; high capex need not create value.",
+        "data_zh": "歷史參考：可比較 2008 年、2020 年與 2022 年等不同周期；本指標沒有統一門檻，請以歷史區間、同業與現金流口徑判讀。",
+        "data_en": "Historical reference: compare the 2008, 2020, and 2022 cycles. This metric has no universal threshold; use historical ranges, peers, and cash-flow definitions."
       },
       "version": "1.0",
       "status": "active",
@@ -9810,7 +9944,9 @@
         "short_term_zh": "DPS 提高短期可能支持股息率；減少則相反。",
         "short_term_en": "Higher DPS can support dividend yield short term; a cut works in reverse.",
         "long_term_zh": "長期需看派息可持續性；借債派息不可持續。",
-        "long_term_en": "Long-run analysis needs payout sustainability; debt-funded dividends are not sustainable."
+        "long_term_en": "Long-run analysis needs payout sustainability; debt-funded dividends are not sustainable.",
+        "data_zh": "歷史參考：可比較 2008 年、2020 年與 2022 年等不同周期；本指標沒有統一門檻，請以歷史區間、同業與現金流口徑判讀。",
+        "data_en": "Historical reference: compare the 2008, 2020, and 2022 cycles. This metric has no universal threshold; use historical ranges, peers, and cash-flow definitions."
       },
       "version": "1.0",
       "status": "active",
@@ -10236,7 +10372,9 @@
         "short_term_zh": "治理分數改善短期可能降低治理折價；惡化則提高。",
         "short_term_en": "Improving governance scores can reduce a governance discount short term; worsening raises it.",
         "long_term_zh": "長期治理與資本成本、尾部風險相關；分數需定期更新。",
-        "long_term_en": "Long-run governance relates to capital expense and tail risk; scores need regular updates."
+        "long_term_en": "Long-run governance relates to capital expense and tail risk; scores need regular updates.",
+        "data_zh": "歷史參考：可比較 2008 年、2020 年與 2022 年等不同周期；本指標沒有統一門檻，請以歷史區間、同業與現金流口徑判讀。",
+        "data_en": "Historical reference: compare the 2008, 2020, and 2022 cycles. This metric has no universal threshold; use historical ranges, peers, and cash-flow definitions."
       },
       "version": "1.0",
       "status": "active",
@@ -11977,7 +12115,9 @@
         "short_term_zh": "O-Score 上升短期可能提高風險溢價；下降則改善。",
         "short_term_en": "A rising O-Score can raise risk premium short term; a decline improves it.",
         "long_term_zh": "長期需配合現金流與債務到期；模型不是違約的定論。",
-        "long_term_en": "Long-run analysis needs cash flow and maturities; the model is not a definitive default prediction."
+        "long_term_en": "Long-run analysis needs cash flow and maturities; the model is not a definitive default prediction.",
+        "data_zh": "歷史參考：可比較 2008 年、2020 年與 2022 年等不同周期；本指標沒有統一門檻，請以歷史區間、同業與現金流口徑判讀。",
+        "data_en": "Historical reference: compare the 2008, 2020, and 2022 cycles. This metric has no universal threshold; use historical ranges, peers, and cash-flow definitions."
       },
       "version": "1.0",
       "status": "active",
@@ -12284,7 +12424,9 @@
         "short_term_zh": "增速加快短期可能支持盈利預期；放緩則相反。",
         "short_term_en": "Accelerating growth can support earnings expectations; slowing works in reverse.",
         "long_term_zh": "長期需看可持續性與再投資；高增速可能來自低基期。",
-        "long_term_en": "Long-run analysis needs durability and reinvestment; high growth can come from a low base."
+        "long_term_en": "Long-run analysis needs durability and reinvestment; high growth can come from a low base.",
+        "data_zh": "歷史參考：可比較 2008 年、2020 年與 2022 年等不同周期；本指標沒有統一門檻，請以歷史區間、同業與現金流口徑判讀。",
+        "data_en": "Historical reference: compare the 2008, 2020, and 2022 cycles. This metric has no universal threshold; use historical ranges, peers, and cash-flow definitions."
       },
       "version": "1.0",
       "status": "active",
@@ -13616,7 +13758,9 @@
         "short_term_zh": "單季增速改善短期可能領先盈利預期；惡化則相反。",
         "short_term_en": "Improving single-quarter growth can lead earnings expectations; worsening works in reverse.",
         "long_term_zh": "長期需看季節性與可持續性；單季波動不應過度外推。",
-        "long_term_en": "Long-run analysis needs seasonality and durability; one quarter should not be overextrapolated."
+        "long_term_en": "Long-run analysis needs seasonality and durability; one quarter should not be overextrapolated.",
+        "data_zh": "歷史參考：可比較 2008 年、2020 年與 2022 年等不同周期；本指標沒有統一門檻，請以歷史區間、同業與現金流口徑判讀。",
+        "data_en": "Historical reference: compare the 2008, 2020, and 2022 cycles. This metric has no universal threshold; use historical ranges, peers, and cash-flow definitions."
       },
       "version": "1.0",
       "status": "active",
@@ -14133,7 +14277,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -14420,7 +14566,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -14506,7 +14654,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -14696,7 +14846,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -14887,7 +15039,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -14983,7 +15137,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -15078,7 +15234,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -15173,7 +15331,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -15461,7 +15621,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -15556,7 +15718,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -15651,7 +15815,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -15877,7 +16043,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -15994,7 +16162,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -16380,7 +16550,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -16687,7 +16859,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -16772,7 +16946,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -16878,7 +17054,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -16973,7 +17151,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -17057,7 +17237,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -17142,7 +17324,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -17237,7 +17421,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -17332,7 +17518,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -17427,7 +17615,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -17524,7 +17714,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -17714,7 +17906,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -17810,7 +18004,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -17906,7 +18102,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -18001,7 +18199,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -18096,7 +18296,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -18182,7 +18384,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -18277,7 +18481,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -18361,7 +18567,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -18456,7 +18664,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -18551,7 +18761,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -19243,7 +19455,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -19327,7 +19541,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -19423,7 +19639,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -19719,7 +19937,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -19815,7 +20035,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -19910,7 +20132,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -19995,7 +20219,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -20185,7 +20411,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -20471,7 +20699,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -20579,7 +20809,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -20674,7 +20906,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -20770,7 +21004,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -20865,7 +21101,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -20962,7 +21200,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -21058,7 +21298,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -21154,7 +21396,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -21440,7 +21684,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -21630,7 +21876,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -21810,7 +22058,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -21905,7 +22155,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -22012,7 +22264,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -22151,7 +22405,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -22246,7 +22502,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -22343,7 +22601,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -22472,7 +22732,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -22567,7 +22829,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -22662,7 +22926,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -22757,7 +23023,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -22897,7 +23165,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -23286,7 +23556,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -23383,7 +23655,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -23478,7 +23752,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -23584,7 +23860,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -23679,7 +23957,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -23775,7 +24055,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -23860,7 +24142,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -24052,7 +24336,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -24231,7 +24517,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -24410,7 +24698,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -24505,7 +24795,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -24600,7 +24892,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -24791,7 +25085,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -24886,7 +25182,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -25077,7 +25375,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -25161,7 +25461,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -25901,7 +26203,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -25987,7 +26291,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -26072,7 +26378,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -26167,7 +26475,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -26263,7 +26573,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -26359,7 +26671,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -26454,7 +26768,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -26540,7 +26856,9 @@
         "short_term_zh": "指標改善短期可能影響市場預期與估值；惡化則相反。",
         "short_term_en": "Improvement can affect expectations and valuation short term; deterioration works in reverse.",
         "long_term_zh": "長期需與同業、歷史區間、資本結構與現金流一併觀察。",
-        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run."
+        "long_term_en": "Compare with peers, history, capital structure, and cash flow over the long run.",
+        "data_zh": "歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。",
+        "data_en": "Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery. This metric has no universal threshold; use company reports, peers, and long-run ranges."
       },
       "key_terms": [
         {
@@ -27590,7 +27908,9 @@
         "short_term_zh": "EP 上升短期可能吸引價值排序資金；下降代表估值變貴或盈利下修。",
         "short_term_en": "A rising EP can attract value-screening capital; a decline means richer valuation or lower earnings.",
         "long_term_zh": "長期 EP 需與盈利質量及再投資回報一起看；高 EP 可能是價值陷阱。",
-        "long_term_en": "Long-run EP needs earnings quality and reinvestment returns; high EP can be a value trap."
+        "long_term_en": "Long-run EP needs earnings quality and reinvestment returns; high EP can be a value trap.",
+        "data_zh": "歷史參考：可比較 2000 年、2008 年、2020 年與 2022 年等市場周期；本指標沒有統一門檻，請以歷史區間、利率與風險溢價判讀。",
+        "data_en": "Historical reference: compare the 2000, 2008, 2020, and 2022 market cycles. This metric has no universal threshold; use historical ranges, rates, and risk premiums."
       },
       "version": "1.0",
       "status": "active",
@@ -30626,7 +30946,9 @@
         "short_term_zh": "寬度急速擴張短期可能伴隨突破；收縮則可能醞釀突破。",
         "short_term_en": "A rapid expansion can quickly accompany a breakout; contraction can set up a later breakout.",
         "long_term_zh": "長期寬度與波動率周期相關；低位不代表突破必然發生。",
-        "long_term_en": "Long-run width relates to volatility cycles; a low level does not guarantee a breakout."
+        "long_term_en": "Long-run width relates to volatility cycles; a low level does not guarantee a breakout.",
+        "data_zh": "歷史參考：可參考本指標的訊號解讀與 S&P 500／Nasdaq 歷史圖；本指標沒有統一門檻，請配合趨勢、波動與成交量判讀。",
+        "data_en": "Historical reference: use this indicator’s signal guide and the S&P 500 / Nasdaq historical charts; there is no universal threshold, so read it with trend, volatility, and volume."
       },
       "key_terms": [
         {
@@ -33576,7 +33898,9 @@
         "short_term_zh": "NATR 上升短期代表波動增加；下降代表波動收斂。",
         "short_term_en": "A rising NATR means higher short-term volatility; a decline means contraction.",
         "long_term_zh": "長期 NATR 有助於倉位大小控制；需留意趨勢與市場狀態。",
-        "long_term_en": "Long-run NATR helps position sizing; consider trend and market regime."
+        "long_term_en": "Long-run NATR helps position sizing; consider trend and market regime.",
+        "data_zh": "歷史參考：可參考本指標的訊號解讀與 S&P 500／Nasdaq 歷史圖；本指標沒有統一門檻，請配合趨勢、波動與成交量判讀。",
+        "data_en": "Historical reference: use this indicator’s signal guide and the S&P 500 / Nasdaq historical charts; there is no universal threshold, so read it with trend, volatility, and volume."
       },
       "version": "1.0",
       "status": "active",
@@ -34988,7 +35312,9 @@
         "short_term_zh": "TRIX 穿越零軸短期可能提供趨勢轉換訊號；變化率過快時需留意過度延伸。",
         "short_term_en": "A TRIX zero-line cross can signal a trend change; rapid changes need caution for overextension.",
         "long_term_zh": "三重平滑可過濾短期噪音，適合中期趨勢，但訊號較慢。",
-        "long_term_en": "Triple smoothing filters short-term noise and suits medium-term trends, at the expense of slower signals."
+        "long_term_en": "Triple smoothing filters short-term noise and suits medium-term trends, at the expense of slower signals.",
+        "data_zh": "歷史參考：可參考本指標的訊號解讀與 S&P 500／Nasdaq 歷史圖；本指標沒有統一門檻，請配合趨勢、波動與成交量判讀。",
+        "data_en": "Historical reference: use this indicator’s signal guide and the S&P 500 / Nasdaq historical charts; there is no universal threshold, so read it with trend, volatility, and volume."
       },
       "version": "1.0",
       "status": "active",

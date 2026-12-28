@@ -125,6 +125,8 @@ class InterpretationSpec(BaseModel):
     short_term_en: str = ""
     long_term_zh: str = ""
     long_term_en: str = ""
+    data_zh: str = ""
+    data_en: str = ""
 
 
 class Indicator(BaseModel):

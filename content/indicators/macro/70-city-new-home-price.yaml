@@ -25,6 +25,9 @@ inputs:
   required: true
   step: any
   input_mode: decimal
+  note_zh: 70 個大中城市當月新建商品住宅銷售價格指數；以某年某月為基期（通常為 100），由國家統計局按月公布。
+  note_en: The current-month 70-city new-home sales price index; the base period is usually 100 and the index is published
+    monthly by the National Bureau of Statistics.
 - key: base_index
   label_zh: 基期指數
   label_en: Base index
@@ -34,13 +37,22 @@ inputs:
   required: true
   step: any
   input_mode: decimal
+  note_zh: 用來比較的基期指數；若計同比，填入去年同月；若計定基，填入固定基期月份。
+  note_en: The comparison base index; use the same month last year for year-over-year change, or the fixed base period for
+    a fixed-base comparison.
 formula:
   expression: (current_index / base_index - 1) * 100
   latex: (current\_index  \div  base\_index - 1)  \times  100
-  logic_desc_zh: 以本期指數除以基期，減一後乘以 100。
-  logic_desc_en: Divide current by base index, subtract one, and multiply by 100.
+  logic_desc_zh: 以 70 大中城市當月新建商品住宅價格指數（current_index）除以基期指數（base_index），減一後乘以 100，得到相對基期的變動率；若 base_index 使用去年同月，結果即同比變動率。
+  logic_desc_en: Divide the current 70-city new-home price index (current_index) by the base index (base_index), subtract
+    one, and multiply by 100 to obtain the change from the base; if the base is the same month last year, the result is the
+    year-over-year change.
   edge_cases_zh: 基期不可為零；需注意城市層級與統計口徑。
   edge_cases_en: Base must not be zero; watch city segments and coverage changes.
+  lhs_zh: 新房價格變動率
+  lhs_en: New home price change
+  output_note_zh: 輸出是相對基期的百分比變化，不是房價水準。
+  output_note_en: The output is the percentage change from the base, not the price level.
 output:
   unit: percent
   precision: 2
@@ -67,6 +79,13 @@ interpretation:
   short_term_en: House prices turning positive can support the property chain and wealth effects short term.
   long_term_zh: 長期需看人口、收入與庫存。
   long_term_en: Long-run analysis needs population, income, and inventory.
+  data_zh: 歷史參考：2021 年 9 月，70 城新房價格環比上漲城市 27 個、下跌 36 個、持平 7 個；2022 年 1 月，一線城市新房價格環比由上月 -0.1% 轉為 +0.6%，二線由 -0.3% 轉為 +0.1%。2025
+    年 12 月，70 城新房價格環比總體下降、同比降幅擴大，一線環比跌幅收窄，二線與三線同比分別約 -2.5% 與 -3.7%。資料來源：國家統計局。
+  data_en: 'Historical reference: in September 2021, 27 of 70 cities had higher month-on-month new-home prices, 36 lower and
+    7 unchanged; in January 2022, first-line month-on-month prices moved from -0.1% to +0.6%, while second-line moved from
+    -0.3% to +0.1%. In December 2025, 70-city new-home prices fell month on month with a wider year-on-year decline; first-line
+    declines narrowed while second- and third-line year-on-year changes were about -2.5% and -3.7%. Source: National Bureau
+    of Statistics.'
 version: '1.0'
 status: active
 key_terms:

@@ -69,6 +69,9 @@ interpretation:
   short_term_en: Improvement can affect expectations and valuation short term; deterioration works in reverse.
   long_term_zh: 長期需與同業、歷史區間、資本結構與現金流一併觀察。
   long_term_en: Compare with peers, history, capital structure, and cash flow over the long run.
+  data_zh: 歷史參考：可比較 2020–2022 年疫情、2022–2023 年去庫存與 2024–2025 年復甦期間；本指標沒有統一門檻，請以公司年報、同業與長期區間判讀。
+  data_en: 'Historical reference: compare the 2020–2022 pandemic, the 2022–2023 destocking period, and the 2024–2025 recovery.
+    This metric has no universal threshold; use company reports, peers, and long-run ranges.'
 key_terms:
 - term: Replacement rate
   label_zh: 置換率

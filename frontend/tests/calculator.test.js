@@ -150,6 +150,18 @@ check('every indicator formula produces a finite result for sample inputs', () =
   });
 });
 
+check('explains formula factors and shows the 70-city historical data reference', () => {
+  const item = indicators.find((indicator) => indicator.id === 'macro-70-city-new-home-price');
+  const html = FM.components.formulaView.renderHtml(item);
+  assert.match(html, /formula-variables/);
+  assert.match(html, /current_index/);
+  assert.match(html, /base_index/);
+  assert.match(html, /新房價格變動率/);
+  assert.match(html, /70 個大中城市/);
+  assert.match(html, /70 個大中城市當月新建商品住宅銷售價格指數/);
+  assert.match(item.interpretation.data_zh, /2021 年 9 月/);
+});
+
 check('explains the API calculation source in the result panel', () => {
   const indicator = {
     title_zh: 'ROE · 淨資產收益率',

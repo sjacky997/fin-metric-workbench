@@ -93,10 +93,10 @@
     var pro = byId('sector-professional-count');
     var gen = byId('sector-general-count');
     if (pro) {
-      pro.textContent = t('共 ' + professional.length + ' 個', professional.length + (professional.length === 1 ? ' metric' : ' metrics'));
+      pro.textContent = t('共 ' + professional.length + ' 個指標', professional.length + (professional.length === 1 ? ' indicator' : ' indicators'));
     }
     if (gen) {
-      gen.textContent = t('共 ' + general.length + ' 個', general.length + (general.length === 1 ? ' metric' : ' metrics'));
+      gen.textContent = t('共 ' + general.length + ' 個指標', general.length + (general.length === 1 ? ' indicator' : ' indicators'));
     }
   }
 

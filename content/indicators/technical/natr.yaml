@@ -70,6 +70,9 @@ interpretation:
   short_term_en: A rising NATR means higher short-term volatility; a decline means contraction.
   long_term_zh: 長期 NATR 有助於倉位大小控制；需留意趨勢與市場狀態。
   long_term_en: Long-run NATR helps position sizing; consider trend and market regime.
+  data_zh: 歷史參考：可參考本指標的訊號解讀與 S&P 500／Nasdaq 歷史圖；本指標沒有統一門檻，請配合趨勢、波動與成交量判讀。
+  data_en: 'Historical reference: use this indicator’s signal guide and the S&P 500 / Nasdaq historical charts; there is no
+    universal threshold, so read it with trend, volatility, and volume.'
 version: '1.0'
 status: active
 key_terms:

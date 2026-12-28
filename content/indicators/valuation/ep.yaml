@@ -70,6 +70,9 @@ interpretation:
   short_term_en: A rising EP can attract value-screening capital; a decline means richer valuation or lower earnings.
   long_term_zh: 長期 EP 需與盈利質量及再投資回報一起看；高 EP 可能是價值陷阱。
   long_term_en: Long-run EP needs earnings quality and reinvestment returns; high EP can be a value trap.
+  data_zh: 歷史參考：可比較 2000 年、2008 年、2020 年與 2022 年等市場周期；本指標沒有統一門檻，請以歷史區間、利率與風險溢價判讀。
+  data_en: 'Historical reference: compare the 2000, 2008, 2020, and 2022 market cycles. This metric has no universal threshold;
+    use historical ranges, rates, and risk premiums.'
 version: '1.0'
 status: active
 key_terms:

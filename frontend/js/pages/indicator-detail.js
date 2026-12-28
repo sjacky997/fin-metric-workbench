@@ -314,7 +314,8 @@
     var standard = language === 'en' ? interpretation.standard_en : interpretation.standard_zh;
     var shortTerm = language === 'en' ? interpretation.short_term_en : interpretation.short_term_zh;
     var longTerm = language === 'en' ? interpretation.long_term_en : interpretation.long_term_zh;
-    if (!standard && !shortTerm && !longTerm) {
+    var dataReference = language === 'en' ? interpretation.data_en : interpretation.data_zh;
+    if (!standard && !shortTerm && !longTerm && !dataReference) {
       return '';
     }
     return '' +
@@ -326,6 +327,7 @@
           '</div>' +
         '</div>' +
         (standard ? '<p class="interpretation-text">' + esc(standard) + '</p>' : '') +
+        (dataReference ? '<div class="data-reference"><h3>' + esc(t('歷史數據參考', 'Historical data reference')) + '</h3><p>' + esc(dataReference) + '</p></div>' : '') +
         '<div class="impact-grid">' +
           (shortTerm ? '<div class="impact-card impact-card--short"><h3>' + esc(t('短期影響', 'Short-term impact')) + '</h3><p>' + esc(shortTerm) + '</p></div>' : '') +
           (longTerm ? '<div class="impact-card impact-card--long"><h3>' + esc(t('長期影響', 'Long-term impact')) + '</h3><p>' + esc(longTerm) + '</p></div>' : '') +

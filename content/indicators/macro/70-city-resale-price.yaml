@@ -26,6 +26,8 @@ inputs:
   required: true
   step: any
   input_mode: decimal
+  note_zh: 70 個大中城市當月二手住宅銷售價格指數；由國家統計局按月公布。
+  note_en: The current-month 70-city resale housing price index, published monthly by the National Bureau of Statistics.
 - key: base_index
   label_zh: 基期指數
   label_en: Base index
@@ -35,13 +37,22 @@ inputs:
   required: true
   step: any
   input_mode: decimal
+  note_zh: 用來比較的基期指數；若計同比，填入去年同月；若計定基，填入固定基期月份。
+  note_en: The comparison base index; use the same month last year for year-over-year change, or the fixed base period for
+    a fixed-base comparison.
 formula:
   expression: (current_index / base_index - 1) * 100
   latex: (current\_index  \div  base\_index - 1)  \times  100
-  logic_desc_zh: 以本期指數除以基期，減一後乘以 100。
-  logic_desc_en: Divide current by base index, subtract one, and multiply by 100.
+  logic_desc_zh: 以 70 大中城市當月二手房價格指數（current_index）除以基期指數（base_index），減一後乘以 100，得到相對基期的變動率；若 base_index 使用去年同月，結果即同比變動率。
+  logic_desc_en: Divide the current 70-city resale price index (current_index) by the base index (base_index), subtract one,
+    and multiply by 100 to obtain the change from the base; if the base is the same month last year, the result is the year-over-year
+    change.
   edge_cases_zh: 基期不可為零；需注意城市與統計口徑。
   edge_cases_en: Base must not be zero; watch city coverage.
+  lhs_zh: 二手房價格變動率
+  lhs_en: Resale price change
+  output_note_zh: 輸出是相對基期的百分比變化，不是二手房價格水準。
+  output_note_en: The output is the percentage change from the base, not the resale price level.
 output:
   unit: percent
   precision: 2
@@ -68,6 +79,10 @@ interpretation:
   short_term_en: Resale prices turning positive can improve purchase expectations short term.
   long_term_zh: 長期需看人口與房價收入比。
   long_term_en: Long-run analysis needs population and price-to-income ratios.
+  data_zh: 歷史參考：2021 年 9 月，70 城二手房價格環比下跌城市超過 7 成；2025 年 12 月，70 城二手房價格環比總體下降。歷史上二手房價格通常比新房價格更早反映需求轉弱。資料來源：國家統計局。
+  data_en: 'Historical reference: in September 2021, more than 70% of the 70 cities had lower month-on-month resale prices;
+    in December 2025, resale prices fell overall on a month-on-month basis. Resale prices have historically turned softer
+    earlier than new-home prices. Source: National Bureau of Statistics.'
 version: '1.0'
 status: active
 key_terms:

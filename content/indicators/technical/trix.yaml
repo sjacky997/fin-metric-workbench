@@ -71,6 +71,9 @@ interpretation:
   short_term_en: A TRIX zero-line cross can signal a trend change; rapid changes need caution for overextension.
   long_term_zh: 三重平滑可過濾短期噪音，適合中期趨勢，但訊號較慢。
   long_term_en: Triple smoothing filters short-term noise and suits medium-term trends, at the expense of slower signals.
+  data_zh: 歷史參考：可參考本指標的訊號解讀與 S&P 500／Nasdaq 歷史圖；本指標沒有統一門檻，請配合趨勢、波動與成交量判讀。
+  data_en: 'Historical reference: use this indicator’s signal guide and the S&P 500 / Nasdaq historical charts; there is no
+    universal threshold, so read it with trend, volatility, and volume.'
 version: '1.0'
 status: active
 key_terms:

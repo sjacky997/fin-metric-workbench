@@ -157,6 +157,9 @@ interpretation:
   short_term_en: A rising O-Score can raise risk premium short term; a decline improves it.
   long_term_zh: 長期需配合現金流與債務到期；模型不是違約的定論。
   long_term_en: Long-run analysis needs cash flow and maturities; the model is not a definitive default prediction.
+  data_zh: 歷史參考：可比較 2008 年、2020 年與 2022 年等不同周期；本指標沒有統一門檻，請以歷史區間、同業與現金流口徑判讀。
+  data_en: 'Historical reference: compare the 2008, 2020, and 2022 cycles. This metric has no universal threshold; use historical
+    ranges, peers, and cash-flow definitions.'
 version: '1.0'
 status: active
 key_terms:
