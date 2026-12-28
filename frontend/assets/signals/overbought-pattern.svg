@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 280" class="signal-pattern-svg">
+<rect width="100%" height="100%" rx="14" fill="#f8fcfb"/>
+<style>text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;fill:#24312d}.title{font-size:16px;font-weight:800}.label{font-size:11px;fill:#4c5f59}.small{font-size:10px;fill:#73827d}</style>
+<text x="28" y="32" class="title">超買／超賣 · Overbought / oversold</text>
+
+<rect x="40" y="64" width="540" height="130" rx="8" fill="#fff" stroke="#dfe9e5"/>
+<rect x="40" y="64" width="540" height="28" fill="#fff1ed"/>
+<rect x="40" y="166" width="540" height="28" fill="#eefaf6"/>
+<line x1="40" y1="92" x2="580" y2="92" stroke="#e07a5f" stroke-dasharray="5 4"/>
+<line x1="40" y1="166" x2="580" y2="166" stroke="#0f766e" stroke-dasharray="5 4"/>
+<text x="48" y="83" class="small" fill="#b65337">70 · 超買 Overbought</text>
+<text x="48" y="187" class="small" fill="#0f766e">30 · 超賣 Oversold</text>
+<path d="M40 135 C120 110 180 80 230 108 C280 136 320 170 370 142 C430 110 470 75 580 98" fill="none" stroke="#7c3aed" stroke-width="3"/>
+<text x="40" y="228" class="label">RSI = 50 為多空分界；> 70 偏超買，&lt; 30 偏超賣。</text>
+
+<text x="28" y="260" class="small">示意圖：震盪指標的固定閾值與中線判讀。</text>
+</svg>

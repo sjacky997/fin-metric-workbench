@@ -5,6 +5,8 @@
 'use strict';
 
 const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
 const { setup, createHarness } = require('./test-env');
 
 const FM = setup([
@@ -176,6 +178,22 @@ check('renders explanatory diagrams for every technical indicator', () => {
     assert.match(html, /diagram-caption/);
   });
   assert.strictEqual(FM.components.indicatorDiagram.renderHtml(indicators.find((item) => item.id === 'macro-cpi')), '');
+});
+
+check('every signal guide has a pattern diagram and a historical data chart', () => {
+  const assets = new Set();
+  indicators.forEach((indicator) => {
+    (indicator.signal_guide || []).forEach((section) => {
+      assets.add(section.visual || 'trend');
+    });
+  });
+  assert.strictEqual(assets.size, 13);
+  assets.forEach((visual) => {
+    ['pattern', 'history'].forEach((kind) => {
+      const file = path.join(__dirname, '..', 'assets', 'signals', visual + '-' + kind + '.svg');
+      assert.ok(fs.existsSync(file), 'missing signal asset: ' + file);
+    });
+  });
 });
 
 check('every indicator has bilingual judgement guidance', () => {

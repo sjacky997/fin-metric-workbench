@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 280" class="signal-pattern-svg">
+<rect width="100%" height="100%" rx="14" fill="#f8fcfb"/>
+<style>text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;fill:#24312d}.title{font-size:16px;font-weight:800}.label{font-size:11px;fill:#4c5f59}.small{font-size:10px;fill:#73827d}</style>
+<text x="28" y="32" class="title">區間 · Range (CHOP)</text>
+
+<rect x="60" y="90" width="500" height="100" rx="8" fill="#fff" stroke="#dfe9e5"/>
+<path d="M60 150 C110 100 160 190 210 140 C260 95 310 180 360 145 C410 110 460 160 560 122" fill="none" stroke="#7c3aed" stroke-width="3"/>
+<text x="70" y="80" class="small" fill="#0f766e">CHOP &gt; 61.8：區間震盪</text>
+<text x="70" y="218" class="label">區間環境適合均值回歸；突破才考慮順勢。</text>
+
+<text x="28" y="260" class="small">示意圖：價格在區間內反覆，CHOP 偏高。</text>
+</svg>

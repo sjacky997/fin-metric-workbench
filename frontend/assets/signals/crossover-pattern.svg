@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 280" class="signal-pattern-svg">
+<rect width="100%" height="100%" rx="14" fill="#f8fcfb"/>
+<style>text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;fill:#24312d}.title{font-size:16px;font-weight:800}.label{font-size:11px;fill:#4c5f59}.small{font-size:10px;fill:#73827d}</style>
+<text x="28" y="32" class="title">均線金叉／死叉 · Golden / Death cross</text>
+
+<rect x="30" y="72" width="265" height="130" rx="10" fill="#ffffff" stroke="#dfe9e5"/>
+<rect x="325" y="72" width="265" height="130" rx="10" fill="#ffffff" stroke="#dfe9e5"/>
+<text x="48" y="94" class="label" fill="#0f766e">金叉 Golden cross</text>
+<text x="343" y="94" class="label" fill="#a45a00">死叉 Death cross</text>
+<path d="M50 180 C95 176 120 156 145 146 C175 135 195 145 235 168" fill="none" stroke="#0f766e" stroke-width="4"/>
+<path d="M50 166 C100 166 130 158 150 152 C180 144 210 148 235 154" fill="none" stroke="#d97706" stroke-width="4"/>
+<path d="M345 150 C390 146 415 128 440 124 C470 120 495 134 535 162" fill="none" stroke="#0f766e" stroke-width="4"/>
+<path d="M345 154 C395 150 425 138 450 132 C480 126 510 132 535 144" fill="none" stroke="#d97706" stroke-width="4"/>
+<circle cx="155" cy="151" r="6" fill="#e8f7f2" stroke="#0f766e" stroke-width="3"/>
+<circle cx="458" cy="131" r="6" fill="#fff4e8" stroke="#d97706" stroke-width="3"/>
+<text x="50" y="218" class="small">短期均線上穿長期均線，趨勢轉強</text>
+<text x="345" y="218" class="small">短期均線下穿長期均線，趨勢轉弱</text>
+
+<text x="28" y="260" class="small">示意圖：左為金叉，右為死叉；兩條均線的交叉位置與方向，並非實際價格。</text>
+</svg>

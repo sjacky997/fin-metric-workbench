@@ -1072,3 +1072,46 @@
     margin-left: 60px;
   }
 }
+
+.signal-art {
+  margin: 12px 0 14px;
+}
+
+.signal-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line, #dfe7e4);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.signal-art--pattern img {
+  max-width: 620px;
+}
+
+.signal-art--history img {
+  max-width: 760px;
+}
+
+.signal-art figcaption {
+  margin-top: 5px;
+  color: var(--ink-muted, #6f8079);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.signal-section {
+  padding-top: 4px;
+}
+
+.signal-section + .signal-section {
+  padding-top: 18px;
+  border-top: 1px solid var(--line, #dfe7e4);
+}
+
+@media (max-width: 640px) {
+  .signal-art {
+    margin: 10px 0 12px;
+  }
+}

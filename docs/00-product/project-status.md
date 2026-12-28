@@ -25,7 +25,7 @@
 - 白名單公式求值：前端 JavaScript 與後端 Python 各一份。
 - FastAPI API、CORS、案例與回饋端點。
 - 後端同時提供 API 與靜態前端，預設同源 `/api/v1`。
-- 前端 31 項測試、後端 29 項測試與內容驗證。
+- 前端 32 項測試、後端 29 項測試與內容驗證。
 - Apache License 2.0（Copyright 2026 sjacky997）。
 - 本地測試預設埠：`8001`。
 

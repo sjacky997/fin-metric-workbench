@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 280" class="signal-pattern-svg">
+<rect width="100%" height="100%" rx="14" fill="#f8fcfb"/>
+<style>text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;fill:#24312d}.title{font-size:16px;font-weight:800}.label{font-size:11px;fill:#4c5f59}.small{font-size:10px;fill:#73827d}</style>
+<text x="28" y="32" class="title">趨勢 · Trend (ADX)</text>
+
+<path d="M50 200 C120 180 180 150 240 165 C310 180 360 100 450 90 C510 82 540 70 570 60" fill="none" stroke="#24312d" stroke-width="4"/>
+<rect x="40" y="78" width="110" height="28" rx="14" fill="#eefaf6"/>
+<text x="52" y="97" class="small" fill="#0f766e">ADX &gt; 25：趨勢明確</text>
+<text x="40" y="232" class="label">ADX 自高位回落 → 趨勢減弱；方向由 +DI/−DI 確認。</text>
+
+<text x="28" y="260" class="small">示意圖：趨勢環境中 ADX 的讀法。</text>
+</svg>

@@ -428,6 +428,24 @@
       }).join('') + '</ul></div>';
   }
 
+  function signalFigure(visual, kind, title) {
+    var language = state.get().lang;
+    var isPattern = kind === 'pattern';
+    var alt = isPattern
+      ? (language === 'en' ? 'Illustrative signal diagram' : '訊號示意圖')
+      : (language === 'en' ? 'Historical market data chart' : '歷史市場數據圖');
+    var caption = isPattern
+      ? (language === 'en' ? 'Pattern illustration (not actual price data)' : '訊號示意圖（非實際價格數據）')
+      : (language === 'en'
+        ? 'Historical data example: S&P 500/Nasdaq; source: Yahoo Finance. For context only.'
+        : '歷史數據示例：S&P 500／Nasdaq；資料來源：Yahoo Finance。僅供理解。');
+    return '<figure class="signal-art signal-art--' + kind + '">' +
+      '<img src="assets/signals/' + esc(visual) + '-' + kind + '.svg?v=20261228-13" alt="' +
+      esc(alt + ' · ' + title) + '" loading="lazy">' +
+      '<figcaption>' + esc(caption) + '</figcaption>' +
+      '</figure>';
+  }
+
   function signalsHtml(item) {
     var sections = item && item.signal_guide;
     if (!sections || !sections.length) {
@@ -449,7 +467,10 @@
         }).join('');
         return '<div class="signal-section">' +
           '<div class="signal-section__head">' + signalIcon(section.visual) + '<h3>' + esc(title) + '</h3></div>' +
-          '<ul>' + points + '</ul>' + signalExamplesHtml(section.visual) +
+          signalFigure(section.visual, 'pattern', title) +
+          '<ul>' + points + '</ul>' +
+          signalFigure(section.visual, 'history', title) +
+          signalExamplesHtml(section.visual) +
           '</div>';
       }).join('') +
       '</section>';

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 280" class="signal-pattern-svg">
+<rect width="100%" height="100%" rx="14" fill="#f8fcfb"/>
+<style>text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;fill:#24312d}.title{font-size:16px;font-weight:800}.label{font-size:11px;fill:#4c5f59}.small{font-size:10px;fill:#73827d}</style>
+<text x="28" y="32" class="title">通道 · Channel</text>
+
+<path d="M40 80 C130 110 200 90 280 120 C370 150 450 115 580 150" fill="none" stroke="#9fb8b1" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M40 190 C130 220 200 200 280 230 C370 255 450 220 580 245" fill="none" stroke="#9fb8b1" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M40 140 C130 165 200 145 280 175 C370 205 450 165 580 200" fill="none" stroke="#24312d" stroke-width="4"/>
+<text x="50" y="70" class="small">上軌 Upper</text>
+<text x="50" y="264" class="small">下軌 Lower</text>
+
+<text x="28" y="260" class="small">示意圖：價格沿通道運行；突破上下軌才是訊號。</text>
+</svg>
