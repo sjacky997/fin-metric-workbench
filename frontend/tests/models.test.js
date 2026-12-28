@@ -1,0 +1,52 @@
+/*
+ * Quantitative model library tests. Run with: node tests/models.test.js
+ */
+'use strict';
+
+const assert = require('assert');
+const { setup, createHarness } = require('./test-env');
+
+const FM = setup(['js/data/fallback.js', 'js/data/models.js']);
+const { check, done } = createHarness();
+const models = global.FM_MODELS;
+
+console.log('models');
+
+check('loads the five quantitative models in order', () => {
+  assert.strictEqual(models.length, 5);
+  assert.deepStrictEqual(models.map((item) => item.id), [
+    'model-morningstar-quantitative-economic-moat',
+    'model-sp-economic-moat-index',
+    'model-guolian-competitive-barrier-framework',
+    'model-porter-five-forces-quantitative',
+    'model-moat-long-term-quality-label'
+  ]);
+});
+
+check('every model has bilingual summaries and references', () => {
+  models.forEach((item) => {
+    ['name_zh', 'name_en', 'provider_zh', 'provider_en', 'output_zh', 'output_en', 'summary_zh', 'summary_en', 'methodology_zh', 'methodology_en', 'training_label_zh', 'training_label_en'].forEach((field) => {
+      assert.ok(item[field], item.id + ' missing ' + field);
+    });
+    assert.ok(Array.isArray(item.dimensions) && item.dimensions.length >= 3, item.id + ' needs dimensions');
+    assert.ok(Array.isArray(item.references) && item.references.length, item.id + ' needs references');
+  });
+});
+
+check('the moat-label model requires training-time labels', () => {
+  const item = models.find((entry) => entry.id === 'model-moat-long-term-quality-label');
+  assert.match(item.summary_zh, /訓練時/);
+  assert.match(item.training_label_zh, /訓練時/);
+  assert.match(item.training_label_zh, /事後/);
+});
+
+check('related indicator links resolve to the catalogue', () => {
+  const ids = new Set(global.FM_FALLBACK_DATA.indicators.map((item) => item.id));
+  models.forEach((item) => {
+    (item.related_indicators || []).forEach((id) => {
+      assert.ok(ids.has(id), item.id + ' links unknown indicator ' + id);
+    });
+  });
+});
+
+done('models');

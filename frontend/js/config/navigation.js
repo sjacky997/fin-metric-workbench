@@ -64,6 +64,7 @@
   var headerLinks = [
     { id: 'home', href: 'index.html', label_zh: '首頁', label_en: 'Home' },
     { id: 'technical', href: 'technical.html', label_zh: '技術分析', label_en: 'Technical analysis', feature: 'technical' },
+    { id: 'models', href: 'models.html', label_zh: '模型', label_en: 'Models' },
     { id: 'search', href: 'search.html', label_zh: '搜尋', label_en: 'Search' },
     { id: 'cases', href: 'cases.html', label_zh: '案例庫', label_en: 'Cases' },
     { id: 'feedback', href: 'feedback.html', label_zh: '意見反饋', label_en: 'Feedback' }
@@ -77,6 +78,7 @@
     sector: 'sector.html',
     valuation: 'valuation.html',
     technical: 'technical.html',
+    models: 'models.html',
     search: 'search.html',
     cases: 'cases.html',
     feedback: 'feedback.html',
@@ -91,6 +93,7 @@
     sector: { zh: '行業板塊', en: 'Sector' },
     valuation: { zh: '估值與市場', en: 'Valuation & market' },
     technical: { zh: '技術分析', en: 'Technical analysis' },
+    models: { zh: '量化模型', en: 'Models' },
     search: { zh: '搜尋與篩選', en: 'Search' },
     cases: { zh: '案例庫', en: 'Cases' },
     feedback: { zh: '意見反饋', en: 'Feedback' },

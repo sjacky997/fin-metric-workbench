@@ -1,0 +1,55 @@
+id: model-sp-economic-moat-index
+slug: sp-economic-moat-index
+order: 2
+name_zh: S&P Economic Moat Index
+name_en: S&P Economic Moat Index
+provider_zh: S&P Dow Jones Indices
+provider_en: S&P Dow Jones Indices
+category_zh: 經濟護城河指數
+category_en: Economic moat index
+output_zh: 50 檔等權重成分股
+output_en: 50 equal-weighted constituents
+summary_zh: S&P 500 Economic Moat Index 從 S&P 500 中選出 50 檔具可持續競爭優勢的公司，等權重配置；方法以持續高毛利率、持續 ROIC 與市場份額分數為核心。
+summary_en: The S&P 500 Economic Moat Index selects 50 companies from the S&P 500 with sustainable competitive advantages and equal-weights them, using sustained high gross margin, sustained ROIC, and market-share scores.
+methodology_zh: 從 S&P 500 中排除 Real Estate 後，以多個互補的量化指標篩選：持續高毛利率、持續投入資本回報率、市場份額分數等；選出目標 50 檔並等權重。這是純量化選股指數，不是分析師個股評級。
+methodology_en: Starting from the S&P 500 excluding Real Estate, the index screens with complementary quantitative measures such as sustained high gross margin, sustained return on invested capital, and market-share scores; it selects a target of 50 stocks and equal-weights them. It is a purely quantitative index, not analyst stock ratings.
+dimensions:
+  - name_zh: 持續高毛利率
+    name_en: Sustained high gross margin
+    detail_zh: 毛利率在多年期間維持較高水準，反映定價力與競爭優勢。
+    detail_en: Gross margin remains high over multiple years, reflecting pricing power and competitive advantage.
+  - name_zh: 持續 ROIC
+    name_en: Sustained ROIC
+    detail_zh: 投入資本回報率在多年期間維持高於同業，反映資本效率。
+    detail_en: Return on invested capital remains above peers over multiple years, reflecting capital efficiency.
+  - name_zh: 市場份額分數
+    name_en: Market-share score
+    detail_zh: 以市場份額的規模與穩定度衡量產業地位。
+    detail_en: Market-share level and stability gauge industry position.
+  - name_zh: 產業排除
+    name_en: Sector exclusion
+    detail_zh: 指數方法排除 Real Estate 產業，避免地產循環主導選股。
+    detail_en: The methodology excludes Real Estate to avoid property-cycle dominance.
+rating_zh: 這是策略指數，不是個股評分；成分與權重依指數方法定期調整，不能直接當成公司護城河評級。
+rating_en: This is a strategy index, not a stock score; constituents and weights are rebalanced under index rules and are not a direct company moat rating.
+usage_zh: 可用於觀察護城河風格、作為長期質量因子基準，或與主動護城河選股比較。
+usage_en: Useful for monitoring the moat style, as a long-term quality benchmark, or to compare with active moat strategies.
+limitations_zh: 僅覆蓋 S&P 500 且排除地產；50 檔等權重會有規模與產業暴露；指數表現不等於個別公司護城河。
+limitations_en: Covers only the S&P 500 and excludes Real Estate; 50 equal-weighted names create size and sector exposures; index performance is not an individual moat rating.
+training_label_zh: 若用來建立特徵或基準，需固定回溯期、財報口徑與成分股生效日，避免用未來成分或未來財報。
+training_label_en: If used for features or benchmarks, fix lookback windows, accounting basis, and constituent effective dates; avoid future constituents or future financials.
+related_indicators:
+  - general-roic
+  - general-gross-margin
+  - valuation-pe
+tags:
+  - 護城河
+  - S&P
+  - 量化指數
+references:
+  - label_zh: S&P 500 Economic Moat Indices 方法論
+    label_en: S&P 500 Economic Moat Indices methodology
+    url: https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-500-econ-moat-indices.pdf
+  - label_zh: S&P DJI 經濟護城河量化研究
+    label_en: S&P DJI research on identifying economic moats
+    url: https://www.spglobal.com/spdji/en/documents/research/research-a-systematic-approach-for-identifying-companies-with-economic-moats.pdf

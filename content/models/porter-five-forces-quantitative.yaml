@@ -1,0 +1,56 @@
+id: model-porter-five-forces-quantitative
+slug: porter-five-forces-quantitative
+order: 4
+name_zh: 波特五力量化
+name_en: Quantitative Porter's Five Forces
+provider_zh: 學術量化框架
+provider_en: Academic quantitative framework
+category_zh: 產業競爭結構
+category_en: Industry competition
+output_zh: 五力分數與綜合競爭力
+output_en: Five-force scores and composite competitiveness
+summary_zh: 把波特五力的五個維度各自拆成數個可量化指標，用財務與市場數據衡量企業競爭力，減少純文字分析的任意性。
+summary_en: Splits each Porter's Five Forces dimension into measurable indicators and uses financial and market data to quantify competitiveness, reducing arbitrary narrative analysis.
+methodology_zh: 五個維度為供應商議價力、買方議價力、新進入者威脅、替代品威脅與現有競爭者對抗；每個維度設計多個可量化指標，標準化後加權，輸出各力強度與綜合競爭力。權重與指標選擇需依研究設定。
+methodology_en: The five dimensions are supplier power, buyer power, threat of new entrants, threat of substitutes, and rivalry; each is represented by multiple objective indicators, normalised and weighted to produce force scores and a composite. Indicator and weight choices depend on the research design.
+dimensions:
+  - name_zh: 供應商議價力
+    name_en: Supplier power
+    detail_zh: 供應集中度、轉換難度、原料差異化等。
+    detail_en: Supplier concentration, switching burden, and input differentiation.
+  - name_zh: 買方議價力
+    name_en: Buyer power
+    detail_zh: 客戶集中度、客戶轉換成本、價格敏感度等。
+    detail_en: Customer concentration, switching expense, and price sensitivity.
+  - name_zh: 新進入者威脅
+    name_en: Threat of new entrants
+    detail_zh: 資本門檻、牌照、規模經濟與分銷渠道。
+    detail_en: Capital barriers, licences, scale economies, and distribution.
+  - name_zh: 替代品威脅
+    name_en: Threat of substitutes
+    detail_zh: 替代品價格、性能與客戶採用難度。
+    detail_en: Substitute pricing, performance, and adoption difficulty.
+  - name_zh: 現有競爭者對抗
+    name_en: Rivalry among existing competitors
+    detail_zh: 產業集中度、產能、價格戰與退出壁壘。
+    detail_en: Industry concentration, capacity, price competition, and exit barriers.
+rating_zh: 目前文獻多為研究型框架，沒有單一官方分數；本頁不指定固定權重，避免把產業差異強行合併。
+rating_en: Most work is research-framework based with no single official score; this page does not impose fixed weights, avoiding forced comparability across industries.
+usage_zh: 用於產業對比、競爭結構標籤與護城河模型的特徵工程；適合先按行業分組，再標準化。
+usage_en: Use for industry comparison, competitive-structure labels, and moat feature engineering; group by industry first, then normalise.
+limitations_zh: 指標選擇與權重含主觀判斷；公開財報未必能捕捉供應商或客戶議價力；產業分類變化會影響結果。
+limitations_en: Indicator and weight choices involve judgement; public financials may not capture supplier or buyer power; industry classifications can change.
+training_label_zh: 若用於訓練，先固定五力指標、標準化方式與權重；標籤應在訓練期可得，不可用未來產業結構結果。
+training_label_en: If used for training, fix force indicators, normalisation, and weights first; labels must be available at training time, not future industry outcomes.
+related_indicators:
+  - general-gross-margin
+  - general-roic
+  - general-asset-turnover
+tags:
+  - 波特五力
+  - 競爭結構
+  - 量化框架
+references:
+  - label_zh: "Overall Competitiveness Efficiency: A Quantitative Approach to the Five Forces Model"
+    label_en: "Overall Competitiveness Efficiency: A Quantitative Approach to the Five Forces Model"
+    url: https://scholar.google.nl/citations?view_op=view_citation&hl=en&user=gGSTeCUAAAAJ&citation_for_view=gGSTeCUAAAAJ:fPk4N6BV_jEC

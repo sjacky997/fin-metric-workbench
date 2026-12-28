@@ -6,10 +6,12 @@
   "description": "Zero-dependency frontend for the Financial Indicator Workbench.",
   "scripts": {
     "start": "python3 -m http.server 8001",
-    "test": "node tests/card.test.js && node tests/calculator.test.js",
+    "test": "node tests/card.test.js && node tests/calculator.test.js && node tests/models.test.js",
     "check:json": "python3 -m json.tool public/locales/zh.json > /dev/null && python3 -m json.tool public/locales/en.json > /dev/null",
     "build:fallback": "python3 ../scripts/build_fallback_data.py",
-    "validate:content": "python3 ../scripts/validate_content.py"
+    "validate:content": "python3 ../scripts/validate_content.py",
+    "validate:models": "python3 ../scripts/validate_models.py",
+    "build:models": "python3 ../scripts/build_model_data.py"
   },
   "engines": {
     "node": ">=18"

@@ -18,6 +18,7 @@
       'sector.html': 'sector',
       'valuation.html': 'valuation',
       'technical.html': 'technical',
+      'models.html': 'models',
       'search.html': 'search',
       'cases.html': 'cases',
       'feedback.html': 'feedback',

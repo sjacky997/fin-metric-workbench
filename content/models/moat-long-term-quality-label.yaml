@@ -1,0 +1,49 @@
+id: model-moat-long-term-quality-label
+slug: moat-long-term-quality-label
+order: 5
+name_zh: 護城河／長期質量標籤模型
+name_en: Moat / Long-term Quality Label Model
+provider_zh: 本專案方法論整理
+provider_en: Workbench methodology
+category_zh: 護城河標籤
+category_en: Moat labels
+output_zh: 護城河類別＋長期質量分數
+output_en: Moat class plus long-term quality score
+summary_zh: 只有在訓練時已定義護城河與長期質量標籤，才把該標籤用於護城河模型；事後用結果貼標不算護城河模型。
+summary_en: A moat model only qualifies when moat and long-term quality labels are defined at training time; retrospective labels do not count.
+methodology_zh: 先以 ROIC 高於 WACC、毛利率與市佔穩定、現金流轉換、資產負債與盈利持續性建立標籤；再在訓練集上固定標籤與特徵，做樣本外驗證。標籤定義需在模型訓練前完成。
+methodology_en: Define labels from ROIC above WACC, gross-margin and market-share stability, cash conversion, balance-sheet strength, and earnings persistence; fix labels and features on the training set, then validate out of sample. Label definitions must be completed before model training.
+dimensions:
+  - name_zh: 護城河標籤
+    name_en: Moat label
+    detail_zh: Wide／Narrow／None，依超額資本回報與競爭優勢持續性定義。
+    detail_en: Wide/Narrow/None based on excess capital returns and durability of advantage.
+  - name_zh: 長期質量標籤
+    name_en: Long-term quality label
+    detail_zh: 以現金流轉換、資產負債、盈利穩定度與資本效率區分高／中／低。
+    detail_en: High/medium/low from cash conversion, balance sheet, earnings stability, and capital efficiency.
+  - name_zh: 訓練期資料邊界
+    name_en: Training-period data boundary
+    detail_zh: 特徵與標籤都只能用訓練時已可得的資料。
+    detail_en: Both features and labels must use information available at training time.
+rating_zh: 這是模型治理規則，不是投資評級；標籤定義與特徵供應鏈會決定模型是否有效。
+rating_en: This is a model-governance rule, not an investment rating; label definitions and the feature pipeline determine whether the model works.
+usage_zh: 用於建立可訓練的護城河分類器、長期質量分數與樣本外驗證；與 Morningstar、S&P 或券商框架比較時，需先對齊標籤口徑。
+usage_en: Use it to build trainable moat classifiers, long-term quality scores, and out-of-sample validation; align label definitions before comparing with Morningstar, S&P, or brokerage frameworks.
+limitations_zh: 標籤定義易受研究者主觀影響；若用未來股價或未來評級貼標，會產生前視偏差；不同資料源的財務口徑可能不一致。
+limitations_en: Label definitions can be subjective; future prices or future ratings create look-ahead bias; financial definitions can differ across data sources.
+training_label_zh: 護城河與長期質量標籤必須在訓練時就已定義；不可用未來股價、未來評級或事後結果貼標。
+training_label_en: Moat and long-term quality labels must be defined at training time; do not use future prices, future ratings, or retrospective outcomes.
+related_indicators:
+  - general-roic
+  - valuation-wacc
+  - general-operating-cashflow
+  - general-piotroski-f-score
+tags:
+  - 護城河
+  - 長期質量
+  - 模型治理
+references:
+  - label_zh: ROIC 與 WACC 指標
+    label_en: ROIC and WACC indicators
+    url: indicator.html?id=general-roic
