@@ -19,6 +19,7 @@
       'valuation.html': 'valuation',
       'technical.html': 'technical',
       'models.html': 'models',
+      'model.html': 'models',
       'search.html': 'search',
       'cases.html': 'cases',
       'feedback.html': 'feedback',

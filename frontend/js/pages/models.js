@@ -89,37 +89,29 @@
       }).join('') + '</div></div>';
   }
 
+  function modelHref(item) {
+    return 'model.html?id=' + encodeURIComponent(item.id);
+  }
+
   function renderModel(item) {
     var tags = (item.tags || []).map(function (tag) {
       return '<span class="tag">' + esc(tag) + '</span>';
     }).join('');
+    var href = modelHref(item);
     return '' +
       '<article class="model-card" id="' + esc(item.slug) + '">' +
         '<div class="model-card__top">' +
           '<span class="badge badge--model">' + esc(field(item, 'category')) + '</span>' +
           '<span class="model-card__provider">' + esc(field(item, 'provider')) + '</span>' +
         '</div>' +
-        '<h2 class="model-card__name">' + esc(field(item, 'name')) + '</h2>' +
+        '<h2 class="model-card__name"><a href="' + esc(href) + '">' + esc(field(item, 'name')) + '</a></h2>' +
         '<p class="model-card__summary">' + esc(field(item, 'summary')) + '</p>' +
         '<div class="model-card__output"><span>' + esc(t('輸出', 'Output')) + '</span><strong>' +
           esc(field(item, 'output')) + '</strong></div>' +
         (tags ? '<div class="card-tags model-card__tags">' + tags + '</div>' : '') +
-        '<details class="model-card__details">' +
-          '<summary>' + esc(t('方法論、維度與限制', 'Methodology, dimensions, and limitations')) + '</summary>' +
-          '<div class="model-detail-block"><h4>' + esc(t('方法論', 'Methodology')) + '</h4><p>' +
-            esc(field(item, 'methodology')) + '</p></div>' +
-          renderDimensions(item) +
-          '<div class="model-detail-block"><h4>' + esc(t('評分／輸出邏輯', 'Rating / output logic')) + '</h4><p>' +
-            esc(field(item, 'rating')) + '</p></div>' +
-          '<div class="model-detail-block"><h4>' + esc(t('使用場景', 'Use cases')) + '</h4><p>' +
-            esc(field(item, 'usage')) + '</p></div>' +
-          '<div class="model-detail-block"><h4>' + esc(t('限制', 'Limitations')) + '</h4><p>' +
-            esc(field(item, 'limitations')) + '</p></div>' +
-          '<div class="model-detail-block model-detail-block--rule"><h4>' + esc(t('訓練標籤要求', 'Training-label requirement')) + '</h4><p>' +
-            esc(field(item, 'training_label')) + '</p></div>' +
-          relatedLinks(item) +
-          referenceLinks(item) +
-        '</details>' +
+        '<div class="model-card__footer">' +
+          '<a class="card-link" href="' + esc(href) + '">' + esc(t('查看模型 →', 'View model →')) + '</a>' +
+        '</div>' +
       '</article>';
   }
 
