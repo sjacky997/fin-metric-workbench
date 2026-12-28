@@ -16,7 +16,7 @@
 - 14 個行業敏感指標的「行業閾值」表。
 - 公式顯示包含輸出符號與等號；英文標題已移除重複片段，GDP 中文名稱為「國內生產總值」。
 - 公式區塊新增「公式因子說明」表；沒有統一門檻的指標加入歷史數據參考，70 城新房／二手房加入具體歷史數據。
-- 行業頁與計數文案統一為「共 N 個指標」。
+- 行業頁與計數文案統一為「共 N 個指標」，計數位置與其他頁面一致。
 - WACC、安全邊際、企業價值、格雷厄姆數、Beta、DCF、NNWC、NCAV；ROIC 沿用 `general-roic`。
 - 永續增長率、Piotroski F-Score、Beneish M-Score、Altman Z-Score、Greenblatt Earnings Yield、Yacktman Forward Rate、Greenblatt ROC、Days Inventory、Peter Lynch Fair Value、Median PS Value、FCFF、FCFE。
 - 新增 44 個基本面因子：EP／BP／SP／OCFP／NCFP、速動／現金／現金流償債比率、應收與固定資產周轉、現金流質量、成長、每股指標、Ohlson O-Score、Graham G-Score、治理因子與股利保障倍數。
