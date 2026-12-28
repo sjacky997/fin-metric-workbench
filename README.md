@@ -191,10 +191,11 @@ python3 scripts/validate_content.py
 ## 量化模型
 
 - 新增 `models.html` 與頂部導航「模型」入口，位置在「搜尋」左邊；`models.html` 收納不同類型的量化投資模型，目前以護城河與競爭優勢模型為主。
-- 每個模型卡可點擊進入 `model.html?id=...` 詳情頁，查看方法論、維度、限制、訓練標籤要求、相關指標與參考資料。
+- 每個模型卡可點擊進入 `model.html?id=...` 詳情頁，查看方法論、演算法偽代碼、維度、限制、訓練標籤要求、相關指標與參考資料；偽代碼提供複製按鈕。
 - 模型庫包含五個框架：Morningstar Quantitative Economic Moat Rating、S&P Economic Moat Index、國聯民生「競爭壁壘分析框架」、波特五力量化、護城河／長期質量標籤模型。
 - 第五個模型特別區分：護城河／長期質量標籤必須在訓練時就已定義；事後用股價或結果貼標，不計入護城河模型。
-- 模型內容來源為 `content/models/*.yaml`，由 `scripts/build_model_data.py` 產生 `frontend/js/data/models.js`；`scripts/validate_models.py` 驗證 5 個模型、雙語欄位、維度、參考資料與相關指標連結。
+- 模型內容來源為 `content/models/*.yaml`，由 `scripts/build_model_data.py` 產生 `frontend/js/data/models.js`；`scripts/validate_models.py` 驗證 5 個模型、雙語欄位、演算法、維度、參考資料與相關指標連結。
+- 模型詳情頁的 References 加入 GitHub 量化模型參考：Microsoft Qlib、Alphalens-reloaded、OpenBB、analysis_v2。
 
 ## References 連結核驗
 
@@ -237,7 +238,7 @@ python -m pytest
 python3 scripts/validate_content.py
 ```
 
-目前覆蓋：前端 36 項測試、後端 29 項測試、347 個指標、3 個案例與 26 個資料來源的內容驗證，以及瀏覽器中的 API 整合測試。
+目前覆蓋：前端 38 項測試、後端 29 項測試、347 個指標、3 個案例與 26 個資料來源的內容驗證，以及瀏覽器中的 API 整合測試。
 
 ## 專案原則
 
@@ -269,7 +270,7 @@ LICENSE            Apache License 2.0
 
 ## 開發與版本控制
 
-靜態 CSS／JavaScript 使用 `?v=20261228-15` 版本參數，避免瀏覽器沿用舊快取；更新前端資源時請同步遞增版本參數。
+靜態 CSS／JavaScript 使用 `?v=20261228-16` 版本參數，避免瀏覽器沿用舊快取；更新前端資源時請同步遞增版本參數。
 
 每次完成一個可驗證的小變更，就提交並推送：
 

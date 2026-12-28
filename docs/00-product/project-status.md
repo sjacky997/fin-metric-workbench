@@ -19,14 +19,14 @@
 - 永續增長率、Piotroski F-Score、Beneish M-Score、Altman Z-Score、Greenblatt Earnings Yield、Yacktman Forward Rate、Greenblatt ROC、Days Inventory、Peter Lynch Fair Value、Median PS Value、FCFF、FCFE。
 - 新增 44 個基本面因子：EP／BP／SP／OCFP／NCFP、速動／現金／現金流償債比率、應收與固定資產周轉、現金流質量、成長、每股指標、Ohlson O-Score、Graham G-Score、治理因子與股利保障倍數。
 - 新增 67 個宏觀指標、110 個行業指標與 38 個技術指標的訊號解讀（含圖示與歷史案例）。
-- 新增量化投資模型庫與模型詳情頁：Morningstar、S&P、國聯民生、波特五力與護城河／長期質量標籤模型；模型資料由 YAML 產生，模型卡可點擊進入詳情。
+- 新增量化投資模型庫與模型詳情頁：Morningstar、S&P、國聯民生、波特五力與護城河／長期質量標籤模型；模型資料由 YAML 產生，模型卡可點擊進入詳情，詳情頁包含演算法偽代碼與 GitHub 量化模型參考。
 - DCF 更名為企業價值（FCFF）計算，新增 DCF 股權價值與每股價值橋接；計算器強制 `r > g`。
 - `quality` 指標類型與比較函數 `gt`/`gte`/`lt`/`lte`/`eq`/`neq`。
 - 技術分析獨立模組，包含趨勢、動量、波動率與成交量指標。
 - 白名單公式求值：前端 JavaScript 與後端 Python 各一份。
 - FastAPI API、CORS、案例與回饋端點。
 - 後端同時提供 API 與靜態前端，預設同源 `/api/v1`。
-- 前端 36 項測試、後端 29 項測試、模型資料驗證與內容驗證。
+- 前端 38 項測試、後端 29 項測試、模型資料驗證與內容驗證。
 - Apache License 2.0（Copyright 2026 sjacky997）。
 - 本地測試預設埠：`8001`。
 
