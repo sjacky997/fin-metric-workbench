@@ -459,14 +459,15 @@
   min-width: 0;
 }
 
-.model-row__category .badge {
-  width: auto;
+.model-row__category-text {
+  display: block;
   max-width: 100%;
-  white-space: normal;
+  color: var(--ink-muted, #6f8079);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.4;
   overflow-wrap: anywhere;
-  justify-content: flex-start;
   text-align: left;
-  line-height: 1.25;
 }
 
 .model-row__main {

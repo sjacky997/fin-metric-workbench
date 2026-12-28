@@ -118,7 +118,7 @@
   function renderModelRow(item) {
     var href = modelHref(item);
     return '<article class="model-row">' +
-      '<div class="model-row__category"><span class="badge badge--model">' + esc(field(item, 'category')) + '</span></div>' +
+      '<div class="model-row__category"><span class="model-row__category-text">' + esc(field(item, 'category')) + '</span></div>' +
       '<div class="model-row__main">' +
         '<div class="model-row__text">' +
           '<h3 class="model-row__name"><a href="' + esc(href) + '">' + esc(field(item, 'name')) + '</a></h3>' +
