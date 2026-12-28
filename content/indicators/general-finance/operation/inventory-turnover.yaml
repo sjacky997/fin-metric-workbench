@@ -73,3 +73,9 @@ interpretation:
     or inventory build-up.
   long_term_zh: 長期周轉率需與毛利率及產品周期一起看；存貨計價方式會影響比較。
   long_term_en: Long-run turnover should be read with margins and product cycles; inventory valuation methods affect comparison.
+key_terms:
+- term: COGS
+  label_zh: 銷貨成本
+  label_en: COGS
+  definition_zh: 直接與產品銷售相關的營業支出。
+  definition_en: Direct operating expense tied to goods sold.

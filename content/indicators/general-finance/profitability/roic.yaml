@@ -85,3 +85,9 @@ interpretation:
   long_term_zh: 長期 ROIC 高於資本報酬要求才創造經濟價值；收購與資本開支會改變投入資本。
   long_term_en: Long-run economic value creation requires ROIC above the required return on capital; acquisitions and capital
     spending change invested capital.
+key_terms:
+- term: ROIC
+  label_zh: 投入資本回報率
+  label_en: Return on invested capital
+  definition_zh: 稅後經營利潤相對投入資本的比率。
+  definition_en: After-tax operating profit divided by invested capital.

@@ -81,3 +81,9 @@ interpretation:
     is contracting.
   long_term_zh: 長期 ATR 趨勢可用於調整倉位與風險預算，但不含方向資訊。
   long_term_en: Long-run ATR trends help size positions and risk budgets, but ATR carries no direction.
+key_terms:
+- term: ATR
+  label_zh: 平均真實波幅
+  label_en: Average true range
+  definition_zh: 平滑後的平均每日真實波幅。
+  definition_en: A smoothed average of daily true ranges.

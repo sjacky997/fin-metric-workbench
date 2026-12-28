@@ -73,3 +73,9 @@ interpretation:
     means markets are calmer.
   long_term_zh: 長期波動率與風險溢價、估值折現有關；需注意肥尾與波動聚集。
   long_term_en: Long-run volatility links to risk premia and valuation discounting; watch fat tails and volatility clustering.
+key_terms:
+- term: 年化波動率
+  label_zh: 年化波動率
+  label_en: Annualised volatility
+  definition_zh: 日收益率標準差按交易日數年化。
+  definition_en: Daily return standard deviation annualised by trading days.

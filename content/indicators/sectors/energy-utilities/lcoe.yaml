@@ -95,3 +95,9 @@ interpretation:
   long_term_zh: 長期 LCOE 受資本開支、燃料、利用小時與折現率影響；需看全生命周期。
   long_term_en: Long-run LCOE depends on capital spending, fuel, utilisation, and discount rates; assess the full project
     life.
+key_terms:
+- term: LCOE
+  label_zh: 平準化能源開支
+  label_en: Levelised energy expense
+  definition_zh: 每單位電量的生命周期平均開支。
+  definition_en: Average lifecycle expense per unit of electricity.

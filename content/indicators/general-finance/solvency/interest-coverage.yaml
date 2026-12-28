@@ -72,3 +72,9 @@ interpretation:
   short_term_en: A lower coverage ratio can quickly increase interest-payment pressure; a higher one improves resilience.
   long_term_zh: 長期覆蓋倍數需配合利率與債務到期結構；一次性收益會影響分子。
   long_term_en: Long-run coverage should be read with rates and debt maturities; one-off gains affect the numerator.
+key_terms:
+- term: EBIT
+  label_zh: 息稅前利潤
+  label_en: Earnings before interest and taxes
+  definition_zh: 扣除利息與稅項前的經營利潤。
+  definition_en: Operating profit before interest and taxes.

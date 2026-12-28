@@ -56,22 +56,6 @@
     node.textContent = t('共 ' + items.length + ' 個指標', items.length + (items.length === 1 ? ' indicator' : ' indicators'));
   }
 
-  function renderCategoryPills() {
-    var container = byId('category-pills');
-    if (!container) {
-      return;
-    }
-    var language = state.get().lang;
-    container.innerHTML = FM.config.navigation.getFundamentalCategories().map(function (category) {
-      var isAll = category.id === 'all';
-      var label = language === 'en' ? category.label_en : category.label_zh;
-      return '<a class="pill' + (isAll ? ' is-active' : '') + '" href="' +
-        FM.utils.format.escapeHtml(FM.config.navigation.categoryHref(category.id)) + '"' +
-        (isAll ? ' aria-current="page"' : '') + '>' +
-        FM.utils.format.escapeHtml(label) + '</a>';
-    }).join('');
-  }
-
   function renderCards() {
     var container = byId('home-grid');
     if (!container) {
@@ -162,7 +146,6 @@
   }
 
   function onLanguageChange() {
-    renderCategoryPills();
     renderCards();
     updateCount();
     updateSourceNote();
@@ -182,7 +165,6 @@
       }
     }
     updateTitle();
-    renderCategoryPills();
     var search = byId('home-search-input');
     if (search) {
       search.value = state.get().q || '';

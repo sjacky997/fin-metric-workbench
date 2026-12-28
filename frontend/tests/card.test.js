@@ -29,12 +29,14 @@ function find(id) {
 console.log('indicator-card');
 
 check('loads the full indicator catalogue', () => {
-  assert.strictEqual(indicators.length, 58);
+  assert.strictEqual(indicators.length, 66);
   assert.ok(find('macro-cpi'));
   assert.ok(find('general-roe'));
   assert.ok(find('sector-banking-nim'));
   assert.ok(find('valuation-pe'));
   assert.ok(find('technical-rsi'));
+  assert.ok(find('valuation-wacc'));
+  assert.ok(find('valuation-dcf'));
 });
 
 check('removes category badge duplicates from tags', () => {
@@ -56,6 +58,24 @@ check('removes current-sector names and aliases on sector cards', () => {
     }
   );
   assert.deepStrictEqual(tags, ['淨息差']);
+});
+
+check('shows M1 and M2 key-term hints on the M1-M2 scissors card', () => {
+  const html = FM.components.indicatorCard.renderCard(find('macro-m1-m2-scissors'));
+  assert.match(html, /class="card-terms"/);
+  assert.match(html, /<strong>M1<\/strong>/);
+  assert.match(html, /<strong>M2<\/strong>/);
+  assert.match(html, /狹義貨幣/);
+  assert.match(html, /廣義貨幣/);
+});
+
+check('exports multi-country reference sources', () => {
+  const sources = global.FM_FALLBACK_DATA.data_sources || [];
+  const regions = new Set(sources.map((source) => source.region_en));
+  assert.ok(sources.length >= 20);
+  ['China', 'United States', 'European Union', 'Japan', 'International'].forEach((region) => {
+    assert.ok(regions.has(region), 'missing source region ' + region);
+  });
 });
 
 check('removes technical-category wording from technical cards', () => {

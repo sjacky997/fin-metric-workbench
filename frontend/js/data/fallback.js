@@ -2,7 +2,7 @@
   'use strict';
   global.FM_FALLBACK_DATA = {
   "meta": {
-    "indicator_count": 58,
+    "indicator_count": 66,
     "case_count": 3
   },
   "indicators": [
@@ -91,7 +91,16 @@
         "short_term_en": "High inflation can quickly erode purchasing power, lift rate expectations, and pressure equity and bond valuations; low inflation or deflation can weaken pricing power.",
         "long_term_zh": "持續高通脹可能改變工資與長期通脹預期，促使央行收緊政策；長期通縮則可能令需求與投資延後。",
         "long_term_en": "Persistent high inflation can shift wage and long-run inflation expectations and force tighter policy; prolonged deflation can delay demand and investment."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "CPI",
+          "label_zh": "居民消費價格指數",
+          "label_en": "Consumer Price Index",
+          "definition_zh": "衡量固定消費籃子價格變動的指數。",
+          "definition_en": "An index that tracks price changes in a fixed basket of consumer goods and services."
+        }
+      ]
     },
     {
       "id": "macro-exchange-rate",
@@ -178,7 +187,23 @@
         "short_term_en": "Near-term depreciation can help export competitiveness but raises import prices; appreciation works in reverse.",
         "long_term_zh": "長期走勢受增長差、通脹差、利率與資本流動影響，不能由單一短期數據定義。",
         "long_term_en": "Long-run direction reflects growth, inflation, interest-rate differentials, and capital flows; no single short-term print defines it."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "CNY",
+          "label_zh": "人民幣",
+          "label_en": "Chinese yuan",
+          "definition_zh": "中國人民幣。",
+          "definition_en": "The Chinese renminbi."
+        },
+        {
+          "term": "USD",
+          "label_zh": "美元",
+          "label_en": "U.S. dollar",
+          "definition_zh": "美國美元。",
+          "definition_en": "The United States dollar."
+        }
+      ]
     },
     {
       "id": "macro-gdp",
@@ -277,7 +302,16 @@
         "short_term_en": "Slower GDP can quickly weigh on employment, income, and earnings expectations; faster growth improves risk appetite.",
         "long_term_zh": "長期趨勢取決於人口、生產率與投資；單季數據需看基數、季節調整與修訂。",
         "long_term_en": "Long-run performance depends on demographics, productivity, and investment; quarterly data needs base effects, seasonal adjustment, and revisions."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "GDP",
+          "label_zh": "國內生產總值",
+          "label_en": "Gross Domestic Product",
+          "definition_zh": "一段期間內最終產品與服務的市場價值。",
+          "definition_en": "The market value of final goods and services produced in a period."
+        }
+      ]
     },
     {
       "id": "macro-m1-m2-scissors",
@@ -364,7 +398,23 @@
         "short_term_en": "A rapidly widening positive spread suggests more active corporate demand deposits in the near term; a rapid turn negative may signal weaker investment and transaction activity.",
         "long_term_zh": "長期持續負值可能反映存款定期化與經濟活化不足；需配合信貸與房地產周期。",
         "long_term_en": "A persistently negative spread may reflect a shift into term deposits and weaker economic activation; read it with lending and property cycles."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "M1",
+          "label_zh": "狹義貨幣",
+          "label_en": "Narrow money",
+          "definition_zh": "主要包括流通中現金與活期存款。",
+          "definition_en": "Mainly currency in circulation and demand deposits."
+        },
+        {
+          "term": "M2",
+          "label_zh": "廣義貨幣",
+          "label_en": "Broad money",
+          "definition_zh": "通常為 M1 加上定期存款、儲蓄存款等準貨幣。",
+          "definition_en": "Usually M1 plus term deposits, savings deposits, and other near money."
+        }
+      ]
     },
     {
       "id": "macro-pmi",
@@ -484,7 +534,16 @@
         "short_term_en": "A falling PMI often points to weaker orders, output, and hiring in the near term; a rising PMI improves expectations for cyclicals and earnings.",
         "long_term_zh": "持續高於或低於 50 才代表趨勢；單月波動可能只是調查噪音或季節因素。",
         "long_term_en": "Only a sustained reading above or below 50 establishes a trend; one-month moves can be survey noise or seasonal effects."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "PMI",
+          "label_zh": "採購經理指數",
+          "label_en": "Purchasing Managers Index",
+          "definition_zh": "以 50 為榮枯線的景氣調查指數。",
+          "definition_en": "A survey index with 50 as the line between contraction and expansion."
+        }
+      ]
     },
     {
       "id": "macro-policy-rate",
@@ -571,7 +630,16 @@
         "short_term_en": "Falling real rates can quickly support risk assets and borrowing; rising real rates raise discount rates and weigh on leverage.",
         "long_term_zh": "長期負實際利率可能推升通脹預期與資產價格；持續偏緊則可能抑制投資與通脹。",
         "long_term_en": "A prolonged negative real rate can lift inflation expectations and asset prices; persistently tight policy can restrain investment and inflation."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "實際利率",
+          "label_zh": "實際利率",
+          "label_en": "Real interest rate",
+          "definition_zh": "名義利率扣除通脹後的利率。",
+          "definition_en": "Nominal interest rate less inflation."
+        }
+      ]
     },
     {
       "id": "macro-ppi",
@@ -658,7 +726,16 @@
         "short_term_en": "Rising PPI can quickly help upstream revenue while compressing downstream margins; falling PPI works in reverse but may also signal weak demand.",
         "long_term_zh": "持續高 PPI 可能逐步傳導至消費價格與工資；長期負增長則常與產能過剩或需求不足有關。",
         "long_term_en": "Persistent high PPI can feed into consumer prices and wages over time; prolonged negative growth often reflects excess capacity or weak demand."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "PPI",
+          "label_zh": "工業生產者出廠價格指數",
+          "label_en": "Producer Price Index",
+          "definition_zh": "衡量工業企業產品出廠價格變動的指數。",
+          "definition_en": "An index that tracks changes in factory-gate prices."
+        }
+      ]
     },
     {
       "id": "macro-treasury-yield",
@@ -745,7 +822,16 @@
         "short_term_en": "An inversion is often read as a recession warning in the near term, though the lead time can be many months; steepening can reflect easier policy or better growth expectations.",
         "long_term_zh": "長期倒掛與經濟衰退的關聯較強；曲線形狀也受期限溢價與央行購債影響。",
         "long_term_en": "A prolonged inversion has a stronger association with recessions; the curve is also shaped by term premia and central-bank bond purchases."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "期限利差",
+          "label_zh": "期限利差",
+          "label_en": "Term spread",
+          "definition_zh": "長短期利率之間的差距。",
+          "definition_en": "The gap between long- and short-term yields."
+        }
+      ]
     },
     {
       "id": "general-asset-turnover",
@@ -1102,7 +1188,16 @@
         "short_term_en": "Weaker free cash flow can quickly increase financing needs; stronger free cash flow supports buybacks, debt repayment, or reinvestment.",
         "long_term_zh": "長期自由現金流受資本開支與競爭優勢影響；高資本開支需要驗證回報。",
         "long_term_en": "Long-run free cash flow depends on capital spending and competitive advantage; high capital spending needs a return test."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "FCF",
+          "label_zh": "自由現金流",
+          "label_en": "Free cash flow",
+          "definition_zh": "經營現金流扣除資本開支後的餘額。",
+          "definition_en": "Cash flow from operations less capital expenditure."
+        }
+      ]
     },
     {
       "id": "general-gross-margin",
@@ -1191,7 +1286,16 @@
         "short_term_en": "Rising gross margin can quickly improve gross profit and earnings sensitivity; a decline may come from pricing, product mix, or COGS.",
         "long_term_zh": "長期毛利率優勢需有定價能力與成本結構支撐；會計分類差異會影響比較。",
         "long_term_en": "A long-run margin advantage needs pricing power and a supporting expense structure; classification differences affect comparison."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "COGS",
+          "label_zh": "銷貨成本",
+          "label_en": "COGS",
+          "definition_zh": "直接與產品銷售相關的營業支出。",
+          "definition_en": "Direct operating expense tied to goods sold."
+        }
+      ]
     },
     {
       "id": "general-interest-coverage",
@@ -1280,7 +1384,16 @@
         "short_term_en": "A lower coverage ratio can quickly increase interest-payment pressure; a higher one improves resilience.",
         "long_term_zh": "長期覆蓋倍數需配合利率與債務到期結構；一次性收益會影響分子。",
         "long_term_en": "Long-run coverage should be read with rates and debt maturities; one-off gains affect the numerator."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "EBIT",
+          "label_zh": "息稅前利潤",
+          "label_en": "Earnings before interest and taxes",
+          "definition_zh": "扣除利息與稅項前的經營利潤。",
+          "definition_en": "Operating profit before interest and taxes."
+        }
+      ]
     },
     {
       "id": "general-inventory-turnover",
@@ -1369,7 +1482,16 @@
         "short_term_en": "Faster turnover can quickly improve cash flow and inventory efficiency; a decline may reflect weaker demand or inventory build-up.",
         "long_term_zh": "長期周轉率需與毛利率及產品周期一起看；存貨計價方式會影響比較。",
         "long_term_en": "Long-run turnover should be read with margins and product cycles; inventory valuation methods affect comparison."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "COGS",
+          "label_zh": "銷貨成本",
+          "label_en": "COGS",
+          "definition_zh": "直接與產品銷售相關的營業支出。",
+          "definition_en": "Direct operating expense tied to goods sold."
+        }
+      ]
     },
     {
       "id": "general-net-margin",
@@ -1648,7 +1770,16 @@
         "short_term_en": "Weaker operating cash flow can quickly constrain investment and dividends; stronger cash flow adds flexibility.",
         "long_term_zh": "長期經營現金流應與淨利潤及營運資金變化匹配；會計利潤不等於現金。",
         "long_term_en": "Long-run operating cash flow should match net income and working-capital changes; accounting profit is not cash."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "CFO",
+          "label_zh": "經營活動現金流",
+          "label_en": "Cash flow from operations",
+          "definition_zh": "企業日常經營產生的現金流。",
+          "definition_en": "Cash generated by a company daily operations."
+        }
+      ]
     },
     {
       "id": "general-revenue-growth",
@@ -1826,7 +1957,16 @@
         "short_term_en": "Rising ROA can quickly reflect better asset efficiency or earnings; a decline may come from margins or a larger asset base.",
         "long_term_zh": "長期高 ROA 需要持續的資產運用能力；大量新增資產可能短暫拉低比率。",
         "long_term_en": "Long-run high ROA requires sustained asset productivity; large additions to assets can temporarily dilute the ratio."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "ROA",
+          "label_zh": "總資產收益率",
+          "label_en": "Return on assets",
+          "definition_zh": "淨利潤相對平均總資產的比率。",
+          "definition_en": "Net income divided by average total assets."
+        }
+      ]
     },
     {
       "id": "general-roe",
@@ -1915,7 +2055,16 @@
         "short_term_en": "Rising ROE can quickly improve earnings expectations and valuation; falling ROE may reflect margin or leverage changes.",
         "long_term_zh": "長期高 ROE 需配合再投資機會；高槓桿造成的 ROE 可能增加財務風險。",
         "long_term_en": "Long-run high ROE needs reinvestment opportunities; ROE driven by high leverage can add financial risk."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "ROE",
+          "label_zh": "淨資產收益率",
+          "label_en": "Return on equity",
+          "definition_zh": "淨利潤相對平均股東權益的比率。",
+          "definition_en": "Net income divided by average shareholders equity."
+        }
+      ]
     },
     {
       "id": "general-roic",
@@ -2015,7 +2164,16 @@
         "short_term_en": "Rising ROIC can quickly improve expectations for business value; falling ROIC may reflect weaker returns on invested capital.",
         "long_term_zh": "長期 ROIC 高於資本報酬要求才創造經濟價值；收購與資本開支會改變投入資本。",
         "long_term_en": "Long-run economic value creation requires ROIC above the required return on capital; acquisitions and capital spending change invested capital."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "ROIC",
+          "label_zh": "投入資本回報率",
+          "label_en": "Return on invested capital",
+          "definition_zh": "稅後經營利潤相對投入資本的比率。",
+          "definition_en": "After-tax operating profit divided by invested capital."
+        }
+      ]
     },
     {
       "id": "sector-banking-capital-adequacy",
@@ -2104,7 +2262,16 @@
         "short_term_en": "Lower capital adequacy can quickly restrict lending expansion or dividends; higher capital improves loss absorption.",
         "long_term_zh": "長期資本水平需配合風險加權資產與資本回報；過高資本可能拖累回報。",
         "long_term_en": "Long-run capital should be read with risk-weighted assets and returns; excess capital can dilute returns."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "風險加權資產",
+          "label_zh": "風險加權資產",
+          "label_en": "Risk-weighted assets",
+          "definition_zh": "按風險權重調整後的資產規模。",
+          "definition_en": "Assets adjusted for risk weights."
+        }
+      ]
     },
     {
       "id": "sector-banking-nim",
@@ -2204,7 +2371,16 @@
         "short_term_en": "A widening NIM can quickly lift bank interest income; a narrowing NIM weighs on earnings.",
         "long_term_zh": "長期 NIM 取決於資產定價、存款結構與風險偏好；高息差可能伴隨更高風險。",
         "long_term_en": "Long-run NIM depends on asset pricing, deposit mix, and risk appetite; a wide margin may come with higher risk."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "NIM",
+          "label_zh": "淨息差",
+          "label_en": "Net interest margin",
+          "definition_zh": "銀行淨利息收入相對平均生息資產的比率。",
+          "definition_en": "Net interest income relative to average earning assets."
+        }
+      ]
     },
     {
       "id": "sector-banking-npl-ratio",
@@ -2293,7 +2469,16 @@
         "short_term_en": "A rising NPL ratio can quickly raise provisioning pressure and earnings volatility; a decline improves asset-quality expectations.",
         "long_term_zh": "長期不良率需與撥備覆蓋和核銷政策一起看；低不良率不一定代表低風險。",
         "long_term_en": "Long-run NPLs should be read with provision coverage and write-off policy; a low ratio does not always mean low risk."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "NPL",
+          "label_zh": "不良貸款",
+          "label_en": "Non-performing loan",
+          "definition_zh": "逾期、可疑或損失類的貸款。",
+          "definition_en": "Loans classified as overdue, doubtful, or loss-making."
+        }
+      ]
     },
     {
       "id": "sector-banking-provision-coverage",
@@ -2382,7 +2567,16 @@
         "short_term_en": "Falling coverage can quickly increase earnings sensitivity to bad loans; rising coverage adds a risk buffer.",
         "long_term_zh": "長期高覆蓋率需與撥備質量一起看；過高可能壓抑當期利潤。",
         "long_term_en": "Long-run high coverage should be read with provision quality; very high coverage can weigh on current profit."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "NPL",
+          "label_zh": "不良貸款",
+          "label_en": "Non-performing loan",
+          "definition_zh": "逾期、可疑或損失類的貸款。",
+          "definition_en": "Loans classified as overdue, doubtful, or loss-making."
+        }
+      ]
     },
     {
       "id": "sector-consumer-retail-inventory-days",
@@ -2665,7 +2859,16 @@
         "short_term_en": "Faster same-store sales can quickly lift revenue and store-efficiency expectations; a slowdown weighs on valuation.",
         "long_term_zh": "長期同店增長需看客流、客單價與門店更新；新店擴張不能代替同店質量。",
         "long_term_en": "Long-run same-store growth needs traffic, basket size, and store refresh; new-store expansion does not replace same-store quality."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "SSSG",
+          "label_zh": "同店銷售增長率",
+          "label_en": "Same-store sales growth",
+          "definition_zh": "可比門店銷售額的增長率。",
+          "definition_en": "Growth in sales at comparable stores."
+        }
+      ]
     },
     {
       "id": "sector-energy-utilities-carbon-intensity",
@@ -2870,7 +3073,16 @@
         "short_term_en": "A higher LCOE can quickly compress project returns; a lower LCOE improves competitiveness.",
         "long_term_zh": "長期 LCOE 受資本開支、燃料、利用小時與折現率影響；需看全生命周期。",
         "long_term_en": "Long-run LCOE depends on capital spending, fuel, utilisation, and discount rates; assess the full project life."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "LCOE",
+          "label_zh": "平準化能源開支",
+          "label_en": "Levelised energy expense",
+          "definition_zh": "每單位電量的生命周期平均開支。",
+          "definition_en": "Average lifecycle expense per unit of electricity."
+        }
+      ]
     },
     {
       "id": "sector-energy-utilities-utilization-hours",
@@ -3566,7 +3778,16 @@
         "short_term_en": "Faster ARR growth can quickly improve revenue visibility; a slowdown weighs on valuation.",
         "long_term_zh": "長期 ARR 質量需看留存率、客戶集中度與合約期限；高增長可能伴隨高流失。",
         "long_term_en": "Long-run ARR quality depends on retention, customer concentration, and contract duration; high growth can come with high churn."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "ARR",
+          "label_zh": "年度經常性收入",
+          "label_en": "Annual recurring revenue",
+          "definition_zh": "訂閱合約的經常性金額年化。",
+          "definition_en": "Recurring subscription amounts annualised."
+        }
+      ]
     },
     {
       "id": "sector-technology-saas-cac",
@@ -3656,7 +3877,16 @@
         "short_term_en": "Rising CAC can quickly pressure cash flow and acquisition returns; lower CAC improves efficiency.",
         "long_term_zh": "長期 CAC 需與 LTV 和留存一起看；高成長可能掩蓋高昂獲客開支。",
         "long_term_en": "Long-run CAC should be read with LTV and retention; high growth can mask expensive acquisition."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "CAC",
+          "label_zh": "客戶獲取支出",
+          "label_en": "Customer acquisition expense",
+          "definition_zh": "取得一位新客戶所需的銷售與市場支出。",
+          "definition_en": "Sales and marketing expense required to win a new customer."
+        }
+      ]
     },
     {
       "id": "sector-technology-saas-ltv",
@@ -3757,7 +3987,16 @@
         "short_term_en": "Rising LTV can quickly raise customer-value expectations; a decline may reflect churn or pricing changes.",
         "long_term_zh": "長期 LTV 假設需定期更新；高流失或低毛利會快速侵蝕價值。",
         "long_term_en": "Long-run LTV assumptions must be refreshed; high churn or low gross margin can erode value quickly."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "LTV",
+          "label_zh": "客戶終身價值",
+          "label_en": "Customer lifetime value",
+          "definition_zh": "客戶在生命周期內貢獻的價值估計。",
+          "definition_en": "Estimated value contributed by a customer over the relationship."
+        }
+      ]
     },
     {
       "id": "sector-technology-saas-ndr",
@@ -3868,7 +4107,16 @@
         "short_term_en": "Rising NDR can quickly reflect customer expansion or lower churn; a decline may signal revenue pressure.",
         "long_term_zh": "長期高 NDR 需有產品黏性與客戶成功能力；新客戶不應混入留存計算。",
         "long_term_en": "Long-run high NDR needs product stickiness and customer-success execution; new customers should not be included."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "NDR",
+          "label_zh": "淨收入留存率",
+          "label_en": "Net dollar retention",
+          "definition_zh": "同一批客戶期末 ARR 相對期初的比率。",
+          "definition_en": "Closing ARR from the same customer cohort relative to opening ARR."
+        }
+      ]
     },
     {
       "id": "sector-technology-saas-rule-of-40",
@@ -3960,6 +4208,269 @@
       }
     },
     {
+      "id": "valuation-beta",
+      "slug": "beta",
+      "name_zh": "貝塔係數 · Beta",
+      "name_en": "Beta · Beta",
+      "abbr": "Beta",
+      "title_zh": "貝塔係數 · Beta",
+      "title_en": "Beta · Beta",
+      "subtitle_zh": "月度 · 相對市場的系統風險",
+      "subtitle_en": "Monthly · systematic risk relative to the market",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "risk"
+      ],
+      "frequency": "monthly",
+      "definition_zh": "貝塔係數衡量資產收益率對市場收益率的敏感度，是資本資產定價模型與 WACC 的重要輸入。",
+      "definition_en": "Beta measures the sensitivity of an asset return to the market return and is a key input to the capital asset pricing model and WACC.",
+      "inputs": [
+        {
+          "key": "asset_market_covariance",
+          "label_zh": "資產與市場收益率協方差",
+          "label_en": "Covariance of asset and market returns",
+          "unit": "number",
+          "placeholder_zh": "例如 0.012",
+          "placeholder_en": "e.g. 0.012",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "market_variance",
+          "label_zh": "市場收益率方差",
+          "label_en": "Variance of market returns",
+          "unit": "number",
+          "placeholder_zh": "例如 0.010",
+          "placeholder_en": "e.g. 0.010",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "asset_market_covariance / market_variance",
+        "latex": "asset\\_market\\_covariance  \\div  market\\_variance",
+        "logic_desc_zh": "以資產與市場收益率的協方差除以市場收益率的方差。",
+        "logic_desc_en": "Divide the covariance of asset and market returns by the variance of market returns.",
+        "edge_cases_zh": "市場方差不可為零；協方差與方差需使用同一期間、同一頻率與同一市場指數。",
+        "edge_cases_en": "Market variance must not be zero; covariance and variance must use the same period, frequency, and market index."
+      },
+      "output": {
+        "unit": "number",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "估值與市場數據需使用同一時點、同一幣種與同一股數基礎；跨市場比較時另需注意匯率與交易時段。",
+        "adjustment_en": "Keep valuation and market inputs on the same date, currency, and share base; cross-market comparisons also need care for currency and trading sessions."
+      },
+      "ui": {
+        "thumbnail_type": "flow",
+        "tags": [
+          "貝塔",
+          "系統風險",
+          "波動"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-wacc",
+          "technical-volatility"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "一般以 0.5 以下為低貝塔、0.5–1.5 為接近市場、1.5 以上為高貝塔；負貝塔表示與市場反向。",
+        "standard_en": "A rough guide is below 0.5 low beta, 0.5–1.5 near the market, and above 1.5 high beta; a negative beta moves opposite to the market.",
+        "short_term_zh": "高貝塔資產短期波動通常更大，低貝塔較防禦。",
+        "short_term_en": "High-beta assets usually have larger short-term swings, while low-beta assets are more defensive.",
+        "long_term_zh": "長期需看行業、槓桿與市場指數選擇；貝塔會隨時間與市場環境變化。",
+        "long_term_en": "Long-run beta depends on the industry, leverage, and market index; beta changes over time and with the market environment."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "Beta",
+          "label_zh": "貝塔係數",
+          "label_en": "Beta",
+          "definition_zh": "資產對市場收益的系統性敏感度。",
+          "definition_en": "Systematic sensitivity of an asset return to the market return."
+        }
+      ]
+    },
+    {
+      "id": "valuation-dcf",
+      "slug": "dcf",
+      "name_zh": "DCF · 現金流折現估值",
+      "name_en": "DCF · Discounted cash flow valuation",
+      "abbr": "DCF",
+      "title_zh": "DCF · 現金流折現估值",
+      "title_en": "DCF · Discounted cash flow valuation",
+      "subtitle_zh": "季度 · 企業價值折現",
+      "subtitle_en": "Quarterly · discounted enterprise value",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "DCF 將未來五年的自由現金流與永續價值折算為現值，估算企業的內在價值。",
+      "definition_en": "DCF discounts five years of free cash flow and a terminal value to estimate the intrinsic enterprise value.",
+      "inputs": [
+        {
+          "key": "fcf_year1",
+          "label_zh": "第 1 年自由現金流",
+          "label_en": "Year 1 free cash flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 100,000,000",
+          "placeholder_en": "e.g. 100,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "fcf_year2",
+          "label_zh": "第 2 年自由現金流",
+          "label_en": "Year 2 free cash flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 110,000,000",
+          "placeholder_en": "e.g. 110,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "fcf_year3",
+          "label_zh": "第 3 年自由現金流",
+          "label_en": "Year 3 free cash flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 121,000,000",
+          "placeholder_en": "e.g. 121,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "fcf_year4",
+          "label_zh": "第 4 年自由現金流",
+          "label_en": "Year 4 free cash flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 133,100,000",
+          "placeholder_en": "e.g. 133,100,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "fcf_year5",
+          "label_zh": "第 5 年自由現金流",
+          "label_en": "Year 5 free cash flow",
+          "unit": "currency",
+          "placeholder_zh": "例如 146,410,000",
+          "placeholder_en": "e.g. 146,410,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "discount_rate",
+          "label_zh": "折現率（WACC）",
+          "label_en": "Discount rate (WACC)",
+          "unit": "percent",
+          "placeholder_zh": "例如 10",
+          "placeholder_en": "e.g. 10",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "terminal_growth",
+          "label_zh": "永續增長率",
+          "label_en": "Terminal growth rate",
+          "unit": "percent",
+          "placeholder_zh": "例如 2",
+          "placeholder_en": "e.g. 2",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "fcf_year1 / pow(1 + discount_rate / 100, 1) + fcf_year2 / pow(1 + discount_rate / 100, 2) + fcf_year3 / pow(1 + discount_rate / 100, 3) + fcf_year4 / pow(1 + discount_rate / 100, 4) + fcf_year5 / pow(1 + discount_rate / 100, 5) + (fcf_year5 * (1 + terminal_growth / 100) / ((discount_rate - terminal_growth) / 100)) / pow(1 + discount_rate / 100, 5)",
+        "latex": "fcf\\_year1  \\div  pow(1 + discount\\_rate  \\div  100, 1) + fcf\\_year2  \\div  pow(1 + discount\\_rate  \\div  100, 2) + fcf\\_year3  \\div  pow(1 + discount\\_rate  \\div  100, 3) + fcf\\_year4  \\div  pow(1 + discount\\_rate  \\div  100, 4) + fcf\\_year5  \\div  pow(1 + discount\\_rate  \\div  100, 5) + (fcf\\_year5  \\times  (1 + terminal\\_growth  \\div  100)  \\div  ((discount\\_rate - terminal\\_growth)  \\div  100))  \\div  pow(1 + discount\\_rate  \\div  100, 5)",
+        "logic_desc_zh": "先逐年以 WACC 折現自由現金流，再加入以永續增長率計算的終值折現值。",
+        "logic_desc_en": "Discount each year of free cash flow at WACC, then add the discounted terminal value based on the perpetual growth rate.",
+        "edge_cases_zh": "折現率必須高於永續增長率，且折現率不可為負；終值假設會高度影響結果。",
+        "edge_cases_en": "The discount rate must be above terminal growth and non-negative; the terminal-value assumption heavily affects the result."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "估值與市場數據需使用同一時點、同一幣種與同一股數基礎；跨市場比較時另需注意匯率與交易時段。",
+        "adjustment_en": "Keep valuation and market inputs on the same date, currency, and share base; cross-market comparisons also need care for currency and trading sessions."
+      },
+      "ui": {
+        "thumbnail_type": "flow",
+        "tags": [
+          "DCF",
+          "現金流",
+          "內在價值"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-wacc",
+          "valuation-enterprise-value",
+          "valuation-safety-margin"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "DCF 本身沒有高低標準；應與企業價值或股價比較。折現率上升 1 個百分點或永續增長下降，都可能大幅降低估值。",
+        "standard_en": "DCF has no absolute high or low; compare with enterprise value or share price. A one-point rise in the discount rate or a lower terminal growth can sharply reduce value.",
+        "short_term_zh": "DCF 假設變動短期可能迅速改變估值；市場對利率與增長預期敏感。",
+        "short_term_en": "Changes in DCF assumptions can quickly move valuation; markets are sensitive to rates and growth expectations.",
+        "long_term_zh": "長期 DCF 價值取決於現金流持續性、再投資與折現率；模型輸出不是精確價格。",
+        "long_term_en": "Long-run DCF value depends on cash-flow durability, reinvestment, and the discount rate; model output is not an exact price."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "DCF",
+          "label_zh": "現金流折現",
+          "label_en": "Discounted cash flow",
+          "definition_zh": "將未來現金流折算為現值的估值方法。",
+          "definition_en": "A valuation method that discounts future cash flows to present value."
+        },
+        {
+          "term": "WACC",
+          "label_zh": "加權平均資本成本",
+          "label_en": "Weighted average required return on capital",
+          "definition_zh": "股權與債務要求回報的市值加權平均。",
+          "definition_en": "Market-value weighted average of required equity and debt returns."
+        },
+        {
+          "term": "FCF",
+          "label_zh": "自由現金流",
+          "label_en": "Free cash flow",
+          "definition_zh": "經營現金流扣除資本開支後的餘額。",
+          "definition_en": "Cash flow from operations less capital expenditure."
+        }
+      ]
+    },
+    {
       "id": "valuation-dividend-yield",
       "slug": "dividend-yield",
       "name_zh": "股息率 · Dividend yield",
@@ -4045,6 +4556,115 @@
         "long_term_zh": "長期需看派息可持續性、盈利與現金流；高股息不代表總回報高。",
         "long_term_en": "Long-run sustainability depends on payout, earnings, and cash flow; a high yield does not guarantee total return."
       }
+    },
+    {
+      "id": "valuation-enterprise-value",
+      "slug": "enterprise-value",
+      "name_zh": "企業價值 · Enterprise value",
+      "name_en": "Enterprise value · Enterprise value",
+      "abbr": "EV",
+      "title_zh": "企業價值 · Enterprise value",
+      "title_en": "Enterprise value · Enterprise value",
+      "subtitle_zh": "每日 · 股權與債務的整體價值",
+      "subtitle_en": "Daily · value of equity and debt together",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "daily",
+      "definition_zh": "企業價值是股權市值加上債務、再減去現金，衡量整個企業的總價值。",
+      "definition_en": "Enterprise value adds debt to market capitalisation and subtracts cash to measure the value of the whole business.",
+      "inputs": [
+        {
+          "key": "market_cap",
+          "label_zh": "市值",
+          "label_en": "Market capitalisation",
+          "unit": "currency",
+          "placeholder_zh": "例如 500,000,000",
+          "placeholder_en": "e.g. 500,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_debt",
+          "label_zh": "總負債",
+          "label_en": "Total debt",
+          "unit": "currency",
+          "placeholder_zh": "例如 200,000,000",
+          "placeholder_en": "e.g. 200,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "cash",
+          "label_zh": "現金",
+          "label_en": "Cash",
+          "unit": "currency",
+          "placeholder_zh": "例如 50,000,000",
+          "placeholder_en": "e.g. 50,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "market_cap + total_debt - cash",
+        "latex": "market\\_cap + total\\_debt - cash",
+        "logic_desc_zh": "以市值加上總負債，再減去現金。",
+        "logic_desc_en": "Add total debt to market capitalisation, then subtract cash.",
+        "edge_cases_zh": "市值、債務與現金需使用同一時點與同一幣種；不同資本結構的公司不宜只看市值。",
+        "edge_cases_en": "Market capitalisation, debt, and cash must use the same date and currency; comparing market values alone can mislead across capital structures."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "估值與市場數據需使用同一時點、同一幣種與同一股數基礎；跨市場比較時另需注意匯率與交易時段。",
+        "adjustment_en": "Keep valuation and market inputs on the same date, currency, and share base; cross-market comparisons also need care for currency and trading sessions."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "企業價值",
+          "資本結構",
+          "併購"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-ev-ebitda",
+          "valuation-wacc",
+          "valuation-dcf"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "企業價值本身沒有高低標準；應與 EBITDA、收入、資產或同業比較。EV/EBITDA 常見以 5–10 倍為中等參考，但行業差異大。",
+        "standard_en": "Enterprise value has no absolute high or low; compare with EBITDA, revenue, assets, or peers. An EV/EBITDA of 5×–10× is a rough mid-range reference, but industries differ.",
+        "short_term_zh": "企業價值上升短期提高收購與估值門檻；下降可能反映股價或債務變化。",
+        "short_term_en": "A rising enterprise value can quickly raise acquisition and valuation hurdles; a decline may reflect equity or debt changes.",
+        "long_term_zh": "長期企業價值需與現金流與資本回報匹配；高負債會放大企業價值波動。",
+        "long_term_en": "Long-run enterprise value should be matched with cash flow and capital returns; high debt amplifies its volatility."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "EV",
+          "label_zh": "企業價值",
+          "label_en": "Enterprise value",
+          "definition_zh": "市值加債務再減現金。",
+          "definition_en": "Market capitalisation plus debt less cash."
+        }
+      ]
     },
     {
       "id": "valuation-ev-ebitda",
@@ -4153,7 +4773,385 @@
         "short_term_en": "A rising multiple can quickly reflect how the market values the whole business; a falling multiple works in reverse.",
         "long_term_zh": "長期需看 EBITDA 質量、資本開支與增長；純粹比較倍數可能忽略資本需求。",
         "long_term_en": "Long-run analysis needs EBITDA quality, capital spending, and growth; comparing multiples alone can ignore capital needs."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "EV",
+          "label_zh": "企業價值",
+          "label_en": "Enterprise value",
+          "definition_zh": "市值加債務再減現金。",
+          "definition_en": "Market capitalisation plus debt less cash."
+        },
+        {
+          "term": "EBITDA",
+          "label_zh": "息稅折舊攤銷前利潤",
+          "label_en": "Earnings before interest, taxes, depreciation, and amortisation",
+          "definition_zh": "扣除利息、稅項、折舊與攤銷前的盈利。",
+          "definition_en": "Earnings before interest, taxes, depreciation, and amortisation."
+        }
+      ]
+    },
+    {
+      "id": "valuation-graham-value",
+      "slug": "graham-value",
+      "name_zh": "格雷厄姆估值 · Graham number",
+      "name_en": "Graham value · Graham number",
+      "abbr": "Graham number",
+      "title_zh": "格雷厄姆估值 · Graham number",
+      "title_en": "Graham value · Graham number",
+      "subtitle_zh": "季度 · 保守的每股價值上限",
+      "subtitle_en": "Quarterly · conservative per-share value benchmark",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "格雷厄姆數以每股盈利與每股淨資產的平方根，結合 15 倍市盈率與 1.5 倍市淨率的保守上限。",
+      "definition_en": "The Graham number combines earnings per share and book value per share using a conservative 15× earnings and 1.5× book ceiling.",
+      "inputs": [
+        {
+          "key": "eps",
+          "label_zh": "每股盈利",
+          "label_en": "Earnings per share",
+          "unit": "currency",
+          "placeholder_zh": "例如 2",
+          "placeholder_en": "e.g. 2",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "book_value_per_share",
+          "label_zh": "每股淨資產",
+          "label_en": "Book value per share",
+          "unit": "currency",
+          "placeholder_zh": "例如 10",
+          "placeholder_en": "e.g. 10",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "sqrt(22.5 * eps * book_value_per_share)",
+        "latex": "sqrt(22.5  \\times  eps  \\times  book\\_value\\_per\\_share)",
+        "logic_desc_zh": "先以 22.5 乘上每股盈利與每股淨資產，再取其平方根。",
+        "logic_desc_en": "Multiply 22.5 by earnings per share and book value per share, then take the square root.",
+        "edge_cases_zh": "每股盈利與每股淨資產需同為正數；負值或零會令公式沒有有意義的實數結果。",
+        "edge_cases_en": "Earnings per share and book value per share must both be positive; zero or negative values make the square root of no meaningful use."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "估值與市場數據需使用同一時點、同一幣種與同一股數基礎；跨市場比較時另需注意匯率與交易時段。",
+        "adjustment_en": "Keep valuation and market inputs on the same date, currency, and share base; cross-market comparisons also need care for currency and trading sessions."
+      },
+      "ui": {
+        "thumbnail_type": "ring",
+        "tags": [
+          "格雷厄姆",
+          "內在價值",
+          "安全邊際"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-pe",
+          "valuation-pb",
+          "valuation-safety-margin"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "價格低於格雷厄姆數通常被視為保守價值區，高於則為溢價；它是粗略上限，不是完整內在價值。",
+        "standard_en": "A price below the Graham number is often read as a conservative value zone and above it as a premium; it is a rough ceiling, not a full intrinsic value.",
+        "short_term_zh": "價格遠低於格雷厄姆數短期可能吸引價值資金；高於則可能反映增長預期。",
+        "short_term_en": "A price well below the Graham number can quickly attract value-oriented capital; a price above it may reflect growth expectations.",
+        "long_term_zh": "長期需配合盈利質量、資產負債表與增長；格雷厄姆數忽略無形資產與成長。",
+        "long_term_en": "Long-run use requires earnings quality, the balance sheet, and growth; the Graham number ignores intangibles and growth."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "EPS",
+          "label_zh": "每股盈利",
+          "label_en": "Earnings per share",
+          "definition_zh": "公司淨利潤除以流通股數。",
+          "definition_en": "Net income divided by shares outstanding."
+        },
+        {
+          "term": "BVPS",
+          "label_zh": "每股淨資產",
+          "label_en": "Book value per share",
+          "definition_zh": "股東權益除以流通股數。",
+          "definition_en": "Shareholders equity divided by shares outstanding."
+        },
+        {
+          "term": "Graham number",
+          "label_zh": "格雷厄姆數",
+          "label_en": "Graham number",
+          "definition_zh": "以每股盈利與每股淨資產估算的保守價值上限。",
+          "definition_en": "A conservative value ceiling estimated from EPS and book value per share."
+        }
+      ]
+    },
+    {
+      "id": "valuation-ncav",
+      "slug": "ncav",
+      "name_zh": "NCAV · 每股淨流動資產價值",
+      "name_en": "NCAV · Net current asset value per share",
+      "abbr": "NCAV",
+      "title_zh": "NCAV · 每股淨流動資產價值",
+      "title_en": "NCAV · Net current asset value per share",
+      "subtitle_zh": "季度 · 格雷厄姆淨淨流動資產",
+      "subtitle_en": "Quarterly · Graham net current asset value",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "NCAV 以流動資產減去總負債，再除以流通股數，衡量每股淨流動資產價值。",
+      "definition_en": "NCAV subtracts total liabilities from current assets and divides by shares outstanding to measure net current asset value per share.",
+      "inputs": [
+        {
+          "key": "current_assets",
+          "label_zh": "流動資產",
+          "label_en": "Current assets",
+          "unit": "currency",
+          "placeholder_zh": "例如 1,400",
+          "placeholder_en": "e.g. 1,400",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_liabilities",
+          "label_zh": "總負債",
+          "label_en": "Total liabilities",
+          "unit": "currency",
+          "placeholder_zh": "例如 700",
+          "placeholder_en": "e.g. 700",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "shares_outstanding",
+          "label_zh": "流通股數",
+          "label_en": "Shares outstanding",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(current_assets - total_liabilities) / shares_outstanding",
+        "latex": "(current\\_assets - total\\_liabilities)  \\div  shares\\_outstanding",
+        "logic_desc_zh": "以流動資產減去總負債，再除以流通股數。",
+        "logic_desc_en": "Subtract total liabilities from current assets, then divide by shares outstanding.",
+        "edge_cases_zh": "流通股數必須大於零；流動資產小於總負債時結果為負。",
+        "edge_cases_en": "Shares outstanding must be greater than zero; the result is negative when current assets are below total liabilities."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "估值與市場數據需使用同一時點、同一幣種與同一股數基礎；跨市場比較時另需注意匯率與交易時段。",
+        "adjustment_en": "Keep valuation and market inputs on the same date, currency, and share base; cross-market comparisons also need care for currency and trading sessions."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "NCAV",
+          "淨流動資產",
+          "深度價值"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-nnwc",
+          "valuation-graham-value",
+          "valuation-safety-margin"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "格雷厄姆傳統上以股價低於 NCAV 的 2/3 作為淨-net 篩選；NCAV 高於股價代表資產折價保護，但不是即時清算價值。",
+        "standard_en": "Graham traditionally looked for prices below two-thirds of NCAV as a net-net screen; NCAV above the share price offers asset-based protection but is not immediate liquidation value.",
+        "short_term_zh": "NCAV 上升短期提高資產安全邊際；下降則可能反映負債或資產減少。",
+        "short_term_en": "A higher NCAV can quickly increase asset-based margin of safety; a lower NCAV may reflect higher liabilities or fewer current assets.",
+        "long_term_zh": "長期需看流動資產質量與變現折價；商譽、無形資產與非流動資產不計入 NCAV。",
+        "long_term_en": "Long-run analysis needs current-asset quality and liquidation discounts; goodwill, intangibles, and non-current assets are excluded from NCAV."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "NCAV",
+          "label_zh": "每股淨流動資產價值",
+          "label_en": "Net current asset value per share",
+          "definition_zh": "流動資產減總負債，再除以股數。",
+          "definition_en": "Current assets less total liabilities, divided by shares."
+        }
+      ]
+    },
+    {
+      "id": "valuation-nnwc",
+      "slug": "nnwc",
+      "name_zh": "NNWC · 每股淨淨流動資產",
+      "name_en": "NNWC · Net net working capital per share",
+      "abbr": "NNWC",
+      "title_zh": "NNWC · 每股淨淨流動資產",
+      "title_en": "NNWC · Net net working capital per share",
+      "subtitle_zh": "季度 · 保守的清算式價值",
+      "subtitle_en": "Quarterly · conservative liquidation-style value",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "NNWC 以最接近現金的流動資產減去總負債，再除以流通股數，得到每股淨淨流動資產。",
+      "definition_en": "NNWC subtracts total liabilities from the most liquid current assets and divides by shares outstanding to obtain net net working capital per share.",
+      "inputs": [
+        {
+          "key": "cash_and_equivalents",
+          "label_zh": "現金及等價物",
+          "label_en": "Cash and equivalents",
+          "unit": "currency",
+          "placeholder_zh": "例如 500",
+          "placeholder_en": "e.g. 500",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "short_term_investments",
+          "label_zh": "短期投資",
+          "label_en": "Short-term investments",
+          "unit": "currency",
+          "placeholder_zh": "例如 200",
+          "placeholder_en": "e.g. 200",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "accounts_receivable",
+          "label_zh": "應收帳款",
+          "label_en": "Accounts receivable",
+          "unit": "currency",
+          "placeholder_zh": "例如 300",
+          "placeholder_en": "e.g. 300",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "inventory",
+          "label_zh": "存貨",
+          "label_en": "Inventory",
+          "unit": "currency",
+          "placeholder_zh": "例如 400",
+          "placeholder_en": "e.g. 400",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "total_liabilities",
+          "label_zh": "總負債",
+          "label_en": "Total liabilities",
+          "unit": "currency",
+          "placeholder_zh": "例如 700",
+          "placeholder_en": "e.g. 700",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "shares_outstanding",
+          "label_zh": "流通股數",
+          "label_en": "Shares outstanding",
+          "unit": "number",
+          "placeholder_zh": "例如 100",
+          "placeholder_en": "e.g. 100",
+          "required": true,
+          "step": "any",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(cash_and_equivalents + short_term_investments + accounts_receivable + inventory - total_liabilities) / shares_outstanding",
+        "latex": "(cash\\_and\\_equivalents + short\\_term\\_investments + accounts\\_receivable + inventory - total\\_liabilities)  \\div  shares\\_outstanding",
+        "logic_desc_zh": "把現金、短期投資、應收帳款與存貨相加，減去總負債，再除以流通股數。",
+        "logic_desc_en": "Add cash, short-term investments, receivables, and inventory; subtract total liabilities; divide by shares outstanding.",
+        "edge_cases_zh": "流通股數必須大於零；結果可為負值，代表流動資產不足以覆蓋總負債。",
+        "edge_cases_en": "Shares outstanding must be greater than zero; the result can be negative when liquid assets do not cover total liabilities."
+      },
+      "output": {
+        "unit": "currency",
+        "precision": 2,
+        "currency": "USD"
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "估值與市場數據需使用同一時點、同一幣種與同一股數基礎；跨市場比較時另需注意匯率與交易時段。",
+        "adjustment_en": "Keep valuation and market inputs on the same date, currency, and share base; cross-market comparisons also need care for currency and trading sessions."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "NNWC",
+          "淨流動資產",
+          "深度價值"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-ncav",
+          "valuation-safety-margin"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "格雷厄姆式淨-net 投資常以股價低於 NNWC 的 2/3 作為深度價值觀察；這是非常保守的清算式框架。",
+        "standard_en": "Graham-style net-net investing often looks for a price below two-thirds of NNWC per share; this is a very conservative liquidation-style framework.",
+        "short_term_zh": "NNWC 上升短期提高資產折價保護；下降則可能反映負債或流動資產惡化。",
+        "short_term_en": "A higher NNWC can quickly improve asset-based downside protection; a lower NNWC may reflect deteriorating liabilities or liquid assets.",
+        "long_term_zh": "長期需看資產質量與負債期限；存貨與應收帳款的折價會影響真實清算價值。",
+        "long_term_en": "Long-run analysis needs asset quality and liability maturities; inventory and receivable discounts affect true liquidation value."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "NNWC",
+          "label_zh": "每股淨淨流動資產",
+          "label_en": "Net net working capital per share",
+          "definition_zh": "現金、短期投資、應收與存貨減總負債，再除以股數。",
+          "definition_en": "Cash, short-term investments, receivables, and inventory less liabilities, divided by shares."
+        }
+      ]
     },
     {
       "id": "valuation-pb",
@@ -4240,7 +5238,16 @@
         "short_term_en": "A rising P/B can quickly reflect how the market prices asset returns or risk; a falling P/B works in reverse.",
         "long_term_zh": "長期需看淨資產回報與資產質量；商譽與減值會影響賬面價值。",
         "long_term_en": "Long-run valuation needs net asset returns and asset quality; goodwill and impairments affect book value."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "PB",
+          "label_zh": "市淨率",
+          "label_en": "Price-to-book",
+          "definition_zh": "股價相對每股淨資產的倍數。",
+          "definition_en": "Price per share relative to book value per share."
+        }
+      ]
     },
     {
       "id": "valuation-pe",
@@ -4327,7 +5334,248 @@
         "short_term_en": "A rising multiple can quickly reflect risk appetite or earnings expectations; a falling multiple works in reverse.",
         "long_term_zh": "長期需看盈利增長與資本回報；週期高點的低倍數可能是陷阱。",
         "long_term_en": "Long-run valuation needs earnings growth and capital returns; a low multiple at a cycle peak can be a value trap."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "PE",
+          "label_zh": "市盈率",
+          "label_en": "Price-to-earnings",
+          "definition_zh": "股價相對每股盈利的倍數。",
+          "definition_en": "Price per share relative to earnings per share."
+        }
+      ]
+    },
+    {
+      "id": "valuation-safety-margin",
+      "slug": "safety-margin",
+      "name_zh": "安全邊際 · Margin of safety",
+      "name_en": "Safety margin · Margin of safety",
+      "abbr": "Safety margin",
+      "title_zh": "安全邊際 · Margin of safety",
+      "title_en": "Safety margin · Margin of safety",
+      "subtitle_zh": "每日 · 內在價值相對價格的折價",
+      "subtitle_en": "Daily · discount of price to intrinsic value",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "daily",
+      "definition_zh": "安全邊際衡量內在價值與市場價格之間的差距，正值代表價格低於內在價值。",
+      "definition_en": "The margin of safety measures the gap between intrinsic value and market price; a positive value means the price is below intrinsic value.",
+      "inputs": [
+        {
+          "key": "intrinsic_value",
+          "label_zh": "內在價值",
+          "label_en": "Intrinsic value",
+          "unit": "currency",
+          "placeholder_zh": "例如 120",
+          "placeholder_en": "e.g. 120",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "price",
+          "label_zh": "市場價格",
+          "label_en": "Market price",
+          "unit": "currency",
+          "placeholder_zh": "例如 90",
+          "placeholder_en": "e.g. 90",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(intrinsic_value - price) / intrinsic_value * 100",
+        "latex": "(intrinsic\\_value - price)  \\div  intrinsic\\_value  \\times  100",
+        "logic_desc_zh": "以內在價值減去市場價格，除以內在價值，再乘以 100。",
+        "logic_desc_en": "Subtract the market price from intrinsic value, divide by intrinsic value, and multiply by 100.",
+        "edge_cases_zh": "內在價值需為正數；若為負或零，安全邊際失去一般比較意義。",
+        "edge_cases_en": "Intrinsic value must be positive; zero or negative intrinsic value makes the margin difficult to interpret."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "估值與市場數據需使用同一時點、同一幣種與同一股數基礎；跨市場比較時另需注意匯率與交易時段。",
+        "adjustment_en": "Keep valuation and market inputs on the same date, currency, and share base; cross-market comparisons also need care for currency and trading sessions."
+      },
+      "ui": {
+        "thumbnail_type": "ring",
+        "tags": [
+          "安全邊際",
+          "內在價值",
+          "折價"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-dcf",
+          "valuation-graham-value"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "常見以 20%–30% 以上為較大的安全邊際，0%–20% 為有限緩衝，負值表示價格高於估計的內在價值；內在價值本身是估計值。",
+        "standard_en": "A margin above 20%–30% is often considered substantial, 0%–20% is limited buffer, and a negative value means price is above estimated intrinsic value; intrinsic value itself is an estimate.",
+        "short_term_zh": "安全邊際收窄短期可能壓抑風險回報；擴大則提高潛在折價。",
+        "short_term_en": "A narrowing margin can quickly reduce risk-adjusted return; a wider margin increases the potential discount.",
+        "long_term_zh": "長期安全邊際需與估值假設、增長與護城河一起看；高安全邊際可能是價值陷阱。",
+        "long_term_en": "Long-run safety margin needs to be read with assumptions, growth, and competitive advantage; a wide margin can still be a value trap."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "安全邊際",
+          "label_zh": "安全邊際",
+          "label_en": "Margin of safety",
+          "definition_zh": "內在價值相對價格的折價空間。",
+          "definition_en": "The discount of price to estimated intrinsic value."
+        },
+        {
+          "term": "內在價值",
+          "label_zh": "內在價值",
+          "label_en": "Intrinsic value",
+          "definition_zh": "根據現金流、資產或盈利估算的合理價值。",
+          "definition_en": "Estimated fair value based on cash flows, assets, or earnings."
+        }
+      ]
+    },
+    {
+      "id": "valuation-wacc",
+      "slug": "wacc",
+      "name_zh": "WACC · 加權平均資本成本",
+      "name_en": "WACC · Weighted average required return on capital",
+      "abbr": "WACC",
+      "title_zh": "WACC · 加權平均資本成本",
+      "title_en": "WACC · Weighted average required return on capital",
+      "subtitle_zh": "季度 · 企業的整體折現率",
+      "subtitle_en": "Quarterly · overall required return on capital",
+      "category": "valuation",
+      "sector_tags": [],
+      "indicator_types": [
+        "valuation"
+      ],
+      "frequency": "quarterly",
+      "definition_zh": "加權平均資本成本按股權與債務的市值權重，結合股東要求回報、稅前債務回報與稅盾，得到企業整體的資本報酬要求。",
+      "definition_en": "The weighted average required return on capital combines the market-value weights of equity and debt with the required equity return, pre-tax debt return, and tax shield.",
+      "inputs": [
+        {
+          "key": "equity_value",
+          "label_zh": "股權市值",
+          "label_en": "Equity market value",
+          "unit": "currency",
+          "placeholder_zh": "例如 800,000,000",
+          "placeholder_en": "e.g. 800,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "debt_value",
+          "label_zh": "債務市值",
+          "label_en": "Debt market value",
+          "unit": "currency",
+          "placeholder_zh": "例如 200,000,000",
+          "placeholder_en": "e.g. 200,000,000",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "equity_return",
+          "label_zh": "股權要求回報率",
+          "label_en": "Required return on equity",
+          "unit": "percent",
+          "placeholder_zh": "例如 10",
+          "placeholder_en": "e.g. 10",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "debt_return",
+          "label_zh": "債務稅前要求回報率",
+          "label_en": "Pre-tax required return on debt",
+          "unit": "percent",
+          "placeholder_zh": "例如 5",
+          "placeholder_en": "e.g. 5",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        },
+        {
+          "key": "tax_rate",
+          "label_zh": "企業稅率",
+          "label_en": "Corporate tax rate",
+          "unit": "percent",
+          "placeholder_zh": "例如 25",
+          "placeholder_en": "e.g. 25",
+          "required": true,
+          "step": "0.01",
+          "input_mode": "decimal"
+        }
+      ],
+      "formula": {
+        "expression": "(equity_value / (equity_value + debt_value)) * equity_return + (debt_value / (equity_value + debt_value)) * debt_return * (1 - tax_rate / 100)",
+        "latex": "(equity\\_value  \\div  (equity\\_value + debt\\_value))  \\times  equity\\_return + (debt\\_value  \\div  (equity\\_value + debt\\_value))  \\times  debt\\_return  \\times  (1 - tax\\_rate  \\div  100)",
+        "logic_desc_zh": "先以股權市值與債務市值計算權重，再以股權要求回報率與稅後債務要求回報率加權平均。",
+        "logic_desc_en": "Weight equity and debt by their market values, then average the required equity return and the after-tax required debt return.",
+        "edge_cases_zh": "股權市值與債務市值不可同時為零；稅率通常以 0% 至 100% 表示。",
+        "edge_cases_en": "Equity and debt values cannot both be zero; the tax rate is normally between 0% and 100%."
+      },
+      "output": {
+        "unit": "percent",
+        "precision": 2
+      },
+      "accounting_notes": {
+        "standards": [
+          "市場數據口徑"
+        ],
+        "adjustment_zh": "估值與市場數據需使用同一時點、同一幣種與同一股數基礎；跨市場比較時另需注意匯率與交易時段。",
+        "adjustment_en": "Keep valuation and market inputs on the same date, currency, and share base; cross-market comparisons also need care for currency and trading sessions."
+      },
+      "ui": {
+        "thumbnail_type": "bars",
+        "tags": [
+          "WACC",
+          "資本結構",
+          "折現率"
+        ]
+      },
+      "relations": {
+        "macro_factors": [],
+        "related_indicators": [
+          "valuation-dcf",
+          "general-roic"
+        ]
+      },
+      "interpretation": {
+        "standard_zh": "需與投入資本回報率比較：ROIC 高於 WACC 表示創造經濟價值，低於 WACC 表示資本回報不足。沒有單一高低標準，應與資本結構與行業風險比較。",
+        "standard_en": "Compare with return on invested capital: ROIC above WACC creates economic value, while ROIC below WACC indicates insufficient returns. There is no single threshold; compare with capital structure and industry risk.",
+        "short_term_zh": "WACC 上升短期提高折現率並壓抑估值；下降則相反。",
+        "short_term_en": "A higher WACC can quickly raise discount rates and weigh on valuation; a lower WACC works in reverse.",
+        "long_term_zh": "長期需觀察資本結構、利率與股東要求回報的變化；高槓桿可能推高股權要求回報。",
+        "long_term_en": "Long-run WACC depends on capital structure, interest rates, and required equity returns; higher leverage can raise the required equity return."
+      },
+      "version": "1.0",
+      "status": "active",
+      "key_terms": [
+        {
+          "term": "WACC",
+          "label_zh": "加權平均資本成本",
+          "label_en": "Weighted average required return on capital",
+          "definition_zh": "股權與債務要求回報的市值加權平均。",
+          "definition_en": "Market-value weighted average of required equity and debt returns."
+        }
+      ]
     },
     {
       "id": "technical-atr",
@@ -4426,7 +5674,16 @@
         "short_term_en": "A rising ATR means wider short-term swings and may require a wider risk buffer; falling ATR means volatility is contracting.",
         "long_term_zh": "長期 ATR 趨勢可用於調整倉位與風險預算，但不含方向資訊。",
         "long_term_en": "Long-run ATR trends help size positions and risk budgets, but ATR carries no direction."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "ATR",
+          "label_zh": "平均真實波幅",
+          "label_en": "Average true range",
+          "definition_zh": "平滑後的平均每日真實波幅。",
+          "definition_en": "A smoothed average of daily true ranges."
+        }
+      ]
     },
     {
       "id": "technical-bollinger-width",
@@ -4524,7 +5781,16 @@
         "short_term_en": "A rapid expansion can quickly accompany a breakout; contraction can set up a later breakout.",
         "long_term_zh": "長期寬度與波動率周期相關；低位不代表突破必然發生。",
         "long_term_en": "Long-run width relates to volatility cycles; a low level does not guarantee a breakout."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "Bollinger bands",
+          "label_zh": "布林帶",
+          "label_en": "Bollinger bands",
+          "definition_zh": "以移動平均加減標準差形成的價格通道。",
+          "definition_en": "Price bands formed by a moving average plus and minus standard deviations."
+        }
+      ]
     },
     {
       "id": "technical-ema",
@@ -4623,7 +5889,16 @@
         "short_term_en": "EMA turns faster and suits short horizons, but false signals are more common.",
         "long_term_zh": "長期 EMA 方向可觀察趨勢，但需配合其他指標確認。",
         "long_term_en": "The long-run EMA direction can indicate trend, but confirmation from other tools is useful."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "EMA",
+          "label_zh": "指數移動平均",
+          "label_en": "Exponential moving average",
+          "definition_zh": "近期價格權重較高的移動平均。",
+          "definition_en": "A moving average that weights recent prices more heavily."
+        }
+      ]
     },
     {
       "id": "technical-ma-deviation",
@@ -4710,7 +5985,16 @@
         "short_term_en": "A large positive deviation can quickly invite a pullback; a large negative one may produce a technical rebound, but the trend can persist.",
         "long_term_zh": "長期高乖離可能反映趨勢強勁；均值回歸不是必然。",
         "long_term_en": "Long-run high deviation can reflect a strong trend; mean reversion is not guaranteed."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "MA",
+          "label_zh": "移動平均",
+          "label_en": "Moving average",
+          "definition_zh": "價格在一段期間的平均值。",
+          "definition_en": "Average price over a period."
+        }
+      ]
     },
     {
       "id": "technical-macd",
@@ -4798,7 +6082,23 @@
         "short_term_en": "A turn positive or negative can quickly signal a momentum shift; false signals are common in range-bound markets.",
         "long_term_zh": "長期 MACD 與價格背離可能提示趨勢減弱，需搭配趨勢工具。",
         "long_term_en": "A long-run divergence between MACD and price can hint at weakening trend; pair it with trend tools."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "MACD",
+          "label_zh": "指數平滑異同移動平均",
+          "label_en": "Moving average convergence divergence",
+          "definition_zh": "快慢 EMA 的差值。",
+          "definition_en": "The difference between a fast and slow EMA."
+        },
+        {
+          "term": "EMA",
+          "label_zh": "指數移動平均",
+          "label_en": "Exponential moving average",
+          "definition_zh": "近期價格權重較高的移動平均。",
+          "definition_en": "A moving average that weights recent prices more heavily."
+        }
+      ]
     },
     {
       "id": "technical-macd-histogram",
@@ -4886,7 +6186,16 @@
         "short_term_en": "A histogram turning from negative to positive is often read as improving momentum; the reverse applies on a positive-to-negative turn.",
         "long_term_zh": "長期柱狀圖背離可提示動能變化，但不宜單獨作長期判斷。",
         "long_term_en": "Long-run histogram divergence can hint at momentum change, but it should not stand alone."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "MACD",
+          "label_zh": "指數平滑異同移動平均",
+          "label_en": "Moving average convergence divergence",
+          "definition_zh": "快慢 EMA 的差值。",
+          "definition_en": "The difference between a fast and slow EMA."
+        }
+      ]
     },
     {
       "id": "technical-roc",
@@ -4973,7 +6282,16 @@
         "short_term_en": "A sign change can quickly flag a momentum shift; a high ROC can also mean the move is overextended.",
         "long_term_zh": "長期 ROC 可觀察趨勢強度，但需注意基期效應。",
         "long_term_en": "Long-run ROC can be read for trend strength, but base effects matter."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "ROC",
+          "label_zh": "價格變化率",
+          "label_en": "Rate of change",
+          "definition_zh": "價格相對前期的百分比變動。",
+          "definition_en": "Percentage price change versus a prior period."
+        }
+      ]
     },
     {
       "id": "technical-rsi",
@@ -5062,7 +6380,16 @@
         "short_term_en": "Oversold bounces and overbought pullbacks can occur but are not guaranteed; read them with trend and volume.",
         "long_term_zh": "長期 RSI 與價格背離可提示趨勢疲勞；50 中線附近的變化也有參考價值。",
         "long_term_en": "Long-run divergence between RSI and price can hint at trend fatigue; moves around the 50 midline also matter."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "RSI",
+          "label_zh": "相對強弱指數",
+          "label_en": "Relative strength index",
+          "definition_zh": "平均上漲動能與平均下跌動能的相對強度。",
+          "definition_en": "Relative strength of average gains and losses."
+        }
+      ]
     },
     {
       "id": "technical-sma",
@@ -5150,7 +6477,16 @@
         "short_term_en": "A break below the SMA can quickly trigger trend-following selling; a move above works in reverse.",
         "long_term_zh": "長期 SMA 方向可用來辨識大趨勢；橫盤時訊號容易反覆。",
         "long_term_en": "The long-run SMA direction helps identify the primary trend; signals whipsaw in sideways markets."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "SMA",
+          "label_zh": "簡單移動平均",
+          "label_en": "Simple moving average",
+          "definition_zh": "一段期間收盤價的算術平均。",
+          "definition_en": "Arithmetic average of closing prices over a period."
+        }
+      ]
     },
     {
       "id": "technical-stochastic-k",
@@ -5250,7 +6586,16 @@
         "short_term_en": "Shifts between oversold and overbought can be watched for short-term reversals; they work better in range-bound markets.",
         "long_term_zh": "長期區間與背離可提示動能，但強趨勢下容易鈍化。",
         "long_term_en": "Long-run ranges and divergences can hint at momentum, but the measure can become dull in strong trends."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "%K",
+          "label_zh": "隨機指標 %K",
+          "label_en": "Stochastic %K",
+          "definition_zh": "收盤價在期間高低區間中的位置。",
+          "definition_en": "Position of the close within the period high-low range."
+        }
+      ]
     },
     {
       "id": "technical-volatility",
@@ -5337,7 +6682,16 @@
         "short_term_en": "Rising volatility often comes with lower risk appetite or event shocks in the short term; falling volatility means markets are calmer.",
         "long_term_zh": "長期波動率與風險溢價、估值折現有關；需注意肥尾與波動聚集。",
         "long_term_en": "Long-run volatility links to risk premia and valuation discounting; watch fat tails and volatility clustering."
-      }
+      },
+      "key_terms": [
+        {
+          "term": "年化波動率",
+          "label_zh": "年化波動率",
+          "label_en": "Annualised volatility",
+          "definition_zh": "日收益率標準差按交易日數年化。",
+          "definition_en": "Daily return standard deviation annualised by trading days."
+        }
+      ]
     },
     {
       "id": "technical-volume-ratio",
@@ -5487,6 +6841,373 @@
       ],
       "body_zh": "銀行業的指標不能孤立地看。單看淨息差，容易忽略為了追求息差而承擔的信用風險；單看資本充足率，也無法判斷資本緩衝是否被潛在不良貸款消耗。\n\n一個實用的對標框架是四層：\n\n1. **息差（NIM）**：生息資產的盈利能力。\n2. **資產質量（NPL ratio）**：不良貸款佔貸款總額的比例。\n3. **風險緩衝（Provision coverage）**：貸款損失準備對不良貸款的覆蓋程度。\n4. **資本緩衝（Capital adequacy）**：總資本對風險加權資產的覆蓋程度。\n\n### 如何一起解讀\n\n- 如果 NIM 上升，但不良貸款率也同步上升，需要檢查收入增長是否來自更高風險的資產。\n- 如果 NPL ratio 上升而撥備覆蓋率下降，銀行吸收損失的空間可能變薄。\n- 如果資本充足率接近監管要求，而撥備覆蓋率偏低，未來補充撥備或補充資本的壓力可能較大。\n\n### 一個示意性比較\n\n以下數字只用來說明解讀方式，不是任何真實銀行的數據：\n\n| 銀行 | NIM | NPL ratio | Provision coverage | Capital adequacy |\n|---|---:|---:|---:|---:|\n| A | 2.1% | 1.2% | 180% | 14.0% |\n| B | 2.8% | 2.4% | 110% | 11.5% |\n\n銀行 B 的息差較高，但資產質量與風險緩衝同時較弱。對標時，不能只因 NIM 較高就判定其盈利能力更好；要追問高息差是否對應更高的風險定價，以及撥備是否足以覆蓋潛在損失。",
       "body_en": "Bank metrics should not be read in isolation. A high net interest margin can hide lending risk taken to earn it; a strong capital adequacy ratio says little about whether capital is being absorbed by potential loan losses.\n\nA practical benchmarking framework has four layers:\n\n1. **Net interest margin (NIM)**: earnings from earning assets.\n2. **Asset quality (NPL ratio)**: non-performing loans as a share of total loans.\n3. **Risk buffer (Provision coverage)**: loan loss provisions relative to non-performing loans.\n4. **Capital buffer (Capital adequacy)**: total capital relative to risk-weighted assets.\n\n### Reading them together\n\n- If NIM rises while the NPL ratio also rises, check whether the extra income comes from higher-risk assets.\n- If the NPL ratio rises and provision coverage falls, the buffer against losses may be thinning.\n- If capital adequacy is close to a regulatory minimum while provision coverage is low, there may be pressure to add provisions or capital.\n\n### Illustrative comparison\n\nThe figures below only illustrate the approach; they are not data from any real bank:\n\n| Bank | NIM | NPL ratio | Provision coverage | Capital adequacy |\n|---|---:|---:|---:|---:|\n| A | 2.1% | 1.2% | 180% | 14.0% |\n| B | 2.8% | 2.4% | 110% | 11.5% |\n\nBank B has the higher margin, but its asset quality and risk buffer are both weaker. A higher NIM alone does not show better earnings power; ask whether the margin reflects higher risk pricing and whether provisions cover potential losses."
+    }
+  ],
+  "data_sources": [
+    {
+      "id": "cn-nbs",
+      "region_zh": "中國",
+      "region_en": "China",
+      "name_zh": "國家統計局",
+      "name_en": "National Bureau of Statistics of China",
+      "url": "https://www.stats.gov.cn/",
+      "note_zh": "CPI、PPI、PMI、GDP 等官方統計",
+      "note_en": "Official CPI, PPI, PMI, and GDP statistics",
+      "categories": [
+        "macro"
+      ]
+    },
+    {
+      "id": "cn-pboc",
+      "region_zh": "中國",
+      "region_en": "China",
+      "name_zh": "中國人民銀行",
+      "name_en": "People's Bank of China",
+      "url": "https://www.pbc.gov.cn/",
+      "note_zh": "M1、M2、政策利率與外匯儲備",
+      "note_en": "M1, M2, policy rates, and foreign reserves",
+      "categories": [
+        "macro",
+        "sector"
+      ]
+    },
+    {
+      "id": "cn-mof",
+      "region_zh": "中國",
+      "region_en": "China",
+      "name_zh": "財政部",
+      "name_en": "Ministry of Finance of China",
+      "url": "https://www.mof.gov.cn/",
+      "note_zh": "國債收益率、財政收支與政府債務",
+      "note_en": "Treasury yields, fiscal accounts, and government debt",
+      "categories": [
+        "macro",
+        "valuation"
+      ]
+    },
+    {
+      "id": "cn-nfra",
+      "region_zh": "中國",
+      "region_en": "China",
+      "name_zh": "國家金融監督管理總局",
+      "name_en": "National Financial Regulatory Administration",
+      "url": "https://www.nfra.gov.cn/",
+      "note_zh": "銀行業監管與行業風險資料",
+      "note_en": "Banking regulation and sector risk data",
+      "categories": [
+        "sector"
+      ]
+    },
+    {
+      "id": "cn-sse",
+      "region_zh": "中國",
+      "region_en": "China",
+      "name_zh": "上海證券交易所",
+      "name_en": "Shanghai Stock Exchange",
+      "url": "https://www.sse.com.cn/",
+      "note_zh": "上市公司公告、財務與市場資料",
+      "note_en": "Listed-company disclosures, financials, and market data",
+      "categories": [
+        "general",
+        "valuation",
+        "sector",
+        "technical"
+      ]
+    },
+    {
+      "id": "cn-szse",
+      "region_zh": "中國",
+      "region_en": "China",
+      "name_zh": "深圳證券交易所",
+      "name_en": "Shenzhen Stock Exchange",
+      "url": "https://www.szse.cn/",
+      "note_zh": "上市公司公告、財務與市場資料",
+      "note_en": "Listed-company disclosures, financials, and market data",
+      "categories": [
+        "general",
+        "valuation",
+        "sector",
+        "technical"
+      ]
+    },
+    {
+      "id": "cninfo",
+      "region_zh": "中國",
+      "region_en": "China",
+      "name_zh": "巨潮資訊網",
+      "name_en": "CNINFO",
+      "url": "http://www.cninfo.com.cn/",
+      "note_zh": "上市公司定期報告與公告",
+      "note_en": "Listed-company periodic reports and announcements",
+      "categories": [
+        "general",
+        "valuation",
+        "sector"
+      ]
+    },
+    {
+      "id": "hk-hkex",
+      "region_zh": "香港",
+      "region_en": "Hong Kong",
+      "name_zh": "香港交易所",
+      "name_en": "Hong Kong Exchanges and Clearing",
+      "url": "https://www.hkex.com.hk/",
+      "note_zh": "上市公司公告、財務與市場資料",
+      "note_en": "Listed-company disclosures, financials, and market data",
+      "categories": [
+        "general",
+        "valuation",
+        "sector",
+        "technical"
+      ]
+    },
+    {
+      "id": "us-sec",
+      "region_zh": "美國",
+      "region_en": "United States",
+      "name_zh": "美國證券交易委員會 EDGAR",
+      "name_en": "U.S. SEC EDGAR",
+      "url": "https://www.sec.gov/edgar/search/",
+      "note_zh": "美國上市公司年報、季報與申報文件",
+      "note_en": "U.S. listed-company annual and quarterly filings",
+      "categories": [
+        "general",
+        "valuation",
+        "sector"
+      ]
+    },
+    {
+      "id": "us-bls",
+      "region_zh": "美國",
+      "region_en": "United States",
+      "name_zh": "美國勞工統計局",
+      "name_en": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/",
+      "note_zh": "CPI、PPI、就業與薪資數據",
+      "note_en": "CPI, PPI, employment, and wage data",
+      "categories": [
+        "macro"
+      ]
+    },
+    {
+      "id": "us-bea",
+      "region_zh": "美國",
+      "region_en": "United States",
+      "name_zh": "美國經濟分析局",
+      "name_en": "U.S. Bureau of Economic Analysis",
+      "url": "https://www.bea.gov/",
+      "note_zh": "GDP、國民收入與消費數據",
+      "note_en": "GDP, national income, and consumption data",
+      "categories": [
+        "macro"
+      ]
+    },
+    {
+      "id": "us-fed",
+      "region_zh": "美國",
+      "region_en": "United States",
+      "name_zh": "美國聯邦儲備局／FRED",
+      "name_en": "U.S. Federal Reserve / FRED",
+      "url": "https://fred.stlouisfed.org/",
+      "note_zh": "M1、M2、利率、收益率曲線與金融帳戶",
+      "note_en": "M1, M2, rates, yield curves, and financial accounts",
+      "categories": [
+        "macro",
+        "sector",
+        "valuation"
+      ]
+    },
+    {
+      "id": "eu-eurostat",
+      "region_zh": "歐盟",
+      "region_en": "European Union",
+      "name_zh": "歐盟統計局",
+      "name_en": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat",
+      "note_zh": "歐元區通脹、GDP 與勞動市場",
+      "note_en": "Euro-area inflation, GDP, and labour-market data",
+      "categories": [
+        "macro"
+      ]
+    },
+    {
+      "id": "eu-ecb",
+      "region_zh": "歐盟",
+      "region_en": "European Union",
+      "name_zh": "歐洲中央銀行",
+      "name_en": "European Central Bank",
+      "url": "https://www.ecb.europa.eu/",
+      "note_zh": "歐元區貨幣總量、政策利率與金融穩定",
+      "note_en": "Euro-area monetary aggregates, policy rates, and financial stability",
+      "categories": [
+        "macro",
+        "sector",
+        "valuation"
+      ]
+    },
+    {
+      "id": "eu-eba",
+      "region_zh": "歐盟",
+      "region_en": "European Union",
+      "name_zh": "歐洲銀行管理局",
+      "name_en": "European Banking Authority",
+      "url": "https://www.eba.europa.eu/",
+      "note_zh": "歐洲銀行資本、流動性與風險資料",
+      "note_en": "European bank capital, liquidity, and risk data",
+      "categories": [
+        "sector"
+      ]
+    },
+    {
+      "id": "jp-stats",
+      "region_zh": "日本",
+      "region_en": "Japan",
+      "name_zh": "日本總務省統計局",
+      "name_en": "Statistics Bureau of Japan",
+      "url": "https://www.stat.go.jp/english/",
+      "note_zh": "CPI、人口與家庭調查",
+      "note_en": "CPI, population, and household surveys",
+      "categories": [
+        "macro"
+      ]
+    },
+    {
+      "id": "jp-boj",
+      "region_zh": "日本",
+      "region_en": "Japan",
+      "name_zh": "日本銀行",
+      "name_en": "Bank of Japan",
+      "url": "https://www.boj.or.jp/en/",
+      "note_zh": "貨幣總量、政策利率與金融市場",
+      "note_en": "Monetary aggregates, policy rates, and financial markets",
+      "categories": [
+        "macro",
+        "sector",
+        "valuation"
+      ]
+    },
+    {
+      "id": "jp-fsa",
+      "region_zh": "日本",
+      "region_en": "Japan",
+      "name_zh": "日本金融廳",
+      "name_en": "Japan Financial Services Agency",
+      "url": "https://www.fsa.go.jp/en/",
+      "note_zh": "日本金融機構監管與披露",
+      "note_en": "Japanese financial-institution regulation and disclosure",
+      "categories": [
+        "sector"
+      ]
+    },
+    {
+      "id": "intl-imf",
+      "region_zh": "國際",
+      "region_en": "International",
+      "name_zh": "國際貨幣基金組織 IFS",
+      "name_en": "IMF International Financial Statistics",
+      "url": "https://data.imf.org/",
+      "note_zh": "跨國貨幣、利率、匯率與宏觀數據",
+      "note_en": "Cross-country monetary, rate, exchange-rate, and macro data",
+      "categories": [
+        "macro",
+        "valuation"
+      ]
+    },
+    {
+      "id": "intl-worldbank",
+      "region_zh": "國際",
+      "region_en": "International",
+      "name_zh": "世界銀行",
+      "name_en": "World Bank",
+      "url": "https://data.worldbank.org/",
+      "note_zh": "跨國發展、人口與經濟指標",
+      "note_en": "Cross-country development, population, and economic indicators",
+      "categories": [
+        "macro"
+      ]
+    },
+    {
+      "id": "intl-oecd",
+      "region_zh": "國際",
+      "region_en": "International",
+      "name_zh": "經濟合作暨發展組織",
+      "name_en": "OECD",
+      "url": "https://data.oecd.org/",
+      "note_zh": "成員國宏觀、貿易與金融指標",
+      "note_en": "Member-country macro, trade, and financial indicators",
+      "categories": [
+        "macro"
+      ]
+    },
+    {
+      "id": "intl-bis",
+      "region_zh": "國際",
+      "region_en": "International",
+      "name_zh": "國際清算銀行",
+      "name_en": "Bank for International Settlements",
+      "url": "https://www.bis.org/statistics/",
+      "note_zh": "銀行業、跨境信貸、利率與金融穩定",
+      "note_en": "Banking, cross-border lending, rates, and financial stability",
+      "categories": [
+        "macro",
+        "sector"
+      ]
+    },
+    {
+      "id": "yahoo-finance",
+      "region_zh": "市場數據",
+      "region_en": "Market data",
+      "name_zh": "Yahoo Finance",
+      "name_en": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/",
+      "note_zh": "上市價格、成交量與估值倍數",
+      "note_en": "Listed prices, volume, and valuation multiples",
+      "categories": [
+        "valuation",
+        "technical"
+      ]
+    },
+    {
+      "id": "stooq",
+      "region_zh": "市場數據",
+      "region_en": "Market data",
+      "name_zh": "Stooq",
+      "name_en": "Stooq",
+      "url": "https://stooq.com/",
+      "note_zh": "跨市場歷史價格與成交量",
+      "note_en": "Cross-market historical prices and volume",
+      "categories": [
+        "valuation",
+        "technical"
+      ]
+    },
+    {
+      "id": "alpha-vantage",
+      "region_zh": "市場數據",
+      "region_en": "Market data",
+      "name_zh": "Alpha Vantage",
+      "name_en": "Alpha Vantage",
+      "url": "https://www.alphavantage.co/",
+      "note_zh": "OHLCV、技術指標與市場數據 API",
+      "note_en": "OHLCV, technical indicators, and market-data API",
+      "categories": [
+        "technical"
+      ]
+    },
+    {
+      "id": "uk-companies-house",
+      "region_zh": "英國",
+      "region_en": "United Kingdom",
+      "name_zh": "英國公司註冊處",
+      "name_en": "UK Companies House",
+      "url": "https://find-and-update.company-information.service.gov.uk/",
+      "note_zh": "英國公司財報與股權文件",
+      "note_en": "UK company accounts and ownership filings",
+      "categories": [
+        "general",
+        "sector",
+        "valuation"
+      ]
     }
   ]
 };

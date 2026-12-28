@@ -1,0 +1,94 @@
+id: valuation-graham-value
+slug: graham-value
+name_zh: 格雷厄姆估值 · Graham number
+name_en: Graham value · Graham number
+abbr: Graham number
+title_zh: 格雷厄姆估值 · Graham number
+title_en: Graham value · Graham number
+subtitle_zh: 季度 · 保守的每股價值上限
+subtitle_en: Quarterly · conservative per-share value benchmark
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: 格雷厄姆數以每股盈利與每股淨資產的平方根，結合 15 倍市盈率與 1.5 倍市淨率的保守上限。
+definition_en: The Graham number combines earnings per share and book value per share using a conservative 15× earnings and
+  1.5× book ceiling.
+inputs:
+- key: eps
+  label_zh: 每股盈利
+  label_en: Earnings per share
+  unit: currency
+  placeholder_zh: 例如 2
+  placeholder_en: e.g. 2
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: book_value_per_share
+  label_zh: 每股淨資產
+  label_en: Book value per share
+  unit: currency
+  placeholder_zh: 例如 10
+  placeholder_en: e.g. 10
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: sqrt(22.5 * eps * book_value_per_share)
+  latex: sqrt(22.5  \times  eps  \times  book\_value\_per\_share)
+  logic_desc_zh: 先以 22.5 乘上每股盈利與每股淨資產，再取其平方根。
+  logic_desc_en: Multiply 22.5 by earnings per share and book value per share, then take the square root.
+  edge_cases_zh: 每股盈利與每股淨資產需同為正數；負值或零會令公式沒有有意義的實數結果。
+  edge_cases_en: Earnings per share and book value per share must both be positive; zero or negative values make the square
+    root of no meaningful use.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 估值與市場數據需使用同一時點、同一幣種與同一股數基礎；跨市場比較時另需注意匯率與交易時段。
+  adjustment_en: Keep valuation and market inputs on the same date, currency, and share base; cross-market comparisons also
+    need care for currency and trading sessions.
+ui:
+  thumbnail_type: ring
+  tags:
+  - 格雷厄姆
+  - 內在價值
+  - 安全邊際
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-pe
+  - valuation-pb
+  - valuation-safety-margin
+interpretation:
+  standard_zh: 價格低於格雷厄姆數通常被視為保守價值區，高於則為溢價；它是粗略上限，不是完整內在價值。
+  standard_en: A price below the Graham number is often read as a conservative value zone and above it as a premium; it is
+    a rough ceiling, not a full intrinsic value.
+  short_term_zh: 價格遠低於格雷厄姆數短期可能吸引價值資金；高於則可能反映增長預期。
+  short_term_en: A price well below the Graham number can quickly attract value-oriented capital; a price above it may reflect
+    growth expectations.
+  long_term_zh: 長期需配合盈利質量、資產負債表與增長；格雷厄姆數忽略無形資產與成長。
+  long_term_en: Long-run use requires earnings quality, the balance sheet, and growth; the Graham number ignores intangibles
+    and growth.
+version: '1.0'
+status: active
+key_terms:
+- term: EPS
+  label_zh: 每股盈利
+  label_en: Earnings per share
+  definition_zh: 公司淨利潤除以流通股數。
+  definition_en: Net income divided by shares outstanding.
+- term: BVPS
+  label_zh: 每股淨資產
+  label_en: Book value per share
+  definition_zh: 股東權益除以流通股數。
+  definition_en: Shareholders equity divided by shares outstanding.
+- term: Graham number
+  label_zh: 格雷厄姆數
+  label_en: Graham number
+  definition_zh: 以每股盈利與每股淨資產估算的保守價值上限。
+  definition_en: A conservative value ceiling estimated from EPS and book value per share.

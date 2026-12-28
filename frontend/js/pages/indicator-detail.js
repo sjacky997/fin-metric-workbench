@@ -170,6 +170,56 @@
       '</section>';
   }
 
+  function termsHtml(item) {
+    var terms = item && item.key_terms;
+    if (!terms || !terms.length) {
+      return '';
+    }
+    var language = state.get().lang;
+    return '<section class="panel terms-panel">' +
+      '<div class="section-heading"><h2>' + esc(t('關鍵詞', 'Terminology')) + '</h2></div>' +
+      '<dl class="term-list">' + terms.map(function (term) {
+        var label = language === 'en' ? term.label_en : term.label_zh;
+        var definition = language === 'en' ? term.definition_en : term.definition_zh;
+        return '<div class="term-item">' +
+          '<dt><span class="term-chip">' + esc(term.term) + '</span><span>' + esc(label) + '</span></dt>' +
+          '<dd>' + esc(definition) + '</dd>' +
+          '</div>';
+      }).join('') + '</dl>' +
+      '</section>';
+  }
+
+  function referencesHtml(item) {
+    var data = global.FM_FALLBACK_DATA || {};
+    var allSources = data.data_sources || [];
+    var category = item && item.category;
+    var sources = allSources.filter(function (source) {
+      return (source.categories || []).indexOf(category) !== -1;
+    });
+    if (!sources.length) {
+      return '';
+    }
+    var language = state.get().lang;
+    return '<section class="panel references-panel">' +
+      '<div class="section-heading">' +
+        '<div>' +
+          '<h2>References</h2>' +
+          '<p class="section-heading__hint">' + esc(t('以下為本分類常用數據來源；請以原始機構公告為準。', 'Common data sources for this category; always verify with the original institution.')) + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="reference-grid">' + sources.map(function (source) {
+        var name = language === 'en' ? source.name_en : source.name_zh;
+        var region = language === 'en' ? source.region_en : source.region_zh;
+        var note = language === 'en' ? source.note_en : source.note_zh;
+        return '<a class="reference-card" href="' + esc(source.url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="reference-card__region">' + esc(region) + '</span>' +
+          '<strong>' + esc(name) + '</strong>' +
+          '<span class="reference-card__note">' + esc(note) + '</span>' +
+          '</a>';
+      }).join('') + '</div>' +
+      '</section>';
+  }
+
   function renderCalculator() {
     var node = byId('detail-calculator');
     if (!node || !indicator) {
@@ -260,10 +310,12 @@
           '<div class="section-heading"><h2>' + esc(t('定義', 'Definition')) + '</h2></div>' +
           '<p class="definition-text">' + esc(definition || '') + '</p>' +
         '</section>' +
+        termsHtml(indicator) +
         interpretationHtml(indicator) +
         '<div id="detail-encyclopedia-formula"></div>' +
         infoHtml(indicator) +
         relatedHtml(indicator) +
+        referencesHtml(indicator) +
       '</div>';
     FM.components.formulaView.mount(byId('detail-encyclopedia-formula'), indicator);
   }

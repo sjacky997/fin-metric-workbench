@@ -63,9 +63,20 @@ def load_cases() -> list[dict]:
     return cases
 
 
+def load_data_sources() -> list[dict]:
+    path = CONTENT / "data-sources.yaml"
+    with path.open("r", encoding="utf-8") as handle:
+        payload = yaml.safe_load(handle) or {}
+    sources = payload.get("sources") or []
+    if not isinstance(sources, list):
+        raise ValueError("content/data-sources.yaml must contain a sources list")
+    return sources
+
+
 def main() -> None:
     indicators = load_indicators()
     cases = load_cases()
+    data_sources = load_data_sources()
     for item in indicators:
         item.pop("_source_path", None)
     for item in cases:
@@ -78,6 +89,7 @@ def main() -> None:
         },
         "indicators": indicators,
         "cases": cases,
+        "data_sources": data_sources,
     }
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(payload, ensure_ascii=False, indent=2)
@@ -89,7 +101,7 @@ def main() -> None:
         "})(window);\n",
         encoding="utf-8",
     )
-    print(f"Wrote {TARGET.relative_to(ROOT)}: {len(indicators)} indicators, {len(cases)} cases")
+    print(f"Wrote {TARGET.relative_to(ROOT)}: {len(indicators)} indicators, {len(cases)} cases, {len(data_sources)} sources")
 
 
 if __name__ == "__main__":

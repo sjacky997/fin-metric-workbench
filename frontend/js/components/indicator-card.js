@@ -175,6 +175,15 @@
     var noteHtml = note
       ? '<p class="card-note">' + esc(note) + '</p>'
       : '';
+    var terms = (item.key_terms || []).slice(0, 2);
+    var termsHtml = terms.length
+      ? '<div class="card-terms">' + terms.map(function (term) {
+        var label = language === 'en' ? term.label_en : term.label_zh;
+        var definition = language === 'en' ? term.definition_en : term.definition_zh;
+        return '<span class="card-term" title="' + esc(definition || '') + '"><strong>' +
+          esc(term.term) + '</strong> ' + esc(label) + '</span>';
+      }).join('') + '</div>'
+      : '';
     var linkLabel = language === 'en'
       ? (view() === 'encyclopedia' ? 'View encyclopedia →' : 'Open calculator →')
       : (view() === 'encyclopedia' ? '查看百科 →' : '打開服務 →');
@@ -194,6 +203,7 @@
           '</div>' +
           '<h3 class="card__title">' + esc(title) + '</h3>' +
           '<p class="card__subtitle">' + esc(subtitle) + '</p>' +
+          termsHtml +
           tagHtml +
           noteHtml +
         '</div>' +

@@ -78,3 +78,9 @@ interpretation:
   long_term_zh: 長期自由現金流受資本開支與競爭優勢影響；高資本開支需要驗證回報。
   long_term_en: Long-run free cash flow depends on capital spending and competitive advantage; high capital spending needs
     a return test.
+key_terms:
+- term: FCF
+  label_zh: 自由現金流
+  label_en: Free cash flow
+  definition_zh: 經營現金流扣除資本開支後的餘額。
+  definition_en: Cash flow from operations less capital expenditure.

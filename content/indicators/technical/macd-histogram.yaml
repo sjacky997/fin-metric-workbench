@@ -74,3 +74,9 @@ interpretation:
     a positive-to-negative turn.
   long_term_zh: 長期柱狀圖背離可提示動能變化，但不宜單獨作長期判斷。
   long_term_en: Long-run histogram divergence can hint at momentum change, but it should not stand alone.
+key_terms:
+- term: MACD
+  label_zh: 指數平滑異同移動平均
+  label_en: Moving average convergence divergence
+  definition_zh: 快慢 EMA 的差值。
+  definition_en: The difference between a fast and slow EMA.

@@ -16,8 +16,9 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-INDICATORS = ROOT / "content" / "indicators"
-CASES = ROOT / "content" / "cases"
+CONTENT = ROOT / "content"
+INDICATORS = CONTENT / "indicators"
+CASES = CONTENT / "cases"
 
 CATEGORIES = {"macro", "general", "sector", "valuation", "technical"}
 UNITS = {"number", "currency", "percent", "times", "ratio"}
@@ -159,6 +160,14 @@ def validate_indicator(path: Path, seen_ids: dict[str, Path], errors: list[str])
     if "related_indicators" not in relations:
         fail(errors, f"{rel}: missing relations.related_indicators")
 
+    for key_term in item.get("key_terms") or []:
+        if not isinstance(key_term, dict):
+            fail(errors, f"{rel}: each key_terms entry must be a mapping")
+            continue
+        for field in ("term", "label_zh", "label_en", "definition_zh", "definition_en"):
+            if not key_term.get(field):
+                fail(errors, f"{rel}: key term missing {field}")
+
     interpretation = item.get("interpretation") or {}
     for key in (
         "standard_zh",
@@ -237,6 +246,50 @@ def validate_cases(errors: list[str]) -> int:
     return count
 
 
+def validate_data_sources(errors: list[str]) -> int:
+    path = CONTENT / "data-sources.yaml"
+    try:
+        payload = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except FileNotFoundError:
+        fail(errors, "missing content/data-sources.yaml")
+        return 0
+    except yaml.YAMLError as exc:
+        fail(errors, f"content/data-sources.yaml: YAML parse error: {exc}")
+        return 0
+    sources = payload.get("sources")
+    if not isinstance(sources, list) or not sources:
+        fail(errors, "content/data-sources.yaml: sources must be a non-empty list")
+        return 0
+    seen: set[str] = set()
+    categories = {"macro", "general", "sector", "valuation", "technical"}
+    for index, source in enumerate(sources):
+        if not isinstance(source, dict):
+            fail(errors, f"data source #{index} must be a mapping")
+            continue
+        ident = source.get("id")
+        if not ident:
+            fail(errors, f"data source #{index} missing id")
+        elif ident in seen:
+            fail(errors, f"duplicate data source id {ident}")
+        else:
+            seen.add(ident)
+        for field in (
+            "region_zh", "region_en", "name_zh", "name_en", "url",
+            "note_zh", "note_en", "categories",
+        ):
+            if not source.get(field):
+                fail(errors, f"data source {ident or index} missing {field}")
+        url = str(source.get("url") or "")
+        if url and not url.startswith(("http://", "https://")):
+            fail(errors, f"data source {ident or index} has a non-http URL")
+        source_categories = set(source.get("categories") or [])
+        if not source_categories:
+            fail(errors, f"data source {ident or index} has no categories")
+        if source_categories - categories:
+            fail(errors, f"data source {ident or index} has unknown category {source_categories - categories}")
+    return len(sources)
+
+
 def main() -> int:
     errors: list[str] = []
     seen_ids: dict[str, Path] = {}
@@ -246,6 +299,7 @@ def main() -> int:
     for path in indicator_paths:
         validate_indicator(path, seen_ids, errors)
     case_count = validate_cases(errors)
+    source_count = validate_data_sources(errors)
     validate_locales(errors)
     if case_count != 3:
         fail(errors, f"expected 3 case files, found {case_count}")
@@ -256,7 +310,7 @@ def main() -> int:
             print(f"  - {error}", file=sys.stderr)
         print(f"\n{len(errors)} error(s)", file=sys.stderr)
         return 1
-    print(f"Content validation passed: {len(indicator_paths)} indicators, {case_count} cases")
+    print(f"Content validation passed: {len(indicator_paths)} indicators, {case_count} cases, {source_count} sources")
     return 0
 
 

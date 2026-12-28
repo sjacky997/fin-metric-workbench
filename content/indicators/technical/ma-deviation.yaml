@@ -72,3 +72,9 @@ interpretation:
     but the trend can persist.
   long_term_zh: 長期高乖離可能反映趨勢強勁；均值回歸不是必然。
   long_term_en: Long-run high deviation can reflect a strong trend; mean reversion is not guaranteed.
+key_terms:
+- term: MA
+  label_zh: 移動平均
+  label_en: Moving average
+  definition_zh: 價格在一段期間的平均值。
+  definition_en: Average price over a period.

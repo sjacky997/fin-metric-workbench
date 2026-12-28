@@ -83,3 +83,9 @@ interpretation:
   long_term_zh: 長期 NIM 取決於資產定價、存款結構與風險偏好；高息差可能伴隨更高風險。
   long_term_en: Long-run NIM depends on asset pricing, deposit mix, and risk appetite; a wide margin may come with higher
     risk.
+key_terms:
+- term: NIM
+  label_zh: 淨息差
+  label_en: Net interest margin
+  definition_zh: 銀行淨利息收入相對平均生息資產的比率。
+  definition_en: Net interest income relative to average earning assets.

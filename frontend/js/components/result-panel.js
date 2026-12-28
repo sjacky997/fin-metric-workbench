@@ -71,9 +71,11 @@
       : (language === 'en' ? 'API calculation' : 'API 計算');
     var statusText = source === 'local'
       ? (language === 'en'
-        ? 'The API is unavailable, so this result was calculated with the built-in formula.'
-        : '後端未連線，已使用內置公式降級計算。')
-      : '';
+        ? 'Local calculation: the API is unavailable, so the browser used the built-in formula.'
+        : '本地計算：後端未連線，瀏覽器已使用內置公式計算。')
+      : (language === 'en'
+        ? 'API calculation: the FastAPI backend used the same formula, input validation, and precision as the local calculator.'
+        : 'API 計算：由 FastAPI 後端使用與本地計算器相同的公式、輸入驗證與輸出精度計算。');
     var version = result && result.formula_version ? result.formula_version : (indicator.version || '1.0');
     var steps = stepHtml(result && result.steps);
     return '' +

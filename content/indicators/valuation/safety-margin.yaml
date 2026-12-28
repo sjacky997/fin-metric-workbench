@@ -1,0 +1,85 @@
+id: valuation-safety-margin
+slug: safety-margin
+name_zh: 安全邊際 · Margin of safety
+name_en: Safety margin · Margin of safety
+abbr: Safety margin
+title_zh: 安全邊際 · Margin of safety
+title_en: Safety margin · Margin of safety
+subtitle_zh: 每日 · 內在價值相對價格的折價
+subtitle_en: Daily · discount of price to intrinsic value
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: daily
+definition_zh: 安全邊際衡量內在價值與市場價格之間的差距，正值代表價格低於內在價值。
+definition_en: The margin of safety measures the gap between intrinsic value and market price; a positive value means the
+  price is below intrinsic value.
+inputs:
+- key: intrinsic_value
+  label_zh: 內在價值
+  label_en: Intrinsic value
+  unit: currency
+  placeholder_zh: 例如 120
+  placeholder_en: e.g. 120
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: price
+  label_zh: 市場價格
+  label_en: Market price
+  unit: currency
+  placeholder_zh: 例如 90
+  placeholder_en: e.g. 90
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (intrinsic_value - price) / intrinsic_value * 100
+  latex: (intrinsic\_value - price)  \div  intrinsic\_value  \times  100
+  logic_desc_zh: 以內在價值減去市場價格，除以內在價值，再乘以 100。
+  logic_desc_en: Subtract the market price from intrinsic value, divide by intrinsic value, and multiply by 100.
+  edge_cases_zh: 內在價值需為正數；若為負或零，安全邊際失去一般比較意義。
+  edge_cases_en: Intrinsic value must be positive; zero or negative intrinsic value makes the margin difficult to interpret.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 估值與市場數據需使用同一時點、同一幣種與同一股數基礎；跨市場比較時另需注意匯率與交易時段。
+  adjustment_en: Keep valuation and market inputs on the same date, currency, and share base; cross-market comparisons also
+    need care for currency and trading sessions.
+ui:
+  thumbnail_type: ring
+  tags:
+  - 安全邊際
+  - 內在價值
+  - 折價
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-dcf
+  - valuation-graham-value
+interpretation:
+  standard_zh: 常見以 20%–30% 以上為較大的安全邊際，0%–20% 為有限緩衝，負值表示價格高於估計的內在價值；內在價值本身是估計值。
+  standard_en: A margin above 20%–30% is often considered substantial, 0%–20% is limited buffer, and a negative value means
+    price is above estimated intrinsic value; intrinsic value itself is an estimate.
+  short_term_zh: 安全邊際收窄短期可能壓抑風險回報；擴大則提高潛在折價。
+  short_term_en: A narrowing margin can quickly reduce risk-adjusted return; a wider margin increases the potential discount.
+  long_term_zh: 長期安全邊際需與估值假設、增長與護城河一起看；高安全邊際可能是價值陷阱。
+  long_term_en: Long-run safety margin needs to be read with assumptions, growth, and competitive advantage; a wide margin
+    can still be a value trap.
+version: '1.0'
+status: active
+key_terms:
+- term: 安全邊際
+  label_zh: 安全邊際
+  label_en: Margin of safety
+  definition_zh: 內在價值相對價格的折價空間。
+  definition_en: The discount of price to estimated intrinsic value.
+- term: 內在價值
+  label_zh: 內在價值
+  label_en: Intrinsic value
+  definition_zh: 根據現金流、資產或盈利估算的合理價值。
+  definition_en: Estimated fair value based on cash flows, assets, or earnings.

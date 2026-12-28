@@ -432,3 +432,28 @@
     gap: 14px;
   }
 }
+
+.card-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.card-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid #dfe9f5;
+  border-radius: 8px;
+  background: #f7faff;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.card-term strong {
+  color: var(--accent-strong);
+  font-weight: 800;
+}

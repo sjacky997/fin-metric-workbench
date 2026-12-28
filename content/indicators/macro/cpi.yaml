@@ -74,3 +74,9 @@ interpretation:
   long_term_zh: 持續高通脹可能改變工資與長期通脹預期，促使央行收緊政策；長期通縮則可能令需求與投資延後。
   long_term_en: Persistent high inflation can shift wage and long-run inflation expectations and force tighter policy; prolonged
     deflation can delay demand and investment.
+key_terms:
+- term: CPI
+  label_zh: 居民消費價格指數
+  label_en: Consumer Price Index
+  definition_zh: 衡量固定消費籃子價格變動的指數。
+  definition_en: An index that tracks price changes in a fixed basket of consumer goods and services.

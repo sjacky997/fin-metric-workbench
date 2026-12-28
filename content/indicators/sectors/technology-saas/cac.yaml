@@ -75,3 +75,9 @@ interpretation:
   short_term_en: Rising CAC can quickly pressure cash flow and acquisition returns; lower CAC improves efficiency.
   long_term_zh: 長期 CAC 需與 LTV 和留存一起看；高成長可能掩蓋高昂獲客開支。
   long_term_en: Long-run CAC should be read with LTV and retention; high growth can mask expensive acquisition.
+key_terms:
+- term: CAC
+  label_zh: 客戶獲取支出
+  label_en: Customer acquisition expense
+  definition_zh: 取得一位新客戶所需的銷售與市場支出。
+  definition_en: Sales and marketing expense required to win a new customer.

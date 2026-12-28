@@ -15,8 +15,8 @@ def test_catalogue_count() -> None:
     response = client().get("/api/v1/indicators")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["total"] == 58
-    assert len(payload["items"]) == 58
+    assert payload["total"] == 66
+    assert len(payload["items"]) == 66
     assert payload["items"][0]["id"] == "macro-cpi"
 
 
@@ -30,6 +30,13 @@ def test_technical_and_type_filters() -> None:
     technical = client().get("/api/v1/indicators", params={"category": "technical"})
     assert technical.status_code == 200
     assert technical.json()["total"] == 12
+
+    valuation = client().get("/api/v1/indicators", params={"category": "valuation"})
+    assert valuation.status_code == 200
+    assert valuation.json()["total"] == 12
+
+    m1m2 = client().get("/api/v1/indicators/macro-m1-m2-scissors").json()["item"]
+    assert [term["term"] for term in m1m2["key_terms"]] == ["M1", "M2"]
 
     trend = client().get("/api/v1/indicators", params={"type": "trend"})
     assert trend.status_code == 200

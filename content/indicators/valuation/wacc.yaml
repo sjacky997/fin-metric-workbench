@@ -1,0 +1,110 @@
+id: valuation-wacc
+slug: wacc
+name_zh: WACC · 加權平均資本成本
+name_en: WACC · Weighted average required return on capital
+abbr: WACC
+title_zh: WACC · 加權平均資本成本
+title_en: WACC · Weighted average required return on capital
+subtitle_zh: 季度 · 企業的整體折現率
+subtitle_en: Quarterly · overall required return on capital
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: 加權平均資本成本按股權與債務的市值權重，結合股東要求回報、稅前債務回報與稅盾，得到企業整體的資本報酬要求。
+definition_en: The weighted average required return on capital combines the market-value weights of equity and debt with the
+  required equity return, pre-tax debt return, and tax shield.
+inputs:
+- key: equity_value
+  label_zh: 股權市值
+  label_en: Equity market value
+  unit: currency
+  placeholder_zh: 例如 800,000,000
+  placeholder_en: e.g. 800,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: debt_value
+  label_zh: 債務市值
+  label_en: Debt market value
+  unit: currency
+  placeholder_zh: 例如 200,000,000
+  placeholder_en: e.g. 200,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: equity_return
+  label_zh: 股權要求回報率
+  label_en: Required return on equity
+  unit: percent
+  placeholder_zh: 例如 10
+  placeholder_en: e.g. 10
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: debt_return
+  label_zh: 債務稅前要求回報率
+  label_en: Pre-tax required return on debt
+  unit: percent
+  placeholder_zh: 例如 5
+  placeholder_en: e.g. 5
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: tax_rate
+  label_zh: 企業稅率
+  label_en: Corporate tax rate
+  unit: percent
+  placeholder_zh: 例如 25
+  placeholder_en: e.g. 25
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: (equity_value / (equity_value + debt_value)) * equity_return + (debt_value / (equity_value + debt_value)) *
+    debt_return * (1 - tax_rate / 100)
+  latex: (equity\_value  \div  (equity\_value + debt\_value))  \times  equity\_return + (debt\_value  \div  (equity\_value
+    + debt\_value))  \times  debt\_return  \times  (1 - tax\_rate  \div  100)
+  logic_desc_zh: 先以股權市值與債務市值計算權重，再以股權要求回報率與稅後債務要求回報率加權平均。
+  logic_desc_en: Weight equity and debt by their market values, then average the required equity return and the after-tax
+    required debt return.
+  edge_cases_zh: 股權市值與債務市值不可同時為零；稅率通常以 0% 至 100% 表示。
+  edge_cases_en: Equity and debt values cannot both be zero; the tax rate is normally between 0% and 100%.
+output:
+  unit: percent
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 估值與市場數據需使用同一時點、同一幣種與同一股數基礎；跨市場比較時另需注意匯率與交易時段。
+  adjustment_en: Keep valuation and market inputs on the same date, currency, and share base; cross-market comparisons also
+    need care for currency and trading sessions.
+ui:
+  thumbnail_type: bars
+  tags:
+  - WACC
+  - 資本結構
+  - 折現率
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-dcf
+  - general-roic
+interpretation:
+  standard_zh: 需與投入資本回報率比較：ROIC 高於 WACC 表示創造經濟價值，低於 WACC 表示資本回報不足。沒有單一高低標準，應與資本結構與行業風險比較。
+  standard_en: 'Compare with return on invested capital: ROIC above WACC creates economic value, while ROIC below WACC indicates
+    insufficient returns. There is no single threshold; compare with capital structure and industry risk.'
+  short_term_zh: WACC 上升短期提高折現率並壓抑估值；下降則相反。
+  short_term_en: A higher WACC can quickly raise discount rates and weigh on valuation; a lower WACC works in reverse.
+  long_term_zh: 長期需觀察資本結構、利率與股東要求回報的變化；高槓桿可能推高股權要求回報。
+  long_term_en: Long-run WACC depends on capital structure, interest rates, and required equity returns; higher leverage can
+    raise the required equity return.
+version: '1.0'
+status: active
+key_terms:
+- term: WACC
+  label_zh: 加權平均資本成本
+  label_en: Weighted average required return on capital
+  definition_zh: 股權與債務要求回報的市值加權平均。
+  definition_en: Market-value weighted average of required equity and debt returns.

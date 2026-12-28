@@ -71,3 +71,9 @@ interpretation:
   short_term_en: Falling coverage can quickly increase earnings sensitivity to bad loans; rising coverage adds a risk buffer.
   long_term_zh: 長期高覆蓋率需與撥備質量一起看；過高可能壓抑當期利潤。
   long_term_en: Long-run high coverage should be read with provision quality; very high coverage can weigh on current profit.
+key_terms:
+- term: NPL
+  label_zh: 不良貸款
+  label_en: Non-performing loan
+  definition_zh: 逾期、可疑或損失類的貸款。
+  definition_en: Loans classified as overdue, doubtful, or loss-making.

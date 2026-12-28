@@ -72,3 +72,14 @@ interpretation:
   long_term_zh: 長期走勢受增長差、通脹差、利率與資本流動影響，不能由單一短期數據定義。
   long_term_en: Long-run direction reflects growth, inflation, interest-rate differentials, and capital flows; no single short-term
     print defines it.
+key_terms:
+- term: CNY
+  label_zh: 人民幣
+  label_en: Chinese yuan
+  definition_zh: 中國人民幣。
+  definition_en: The Chinese renminbi.
+- term: USD
+  label_zh: 美元
+  label_en: U.S. dollar
+  definition_zh: 美國美元。
+  definition_en: The United States dollar.

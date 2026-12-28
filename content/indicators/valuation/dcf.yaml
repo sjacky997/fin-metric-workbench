@@ -1,0 +1,144 @@
+id: valuation-dcf
+slug: dcf
+name_zh: DCF · 現金流折現估值
+name_en: DCF · Discounted cash flow valuation
+abbr: DCF
+title_zh: DCF · 現金流折現估值
+title_en: DCF · Discounted cash flow valuation
+subtitle_zh: 季度 · 企業價值折現
+subtitle_en: Quarterly · discounted enterprise value
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: DCF 將未來五年的自由現金流與永續價值折算為現值，估算企業的內在價值。
+definition_en: DCF discounts five years of free cash flow and a terminal value to estimate the intrinsic enterprise value.
+inputs:
+- key: fcf_year1
+  label_zh: 第 1 年自由現金流
+  label_en: Year 1 free cash flow
+  unit: currency
+  placeholder_zh: 例如 100,000,000
+  placeholder_en: e.g. 100,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: fcf_year2
+  label_zh: 第 2 年自由現金流
+  label_en: Year 2 free cash flow
+  unit: currency
+  placeholder_zh: 例如 110,000,000
+  placeholder_en: e.g. 110,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: fcf_year3
+  label_zh: 第 3 年自由現金流
+  label_en: Year 3 free cash flow
+  unit: currency
+  placeholder_zh: 例如 121,000,000
+  placeholder_en: e.g. 121,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: fcf_year4
+  label_zh: 第 4 年自由現金流
+  label_en: Year 4 free cash flow
+  unit: currency
+  placeholder_zh: 例如 133,100,000
+  placeholder_en: e.g. 133,100,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: fcf_year5
+  label_zh: 第 5 年自由現金流
+  label_en: Year 5 free cash flow
+  unit: currency
+  placeholder_zh: 例如 146,410,000
+  placeholder_en: e.g. 146,410,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: discount_rate
+  label_zh: 折現率（WACC）
+  label_en: Discount rate (WACC)
+  unit: percent
+  placeholder_zh: 例如 10
+  placeholder_en: e.g. 10
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: terminal_growth
+  label_zh: 永續增長率
+  label_en: Terminal growth rate
+  unit: percent
+  placeholder_zh: 例如 2
+  placeholder_en: e.g. 2
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: fcf_year1 / pow(1 + discount_rate / 100, 1) + fcf_year2 / pow(1 + discount_rate / 100, 2) + fcf_year3 / pow(1
+    + discount_rate / 100, 3) + fcf_year4 / pow(1 + discount_rate / 100, 4) + fcf_year5 / pow(1 + discount_rate / 100, 5)
+    + (fcf_year5 * (1 + terminal_growth / 100) / ((discount_rate - terminal_growth) / 100)) / pow(1 + discount_rate / 100,
+    5)
+  latex: fcf\_year1  \div  pow(1 + discount\_rate  \div  100, 1) + fcf\_year2  \div  pow(1 + discount\_rate  \div  100, 2)
+    + fcf\_year3  \div  pow(1 + discount\_rate  \div  100, 3) + fcf\_year4  \div  pow(1 + discount\_rate  \div  100, 4) +
+    fcf\_year5  \div  pow(1 + discount\_rate  \div  100, 5) + (fcf\_year5  \times  (1 + terminal\_growth  \div  100)  \div  ((discount\_rate
+    - terminal\_growth)  \div  100))  \div  pow(1 + discount\_rate  \div  100, 5)
+  logic_desc_zh: 先逐年以 WACC 折現自由現金流，再加入以永續增長率計算的終值折現值。
+  logic_desc_en: Discount each year of free cash flow at WACC, then add the discounted terminal value based on the perpetual
+    growth rate.
+  edge_cases_zh: 折現率必須高於永續增長率，且折現率不可為負；終值假設會高度影響結果。
+  edge_cases_en: The discount rate must be above terminal growth and non-negative; the terminal-value assumption heavily affects
+    the result.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 估值與市場數據需使用同一時點、同一幣種與同一股數基礎；跨市場比較時另需注意匯率與交易時段。
+  adjustment_en: Keep valuation and market inputs on the same date, currency, and share base; cross-market comparisons also
+    need care for currency and trading sessions.
+ui:
+  thumbnail_type: flow
+  tags:
+  - DCF
+  - 現金流
+  - 內在價值
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-wacc
+  - valuation-enterprise-value
+  - valuation-safety-margin
+interpretation:
+  standard_zh: DCF 本身沒有高低標準；應與企業價值或股價比較。折現率上升 1 個百分點或永續增長下降，都可能大幅降低估值。
+  standard_en: DCF has no absolute high or low; compare with enterprise value or share price. A one-point rise in the discount
+    rate or a lower terminal growth can sharply reduce value.
+  short_term_zh: DCF 假設變動短期可能迅速改變估值；市場對利率與增長預期敏感。
+  short_term_en: Changes in DCF assumptions can quickly move valuation; markets are sensitive to rates and growth expectations.
+  long_term_zh: 長期 DCF 價值取決於現金流持續性、再投資與折現率；模型輸出不是精確價格。
+  long_term_en: Long-run DCF value depends on cash-flow durability, reinvestment, and the discount rate; model output is not
+    an exact price.
+version: '1.0'
+status: active
+key_terms:
+- term: DCF
+  label_zh: 現金流折現
+  label_en: Discounted cash flow
+  definition_zh: 將未來現金流折算為現值的估值方法。
+  definition_en: A valuation method that discounts future cash flows to present value.
+- term: WACC
+  label_zh: 加權平均資本成本
+  label_en: Weighted average required return on capital
+  definition_zh: 股權與債務要求回報的市值加權平均。
+  definition_en: Market-value weighted average of required equity and debt returns.
+- term: FCF
+  label_zh: 自由現金流
+  label_en: Free cash flow
+  definition_zh: 經營現金流扣除資本開支後的餘額。
+  definition_en: Cash flow from operations less capital expenditure.

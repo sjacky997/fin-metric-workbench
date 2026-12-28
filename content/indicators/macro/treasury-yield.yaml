@@ -72,3 +72,9 @@ interpretation:
   long_term_zh: 長期倒掛與經濟衰退的關聯較強；曲線形狀也受期限溢價與央行購債影響。
   long_term_en: A prolonged inversion has a stronger association with recessions; the curve is also shaped by term premia
     and central-bank bond purchases.
+key_terms:
+- term: 期限利差
+  label_zh: 期限利差
+  label_en: Term spread
+  definition_zh: 長短期利率之間的差距。
+  definition_en: The gap between long- and short-term yields.

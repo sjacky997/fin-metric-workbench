@@ -75,3 +75,9 @@ interpretation:
   long_term_zh: 長期高 ROA 需要持續的資產運用能力；大量新增資產可能短暫拉低比率。
   long_term_en: Long-run high ROA requires sustained asset productivity; large additions to assets can temporarily dilute
     the ratio.
+key_terms:
+- term: ROA
+  label_zh: 總資產收益率
+  label_en: Return on assets
+  definition_zh: 淨利潤相對平均總資產的比率。
+  definition_en: Net income divided by average total assets.

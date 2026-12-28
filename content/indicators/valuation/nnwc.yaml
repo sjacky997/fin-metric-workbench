@@ -1,0 +1,120 @@
+id: valuation-nnwc
+slug: nnwc
+name_zh: NNWC · 每股淨淨流動資產
+name_en: NNWC · Net net working capital per share
+abbr: NNWC
+title_zh: NNWC · 每股淨淨流動資產
+title_en: NNWC · Net net working capital per share
+subtitle_zh: 季度 · 保守的清算式價值
+subtitle_en: Quarterly · conservative liquidation-style value
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: NNWC 以最接近現金的流動資產減去總負債，再除以流通股數，得到每股淨淨流動資產。
+definition_en: NNWC subtracts total liabilities from the most liquid current assets and divides by shares outstanding to obtain
+  net net working capital per share.
+inputs:
+- key: cash_and_equivalents
+  label_zh: 現金及等價物
+  label_en: Cash and equivalents
+  unit: currency
+  placeholder_zh: 例如 500
+  placeholder_en: e.g. 500
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: short_term_investments
+  label_zh: 短期投資
+  label_en: Short-term investments
+  unit: currency
+  placeholder_zh: 例如 200
+  placeholder_en: e.g. 200
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: accounts_receivable
+  label_zh: 應收帳款
+  label_en: Accounts receivable
+  unit: currency
+  placeholder_zh: 例如 300
+  placeholder_en: e.g. 300
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: inventory
+  label_zh: 存貨
+  label_en: Inventory
+  unit: currency
+  placeholder_zh: 例如 400
+  placeholder_en: e.g. 400
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_liabilities
+  label_zh: 總負債
+  label_en: Total liabilities
+  unit: currency
+  placeholder_zh: 例如 700
+  placeholder_en: e.g. 700
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: shares_outstanding
+  label_zh: 流通股數
+  label_en: Shares outstanding
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: (cash_and_equivalents + short_term_investments + accounts_receivable + inventory - total_liabilities) / shares_outstanding
+  latex: (cash\_and\_equivalents + short\_term\_investments + accounts\_receivable + inventory - total\_liabilities)  \div  shares\_outstanding
+  logic_desc_zh: 把現金、短期投資、應收帳款與存貨相加，減去總負債，再除以流通股數。
+  logic_desc_en: Add cash, short-term investments, receivables, and inventory; subtract total liabilities; divide by shares
+    outstanding.
+  edge_cases_zh: 流通股數必須大於零；結果可為負值，代表流動資產不足以覆蓋總負債。
+  edge_cases_en: Shares outstanding must be greater than zero; the result can be negative when liquid assets do not cover
+    total liabilities.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 估值與市場數據需使用同一時點、同一幣種與同一股數基礎；跨市場比較時另需注意匯率與交易時段。
+  adjustment_en: Keep valuation and market inputs on the same date, currency, and share base; cross-market comparisons also
+    need care for currency and trading sessions.
+ui:
+  thumbnail_type: bars
+  tags:
+  - NNWC
+  - 淨流動資產
+  - 深度價值
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-ncav
+  - valuation-safety-margin
+interpretation:
+  standard_zh: 格雷厄姆式淨-net 投資常以股價低於 NNWC 的 2/3 作為深度價值觀察；這是非常保守的清算式框架。
+  standard_en: Graham-style net-net investing often looks for a price below two-thirds of NNWC per share; this is a very conservative
+    liquidation-style framework.
+  short_term_zh: NNWC 上升短期提高資產折價保護；下降則可能反映負債或流動資產惡化。
+  short_term_en: A higher NNWC can quickly improve asset-based downside protection; a lower NNWC may reflect deteriorating
+    liabilities or liquid assets.
+  long_term_zh: 長期需看資產質量與負債期限；存貨與應收帳款的折價會影響真實清算價值。
+  long_term_en: Long-run analysis needs asset quality and liability maturities; inventory and receivable discounts affect
+    true liquidation value.
+version: '1.0'
+status: active
+key_terms:
+- term: NNWC
+  label_zh: 每股淨淨流動資產
+  label_en: Net net working capital per share
+  definition_zh: 現金、短期投資、應收與存貨減總負債，再除以股數。
+  definition_en: Cash, short-term investments, receivables, and inventory less liabilities, divided by shares.

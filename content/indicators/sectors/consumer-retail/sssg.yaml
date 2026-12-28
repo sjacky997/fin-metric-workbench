@@ -77,3 +77,9 @@ interpretation:
   long_term_zh: 長期同店增長需看客流、客單價與門店更新；新店擴張不能代替同店質量。
   long_term_en: Long-run same-store growth needs traffic, basket size, and store refresh; new-store expansion does not replace
     same-store quality.
+key_terms:
+- term: SSSG
+  label_zh: 同店銷售增長率
+  label_en: Same-store sales growth
+  definition_zh: 可比門店銷售額的增長率。
+  definition_en: Growth in sales at comparable stores.

@@ -82,3 +82,9 @@ interpretation:
     markets.
   long_term_zh: 長期區間與背離可提示動能，但強趨勢下容易鈍化。
   long_term_en: Long-run ranges and divergences can hint at momentum, but the measure can become dull in strong trends.
+key_terms:
+- term: '%K'
+  label_zh: 隨機指標 %K
+  label_en: Stochastic %K
+  definition_zh: 收盤價在期間高低區間中的位置。
+  definition_en: Position of the close within the period high-low range.

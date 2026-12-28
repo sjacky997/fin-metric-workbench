@@ -74,3 +74,14 @@ interpretation:
     markets.
   long_term_zh: 長期 MACD 與價格背離可能提示趨勢減弱，需搭配趨勢工具。
   long_term_en: A long-run divergence between MACD and price can hint at weakening trend; pair it with trend tools.
+key_terms:
+- term: MACD
+  label_zh: 指數平滑異同移動平均
+  label_en: Moving average convergence divergence
+  definition_zh: 快慢 EMA 的差值。
+  definition_en: The difference between a fast and slow EMA.
+- term: EMA
+  label_zh: 指數移動平均
+  label_en: Exponential moving average
+  definition_zh: 近期價格權重較高的移動平均。
+  definition_en: A moving average that weights recent prices more heavily.

@@ -1,0 +1,237 @@
+# Curated data sources for the indicator encyclopedia.
+# Each source lists the indicator categories it commonly supports.
+sources:
+  - id: cn-nbs
+    region_zh: 中國
+    region_en: China
+    name_zh: 國家統計局
+    name_en: National Bureau of Statistics of China
+    url: https://www.stats.gov.cn/
+    note_zh: CPI、PPI、PMI、GDP 等官方統計
+    note_en: Official CPI, PPI, PMI, and GDP statistics
+    categories: [macro]
+  - id: cn-pboc
+    region_zh: 中國
+    region_en: China
+    name_zh: 中國人民銀行
+    name_en: People's Bank of China
+    url: https://www.pbc.gov.cn/
+    note_zh: M1、M2、政策利率與外匯儲備
+    note_en: M1, M2, policy rates, and foreign reserves
+    categories: [macro, sector]
+  - id: cn-mof
+    region_zh: 中國
+    region_en: China
+    name_zh: 財政部
+    name_en: Ministry of Finance of China
+    url: https://www.mof.gov.cn/
+    note_zh: 國債收益率、財政收支與政府債務
+    note_en: Treasury yields, fiscal accounts, and government debt
+    categories: [macro, valuation]
+  - id: cn-nfra
+    region_zh: 中國
+    region_en: China
+    name_zh: 國家金融監督管理總局
+    name_en: National Financial Regulatory Administration
+    url: https://www.nfra.gov.cn/
+    note_zh: 銀行業監管與行業風險資料
+    note_en: Banking regulation and sector risk data
+    categories: [sector]
+  - id: cn-sse
+    region_zh: 中國
+    region_en: China
+    name_zh: 上海證券交易所
+    name_en: Shanghai Stock Exchange
+    url: https://www.sse.com.cn/
+    note_zh: 上市公司公告、財務與市場資料
+    note_en: Listed-company disclosures, financials, and market data
+    categories: [general, valuation, sector, technical]
+  - id: cn-szse
+    region_zh: 中國
+    region_en: China
+    name_zh: 深圳證券交易所
+    name_en: Shenzhen Stock Exchange
+    url: https://www.szse.cn/
+    note_zh: 上市公司公告、財務與市場資料
+    note_en: Listed-company disclosures, financials, and market data
+    categories: [general, valuation, sector, technical]
+  - id: cninfo
+    region_zh: 中國
+    region_en: China
+    name_zh: 巨潮資訊網
+    name_en: CNINFO
+    url: http://www.cninfo.com.cn/
+    note_zh: 上市公司定期報告與公告
+    note_en: Listed-company periodic reports and announcements
+    categories: [general, valuation, sector]
+  - id: hk-hkex
+    region_zh: 香港
+    region_en: Hong Kong
+    name_zh: 香港交易所
+    name_en: Hong Kong Exchanges and Clearing
+    url: https://www.hkex.com.hk/
+    note_zh: 上市公司公告、財務與市場資料
+    note_en: Listed-company disclosures, financials, and market data
+    categories: [general, valuation, sector, technical]
+  - id: us-sec
+    region_zh: 美國
+    region_en: United States
+    name_zh: 美國證券交易委員會 EDGAR
+    name_en: U.S. SEC EDGAR
+    url: https://www.sec.gov/edgar/search/
+    note_zh: 美國上市公司年報、季報與申報文件
+    note_en: U.S. listed-company annual and quarterly filings
+    categories: [general, valuation, sector]
+  - id: us-bls
+    region_zh: 美國
+    region_en: United States
+    name_zh: 美國勞工統計局
+    name_en: U.S. Bureau of Labor Statistics
+    url: https://www.bls.gov/
+    note_zh: CPI、PPI、就業與薪資數據
+    note_en: CPI, PPI, employment, and wage data
+    categories: [macro]
+  - id: us-bea
+    region_zh: 美國
+    region_en: United States
+    name_zh: 美國經濟分析局
+    name_en: U.S. Bureau of Economic Analysis
+    url: https://www.bea.gov/
+    note_zh: GDP、國民收入與消費數據
+    note_en: GDP, national income, and consumption data
+    categories: [macro]
+  - id: us-fed
+    region_zh: 美國
+    region_en: United States
+    name_zh: 美國聯邦儲備局／FRED
+    name_en: U.S. Federal Reserve / FRED
+    url: https://fred.stlouisfed.org/
+    note_zh: M1、M2、利率、收益率曲線與金融帳戶
+    note_en: M1, M2, rates, yield curves, and financial accounts
+    categories: [macro, sector, valuation]
+  - id: eu-eurostat
+    region_zh: 歐盟
+    region_en: European Union
+    name_zh: 歐盟統計局
+    name_en: Eurostat
+    url: https://ec.europa.eu/eurostat
+    note_zh: 歐元區通脹、GDP 與勞動市場
+    note_en: Euro-area inflation, GDP, and labour-market data
+    categories: [macro]
+  - id: eu-ecb
+    region_zh: 歐盟
+    region_en: European Union
+    name_zh: 歐洲中央銀行
+    name_en: European Central Bank
+    url: https://www.ecb.europa.eu/
+    note_zh: 歐元區貨幣總量、政策利率與金融穩定
+    note_en: Euro-area monetary aggregates, policy rates, and financial stability
+    categories: [macro, sector, valuation]
+  - id: eu-eba
+    region_zh: 歐盟
+    region_en: European Union
+    name_zh: 歐洲銀行管理局
+    name_en: European Banking Authority
+    url: https://www.eba.europa.eu/
+    note_zh: 歐洲銀行資本、流動性與風險資料
+    note_en: European bank capital, liquidity, and risk data
+    categories: [sector]
+  - id: jp-stats
+    region_zh: 日本
+    region_en: Japan
+    name_zh: 日本總務省統計局
+    name_en: Statistics Bureau of Japan
+    url: https://www.stat.go.jp/english/
+    note_zh: CPI、人口與家庭調查
+    note_en: CPI, population, and household surveys
+    categories: [macro]
+  - id: jp-boj
+    region_zh: 日本
+    region_en: Japan
+    name_zh: 日本銀行
+    name_en: Bank of Japan
+    url: https://www.boj.or.jp/en/
+    note_zh: 貨幣總量、政策利率與金融市場
+    note_en: Monetary aggregates, policy rates, and financial markets
+    categories: [macro, sector, valuation]
+  - id: jp-fsa
+    region_zh: 日本
+    region_en: Japan
+    name_zh: 日本金融廳
+    name_en: Japan Financial Services Agency
+    url: https://www.fsa.go.jp/en/
+    note_zh: 日本金融機構監管與披露
+    note_en: Japanese financial-institution regulation and disclosure
+    categories: [sector]
+  - id: intl-imf
+    region_zh: 國際
+    region_en: International
+    name_zh: 國際貨幣基金組織 IFS
+    name_en: IMF International Financial Statistics
+    url: https://data.imf.org/
+    note_zh: 跨國貨幣、利率、匯率與宏觀數據
+    note_en: Cross-country monetary, rate, exchange-rate, and macro data
+    categories: [macro, valuation]
+  - id: intl-worldbank
+    region_zh: 國際
+    region_en: International
+    name_zh: 世界銀行
+    name_en: World Bank
+    url: https://data.worldbank.org/
+    note_zh: 跨國發展、人口與經濟指標
+    note_en: Cross-country development, population, and economic indicators
+    categories: [macro]
+  - id: intl-oecd
+    region_zh: 國際
+    region_en: International
+    name_zh: 經濟合作暨發展組織
+    name_en: OECD
+    url: https://data.oecd.org/
+    note_zh: 成員國宏觀、貿易與金融指標
+    note_en: Member-country macro, trade, and financial indicators
+    categories: [macro]
+  - id: intl-bis
+    region_zh: 國際
+    region_en: International
+    name_zh: 國際清算銀行
+    name_en: Bank for International Settlements
+    url: https://www.bis.org/statistics/
+    note_zh: 銀行業、跨境信貸、利率與金融穩定
+    note_en: Banking, cross-border lending, rates, and financial stability
+    categories: [macro, sector]
+  - id: yahoo-finance
+    region_zh: 市場數據
+    region_en: Market data
+    name_zh: Yahoo Finance
+    name_en: Yahoo Finance
+    url: https://finance.yahoo.com/
+    note_zh: 上市價格、成交量與估值倍數
+    note_en: Listed prices, volume, and valuation multiples
+    categories: [valuation, technical]
+  - id: stooq
+    region_zh: 市場數據
+    region_en: Market data
+    name_zh: Stooq
+    name_en: Stooq
+    url: https://stooq.com/
+    note_zh: 跨市場歷史價格與成交量
+    note_en: Cross-market historical prices and volume
+    categories: [valuation, technical]
+  - id: alpha-vantage
+    region_zh: 市場數據
+    region_en: Market data
+    name_zh: Alpha Vantage
+    name_en: Alpha Vantage
+    url: https://www.alphavantage.co/
+    note_zh: OHLCV、技術指標與市場數據 API
+    note_en: OHLCV, technical indicators, and market-data API
+    categories: [technical]
+  - id: uk-companies-house
+    region_zh: 英國
+    region_en: United Kingdom
+    name_zh: 英國公司註冊處
+    name_en: UK Companies House
+    url: https://find-and-update.company-information.service.gov.uk/
+    note_zh: 英國公司財報與股權文件
+    note_en: UK company accounts and ownership filings
+    categories: [general, sector, valuation]

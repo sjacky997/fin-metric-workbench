@@ -75,3 +75,9 @@ interpretation:
   long_term_zh: 長期毛利率優勢需有定價能力與成本結構支撐；會計分類差異會影響比較。
   long_term_en: A long-run margin advantage needs pricing power and a supporting expense structure; classification differences
     affect comparison.
+key_terms:
+- term: COGS
+  label_zh: 銷貨成本
+  label_en: COGS
+  definition_zh: 直接與產品銷售相關的營業支出。
+  definition_en: Direct operating expense tied to goods sold.

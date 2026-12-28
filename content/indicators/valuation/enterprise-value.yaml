@@ -1,0 +1,91 @@
+id: valuation-enterprise-value
+slug: enterprise-value
+name_zh: 企業價值 · Enterprise value
+name_en: Enterprise value · Enterprise value
+abbr: EV
+title_zh: 企業價值 · Enterprise value
+title_en: Enterprise value · Enterprise value
+subtitle_zh: 每日 · 股權與債務的整體價值
+subtitle_en: Daily · value of equity and debt together
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: daily
+definition_zh: 企業價值是股權市值加上債務、再減去現金，衡量整個企業的總價值。
+definition_en: Enterprise value adds debt to market capitalisation and subtracts cash to measure the value of the whole business.
+inputs:
+- key: market_cap
+  label_zh: 市值
+  label_en: Market capitalisation
+  unit: currency
+  placeholder_zh: 例如 500,000,000
+  placeholder_en: e.g. 500,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_debt
+  label_zh: 總負債
+  label_en: Total debt
+  unit: currency
+  placeholder_zh: 例如 200,000,000
+  placeholder_en: e.g. 200,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: cash
+  label_zh: 現金
+  label_en: Cash
+  unit: currency
+  placeholder_zh: 例如 50,000,000
+  placeholder_en: e.g. 50,000,000
+  required: true
+  step: '0.01'
+  input_mode: decimal
+formula:
+  expression: market_cap + total_debt - cash
+  latex: market\_cap + total\_debt - cash
+  logic_desc_zh: 以市值加上總負債，再減去現金。
+  logic_desc_en: Add total debt to market capitalisation, then subtract cash.
+  edge_cases_zh: 市值、債務與現金需使用同一時點與同一幣種；不同資本結構的公司不宜只看市值。
+  edge_cases_en: Market capitalisation, debt, and cash must use the same date and currency; comparing market values alone
+    can mislead across capital structures.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 估值與市場數據需使用同一時點、同一幣種與同一股數基礎；跨市場比較時另需注意匯率與交易時段。
+  adjustment_en: Keep valuation and market inputs on the same date, currency, and share base; cross-market comparisons also
+    need care for currency and trading sessions.
+ui:
+  thumbnail_type: bars
+  tags:
+  - 企業價值
+  - 資本結構
+  - 併購
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-ev-ebitda
+  - valuation-wacc
+  - valuation-dcf
+interpretation:
+  standard_zh: 企業價值本身沒有高低標準；應與 EBITDA、收入、資產或同業比較。EV/EBITDA 常見以 5–10 倍為中等參考，但行業差異大。
+  standard_en: Enterprise value has no absolute high or low; compare with EBITDA, revenue, assets, or peers. An EV/EBITDA
+    of 5×–10× is a rough mid-range reference, but industries differ.
+  short_term_zh: 企業價值上升短期提高收購與估值門檻；下降可能反映股價或債務變化。
+  short_term_en: A rising enterprise value can quickly raise acquisition and valuation hurdles; a decline may reflect equity
+    or debt changes.
+  long_term_zh: 長期企業價值需與現金流與資本回報匹配；高負債會放大企業價值波動。
+  long_term_en: Long-run enterprise value should be matched with cash flow and capital returns; high debt amplifies its volatility.
+version: '1.0'
+status: active
+key_terms:
+- term: EV
+  label_zh: 企業價值
+  label_en: Enterprise value
+  definition_zh: 市值加債務再減現金。
+  definition_en: Market capitalisation plus debt less cash.

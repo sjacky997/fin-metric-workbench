@@ -74,3 +74,9 @@ interpretation:
   long_term_zh: 持續高 PPI 可能逐步傳導至消費價格與工資；長期負增長則常與產能過剩或需求不足有關。
   long_term_en: Persistent high PPI can feed into consumer prices and wages over time; prolonged negative growth often reflects
     excess capacity or weak demand.
+key_terms:
+- term: PPI
+  label_zh: 工業生產者出廠價格指數
+  label_en: Producer Price Index
+  definition_zh: 衡量工業企業產品出廠價格變動的指數。
+  definition_en: An index that tracks changes in factory-gate prices.

@@ -134,6 +134,24 @@ check('every indicator formula produces a finite result for sample inputs', () =
   });
 });
 
+check('explains the API calculation source in the result panel', () => {
+  const indicator = {
+    title_zh: 'ROE · 淨資產收益率',
+    title_en: 'ROE · Return on equity',
+    output: { unit: 'percent', precision: 2 },
+    version: '1.0'
+  };
+  const html = FM.components.resultPanel.renderHtml({
+    result: 20,
+    unit: 'percent',
+    source: 'api',
+    formula_version: '1.0',
+    steps: []
+  }, indicator);
+  assert.match(html, /API 計算/);
+  assert.match(html, /FastAPI 後端/);
+});
+
 check('every indicator has bilingual judgement guidance', () => {
   indicators.forEach((indicator) => {
     const interpretation = indicator.interpretation || {};
@@ -141,6 +159,16 @@ check('every indicator has bilingual judgement guidance', () => {
       assert.ok(interpretation[field], indicator.id + ' missing interpretation.' + field);
     });
   });
+});
+
+
+
+check('M1-M2 carries explicit M1 and M2 term definitions', () => {
+  const item = global.FM_FALLBACK_DATA.indicators.find((entry) => entry.id === 'macro-m1-m2-scissors');
+  assert.ok(item && Array.isArray(item.key_terms));
+  assert.strictEqual(item.key_terms.length, 2);
+  assert.ok(item.key_terms.some((term) => term.term === 'M1'));
+  assert.ok(item.key_terms.some((term) => term.term === 'M2'));
 });
 
 done('calculator');

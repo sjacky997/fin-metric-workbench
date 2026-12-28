@@ -102,3 +102,9 @@ interpretation:
   long_term_zh: 持續高於或低於 50 才代表趨勢；單月波動可能只是調查噪音或季節因素。
   long_term_en: Only a sustained reading above or below 50 establishes a trend; one-month moves can be survey noise or seasonal
     effects.
+key_terms:
+- term: PMI
+  label_zh: 採購經理指數
+  label_en: Purchasing Managers Index
+  definition_zh: 以 50 為榮枯線的景氣調查指數。
+  definition_en: A survey index with 50 as the line between contraction and expansion.

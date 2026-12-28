@@ -1,0 +1,81 @@
+id: valuation-beta
+slug: beta
+name_zh: 貝塔係數 · Beta
+name_en: Beta · Beta
+abbr: Beta
+title_zh: 貝塔係數 · Beta
+title_en: Beta · Beta
+subtitle_zh: 月度 · 相對市場的系統風險
+subtitle_en: Monthly · systematic risk relative to the market
+category: valuation
+sector_tags: []
+indicator_types:
+- risk
+frequency: monthly
+definition_zh: 貝塔係數衡量資產收益率對市場收益率的敏感度，是資本資產定價模型與 WACC 的重要輸入。
+definition_en: Beta measures the sensitivity of an asset return to the market return and is a key input to the capital asset
+  pricing model and WACC.
+inputs:
+- key: asset_market_covariance
+  label_zh: 資產與市場收益率協方差
+  label_en: Covariance of asset and market returns
+  unit: number
+  placeholder_zh: 例如 0.012
+  placeholder_en: e.g. 0.012
+  required: true
+  step: any
+  input_mode: decimal
+- key: market_variance
+  label_zh: 市場收益率方差
+  label_en: Variance of market returns
+  unit: number
+  placeholder_zh: 例如 0.010
+  placeholder_en: e.g. 0.010
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: asset_market_covariance / market_variance
+  latex: asset\_market\_covariance  \div  market\_variance
+  logic_desc_zh: 以資產與市場收益率的協方差除以市場收益率的方差。
+  logic_desc_en: Divide the covariance of asset and market returns by the variance of market returns.
+  edge_cases_zh: 市場方差不可為零；協方差與方差需使用同一期間、同一頻率與同一市場指數。
+  edge_cases_en: Market variance must not be zero; covariance and variance must use the same period, frequency, and market
+    index.
+output:
+  unit: number
+  precision: 2
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 估值與市場數據需使用同一時點、同一幣種與同一股數基礎；跨市場比較時另需注意匯率與交易時段。
+  adjustment_en: Keep valuation and market inputs on the same date, currency, and share base; cross-market comparisons also
+    need care for currency and trading sessions.
+ui:
+  thumbnail_type: flow
+  tags:
+  - 貝塔
+  - 系統風險
+  - 波動
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-wacc
+  - technical-volatility
+interpretation:
+  standard_zh: 一般以 0.5 以下為低貝塔、0.5–1.5 為接近市場、1.5 以上為高貝塔；負貝塔表示與市場反向。
+  standard_en: A rough guide is below 0.5 low beta, 0.5–1.5 near the market, and above 1.5 high beta; a negative beta moves
+    opposite to the market.
+  short_term_zh: 高貝塔資產短期波動通常更大，低貝塔較防禦。
+  short_term_en: High-beta assets usually have larger short-term swings, while low-beta assets are more defensive.
+  long_term_zh: 長期需看行業、槓桿與市場指數選擇；貝塔會隨時間與市場環境變化。
+  long_term_en: Long-run beta depends on the industry, leverage, and market index; beta changes over time and with the market
+    environment.
+version: '1.0'
+status: active
+key_terms:
+- term: Beta
+  label_zh: 貝塔係數
+  label_en: Beta
+  definition_zh: 資產對市場收益的系統性敏感度。
+  definition_en: Systematic sensitivity of an asset return to the market return.

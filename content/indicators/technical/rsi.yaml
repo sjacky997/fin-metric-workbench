@@ -73,3 +73,9 @@ interpretation:
   short_term_en: Oversold bounces and overbought pullbacks can occur but are not guaranteed; read them with trend and volume.
   long_term_zh: 長期 RSI 與價格背離可提示趨勢疲勞；50 中線附近的變化也有參考價值。
   long_term_en: Long-run divergence between RSI and price can hint at trend fatigue; moves around the 50 midline also matter.
+key_terms:
+- term: RSI
+  label_zh: 相對強弱指數
+  label_en: Relative strength index
+  definition_zh: 平均上漲動能與平均下跌動能的相對強度。
+  definition_en: Relative strength of average gains and losses.

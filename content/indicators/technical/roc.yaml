@@ -70,3 +70,9 @@ interpretation:
   short_term_en: A sign change can quickly flag a momentum shift; a high ROC can also mean the move is overextended.
   long_term_zh: 長期 ROC 可觀察趨勢強度，但需注意基期效應。
   long_term_en: Long-run ROC can be read for trend strength, but base effects matter.
+key_terms:
+- term: ROC
+  label_zh: 價格變化率
+  label_en: Rate of change
+  definition_zh: 價格相對前期的百分比變動。
+  definition_en: Percentage price change versus a prior period.

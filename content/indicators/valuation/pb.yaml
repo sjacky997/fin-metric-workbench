@@ -72,3 +72,9 @@ interpretation:
   short_term_en: A rising P/B can quickly reflect how the market prices asset returns or risk; a falling P/B works in reverse.
   long_term_zh: 長期需看淨資產回報與資產質量；商譽與減值會影響賬面價值。
   long_term_en: Long-run valuation needs net asset returns and asset quality; goodwill and impairments affect book value.
+key_terms:
+- term: PB
+  label_zh: 市淨率
+  label_en: Price-to-book
+  definition_zh: 股價相對每股淨資產的倍數。
+  definition_en: Price per share relative to book value per share.

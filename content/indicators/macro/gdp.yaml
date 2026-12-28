@@ -84,3 +84,9 @@ interpretation:
   long_term_zh: 長期趨勢取決於人口、生產率與投資；單季數據需看基數、季節調整與修訂。
   long_term_en: Long-run performance depends on demographics, productivity, and investment; quarterly data needs base effects,
     seasonal adjustment, and revisions.
+key_terms:
+- term: GDP
+  label_zh: 國內生產總值
+  label_en: Gross Domestic Product
+  definition_zh: 一段期間內最終產品與服務的市場價值。
+  definition_en: The market value of final goods and services produced in a period.

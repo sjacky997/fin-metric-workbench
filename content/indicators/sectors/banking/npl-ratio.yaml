@@ -74,3 +74,9 @@ interpretation:
   long_term_zh: 長期不良率需與撥備覆蓋和核銷政策一起看；低不良率不一定代表低風險。
   long_term_en: Long-run NPLs should be read with provision coverage and write-off policy; a low ratio does not always mean
     low risk.
+key_terms:
+- term: NPL
+  label_zh: 不良貸款
+  label_en: Non-performing loan
+  definition_zh: 逾期、可疑或損失類的貸款。
+  definition_en: Loans classified as overdue, doubtful, or loss-making.

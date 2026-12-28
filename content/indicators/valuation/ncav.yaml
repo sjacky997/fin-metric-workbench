@@ -1,0 +1,93 @@
+id: valuation-ncav
+slug: ncav
+name_zh: NCAV · 每股淨流動資產價值
+name_en: NCAV · Net current asset value per share
+abbr: NCAV
+title_zh: NCAV · 每股淨流動資產價值
+title_en: NCAV · Net current asset value per share
+subtitle_zh: 季度 · 格雷厄姆淨淨流動資產
+subtitle_en: Quarterly · Graham net current asset value
+category: valuation
+sector_tags: []
+indicator_types:
+- valuation
+frequency: quarterly
+definition_zh: NCAV 以流動資產減去總負債，再除以流通股數，衡量每股淨流動資產價值。
+definition_en: NCAV subtracts total liabilities from current assets and divides by shares outstanding to measure net current
+  asset value per share.
+inputs:
+- key: current_assets
+  label_zh: 流動資產
+  label_en: Current assets
+  unit: currency
+  placeholder_zh: 例如 1,400
+  placeholder_en: e.g. 1,400
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: total_liabilities
+  label_zh: 總負債
+  label_en: Total liabilities
+  unit: currency
+  placeholder_zh: 例如 700
+  placeholder_en: e.g. 700
+  required: true
+  step: '0.01'
+  input_mode: decimal
+- key: shares_outstanding
+  label_zh: 流通股數
+  label_en: Shares outstanding
+  unit: number
+  placeholder_zh: 例如 100
+  placeholder_en: e.g. 100
+  required: true
+  step: any
+  input_mode: decimal
+formula:
+  expression: (current_assets - total_liabilities) / shares_outstanding
+  latex: (current\_assets - total\_liabilities)  \div  shares\_outstanding
+  logic_desc_zh: 以流動資產減去總負債，再除以流通股數。
+  logic_desc_en: Subtract total liabilities from current assets, then divide by shares outstanding.
+  edge_cases_zh: 流通股數必須大於零；流動資產小於總負債時結果為負。
+  edge_cases_en: Shares outstanding must be greater than zero; the result is negative when current assets are below total
+    liabilities.
+output:
+  unit: currency
+  precision: 2
+  currency: USD
+accounting_notes:
+  standards:
+  - 市場數據口徑
+  adjustment_zh: 估值與市場數據需使用同一時點、同一幣種與同一股數基礎；跨市場比較時另需注意匯率與交易時段。
+  adjustment_en: Keep valuation and market inputs on the same date, currency, and share base; cross-market comparisons also
+    need care for currency and trading sessions.
+ui:
+  thumbnail_type: bars
+  tags:
+  - NCAV
+  - 淨流動資產
+  - 深度價值
+relations:
+  macro_factors: []
+  related_indicators:
+  - valuation-nnwc
+  - valuation-graham-value
+  - valuation-safety-margin
+interpretation:
+  standard_zh: 格雷厄姆傳統上以股價低於 NCAV 的 2/3 作為淨-net 篩選；NCAV 高於股價代表資產折價保護，但不是即時清算價值。
+  standard_en: Graham traditionally looked for prices below two-thirds of NCAV as a net-net screen; NCAV above the share price
+    offers asset-based protection but is not immediate liquidation value.
+  short_term_zh: NCAV 上升短期提高資產安全邊際；下降則可能反映負債或資產減少。
+  short_term_en: A higher NCAV can quickly increase asset-based margin of safety; a lower NCAV may reflect higher liabilities
+    or fewer current assets.
+  long_term_zh: 長期需看流動資產質量與變現折價；商譽、無形資產與非流動資產不計入 NCAV。
+  long_term_en: Long-run analysis needs current-asset quality and liquidation discounts; goodwill, intangibles, and non-current
+    assets are excluded from NCAV.
+version: '1.0'
+status: active
+key_terms:
+- term: NCAV
+  label_zh: 每股淨流動資產價值
+  label_en: Net current asset value per share
+  definition_zh: 流動資產減總負債，再除以股數。
+  definition_en: Current assets less total liabilities, divided by shares.

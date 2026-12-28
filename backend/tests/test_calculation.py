@@ -99,3 +99,68 @@ def test_technical_indicator_calculation() -> None:
     assert payload["result"] == 62.5
     assert payload["unit"] == "number"
     assert payload["suffix_zh"] == "點"
+
+
+def test_new_valuation_indicators() -> None:
+    cases = [
+        (
+            "valuation-wacc",
+            {
+                "equity_value": 800_000_000,
+                "debt_value": 200_000_000,
+                "equity_return": 10,
+                "debt_return": 5,
+                "tax_rate": 25,
+            },
+            8.75,
+        ),
+        ("valuation-safety-margin", {"intrinsic_value": 120, "price": 90}, 25.0),
+        (
+            "valuation-enterprise-value",
+            {"market_cap": 500_000_000, "total_debt": 200_000_000, "cash": 50_000_000},
+            650_000_000.0,
+        ),
+        ("valuation-graham-value", {"eps": 2, "book_value_per_share": 10}, 21.21),
+        (
+            "valuation-beta",
+            {"asset_market_covariance": 0.012, "market_variance": 0.010},
+            1.2,
+        ),
+        (
+            "valuation-nnwc",
+            {
+                "cash_and_equivalents": 500,
+                "short_term_investments": 200,
+                "accounts_receivable": 300,
+                "inventory": 400,
+                "total_liabilities": 700,
+                "shares_outstanding": 100,
+            },
+            7.0,
+        ),
+        (
+            "valuation-ncav",
+            {"current_assets": 1400, "total_liabilities": 700, "shares_outstanding": 100},
+            7.0,
+        ),
+        (
+            "valuation-dcf",
+            {
+                "fcf_year1": 100,
+                "fcf_year2": 110,
+                "fcf_year3": 121,
+                "fcf_year4": 133.1,
+                "fcf_year5": 146.41,
+                "discount_rate": 10,
+                "terminal_growth": 2,
+            },
+            1613.64,
+        ),
+    ]
+    for indicator_id, inputs, expected in cases:
+        response = client().post(
+            "/api/v1/calculate",
+            json={"indicator_id": indicator_id, "inputs": inputs},
+        )
+        assert response.status_code == 200, (indicator_id, response.text)
+        assert response.json()["result"] == expected, indicator_id

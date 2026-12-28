@@ -73,3 +73,9 @@ interpretation:
     changes.
   long_term_zh: 長期高 ROE 需配合再投資機會；高槓桿造成的 ROE 可能增加財務風險。
   long_term_en: Long-run high ROE needs reinvestment opportunities; ROE driven by high leverage can add financial risk.
+key_terms:
+- term: ROE
+  label_zh: 淨資產收益率
+  label_en: Return on equity
+  definition_zh: 淨利潤相對平均股東權益的比率。
+  definition_en: Net income divided by average shareholders equity.

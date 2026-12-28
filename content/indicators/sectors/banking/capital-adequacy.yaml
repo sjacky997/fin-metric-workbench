@@ -70,6 +70,13 @@ interpretation:
   standard_en: A rough guide is below 10.5% tight, 10.5%–13% adequate, and above 13% strong; regulatory requirements and the
     capital measure matter.
   short_term_zh: 資本充足率下降短期可能限制信貸擴張或股利；上升則提高吸收損失的能力。
-  short_term_en: Lower capital adequacy can quickly restrict lending expansion or dividends; higher capital improves loss absorption.
+  short_term_en: Lower capital adequacy can quickly restrict lending expansion or dividends; higher capital improves loss
+    absorption.
   long_term_zh: 長期資本水平需配合風險加權資產與資本回報；過高資本可能拖累回報。
   long_term_en: Long-run capital should be read with risk-weighted assets and returns; excess capital can dilute returns.
+key_terms:
+- term: 風險加權資產
+  label_zh: 風險加權資產
+  label_en: Risk-weighted assets
+  definition_zh: 按風險權重調整後的資產規模。
+  definition_en: Assets adjusted for risk weights.

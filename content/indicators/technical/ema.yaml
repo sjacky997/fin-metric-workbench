@@ -81,3 +81,9 @@ interpretation:
   short_term_en: EMA turns faster and suits short horizons, but false signals are more common.
   long_term_zh: 長期 EMA 方向可觀察趨勢，但需配合其他指標確認。
   long_term_en: The long-run EMA direction can indicate trend, but confirmation from other tools is useful.
+key_terms:
+- term: EMA
+  label_zh: 指數移動平均
+  label_en: Exponential moving average
+  definition_zh: 近期價格權重較高的移動平均。
+  definition_en: A moving average that weights recent prices more heavily.

@@ -101,3 +101,9 @@ interpretation:
   long_term_zh: 長期 ARR 質量需看留存率、客戶集中度與合約期限；高增長可能伴隨高流失。
   long_term_en: Long-run ARR quality depends on retention, customer concentration, and contract duration; high growth can
     come with high churn.
+key_terms:
+- term: ARR
+  label_zh: 年度經常性收入
+  label_en: Annual recurring revenue
+  definition_zh: 訂閱合約的經常性金額年化。
+  definition_en: Recurring subscription amounts annualised.

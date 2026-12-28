@@ -74,3 +74,14 @@ interpretation:
   long_term_zh: 長期持續負值可能反映存款定期化與經濟活化不足；需配合信貸與房地產周期。
   long_term_en: A persistently negative spread may reflect a shift into term deposits and weaker economic activation; read
     it with lending and property cycles.
+key_terms:
+- term: M1
+  label_zh: 狹義貨幣
+  label_en: Narrow money
+  definition_zh: 主要包括流通中現金與活期存款。
+  definition_en: Mainly currency in circulation and demand deposits.
+- term: M2
+  label_zh: 廣義貨幣
+  label_en: Broad money
+  definition_zh: 通常為 M1 加上定期存款、儲蓄存款等準貨幣。
+  definition_en: Usually M1 plus term deposits, savings deposits, and other near money.

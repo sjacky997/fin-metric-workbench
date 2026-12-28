@@ -74,3 +74,9 @@ interpretation:
   long_term_zh: 長期需看盈利增長與資本回報；週期高點的低倍數可能是陷阱。
   long_term_en: Long-run valuation needs earnings growth and capital returns; a low multiple at a cycle peak can be a value
     trap.
+key_terms:
+- term: PE
+  label_zh: 市盈率
+  label_en: Price-to-earnings
+  definition_zh: 股價相對每股盈利的倍數。
+  definition_en: Price per share relative to earnings per share.

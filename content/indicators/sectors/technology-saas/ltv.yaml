@@ -83,3 +83,9 @@ interpretation:
   short_term_en: Rising LTV can quickly raise customer-value expectations; a decline may reflect churn or pricing changes.
   long_term_zh: 長期 LTV 假設需定期更新；高流失或低毛利會快速侵蝕價值。
   long_term_en: Long-run LTV assumptions must be refreshed; high churn or low gross margin can erode value quickly.
+key_terms:
+- term: LTV
+  label_zh: 客戶終身價值
+  label_en: Customer lifetime value
+  definition_zh: 客戶在生命周期內貢獻的價值估計。
+  definition_en: Estimated value contributed by a customer over the relationship.

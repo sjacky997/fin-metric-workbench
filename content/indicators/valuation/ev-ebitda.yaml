@@ -91,3 +91,14 @@ interpretation:
   long_term_zh: 長期需看 EBITDA 質量、資本開支與增長；純粹比較倍數可能忽略資本需求。
   long_term_en: Long-run analysis needs EBITDA quality, capital spending, and growth; comparing multiples alone can ignore
     capital needs.
+key_terms:
+- term: EV
+  label_zh: 企業價值
+  label_en: Enterprise value
+  definition_zh: 市值加債務再減現金。
+  definition_en: Market capitalisation plus debt less cash.
+- term: EBITDA
+  label_zh: 息稅折舊攤銷前利潤
+  label_en: Earnings before interest, taxes, depreciation, and amortisation
+  definition_zh: 扣除利息、稅項、折舊與攤銷前的盈利。
+  definition_en: Earnings before interest, taxes, depreciation, and amortisation.

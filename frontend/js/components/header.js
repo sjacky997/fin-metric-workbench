@@ -48,6 +48,17 @@
     }).join('');
     var site = FM.config.navigation.site;
     var currentLang = FM.state.get().lang;
+    var categoryActive = currentPage() === 'home' ? 'all' : currentPage();
+    if (['all', 'macro', 'general', 'sector', 'valuation'].indexOf(categoryActive) === -1) {
+      categoryActive = '';
+    }
+    var categoryLinks = FM.config.navigation.getFundamentalCategories().map(function (item) {
+      var selected = item.id === categoryActive;
+      return '<a class="category-nav__link' + (selected ? ' is-active' : '') + '" href="' +
+        esc(FM.config.navigation.categoryHref(item.id)) + '"' +
+        (selected ? ' aria-current="page"' : '') + '>' +
+        esc(lang === 'en' ? item.label_en : item.label_zh) + '</a>';
+    }).join('');
     return '' +
       '<div class="site-header__inner">' +
         '<a class="site-title" href="index.html">' + esc(lang === 'en' ? site.title_en : site.title_zh) + '</a>' +
@@ -63,7 +74,10 @@
             '<button type="button" class="lang-button' + (currentLang === 'en' ? ' is-active' : '') + '" data-lang="en" aria-pressed="' + (currentLang === 'en') + '">EN</button>' +
           '</div>' +
         '</div>' +
-      '</div>';
+      '</div>' +
+      '<nav class="category-nav" aria-label="' + esc(lang === 'en' ? 'Indicator categories' : '指標分類') + '">' +
+        '<div class="category-nav__inner">' + categoryLinks + '</div>' +
+      '</nav>';
   }
 
   function ensureStateListener() {
