@@ -49,7 +49,7 @@ formula:
     change.
   edge_cases_zh: 基期不可為零；需注意城市與統計口徑。
   edge_cases_en: Base must not be zero; watch city coverage.
-  lhs_zh: 二手房價格變動率
+  lhs_zh: Resale price change
   lhs_en: Resale price change
   output_note_zh: 輸出是相對基期的百分比變化，不是二手房價格水準。
   output_note_en: The output is the percentage change from the base, not the resale price level.

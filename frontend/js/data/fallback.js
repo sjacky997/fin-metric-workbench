@@ -60,7 +60,7 @@
         "logic_desc_en": "Divide the current 70-city new-home price index (current_index) by the base index (base_index), subtract one, and multiply by 100 to obtain the change from the base; if the base is the same month last year, the result is the year-over-year change.",
         "edge_cases_zh": "基期不可為零；需注意城市層級與統計口徑。",
         "edge_cases_en": "Base must not be zero; watch city segments and coverage changes.",
-        "lhs_zh": "新房價格變動率",
+        "lhs_zh": "New home price change",
         "lhs_en": "New home price change",
         "output_note_zh": "輸出是相對基期的百分比變化，不是房價水準。",
         "output_note_en": "The output is the percentage change from the base, not the price level."
@@ -166,7 +166,7 @@
         "logic_desc_en": "Divide the current 70-city resale price index (current_index) by the base index (base_index), subtract one, and multiply by 100 to obtain the change from the base; if the base is the same month last year, the result is the year-over-year change.",
         "edge_cases_zh": "基期不可為零；需注意城市與統計口徑。",
         "edge_cases_en": "Base must not be zero; watch city coverage.",
-        "lhs_zh": "二手房價格變動率",
+        "lhs_zh": "Resale price change",
         "lhs_en": "Resale price change",
         "output_note_zh": "輸出是相對基期的百分比變化，不是二手房價格水準。",
         "output_note_en": "The output is the percentage change from the base, not the resale price level."

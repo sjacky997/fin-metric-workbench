@@ -126,6 +126,15 @@ check('renders an idle result prompt and an error message', () => {
   assert.match(FM.components.resultPanel.html.error({ message: '除數不可為零' }, indicator), /status-message is-error/);
 });
 
+check('formula boxes use an English left-hand side for every indicator', () => {
+  indicators.forEach((item) => {
+    const html = FM.components.formulaView.renderHtml(item);
+    const match = html.match(/<div class="formula-expression"[^>]*>([\s\S]*?)<\/div>/);
+    assert.ok(match, item.id + ' has no formula box');
+    assert.doesNotMatch(match[1], /[\u3400-\u9fff]/, item.id + ' formula box contains Chinese');
+  });
+});
+
 check('every indicator formula validates and only uses declared inputs', () => {
   indicators.forEach((indicator) => {
     const expression = indicator.formula && indicator.formula.expression;
@@ -156,7 +165,7 @@ check('explains formula factors and shows the 70-city historical data reference'
   assert.match(html, /formula-variables/);
   assert.match(html, /current_index/);
   assert.match(html, /base_index/);
-  assert.match(html, /新房價格變動率/);
+  assert.match(html, /New home price change/);
   assert.match(html, /70 個大中城市/);
   assert.match(html, /70 個大中城市當月新建商品住宅銷售價格指數/);
   assert.match(item.interpretation.data_zh, /2021 年 9 月/);

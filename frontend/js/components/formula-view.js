@@ -26,17 +26,31 @@
     return labels[standard] || standard;
   }
 
+  function containsCjk(value) {
+    return /[\u3400-\u9fff]/.test(String(value || ''));
+  }
+
   function lhsOf(indicator, language) {
     var formula = (indicator && indicator.formula) || {};
-    var explicit = language === 'en' ? formula.lhs_en : formula.lhs_zh;
-    if (explicit) {
+    var explicit = formula.lhs_en || formula.lhs_zh;
+    if (explicit && !containsCjk(explicit)) {
       return explicit;
     }
-    if (indicator && indicator.abbr) {
+    if (indicator && indicator.abbr && !containsCjk(indicator.abbr)) {
       return indicator.abbr;
     }
-    var title = indicator ? (language === 'en' ? indicator.title_en : indicator.title_zh) : '';
-    return title ? String(title).split('·')[0].trim() : '';
+    if (indicator) {
+      var title = indicator.title_en || indicator.title_zh || '';
+      var head = String(title).split('·')[0].trim();
+      if (head && !containsCjk(head)) {
+        return head;
+      }
+      var tail = String(title).split('·').pop().trim();
+      if (tail && !containsCjk(tail)) {
+        return tail;
+      }
+    }
+    return '';
   }
 
   function unitLabel(unit, language) {
@@ -145,7 +159,7 @@
     var expression = formula.expression || '';
     var pretty = FM.utils.formula.prettifyExpression(expression);
     var lhs = lhsOf(indicator, language);
-    var displayExpression = formula.display || (lhs ? lhs + ' = ' + pretty : pretty);
+    var displayExpression = (formula.display && !containsCjk(formula.display)) ? formula.display : (lhs ? lhs + ' = ' + pretty : pretty);
     var copyExpression = lhs ? lhs + ' = ' + expression : expression;
     var latex = formula.latex || '';
     var logic = language === 'en' ? formula.logic_desc_en : formula.logic_desc_zh;
