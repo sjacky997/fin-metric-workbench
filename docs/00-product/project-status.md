@@ -12,6 +12,9 @@
 - 每個指標的 `interpretation`：判斷標準、短期影響、長期影響，顯示於指標百科。
 - 主要指標的 `key_terms`：關鍵詞與解釋，顯示於功能卡與指標百科。
 - 指標百科的 References：按分類列出中國、美國、歐盟、日本、英國與國際機構的資料來源。
+- 12 個技術指標的詳情頁圖解；布林帶寬度圖標示上／中／下軌與帶寬。
+- 14 個行業敏感指標的「行業閾值」表。
+- 公式顯示包含輸出符號與等號；英文標題已移除重複片段，GDP 中文名稱為「國內生產總值」。
 - WACC、安全邊際、企業價值、格雷厄姆數、Beta、DCF、NNWC、NCAV；ROIC 沿用 `general-roic`。
 - 永續增長率、Piotroski F-Score、Beneish M-Score、Altman Z-Score、Greenblatt Earnings Yield、Yacktman Forward Rate、Greenblatt ROC、Days Inventory、Peter Lynch Fair Value、Median PS Value、FCFF、FCFE。
 - DCF 更名為企業價值（FCFF）計算，新增 DCF 股權價值與每股價值橋接；計算器強制 `r > g`。
@@ -20,7 +23,7 @@
 - 白名單公式求值：前端 JavaScript 與後端 Python 各一份。
 - FastAPI API、CORS、案例與回饋端點。
 - 後端同時提供 API 與靜態前端，預設同源 `/api/v1`。
-- 前端 27 項測試、後端 29 項測試與內容驗證。
+- 前端 29 項測試、後端 29 項測試與內容驗證。
 - Apache License 2.0（Copyright 2026 sjacky997）。
 - 本地測試預設埠：`8001`。
 

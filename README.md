@@ -12,6 +12,9 @@
 - 永續增長率、Piotroski F-Score、Beneish M-Score、Altman Z-Score、Greenblatt Earnings Yield、Yacktman Forward Rate of Return、Greenblatt ROC、Peter Lynch Fair Value、Median PS Value、FCFF、FCFE 等進階篩選工具。
 - DCF 明確標示為企業價值（FCFF）計算，另設 DCF 股權價值與 DCF 每股價值作為橋接；Interest Coverage 沿用既有的 `general-interest-coverage`，Days Inventory 新增一般財務版 `general-days-inventory`。
 - 26 個涵蓋中國、美國、歐盟、日本、英國與國際機構的資料來源。
+- 12 個技術指標均附概念圖解；公式顯示包含輸出符號與等號（例如 `SGR = roe × retention_ratio ÷ 100`）。
+- 14 個行業敏感指標附「行業閾值」表，按銀行、SaaS、製造、零售、房地產與公用事業說明常見範圍。
+- 英文標題已清理重複字樣；GDP 中文名稱統一為「國內生產總值」。
 - Apache License 2.0。
 
 ## 快速開始（完整前後端）
@@ -164,6 +167,13 @@ python3 scripts/validate_content.py
 - 公式引擎支援比較函數 `gt`、`gte`、`lt`、`lte`、`eq`、`neq`，Piotroski F-Score 因此可由原始財務輸入直接計算九項訊號。
 - Days Inventory 有一般財務版與消費零售行業版；Interest Coverage 與 ROIC 則沿用既有指標，不重複建立。
 
+## 圖解與行業閾值
+
+- 技術分析詳情頁（計算服務與指標百科）提供 12 個技術指標的概念圖解；布林帶寬度圖會標示上軌、中軌、下軌與帶寬。
+- 行業閾值以表格列於指標百科，說明不同行業的常見範圍；例如資產負債率會區分銀行、公用事業、房地產、製造、零售與 SaaS。
+- 表格是一般比較參考，會因商業模式、生命周期與監管而異，不是硬性標準。
+- 所有英文標題已移除重複的英文片段；GDP 的中文名稱統一為「國內生產總值」。
+
 ## 測試
 
 ```bash
@@ -180,7 +190,7 @@ python -m pytest
 python3 scripts/validate_content.py
 ```
 
-目前覆蓋：前端 27 項測試、後端 29 項測試、80 個指標、3 個案例與 26 個資料來源的內容驗證，以及瀏覽器中的 API 整合測試。
+目前覆蓋：前端 29 項測試、後端 29 項測試、80 個指標、3 個案例與 26 個資料來源的內容驗證，以及瀏覽器中的 API 整合測試。
 
 ## 專案原則
 
@@ -212,7 +222,7 @@ LICENSE            Apache License 2.0
 
 ## 開發與版本控制
 
-靜態 CSS／JavaScript 使用 `?v=20261228-3` 版本參數，避免瀏覽器沿用舊快取；更新前端資源時請同步遞增版本參數。
+靜態 CSS／JavaScript 使用 `?v=20261228-5` 版本參數，避免瀏覽器沿用舊快取；更新前端資源時請同步遞增版本參數。
 
 每次完成一個可驗證的小變更，就提交並推送：
 

@@ -8,6 +8,8 @@
 >
 > - 指標總數更新為 80：宏觀 8、通用財務 19、行業 20、估值 21、技術分析 12。
 > - 技術分析已成為獨立頂部導航模組；`featureFlags.technical` 目前預設 `true`，可用 `?ff_technical=0` 或 `?ff=!technical` 隱藏入口。
+> - 所有技術指標詳情頁加入概念圖解；公式顯示包含左側輸出符號與等號；14 個行業敏感指標有行業閾值表。
+> - 英文標題已移除重複英文片段；GDP 中文名稱統一為「國內生產總值」。
 > - 導航現為兩行：第一行為首頁、技術分析、搜尋、案例庫、意見反饋；第二行為全部、宏觀市場、通用財務、行業板塊、估值與市場，所有頁面都保留，分別前往 `index.html` / `macro.html` / `general.html` / `sector.html` / `valuation.html`。
 > - 指標 YAML 新增 `interpretation`（判斷標準、短期影響、長期影響）、`key_terms`（關鍵詞說明）、`validation`（例如 DCF 的 `r > g`），並在指標百科視圖顯示；百科另有 References 多國資料來源。
 > - 本地測試埠改為 8001；專案採用 Apache License 2.0。
