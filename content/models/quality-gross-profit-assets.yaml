@@ -1,0 +1,60 @@
+id: model-quality-gross-profit-assets
+slug: quality-gross-profit-assets
+order: 16
+name_zh: 毛利資產比（GP/Assets）
+name_en: Gross Profit to Assets (GP/Assets)
+provider_zh: Novy-Marx
+provider_en: Novy-Marx
+category_zh: 財務質量與排雷
+category_en: Financial quality & risk screening
+output_zh: GP/Assets
+output_en: GP/Assets
+summary_zh: 以（營收−COGS）/總資產衡量單位資產創造的毛利，是品質因子代理。
+summary_en: Measures gross profit per unit of assets, (revenue − COGS) / total assets, as a quality proxy.
+methodology_zh: Novy-Marx 提出的品質代理；毛利比淨利潤更難被費用操縱，對大盤股的預測力相對穩健。常與 F-Score、應計比率一起作 QARP 組件。
+methodology_en: A quality proxy from Novy-Marx; gross profit is harder to manipulate through expenses than net income and
+  has been relatively robust in large caps. Commonly combined with F-Score and accruals in QARP.
+algorithm_zh: gp_assets = (revenue - cogs) / total_assets
+algorithm_en: gp_assets = (revenue - cogs) / total_assets
+dimensions:
+- name_zh: 毛利
+  name_en: Gross profit
+  detail_zh: 營收減銷貨成本，排除費用操縱。
+  detail_en: Revenue less COGS, reducing expense manipulation.
+- name_zh: 資產效率
+  name_en: Asset efficiency
+  detail_zh: 以總資產標準化，衡量單位資產毛利。
+  detail_en: Scale by total assets to measure gross profit per unit of assets.
+- name_zh: 行業調整
+  name_en: Industry adjustment
+  detail_zh: 需在同業與商業模式內比較。
+  detail_en: Compare within industry and business model.
+rating_zh: 高分不代表一定便宜；需與估值、增長與風險一起看。
+rating_en: A high score is not necessarily cheap; read with valuation, growth, and risk.
+usage_zh: 用於質量因子、QARP 與價值池品質分層。
+usage_en: Use for quality factors, QARP, and quality stratification of value pools.
+limitations_zh: 重資產與輕資產行業不可直接比較；毛利未扣營運費用。
+limitations_en: Asset-heavy and asset-light models are not directly comparable; gross profit excludes operating expenses.
+training_label_zh: 使用當時的營收、COGS 與總資產；不可用未來重述。
+training_label_en: Use revenue, COGS, and assets available then; do not use future restatements.
+related_indicators:
+- general-gross-margin
+- general-asset-turnover
+- general-piotroski-f-score
+tags:
+- 質量
+- GP/Assets
+- Novy-Marx
+references:
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2

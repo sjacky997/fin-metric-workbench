@@ -1,0 +1,66 @@
+id: model-valuation-liquidation-tangible-assets
+slug: valuation-liquidation-tangible-assets
+order: 9
+name_zh: 清算價值與有形資產估值比率
+name_en: Liquidation Value and Tangible Asset Ratios
+provider_zh: 格雷厄姆式深度價值
+provider_en: Graham-style deep value
+category_zh: 估值與安全邊際
+category_en: Valuation & margin of safety
+output_zh: 清算價值比率、有形資產估值比率
+output_en: Liquidation ratio and tangible asset valuation ratio
+summary_zh: 清算價值比率=（流動資產−總負債）/市值；大於 1 代表清算後仍可能收回成本。有形資產估值比率=市值/（歸母淨資產−無形資產−商譽），用於識別硬資產被低估。
+summary_en: Liquidation ratio = (current assets − total liabilities) / market value; above 1 implies recovery after liquidation.
+  Tangible asset ratio = market value / (equity − intangibles − goodwill), identifying undervalued hard assets.
+methodology_zh: 先計算流動資產減總負債再除以市值；另以歸母淨資產扣除無形資產與商譽後作為分母，計算市值相對有形資產的倍數。兩者都是格雷厄姆式深度價值與下行保護的量化核心。
+methodology_en: Compute current assets less total liabilities divided by market value; and market value over equity less intangibles
+  and goodwill. Both are core Graham-style deep-value and downside-protection measures.
+algorithm_zh: 'liquidation_ratio = (current_assets - total_liabilities) / market_value
+
+  tangible_ratio = market_value / (equity - intangibles - goodwill)'
+algorithm_en: 'liquidation_ratio = (current_assets - total_liabilities) / market_value
+
+  tangible_ratio = market_value / (equity - intangibles - goodwill)'
+dimensions:
+- name_zh: 清算價值比率
+  name_en: Liquidation ratio
+  detail_zh: 大於 1 代表清算價值高於市值；需注意資產變現折價。
+  detail_en: Above 1 means liquidation value exceeds market value; apply asset haircuts.
+- name_zh: 有形資產
+  name_en: Tangible assets
+  detail_zh: 剔除無形資產與商譽，聚焦可觸及資產。
+  detail_en: Exclude intangibles and goodwill to focus on tangible assets.
+- name_zh: 資產質量
+  name_en: Asset quality
+  detail_zh: 應收款、存貨與關聯方資產的變現能力需另行檢查。
+  detail_en: Check receivables, inventory, and related-party assets for recoverability.
+rating_zh: 清算價值是保守估計，實務變現可能低於帳面；清算比率大於 1 不是無風險。
+rating_en: Liquidation value is a conservative estimate and realisable proceeds can be lower; a ratio above 1 is not risk-free.
+usage_zh: 用於深度價值、資產折價與下行保護篩選。
+usage_en: Use for deep value, asset discounts, and downside-protection screens.
+limitations_zh: 無形資產與商譽的會計處理差異大；服務業與輕資產公司不適用清算框架。
+limitations_en: Intangible and goodwill treatment varies; asset-light and service companies are poor fits.
+training_label_zh: 使用當時財報的資產負債表與市值；不可用未來出售價格或回填資產減值。
+training_label_en: Use the balance sheet and market value available at the time; do not use future sale prices or backfilled
+  impairments.
+related_indicators:
+- valuation-pb
+- general-free-cashflow
+- valuation-graham-value
+tags:
+- 估值
+- 清算價值
+- 格雷厄姆
+references:
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2

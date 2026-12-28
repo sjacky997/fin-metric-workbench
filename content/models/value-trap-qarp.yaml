@@ -1,0 +1,69 @@
+id: model-value-trap-qarp
+slug: value-trap-qarp
+order: 17
+name_zh: QARP（Quality-at-a-Reasonable-Price）
+name_en: Quality-at-a-Reasonable-Price (QARP)
+provider_zh: QARP 框架
+provider_en: QARP framework
+category_zh: 價值陷阱規避
+category_en: Value-trap avoidance
+output_zh: QARP 分數／合格池
+output_en: QARP score / eligible pool
+summary_zh: 在低估值池中疊加盈利能力、應計品質與資本結構稳健性，把暫時折價與結構性價值陷阱分開。
+summary_en: Adds profitability, accrual quality, and balance-sheet strength to a low-valuation pool to separate temporary
+  discounts from structural value traps.
+methodology_zh: 先以 PE、PB 或 FCF/EV 篩出低估值池，再加入 ROIC、毛利率、應計比率與負債條件；常用 F-Score、GP/Assets、應計利潤作為元件。
+methodology_en: Screen a low-valuation pool with PE, PB, or FCF/EV, then add ROIC, gross margin, accruals, and leverage conditions;
+  F-Score, GP/Assets, and accruals are common components.
+algorithm_zh: 'universe = low_valuation_pool
+
+  qualified = [stock for stock in universe if quality_score(stock) >= threshold]
+
+  rank = sort(qualified, by=value_and_quality)'
+algorithm_en: 'universe = low_valuation_pool
+
+  qualified = [stock for stock in universe if quality_score(stock) >= threshold]
+
+  rank = sort(qualified, by=value_and_quality)'
+dimensions:
+- name_zh: 估值
+  name_en: Valuation
+  detail_zh: 先進入便宜池，再做品質過濾。
+  detail_en: Enter a cheap pool first, then filter for quality.
+- name_zh: 盈利能力
+  name_en: Profitability
+  detail_zh: ROIC、毛利率與現金流轉化。
+  detail_en: ROIC, gross margin, and cash conversion.
+- name_zh: 排雷
+  name_en: Risk screen
+  detail_zh: 應計品質、財務槓桿與流動性。
+  detail_en: Accrual quality, leverage, and liquidity.
+rating_zh: QARP 是流程而非單一公式；參數選擇會改變結果。
+rating_en: QARP is a process, not a single formula; parameter choices change results.
+usage_zh: 用於價值陷阱過濾、低估值池品質分層與組合建構。
+usage_en: Use for value-trap filtering, low-valuation quality tiers, and portfolio construction.
+limitations_zh: 品質因子與估值因子可能同時失效；需避免過度擬合與前視偏差。
+limitations_en: Quality and value factors can fail together; avoid overfitting and look-ahead bias.
+training_label_zh: 所有質量信號只能用當時已公布資料；不可用未來股價或未來財務。
+training_label_en: All quality signals must use information available then; do not use future prices or financials.
+related_indicators:
+- general-piotroski-f-score
+- general-accruals-ratio
+- general-roic
+tags:
+- 價值陷阱
+- QARP
+- 質量
+references:
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2

@@ -1,0 +1,63 @@
+id: model-value-trap-idiosyncratic-factor
+slug: value-trap-idiosyncratic-factor
+order: 18
+name_zh: 特異度因子（Idiosyncratic Factor）
+name_en: Idiosyncratic Factor
+provider_zh: 南華基金黃志鋼
+provider_en: Nanhua Fund Huang Zhigang
+category_zh: 價值陷阱規避
+category_en: Value-trap avoidance
+output_zh: 特異度／殘差排序
+output_en: Idiosyncratic residual ranking
+summary_zh: 透過市場模型剝離共同波動，捕捉個股層面的異常定價與基本面背離。
+summary_en: Removes common market variation through a market model to capture stock-specific mispricing and fundamentals divergence.
+methodology_zh: 以個股報酬對市場報酬回歸，取殘差或特異度；南華基金黃志鋼在價值陷阱篩除中使用個股診斷與價量指標，並指出特異度因子可提高篩除有效性。
+methodology_en: Regress stock returns on market returns and use residuals or idiosyncratic variation; Nanhua Fund’s Huang
+  Zhigang uses stock diagnostics and price-volume indicators in value-trap screening and notes improved efficacy from idiosyncratic
+  factors.
+algorithm_zh: "for stock in universe:\n    model = regress(stock_return, market_return)\n    residual = stock_return - predicted(model)\n\
+  \    idiosyncratic = volatility(residual)\nrank = sort(idiosyncratic)"
+algorithm_en: "for stock in universe:\n    model = regress(stock_return, market_return)\n    residual = stock_return - predicted(model)\n\
+  \    idiosyncratic = volatility(residual)\nrank = sort(idiosyncratic)"
+dimensions:
+- name_zh: 市場模型
+  name_en: Market model
+  detail_zh: 剝離市場 beta，留下個股特異部分。
+  detail_en: Remove market beta to isolate stock-specific variation.
+- name_zh: 定價偏離
+  name_en: Mispricing
+  detail_zh: 殘差與基本面背離可作風險或機會。
+  detail_en: Residual divergence from fundamentals can signal risk or opportunity.
+- name_zh: 價量診斷
+  name_en: Price-volume diagnostics
+  detail_zh: 結合個股診斷與價量，避免單一信號。
+  detail_en: Combine stock diagnostics and price-volume signals.
+rating_zh: 特異度不是方向信號；高特異度可能代表風險，不是必然超額報酬。
+rating_en: Idiosyncratic variation is not directional; high idiosyncrasy can mean risk, not automatic excess return.
+usage_zh: 用於價值陷阱篩除、風險預算與個股異常監控。
+usage_en: Use for value-trap screening, risk budgeting, and stock anomaly monitoring.
+limitations_zh: 市場模型與窗口選擇會影響；流動性與極端事件會扭曲。
+limitations_en: Market model and window choices matter; liquidity and extreme events distort.
+training_label_zh: 訓練時只能用當時可得的報酬與市場資料；不可用未來殘差。
+training_label_en: Use only returns and market data available then; do not use future residuals.
+related_indicators:
+- valuation-pb
+- general-accruals-ratio
+- general-beneish-m-score
+tags:
+- 價值陷阱
+- 特異度
+- 南華基金
+references:
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2

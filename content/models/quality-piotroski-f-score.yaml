@@ -1,0 +1,63 @@
+id: model-quality-piotroski-f-score
+slug: quality-piotroski-f-score
+order: 12
+name_zh: Piotroski F-Score（九信號財務品質評分）
+name_en: Piotroski F-Score (Nine-Signal Financial Quality Score)
+provider_zh: Piotroski
+provider_en: Piotroski
+category_zh: 財務質量與排雷
+category_en: Financial quality & risk screening
+output_zh: F-Score 0–9
+output_en: F-Score 0–9
+summary_zh: 以 9 個二元信號加總，覆蓋盈利能力、槓桿流動性與運營效率；原始設計從高 BP 股票池區分財務強健與困境公司。
+summary_en: Sums nine binary signals covering profitability, leverage and liquidity, and operating efficiency; designed to
+  separate financially strong from distressed high-BP stocks.
+methodology_zh: 盈利信號包括 ROA>0、CFO>0、ROA 改善、CFO>ROA；槓桿與流動性包括負債下降、流動比率改善、沒有增發；運營效率包括毛利率改善、資產周轉改善。得分 0–9。
+methodology_en: Profitability signals are ROA>0, CFO>0, improving ROA, and CFO>ROA; leverage and liquidity cover lower debt,
+  higher current ratio, and no equity issuance; efficiency covers higher gross margin and asset turnover. Score 0–9.
+algorithm_zh: "signals = [roa > 0, cfo > 0, delta_roa > 0, cfo > roa,\n           delta_leverage < 0, delta_current_ratio\
+  \ > 0,\n           no_equity_issue, delta_gross_margin > 0,\n           delta_asset_turnover > 0]\nscore = sum(signals)"
+algorithm_en: "signals = [roa > 0, cfo > 0, delta_roa > 0, cfo > roa,\n           delta_leverage < 0, delta_current_ratio\
+  \ > 0,\n           no_equity_issue, delta_gross_margin > 0,\n           delta_asset_turnover > 0]\nscore = sum(signals)"
+dimensions:
+- name_zh: 盈利能力
+  name_en: Profitability
+  detail_zh: ROA、CFO、ROA 變化與應計品質。
+  detail_en: ROA, CFO, ROA change, and accrual quality.
+- name_zh: 槓桿流動性
+  name_en: Leverage and liquidity
+  detail_zh: 負債、流動比率與是否增發。
+  detail_en: Leverage, current ratio, and equity issuance.
+- name_zh: 運營效率
+  name_en: Operating efficiency
+  detail_zh: 毛利率與資產周轉的改善。
+  detail_en: Improvement in gross margin and asset turnover.
+rating_zh: 高分不等於好投資；需與估值與商業模式一起看。
+rating_en: A high score does not mean a good investment; read it with valuation and business model.
+usage_zh: 用於價值池中的財務品質排序、價值陷阱過濾與同業比較。
+usage_en: Use for ranking financial quality in value pools, value-trap filtering, and peer comparison.
+limitations_zh: 二元信號損失資訊；會計政策與併購會扭曲；高分不保證未來回報。
+limitations_en: Binary signals lose information; accounting policy and M&A distort; a high score does not guarantee returns.
+training_label_zh: 每個信號只能用當時已公布的財報；不可用未來財報或重述數據。
+training_label_en: Each signal must use only financial reports available at the time; do not use future reports or restatements.
+related_indicators:
+- general-piotroski-f-score
+- general-accruals-ratio
+- valuation-pb
+tags:
+- 質量
+- F-Score
+- 價值陷阱
+references:
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2

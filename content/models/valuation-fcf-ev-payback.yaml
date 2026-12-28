@@ -1,0 +1,69 @@
+id: model-valuation-fcf-ev-payback
+slug: valuation-fcf-ev-payback
+order: 8
+name_zh: 自由現金流估值模型（FCF/EV 與十年回本）
+name_en: FCF/EV and Ten-Year Payback Model
+provider_zh: 廣發基金田文舟
+provider_en: GF Fund Tian Wenzhou
+category_zh: 估值與安全邊際
+category_en: Valuation & margin of safety
+output_zh: FCF/EV、FCF 率、EV/FCF 回本年數
+output_en: FCF/EV, FCF yield, and EV/FCF payback years
+summary_zh: 以企業價值除以自由現金流，或以自由現金流率衡量；要求即使股價橫盤，十年累積自由現金流可覆蓋市值。
+summary_en: Uses EV/FCF or FCF yield; requires that ten years of cumulative FCF cover market value even if the share price
+  stays flat.
+methodology_zh: 計算 FCF/EV 與 EV/FCF 回本年數。田文舟的框架把估值低於 10 倍 FCF 列為第一類，10–15 倍但現金流有改善潛力列為第二類，並以十年回本作為安全邊際硬約束。
+methodology_en: Calculate FCF/EV and EV/FCF payback. Tian Wenzhou treats below 10x FCF as the first bucket and 10–15x with
+  improving cash flow as the second, using ten-year payback as a hard margin-of-safety test.
+algorithm_zh: 'fcf_yield = fcf / ev
+
+  payback_years = ev / fcf
+
+  bucket = 1 if payback_years <= 10 else 2 if payback_years <= 15 else 3'
+algorithm_en: 'fcf_yield = fcf / ev
+
+  payback_years = ev / fcf
+
+  bucket = 1 if payback_years <= 10 else 2 if payback_years <= 15 else 3'
+dimensions:
+- name_zh: 現金流
+  name_en: Cash flow
+  detail_zh: FCF 需扣除維持性資本開支，避免會計利潤扭曲。
+  detail_en: FCF should deduct maintenance capital spending to avoid accounting distortion.
+- name_zh: 企業價值
+  name_en: Enterprise value
+  detail_zh: EV 包含有息負債並扣除現金，需與 FCF 口徑一致。
+  detail_en: EV includes debt and excludes cash; align it with FCF.
+- name_zh: 十年回本
+  name_en: Ten-year payback
+  detail_zh: 以累積 FCF 覆蓋市值作安全邊際硬約束。
+  detail_en: Cumulative FCF covering market value is the hard safety-margin test.
+rating_zh: 10 倍 FCF 並非保證；周期高點 FCF 可能不可持續。
+rating_en: 10x FCF is not a guarantee; FCF at a cycle peak may not persist.
+usage_zh: 用於自由現金流估值、回本年數排序與安全邊際篩選。
+usage_en: Use for FCF valuation, payback ranking, and margin-of-safety screens.
+limitations_zh: 資本開支與營運資本波動會使 FCF 失真；金融企業的 FCF 口徑特殊。
+limitations_en: Capital spending and working-capital swings distort FCF; financials have special FCF definitions.
+training_label_zh: FCF 與 EV 只能用當時可得的財報與市值；不可用未來現金流回填。
+training_label_en: Use only FCF and EV available at the time; do not backfill future cash flows.
+related_indicators:
+- general-free-cashflow
+- valuation-fcff
+- valuation-ev-ebitda
+tags:
+- 估值
+- FCF
+- 安全邊際
+references:
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2

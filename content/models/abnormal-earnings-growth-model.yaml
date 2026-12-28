@@ -1,0 +1,70 @@
+id: model-abnormal-earnings-growth-model
+slug: abnormal-earnings-growth-model
+order: 24
+name_zh: 超額收益增長模型（AEG）
+name_en: Abnormal Earnings Growth Model (AEG)
+provider_zh: 國聯民生
+provider_en: Guolian Minsheng
+category_zh: 剩餘收益與超額收益
+category_en: Residual income & excess return
+output_zh: AEG／AEG-EP 排序
+output_en: AEG / AEG-EP ranking
+summary_zh: 以帶息收益增長超過機會成本的部分作為價值來源；國聯民生 AEG 估值潛力組合以 AEG/EP 選 TOP100，再疊加股利再投資選 TOP50。
+summary_en: Treats earnings growth above the opportunity return as the value source; Guolian Minsheng’s AEG portfolio selects
+  TOP100 by AEG/EP and then TOP50 by dividend reinvestment.
+methodology_zh: AEG 是盈利增長超過股權機會成本的部分；用 AEG/EP 作排序，再以股利再投資比率作第二層篩選。國聯民生報告稱該組合自 2014 年以來年化約 29.22%、夏普 1.16（報告結果，非本頁保證）。
+methodology_en: AEG is earnings growth above the equity opportunity return; rank by AEG/EP and then by dividend reinvestment.
+  Guolian Minsheng reported about 29.22% annualised return and a 1.16 Sharpe since 2014 (report figure, not a guarantee here).
+algorithm_zh: 'aeg = earnings_t - equity_discount_rate * prior_earnings
+
+  rank = sort(aeg / price_or_ep)
+
+  second = sort(ranked, by=dividend_reinvestment_ratio)'
+algorithm_en: 'aeg = earnings_t - equity_discount_rate * prior_earnings
+
+  rank = sort(aeg / price_or_ep)
+
+  second = sort(ranked, by=dividend_reinvestment_ratio)'
+dimensions:
+- name_zh: 超額增長
+  name_en: Abnormal growth
+  detail_zh: 盈利增長高於機會成本的部分。
+  detail_en: Earnings growth above the opportunity return.
+- name_zh: AEG/EP
+  name_en: AEG/EP
+  detail_zh: 以每股指標標準化後排序。
+  detail_en: Rank after normalising by per-share or earnings metrics.
+- name_zh: 股利再投資
+  name_en: Dividend reinvestment
+  detail_zh: 第二層篩選，衡量資本再配置。
+  detail_en: Second-stage filter for capital redeployment.
+rating_zh: AEG 是模型排序，不是回報保證；報告績效可能來自特定樣本與期間。
+rating_en: AEG is a ranking model, not a return guarantee; reported performance reflects a particular sample and period.
+usage_zh: 用於 AEG 估值、增長是否創造價值與股利再投資篩選。
+usage_en: Use for AEG valuation, whether growth creates value, and dividend-reinvestment screens.
+limitations_zh: AEG 依賴盈利預測與股權成本；高增長可能不可持續；報告績效有樣本偏差。
+limitations_en: AEG depends on earnings forecasts and equity discount rates; high growth may not persist; reported performance
+  has sample bias.
+training_label_zh: 盈利與股價只能用當時可得資料；不可用未來盈利或未來報告績效。
+training_label_en: Use earnings and prices available then; do not use future earnings or future reported performance.
+related_indicators:
+- general-roe
+- valuation-wacc
+- general-dividend-payout-ratio
+tags:
+- 剩餘收益
+- AEG
+- 增長
+references:
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2

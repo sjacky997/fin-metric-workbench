@@ -1,0 +1,65 @@
+id: model-valuation-operating-pe-ev-ebitda
+slug: valuation-operating-pe-ev-ebitda
+order: 11
+name_zh: 經營活動市盈率與 EV/EBITDA
+name_en: Operating P/E and EV/EBITDA
+provider_zh: 學術與實務
+provider_en: Academic and practical
+category_zh: 估值與安全邊際
+category_en: Valuation & margin of safety
+output_zh: 經營 PE、EV/EBITDA
+output_en: Operating P/E and EV/EBITDA
+summary_zh: 以經營利潤對經營性資產市值，以及企業價值對 EBITDA，剔除金融活動與資本結構的扭曲。
+summary_en: Uses operating profit over operating asset value and enterprise value over EBITDA to remove financial-activity
+  and capital-structure distortions.
+methodology_zh: 經營活動市盈率以經營利潤除以經營性淨資產市值；EV/EBITDA 以（市值＋有息負債−現金）/EBITDA 計算。兩者都嘗試把金融資產、投資收益與資本結構影響降到較低。
+methodology_en: Operating P/E divides operating profit by operating net asset value; EV/EBITDA uses (market value + debt −
+  cash) / EBITDA. Both reduce distortions from financial assets, investment income, and capital structure.
+algorithm_zh: 'operating_pe = operating_market_value / operating_profit
+
+  ev_ebitda = (market_value + interest_bearing_debt - cash) / ebitda'
+algorithm_en: 'operating_pe = operating_market_value / operating_profit
+
+  ev_ebitda = (market_value + interest_bearing_debt - cash) / ebitda'
+dimensions:
+- name_zh: 經營口徑
+  name_en: Operating scope
+  detail_zh: 需剔除金融資產、投資收益與非經常項。
+  detail_en: Exclude financial assets, investment income, and non-recurring items.
+- name_zh: 資本結構
+  name_en: Capital structure
+  detail_zh: EV/EBITDA 加入負債、扣除現金。
+  detail_en: EV/EBITDA adds debt and removes cash.
+- name_zh: 折舊
+  name_en: Depreciation
+  detail_zh: EBITDA 未扣折舊，重資產公司需另行比較。
+  detail_en: EBITDA excludes depreciation; compare asset-heavy companies separately.
+rating_zh: 沒有統一門檻；重資產、租賃與金融子公司會影響口徑。
+rating_en: No universal threshold; asset-heavy, leasing, and financial subsidiaries affect the basis.
+usage_zh: 用於跨資本結構比較、企業價值倍數與經營估值。
+usage_en: Use for cross-capital-structure comparison, EV multiples, and operating valuation.
+limitations_zh: 營運資產價值與經營利潤的定義不一致時，比率失真；EBITDA 不是現金流。
+limitations_en: Inconsistent operating asset and profit definitions distort the ratio; EBITDA is not cash flow.
+training_label_zh: 使用當時的營運資產、負債、現金與 EBITDA；不可用未來重組或剝離調整。
+training_label_en: Use operating assets, debt, cash, and EBITDA available then; do not use future restructuring or disposals.
+related_indicators:
+- valuation-ev-ebitda
+- valuation-pe
+- general-operating-cashflow
+tags:
+- 估值
+- EV/EBITDA
+- 經營倍數
+references:
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2

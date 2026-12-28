@@ -1,0 +1,65 @@
+id: model-dividend-coverage-cash-flow
+slug: dividend-coverage-cash-flow
+order: 22
+name_zh: 股息保障倍數與現金流覆蓋
+name_en: Dividend Coverage and Cash-Flow Coverage
+provider_zh: 學術與實務
+provider_en: Academic and practical
+category_zh: 紅利與股東回報
+category_en: Dividend & shareholder return
+output_zh: FCF/股息、經營現金流/股息
+output_en: FCF/dividends and operating cash flow/dividends
+summary_zh: 以自由現金流或經營現金流覆蓋分紅支出的倍數，篩除借錢派息或耗盡資本開支的偽高股息。
+summary_en: Uses free cash flow or operating cash flow to cover dividends, screening out debt-funded or underinvesting high-yield
+  names.
+methodology_zh: 以 FCF 或 CFO 除以現金股利；倍數越高代表股息越安全。需與資本開支、負債與派息政策一起看。
+methodology_en: Divide FCF or CFO by cash dividends; higher means safer dividends. Read with capital spending, debt, and payout
+  policy.
+algorithm_zh: 'fcf_coverage = free_cash_flow / dividends
+
+  cfo_coverage = operating_cash_flow / dividends'
+algorithm_en: 'fcf_coverage = free_cash_flow / dividends
+
+  cfo_coverage = operating_cash_flow / dividends'
+dimensions:
+- name_zh: 現金流
+  name_en: Cash flow
+  detail_zh: FCF 與 CFO 都可作分子，但含義不同。
+  detail_en: Both FCF and CFO can be numerators with different meanings.
+- name_zh: 股息
+  name_en: Dividends
+  detail_zh: 現金股利總額需與股數一致。
+  detail_en: Total cash dividends must match the share base.
+- name_zh: 資本開支
+  name_en: Capital spending
+  detail_zh: FCF 覆蓋不足可能是資本開支過高。
+  detail_en: Low FCF coverage can reflect high capital spending.
+rating_zh: 高倍數代表安全邊際，但也可能是低派息或資本開支不足。
+rating_en: A high multiple means a safety buffer but can reflect low payout or underinvestment.
+usage_zh: 用於股息安全、紅利質量與價值陷阱篩選。
+usage_en: Use for dividend safety, dividend quality, and value-trap screens.
+limitations_zh: 不同行業派息政策與資本開支需求差異大；一次性現金流會扭曲。
+limitations_en: Payout policy and capital needs differ by industry; one-off cash flow distorts.
+training_label_zh: 使用當時的 FCF、CFO 與已宣派股息；不可用未來現金流。
+training_label_en: Use FCF, CFO, and declared dividends available then; do not use future cash flow.
+related_indicators:
+- general-dividend-coverage
+- general-free-cashflow
+- general-operating-cashflow
+tags:
+- 紅利
+- 股息保障
+- 現金流
+references:
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2

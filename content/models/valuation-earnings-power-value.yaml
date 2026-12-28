@@ -1,0 +1,69 @@
+id: model-valuation-earnings-power-value
+slug: valuation-earnings-power-value
+order: 10
+name_zh: 盈利能力價值（EPV）
+name_en: Earnings Power Value (EPV)
+provider_zh: 國聯民生
+provider_en: Guolian Minsheng
+category_zh: 估值與安全邊際
+category_en: Valuation & margin of safety
+output_zh: EPV、安全邊際
+output_en: EPV and margin of safety
+summary_zh: 在不考慮增長的假設下，以正常化盈利能力除以資本成本，估算零增長價值。
+summary_en: Estimates zero-growth value by dividing normalised earnings power by the required return, without growth.
+methodology_zh: 先以多年平均或正常化營業利潤建立可持續盈利能力，再以資本成本資本化。國聯民生安全邊際組合以 EPV 作為內在價值估計，並選擇安全邊際最大的標的；若零增長下仍便宜，增長可視為期權。
+methodology_en: Normalise sustainable earnings from multi-year averages and capitalise them at the required return. Guolian
+  Minsheng uses EPV as an intrinsic-value estimate and selects the largest margin of safety; if it is cheap with zero growth,
+  growth is an option.
+algorithm_zh: 'normalized_earnings = average(normalized_operating_income)
+
+  epv = normalized_earnings / required_return
+
+  margin_of_safety = 1 - market_value / epv'
+algorithm_en: 'normalized_earnings = average(normalized_operating_income)
+
+  epv = normalized_earnings / required_return
+
+  margin_of_safety = 1 - market_value / epv'
+dimensions:
+- name_zh: 正常化盈利
+  name_en: Normalised earnings
+  detail_zh: 需剔除周期高點、一次性項目與會計扭曲。
+  detail_en: Remove cycle peaks, one-offs, and accounting distortions.
+- name_zh: 資本成本
+  name_en: Required return
+  detail_zh: 使用長期股權或資本成本假設。
+  detail_en: Use a long-run equity or capital return assumption.
+- name_zh: 安全邊際
+  name_en: Margin of safety
+  detail_zh: 市值相對 EPV 的折價。
+  detail_en: Discount of market value to EPV.
+rating_zh: 高安全邊際可能反映衰退；資本成本與正常化盈利需自行定義。
+rating_en: A high margin of safety may reflect decline; define required return and normalised earnings yourself.
+usage_zh: 用於零增長內在價值、深度價值與安全邊際排序。
+usage_en: Use for zero-growth intrinsic value, deep value, and margin-of-safety ranking.
+limitations_zh: 沒有統一正常化方法；高成長公司可能被低估；資本成本假設改變結論。
+limitations_en: No standard normalisation; high-growth companies can be undervalued; the required return changes the conclusion.
+training_label_zh: 正常化盈利只能使用當時可得的歷史數據；不可用未來盈利或未來股價。
+training_label_en: Normalised earnings must use historical data available then; do not use future earnings or prices.
+related_indicators:
+- valuation-fcff
+- general-roic
+- general-operating-cashflow
+tags:
+- 估值
+- EPV
+- 安全邊際
+references:
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2

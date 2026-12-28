@@ -1,0 +1,64 @@
+id: model-valuation-historical-percentile
+slug: valuation-historical-percentile
+order: 7
+name_zh: 歷史時序分位模型
+name_en: Historical Time-Series Percentile Model
+provider_zh: 華泰金工／廣發基金田文舟
+provider_en: Huatai Financial Engineering / GF Fund Tian Wenzhou
+category_zh: 估值與安全邊際
+category_en: Valuation & margin of safety
+output_zh: PE、PB 的 3–5 年歷史分位
+output_en: 3–5 year historical percentile of PE and PB
+summary_zh: 不依賴橫向截面，而是計算個股 PE、PB 在過去 3–5 年 rolling 窗口中的時序分位。
+summary_en: Instead of cross-sectional comparison, computes each stock’s PE and PB percentile within rolling 3–5 year windows.
+methodology_zh: 對每檔股票取過去 3–5 年的 PE/PB 序列，計算當前值位於歷史分布的百分位。華泰金工在港股框架中強調，定價異質的市場用時序分位更能識別估值洼地；廣發基金田文舟也把歷史 PE/PB 分位作為規避周期高點的必要步驟。
+methodology_en: Compute the percentile of the current PE/PB within its own trailing 3–5 year history. Huatai emphasised time-series
+  percentiles for heterogeneous markets; Tian Wenzhou also uses historical PE/PB percentiles to avoid cycle peaks.
+algorithm_zh: "# 示意性時序分位\nfor stock in universe:\n    for metric in [PE, PB]:\n        window = trailing_3_to_5_years(stock,\
+  \ metric)\n        percentile = rank(current(metric), window) / len(window)\n    score = average(percentiles)\nselect =\
+  \ lowest score"
+algorithm_en: "# Illustrative time-series percentile\nfor stock in universe:\n    for metric in [PE, PB]:\n        window\
+  \ = trailing_3_to_5_years(stock, metric)\n        percentile = rank(current(metric), window) / len(window)\n    score =\
+  \ average(percentiles)\nselect = lowest score"
+dimensions:
+- name_zh: 歷史窗口
+  name_en: Historical window
+  detail_zh: 3–5 年是常見選擇，需固定並避免視窗偷看。
+  detail_en: 3–5 years is common; fix the window and avoid look-ahead.
+- name_zh: 時序分位
+  name_en: Time-series percentile
+  detail_zh: 當前值在自身歷史中的位置，越低代表越便宜。
+  detail_en: Position of the current value in its own history; lower is cheaper.
+- name_zh: 周期調整
+  name_en: Cycle adjustment
+  detail_zh: 需看盈利周期與行業景氣，不能只看低位。
+  detail_en: Read the earnings cycle and industry conditions, not the percentile alone.
+rating_zh: 低分位可能反映基本面惡化；必須與質量、現金流與盈利趨勢結合。
+rating_en: A low percentile can reflect deteriorating fundamentals; combine with quality, cash flow, and earnings trend.
+usage_zh: 用於個股歷史估值區間、週期高點警戒與跨股票排序。
+usage_en: Use for historical valuation bands, cycle-peak warnings, and cross-stock ranking.
+limitations_zh: 短歷史、重組與商業模式改變會使分位失效；不同會計期間的 PE/PB 口徑需一致。
+limitations_en: Short histories, restructurings, and business-model changes break the percentile; keep PE/PB definitions consistent.
+training_label_zh: 訓練時只能用當時可得的 rolling 窗口；不可把未來歷史分位回填到過去。
+training_label_en: At training time, use only the rolling window available then; do not backfill future percentiles.
+related_indicators:
+- valuation-pe
+- valuation-pb
+- general-roe
+tags:
+- 估值
+- 歷史分位
+- 價值
+references:
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2

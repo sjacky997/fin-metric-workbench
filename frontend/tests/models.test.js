@@ -12,15 +12,17 @@ const models = global.FM_MODELS;
 
 console.log('models');
 
-check('loads the five quantitative models in order', () => {
-  assert.strictEqual(models.length, 5);
-  assert.deepStrictEqual(models.map((item) => item.id), [
+check('loads the 24 quantitative models in order', () => {
+  assert.strictEqual(models.length, 24);
+  assert.deepStrictEqual(models.slice(0, 5).map((item) => item.id), [
     'model-morningstar-quantitative-economic-moat',
     'model-sp-economic-moat-index',
     'model-guolian-competitive-barrier-framework',
     'model-porter-five-forces-quantitative',
     'model-moat-long-term-quality-label'
   ]);
+  assert.strictEqual(models[5].id, 'model-valuation-pb-roe-residual');
+  assert.strictEqual(models[23].id, 'model-abnormal-earnings-growth-model');
 });
 
 check('uses Chinese names in the Chinese model library', () => {

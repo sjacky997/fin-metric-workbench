@@ -1,0 +1,69 @@
+id: model-dividend-quality-model
+slug: dividend-quality-model
+order: 20
+name_zh: 紅利質量模型（紅利＋質量）
+name_en: Dividend Quality Model (Dividend + Quality)
+provider_zh: 上證紅利質量指數
+provider_en: SSE Dividend Quality Index
+category_zh: 紅利與股東回報
+category_en: Dividend & shareholder return
+output_zh: 紅利質量分數／合格池
+output_en: Dividend quality score / eligible pool
+summary_zh: 不單純追逐靜態高股息，而是在高股息池中疊加盈利持續性、分紅穩定性、ROE 波動與現金流質量。
+summary_en: Does not chase static high yield; adds earnings persistence, dividend stability, ROE volatility, and cash-flow
+  quality to a high-dividend pool.
+methodology_zh: 先篩高股息，再用盈利持續性、分紅穩定性、ROE 波動率與現金流質量過濾；上證紅利質量指數即以股利支付率、股息率、ROE 波動率等綜合篩選。
+methodology_en: Screen high yield first, then filter by earnings persistence, dividend stability, ROE volatility, and cash-flow
+  quality; the SSE Dividend Quality Index uses payout, yield, and ROE volatility among its criteria.
+algorithm_zh: 'universe = high_dividend_pool
+
+  qualified = [stock for stock in universe if stable_dividends(stock) and earnings_quality(stock) and low_roe_volatility(stock)]
+
+  rank = sort(qualified, by=quality_and_yield)'
+algorithm_en: 'universe = high_dividend_pool
+
+  qualified = [stock for stock in universe if stable_dividends(stock) and earnings_quality(stock) and low_roe_volatility(stock)]
+
+  rank = sort(qualified, by=quality_and_yield)'
+dimensions:
+- name_zh: 股息
+  name_en: Dividend
+  detail_zh: 股息率與支付率。
+  detail_en: Dividend yield and payout ratio.
+- name_zh: 盈利穩定
+  name_en: Earnings stability
+  detail_zh: 盈利與 ROE 波動。
+  detail_en: Earnings and ROE volatility.
+- name_zh: 現金流
+  name_en: Cash flow
+  detail_zh: 現金流覆蓋與質量。
+  detail_en: Cash-flow coverage and quality.
+rating_zh: 靜態高股息可能是股價下跌的結果；可持續現金流才是真實回報。
+rating_en: A high static yield can be the result of a falling price; sustainable cash flow is the real return.
+usage_zh: 用於紅利質量、股息組合與股東回報篩選。
+usage_en: Use for dividend quality, dividend portfolios, and shareholder-return screens.
+limitations_zh: 高股息行業集中、利率敏感與 REITs 差異；需看一次性收益。
+limitations_en: High-yield sectors are concentrated, rate-sensitive, and differ for REITs; watch one-off income.
+training_label_zh: 股息與盈利只能用當時已宣佈與已公布資料；不可用未來派息。
+training_label_en: Dividends and earnings must use information announced or reported then; do not use future payouts.
+related_indicators:
+- valuation-dividend-yield
+- general-dividend-payout-ratio
+- general-dividend-coverage
+tags:
+- 紅利
+- 質量
+- 股東回報
+references:
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2

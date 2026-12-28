@@ -1,0 +1,61 @@
+id: model-dividend-plus-buyback-return
+slug: dividend-plus-buyback-return
+order: 21
+name_zh: 分紅＋回購綜合回報率
+name_en: Dividend + Buyback Shareholder Return
+provider_zh: 廣發基金田文舟
+provider_en: GF Fund Tian Wenzhou
+category_zh: 紅利與股東回報
+category_en: Dividend & shareholder return
+output_zh: 股東總回報率
+output_en: Total shareholder return
+summary_zh: 把現金分紅與股份回購加總，再除以市值；田文舟把「分紅率＋回購 > 40%」作為硬性指標。
+summary_en: Adds cash dividends and buybacks and divides by market value; Tian Wenzhou uses “payout + buyback > 40%” as a
+  hard test.
+methodology_zh: 以（現金分紅＋股份回購）/市值衡量股東總回報；田文舟以此檢驗企業回報股東的意願與能力。回購在低估時更具每股增厚效應。
+methodology_en: Calculate (cash dividends + buybacks) / market value. Tian Wenzhou uses it to test willingness and ability
+  to return cash; buybacks are more accretive per share when the stock is undervalued.
+algorithm_zh: shareholder_return = (dividends + buybacks) / market_value
+algorithm_en: shareholder_return = (dividends + buybacks) / market_value
+dimensions:
+- name_zh: 現金分紅
+  name_en: Cash dividends
+  detail_zh: 常規與特別股息需區分。
+  detail_en: Separate regular and special dividends.
+- name_zh: 股份回購
+  name_en: Buybacks
+  detail_zh: 需看是否真正註銷或抵消稀釋。
+  detail_en: Check whether buybacks retire shares or offset dilution.
+- name_zh: 回報率
+  name_en: Return rate
+  detail_zh: 相對市值的股東回報。
+  detail_en: Shareholder return relative to market value.
+rating_zh: 高回報率可能來自股價下跌或一次性特別股息；需看可持續性。
+rating_en: A high return rate may come from a falling price or a special dividend; check sustainability.
+usage_zh: 用於股東回報、資本配置與紅利組合篩選。
+usage_en: Use for shareholder return, capital allocation, and dividend portfolio screens.
+limitations_zh: 回購可能只是一次性；舉債回購與高股息不可持續。
+limitations_en: Buybacks can be one-off; debt-funded buybacks and high dividends are not sustainable.
+training_label_zh: 只使用當時已公告的股息與回購；不可用未來回購計劃。
+training_label_en: Use only announced dividends and buybacks; do not use future buyback plans.
+related_indicators:
+- general-dividend-payout-ratio
+- general-dividend-per-share
+- general-free-cashflow
+tags:
+- 紅利
+- 回購
+- 股東回報
+references:
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2

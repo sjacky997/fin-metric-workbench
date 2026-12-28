@@ -1,0 +1,68 @@
+id: model-quality-cash-cow-cfor
+slug: quality-cash-cow-cfor
+order: 15
+name_zh: 現金牛／CFOR 分析體系
+name_en: Cash Cow / CFOR Framework
+provider_zh: 國聯民生
+provider_en: Guolian Minsheng
+category_zh: 財務質量與排雷
+category_en: Financial quality & risk screening
+output_zh: CFOR、自由現金流轉化率
+output_en: CFOR and free-cash-flow conversion
+summary_zh: 以 CFOR 框架評估盈利能力與資產的現金生成效率，核心是自由現金流轉化率。
+summary_en: Uses the CFOR framework to assess profitability and cash generation from assets, centred on free-cash-flow conversion.
+methodology_zh: 把自由現金流與營運資產、利潤與現金流轉化連結，形成現金牛組合的質量刻度；國聯民生「中證 800 現金牛組合」以 CFOR 作為核心。
+methodology_en: Links free cash flow to operating assets and profit, measuring cash conversion for a cash-cow portfolio; Guolian
+  Minsheng’s CSI 800 cash-cow portfolio uses CFOR as a core measure.
+algorithm_zh: 'cfor = free_cash_flow / operating_assets
+
+  fcf_conversion = free_cash_flow / net_income
+
+  rank = sort(cfor, descending)'
+algorithm_en: 'cfor = free_cash_flow / operating_assets
+
+  fcf_conversion = free_cash_flow / net_income
+
+  rank = sort(cfor, descending)'
+dimensions:
+- name_zh: 現金生成
+  name_en: Cash generation
+  detail_zh: 自由現金流相對營運資產。
+  detail_en: Free cash flow relative to operating assets.
+- name_zh: 轉化率
+  name_en: Conversion
+  detail_zh: FCF 相對淨利潤，衡量利潤含金量。
+  detail_en: FCF relative to net income, measuring earnings cash conversion.
+- name_zh: 營運資產
+  name_en: Operating assets
+  detail_zh: 需剔除金融資產與非經營資產。
+  detail_en: Exclude financial and non-operating assets.
+rating_zh: 高 CFOR 可能來自資本開支不足；需看成長與再投資。
+rating_en: High CFOR may reflect underinvestment; read with growth and reinvestment.
+usage_zh: 用於現金牛組合、質量排序與現金流轉化比較。
+usage_en: Use for cash-cow portfolios, quality ranking, and cash-conversion comparison.
+limitations_zh: 營運資產定義與資本開支口徑會影響結果；不同行業差異大。
+limitations_en: Operating-asset definitions and capital spending affect results; industries differ.
+training_label_zh: 使用當時的營運資產與自由現金流；不可用未來資本開支或現金流。
+training_label_en: Use operating assets and free cash flow available then; do not use future capital spending or cash flow.
+related_indicators:
+- general-free-cashflow
+- general-ocf-to-net-income
+- general-asset-turnover
+tags:
+- 質量
+- CFOR
+- 現金牛
+references:
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2

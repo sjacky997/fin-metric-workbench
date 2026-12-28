@@ -1,0 +1,64 @@
+id: model-residual-income-model
+slug: residual-income-model
+order: 23
+name_zh: 剩餘收益模型（RIM）
+name_en: Residual Income Model (RIM)
+provider_zh: Ohlson
+provider_en: Ohlson
+category_zh: 剩餘收益與超額收益
+category_en: Residual income & excess return
+output_zh: RIM 內在價值
+output_en: RIM intrinsic value
+summary_zh: 內在價值等於當前帳面價值加上未來超額收益（ROE−股權成本）的現值。
+summary_en: Intrinsic value equals current book value plus the present value of future residual income (ROE − equity discount
+  rate).
+methodology_zh: V = BV + Σ[(NI − equity_discount_rate × prior_BV) / (1+equity_discount_rate)^t]。與護城河邏輯天然銜接：只有 ROE 持續高於資本成本，剩餘收益才為正。
+methodology_en: 'V = BV + Σ[(NI − equity_discount_rate × prior_BV) / (1+equity_discount_rate)^t]. It links naturally to moats:
+  residual income is positive only when ROE persists above the required return.'
+algorithm_zh: "value = book_value_t\nfor i in horizon:\n    residual = net_income - equity_discount_rate * prior_book\n  \
+  \  value += residual / (1 + equity_discount_rate) ** i\n    book = prior_book + net_income - dividends"
+algorithm_en: "value = book_value_t\nfor i in horizon:\n    residual = net_income - equity_discount_rate * prior_book\n  \
+  \  value += residual / (1 + equity_discount_rate) ** i\n    book = prior_book + net_income - dividends"
+dimensions:
+- name_zh: 帳面價值
+  name_en: Book value
+  detail_zh: 當前股東權益是估值錨。
+  detail_en: Current equity is the valuation anchor.
+- name_zh: 剩餘收益
+  name_en: Residual income
+  detail_zh: 盈利超過股權成本的部分。
+  detail_en: Earnings above the equity discount rate.
+- name_zh: 股權成本
+  name_en: Equity discount rate
+  detail_zh: 需與風險及資本結構匹配。
+  detail_en: Must match risk and capital structure.
+rating_zh: RIM 對帳面價值與會計政策敏感；無形資產與成長公司需調整。
+rating_en: RIM is sensitive to book value and accounting policy; adjust for intangibles and growth companies.
+usage_zh: 用於內在價值、ROE 持續性與護城河定價。
+usage_en: Use for intrinsic value, ROE persistence, and moat pricing.
+limitations_zh: 帳面價值受會計政策影響；超額收益預測與股權成本假設主觀。
+limitations_en: Book value is accounting-sensitive; residual-income forecasts and equity discount rates are subjective.
+training_label_zh: 所有未來盈利與股權成本假設需在當時可得；不可用未來財報或未來股價。
+training_label_en: Future earnings and equity discount rate assumptions must be available at the time; do not use future financials
+  or prices.
+related_indicators:
+- general-roe
+- valuation-wacc
+- general-sustainable-growth
+tags:
+- 剩餘收益
+- RIM
+- Ohlson
+references:
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2

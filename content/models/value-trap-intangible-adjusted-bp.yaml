@@ -1,0 +1,65 @@
+id: model-value-trap-intangible-adjusted-bp
+slug: value-trap-intangible-adjusted-bp
+order: 19
+name_zh: 無形資產調整的帳面市值比
+name_en: Intangible-Adjusted Book-to-Price
+provider_zh: 學術研究
+provider_en: Academic research
+category_zh: 價值陷阱規避
+category_en: Value-trap avoidance
+output_zh: 調整後 BP
+output_en: Adjusted book-to-price
+summary_zh: 傳統 BP 會系統性低估無形資產密集企業；調整後 BP 可避免誤殺高質量公司，也減少過度暴露於硬資產衰退。
+summary_en: Traditional BP systematically understates intangible-heavy companies; an adjusted BP avoids rejecting high-quality
+  firms and over-exposure to declining hard-asset businesses.
+methodology_zh: 把研發、品牌、軟體等無形投入資本化後加回帳面價值，或在帳面價值中調整無形資產；再除以市值。屬於價值陷阱規避中的會計口徑修正。
+methodology_en: Capitalise R&D, brand, and software intangibles into book value, or adjust book value for intangibles, then
+  divide by market value. This is an accounting-basis correction within value-trap avoidance.
+algorithm_zh: 'adjusted_book = book_equity + capitalised_intangibles
+
+  adjusted_bp = adjusted_book / market_value'
+algorithm_en: 'adjusted_book = book_equity + capitalised_intangibles
+
+  adjusted_bp = adjusted_book / market_value'
+dimensions:
+- name_zh: 無形投入
+  name_en: Intangible investment
+  detail_zh: 研發、品牌、軟體與組織資本。
+  detail_en: R&D, brand, software, and organisational capital.
+- name_zh: 會計調整
+  name_en: Accounting adjustment
+  detail_zh: 資本化與攤銷年限需一致。
+  detail_en: Capitalisation and amortisation periods must be consistent.
+- name_zh: 價值陷阱
+  name_en: Value trap
+  detail_zh: 避免把會計低估當成便宜。
+  detail_en: Avoid mistaking accounting understatement for cheapness.
+rating_zh: 調整後的 BP 更複雜，參數與行業差異大；不是單一正確答案。
+rating_en: Adjusted BP is more complex with large parameter and industry differences; there is no single right answer.
+usage_zh: 用於無形資產密集行業、QARP 與價值陷阱會計修正。
+usage_en: Use for intangible-heavy industries, QARP, and accounting corrections in value-trap analysis.
+limitations_zh: 無形資產資本化缺乏統一標準；研發效率與攤銷假設會驅動結果。
+limitations_en: Intangible capitalisation lacks a single standard; R&D efficiency and amortisation assumptions drive results.
+training_label_zh: 使用當時的研發、無形資產與帳面價值；不可用未來資本化或未來市值。
+training_label_en: Use R&D, intangibles, and book value available then; do not use future capitalisation or market value.
+related_indicators:
+- valuation-bp
+- valuation-pb
+- general-accruals-ratio
+tags:
+- 價值陷阱
+- 無形資產
+- BP
+references:
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2

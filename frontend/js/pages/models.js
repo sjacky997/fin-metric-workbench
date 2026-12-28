@@ -115,6 +115,22 @@
       '</article>';
   }
 
+  function renderModelRow(item) {
+    var href = modelHref(item);
+    return '<article class="model-row">' +
+      '<div class="model-row__main">' +
+        '<span class="badge badge--model">' + esc(field(item, 'category')) + '</span>' +
+        '<div class="model-row__text">' +
+          '<h3 class="model-row__name"><a href="' + esc(href) + '">' + esc(field(item, 'name')) + '</a></h3>' +
+          '<p class="model-row__summary">' + esc(field(item, 'summary')) + '</p>' +
+          '<span class="model-row__provider">' + esc(field(item, 'provider')) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<span class="model-row__output">' + esc(field(item, 'output')) + '</span>' +
+      '<a class="model-row__link" href="' + esc(href) + '">' + esc(t('查看 →', 'Open →')) + '</a>' +
+    '</article>';
+  }
+
   function renderModels() {
     var node = byId('models-grid');
     if (!node) {
@@ -126,7 +142,13 @@
         esc(t('找不到模型', 'No models found')) + '</p></div>';
       return;
     }
-    node.innerHTML = models.map(renderModel).join('');
+    if (state.get().layout === 'list') {
+      node.innerHTML = '<div class="model-list">' +
+        '<div class="model-list__head"><span>' + esc(t('模型', 'Model')) + '</span><span>' + esc(t('輸出', 'Output')) + '</span><span></span></div>' +
+        models.map(renderModelRow).join('') + '</div>';
+    } else {
+      node.innerHTML = models.map(renderModel).join('');
+    }
   }
 
   function refresh() {
@@ -141,7 +163,7 @@
     }
     refresh();
     state.subscribe(function (next, changedKey) {
-      if (changedKey === 'lang') {
+      if (changedKey === 'lang' || changedKey === 'layout') {
         refresh();
       }
     });

@@ -1,0 +1,63 @@
+id: model-quality-graham-g-score
+slug: quality-graham-g-score
+order: 14
+name_zh: Graham G-Score（防禦型質量評分）
+name_en: Graham G-Score (Defensive Quality Score)
+provider_zh: Graham
+provider_en: Graham
+category_zh: 財務質量與排雷
+category_en: Financial quality & risk screening
+output_zh: G-Score 0–5
+output_en: G-Score 0–5
+summary_zh: 五個二元信號：流動比率≥2、淨流動資產覆蓋長期負債、連續三年分紅、連續三年無盈利赤字、EPS 三年增長≥10%。
+summary_en: 'Five binary signals: current ratio ≥2, net current assets cover long-term debt, three years of dividends, three
+  years without earnings deficits, and three-year EPS growth ≥10%.'
+methodology_zh: 把格雷厄姆防禦型投資者的財務底線轉成 0–5 分；與 F-Score 互補，前者偏防禦與股息，後者偏財務改善信號。
+methodology_en: Converts Graham’s defensive-investor balance-sheet floor into a 0–5 score; complements Piotroski F-Score,
+  which focuses more on improvement signals.
+algorithm_zh: "signals = [current_ratio >= 2,\n           net_current_assets > long_term_debt,\n           dividends_paid_3y,\n\
+  \           no_earnings_deficit_3y,\n           eps_growth_3y >= 10]\nscore = sum(signals)"
+algorithm_en: "signals = [current_ratio >= 2,\n           net_current_assets > long_term_debt,\n           dividends_paid_3y,\n\
+  \           no_earnings_deficit_3y,\n           eps_growth_3y >= 10]\nscore = sum(signals)"
+dimensions:
+- name_zh: 流動性
+  name_en: Liquidity
+  detail_zh: 流動比率與淨流動資產覆蓋長期負債。
+  detail_en: Current ratio and net current assets covering long-term debt.
+- name_zh: 盈利穩定
+  name_en: Earnings stability
+  detail_zh: 連續三年無赤字與 EPS 增長。
+  detail_en: No deficits for three years and EPS growth.
+- name_zh: 股息記錄
+  name_en: Dividend record
+  detail_zh: 連續三年派息。
+  detail_en: Dividends paid for three consecutive years.
+rating_zh: 高分偏向防禦型資產；對高成長或無股息公司不友好。
+rating_en: A high score favours defensive assets; it is unfriendly to high-growth or no-dividend companies.
+usage_zh: 用於防禦型價值、股息與資產負債表質量篩選。
+usage_en: Use for defensive value, dividend, and balance-sheet quality screens.
+limitations_zh: 行業差異、會計期間與股息政策會影響；5 分只是底線，不是回報保證。
+limitations_en: Industry, period, and dividend policy matter; 5 points is a floor, not a return guarantee.
+training_label_zh: 所有信號只能用當時已公布的三年歷史；不可用未來盈利或股息。
+training_label_en: All signals must use the three-year history available then; do not use future earnings or dividends.
+related_indicators:
+- general-graham-g-score
+- general-current-ratio
+- general-dividend-per-share
+tags:
+- 質量
+- G-Score
+- 防禦型
+references:
+- label_zh: GitHub · Microsoft Qlib（AI 量化投資平台）
+  label_en: GitHub · Microsoft Qlib (AI quantitative platform)
+  url: https://github.com/microsoft/qlib
+- label_zh: GitHub · Alphalens-reloaded（因子績效分析）
+  label_en: GitHub · Alphalens-reloaded (factor performance analysis)
+  url: https://github.com/stefan-jansen/alphalens-reloaded
+- label_zh: GitHub · OpenBB（開源金融資料與研究平台）
+  label_en: GitHub · OpenBB (open financial data and research platform)
+  url: https://github.com/OpenBB-finance/OpenBB
+- label_zh: GitHub · analysis_v2（因子、訊號與回測框架）
+  label_en: GitHub · analysis_v2 (factor, signal, and backtest framework)
+  url: https://github.com/yuping322/analysis_v2
