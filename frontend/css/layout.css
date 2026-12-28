@@ -875,14 +875,17 @@
 }
 
 .indicator-row__abbr {
-  flex: 0 0 auto;
-  min-width: 64px;
-  max-width: 110px;
+  flex: 0 0 128px;
+  min-width: 128px;
+  max-width: 128px;
+  overflow: hidden;
   color: var(--accent-strong);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 800;
   text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .indicator-row__text {

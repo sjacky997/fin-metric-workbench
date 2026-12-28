@@ -157,6 +157,7 @@ check('renders the compact list mode', () => {
   const html = FM.components.indicatorCard.renderList([
     find('macro-cpi'),
     find('general-debt-to-asset'),
+    find('macro-policy-rate'),
     find('technical-adx-dmi')
   ]);
   assert.match(html, /class="indicator-list"/);
@@ -164,6 +165,7 @@ check('renders the compact list mode', () => {
   assert.match(html, /data-id="macro-cpi"/);
   assert.match(html, /data-id="technical-adx-dmi"/);
   assert.match(html, /indicator-row__link/);
+  assert.match(html, /indicator-row__abbr">Real policy rate/);
 });
 
 check('renders cards from the indicator catalogue', () => {

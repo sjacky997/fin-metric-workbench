@@ -105,11 +105,11 @@
     {
       "id": "macro-exchange-rate",
       "slug": "exchange-rate",
-      "name_zh": "匯率 · CNY/USD 即期匯率",
-      "name_en": "CNY/USD exchange rate",
-      "abbr": "CNY/USD",
-      "title_zh": "匯率 · CNY/USD 即期匯率",
-      "title_en": "CNY/USD exchange rate",
+      "name_zh": "即期匯率 · Spot exchange rate",
+      "name_en": "Spot exchange rate",
+      "abbr": "FX",
+      "title_zh": "即期匯率 · Spot exchange rate",
+      "title_en": "Spot exchange rate",
       "subtitle_zh": "每日 · 外匯價格",
       "subtitle_en": "Daily · foreign exchange",
       "category": "macro",
@@ -118,8 +118,8 @@
         "macro"
       ],
       "frequency": "daily",
-      "definition_zh": "以貨幣 1 金額除以貨幣 2 金額，得到 CNY/USD 即期匯率；數值代表每一單位貨幣 2 可兌換的貨幣 1 數量。",
-      "definition_en": "Divide currency 1 amount by currency 2 amount to obtain the CNY/USD spot rate; the value is the number of currency 1 units per currency 2 unit.",
+      "definition_zh": "以貨幣 1 金額除以貨幣 2 金額，得到即期匯率；使用時需指定貨幣對。",
+      "definition_en": "Divide currency 1 amount by currency 2 amount to obtain the spot exchange rate; specify the currency pair when using it.",
       "inputs": [
         {
           "key": "currency1",
@@ -147,8 +147,8 @@
       "formula": {
         "expression": "currency1 / currency2",
         "latex": "\\text{currency1} \\div \\text{currency2}",
-        "logic_desc_zh": "以同一時點的貨幣 1 金額除以貨幣 2 金額，得到 Exchange_rate 報價。",
-        "logic_desc_en": "Divide currency 1 amount by currency 2 amount at the same observation time to obtain the Exchange_rate quote.",
+        "logic_desc_zh": "以同一時點的貨幣 1 金額除以貨幣 2 金額，得到即期匯率。",
+        "logic_desc_en": "Divide currency 1 amount by currency 2 amount at the same observation time to obtain the spot rate.",
         "edge_cases_zh": "貨幣 2 金額不可為零；比較不同報價慣例時應確認是直接報價還是間接報價。",
         "edge_cases_en": "Currency 2 amount must not be zero; confirm whether the quote convention is direct or indirect when comparing sources.",
         "lhs_zh": "Exchange_rate",
@@ -171,7 +171,7 @@
         "tags": [
           "每日",
           "外匯",
-          "匯率"
+          "即期匯率"
         ]
       },
       "relations": {
@@ -184,8 +184,8 @@
       "version": "1.0",
       "status": "active",
       "interpretation": {
-        "standard_zh": "絕對高低沒有通用標準；應與歷史區間、政策利率差、貿易條件與購買力比較。CNY/USD 數值越大，表示人民幣相對美元貶值。",
-        "standard_en": "There is no universal high or low level; compare with historical ranges, policy-rate differentials, terms of trade, and purchasing power. A higher CNY/USD means a weaker yuan against the dollar.",
+        "standard_zh": "絕對高低沒有通用標準；應與歷史區間、政策利率差、貿易條件與購買力比較。貨幣 1／貨幣 2 數值越大，表示貨幣 1 相對貨幣 2 貶值。",
+        "standard_en": "There is no universal high or low level; compare with historical ranges, policy-rate differentials, terms of trade, and purchasing power. A higher currency1/currency2 value means currency 1 is weaker against currency 2.",
         "short_term_zh": "短期貶值有利出口競爭力但推高進口價格；升值則相反。",
         "short_term_en": "Near-term depreciation can help export competitiveness but raises import prices; appreciation works in reverse.",
         "long_term_zh": "長期走勢受增長差、通脹差、利率與資本流動影響，不能由單一短期數據定義。",
@@ -193,18 +193,18 @@
       },
       "key_terms": [
         {
-          "term": "CNY",
-          "label_zh": "人民幣",
-          "label_en": "Chinese yuan",
-          "definition_zh": "中國人民幣。",
-          "definition_en": "The Chinese renminbi."
+          "term": "currency1",
+          "label_zh": "貨幣 1",
+          "label_en": "Currency 1",
+          "definition_zh": "被報價的貨幣；數值表示每一單位貨幣 2 可兌換多少貨幣 1。",
+          "definition_en": "The quoted currency; the value shows how many units of currency 1 one unit of currency 2 buys."
         },
         {
-          "term": "USD",
-          "label_zh": "美元",
-          "label_en": "U.S. dollar",
-          "definition_zh": "美國美元。",
-          "definition_en": "The United States dollar."
+          "term": "currency2",
+          "label_zh": "貨幣 2",
+          "label_en": "Currency 2",
+          "definition_zh": "報價的基準貨幣；即期匯率的分母。",
+          "definition_en": "The base currency of the quote; the denominator of the spot rate."
         }
       ]
     },

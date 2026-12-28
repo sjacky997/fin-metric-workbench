@@ -110,6 +110,8 @@ def test_detail_and_missing_detail() -> None:
     exchange = client().get("/api/v1/indicators/macro-exchange-rate").json()["item"]
     assert exchange["formula"]["expression"] == "currency1 / currency2"
     assert exchange["formula"]["lhs_zh"] == "Exchange_rate"
+    assert exchange["title_zh"] == "即期匯率 · Spot exchange rate"
+    assert exchange["abbr"] == "FX"
     debt = client().get("/api/v1/indicators/general-debt-to-asset").json()["item"]
     assert len(debt["industry_thresholds"]) == 6
     assert any(row["industry_en"] == "Banking" for row in debt["industry_thresholds"])

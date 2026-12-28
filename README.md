@@ -161,8 +161,8 @@ python3 scripts/validate_content.py
 - 設定頁可調整介面語言、預設顯示方式（卡片／列表）、技術分析與行業提示開關；所有偏好只儲存在目前瀏覽器。
 - 技術分析頁新增五個子類膠囊，與使用者列出的趨勢、動量、波動率、成交量、綜合分類一致。
 - Policy rate 已更名為「實際政策利率 / Real policy rate」，公式顯示為 `Real policy rate = policy_rate - inflation_rate`。
-- 匯率公式統一顯示為 `Exchange_rate = currency1 / currency2`；輸入欄位使用 currency1／currency2。
-- 精簡列表模式會隱藏過長的縮寫，避免縮寫與標題在視覺上混在一起。
+- 匯率指標改為通用「即期匯率 · Spot exchange rate」，公式為 `Exchange_rate = currency1 / currency2`；使用時指定貨幣對，不再把 CNY/USD 寫死在標題。
+- 精簡列表模式使用固定縮寫欄與不換行顯示，讓所有列保持一致對齊；過長縮寫以省略號截斷。
 
 ## References 連結核驗
 
@@ -237,7 +237,7 @@ LICENSE            Apache License 2.0
 
 ## 開發與版本控制
 
-靜態 CSS／JavaScript 使用 `?v=20261228-8` 版本參數，避免瀏覽器沿用舊快取；更新前端資源時請同步遞增版本參數。
+靜態 CSS／JavaScript 使用 `?v=20261228-9` 版本參數，避免瀏覽器沿用舊快取；更新前端資源時請同步遞增版本參數。
 
 每次完成一個可驗證的小變更，就提交並推送：
 

@@ -22,7 +22,7 @@
 - [x] `macro-m1-m2-scissors` — M1-M2 剪刀差
 - [x] `macro-policy-rate` — 實際政策利率
 - [x] `macro-treasury-yield` — 10Y-1Y 期限利差
-- [x] `macro-exchange-rate` — CNY/USD 匯率
+- [x] `macro-exchange-rate` — 即期匯率（通用貨幣對）
 
 ## 通用財務
 
