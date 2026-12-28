@@ -460,10 +460,12 @@
 }
 
 .model-row__category .badge {
+  width: 100%;
   max-width: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
-  text-align: center;
+  justify-content: flex-start;
+  text-align: left;
   line-height: 1.25;
 }
 
