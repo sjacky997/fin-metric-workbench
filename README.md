@@ -46,6 +46,7 @@ uvicorn app.main:app --reload --port 8001
 - `sector.html?sector=banking` — 行業板塊
 - `valuation.html?group=pe` — 估值與市場
 - `technical.html` — 技術分析
+- `models.html` — 量化模型
 - `search.html?q=ROE` — 搜尋與篩選
 - `cases.html` — 案例庫
 - `feedback.html` — 意見反饋
@@ -68,7 +69,7 @@ python3 -m http.server 8001
 
 為避免重複導航，介面採以下分工：
 
-- **頂部導航**：站點級功能：首頁、技術分析、搜尋、案例庫、意見反饋。
+- **頂部導航**：站點級功能：首頁、技術分析、模型、搜尋、案例庫、意見反饋。
 - **第二行分類導航**：基本面分類專頁入口：全部、宏觀市場、通用財務、行業板塊、估值與市場；所有頁面都會保留這一行，切換到任何分類後仍可繼續前往其他分類。
 - **技術分析**：獨立頂部模組，入口為 `technical.html`。
 - **首頁「全部」**：列出全部 347 個指標，包括技術分析指標；搜尋頁可篩選五個分類。
@@ -186,6 +187,13 @@ python3 scripts/validate_content.py
 - 技術訊號區塊加入 13 類 SVG 圖示（超買超賣、背離、交叉、趨勢、區間、反轉、突破、支撐、通道、波動、動能、成交量、市場寬度）。
 - 每個圖示類型附歷史市場觀察，例如 2000 年互聯網泡沫、2008 年金融危機、2015 年 A 股去槓桿、2020 年 COVID 衝擊與 2022 年加息周期；僅供理解，不保證重現。
 
+## 量化模型
+
+- 新增 `models.html` 與頂部導航「模型」入口，位置在「搜尋」左邊。
+- 模型庫包含五個框架：Morningstar Quantitative Economic Moat Rating、S&P Economic Moat Index、國聯民生「競爭壁壘分析框架」、波特五力量化、護城河／長期質量標籤模型。
+- 第五個模型特別區分：護城河／長期質量標籤必須在訓練時就已定義；事後用股價或結果貼標，不計入護城河模型。
+- 模型內容來源為 `content/models/*.yaml`，由 `scripts/build_model_data.py` 產生 `frontend/js/data/models.js`；`scripts/validate_models.py` 驗證 5 個模型、雙語欄位、維度、參考資料與相關指標連結。
+
 ## References 連結核驗
 
 2026-12-28 已對 26 條資料來源做 HTTP 檢查：21 條直接回傳成功；IMF、OECD、World Bank、BLS 與 SEC 對自動化請求回傳 403，但它們都是官方機構網站，瀏覽器通常可正常開啟。原 FRED 連結在本次網絡環境逾時，已改用聯邦儲備局官方資料頁（FRED 亦提供相同系列）。References 仍保留這些來源，並建議點擊前先確認原始機構公告。可用 `python3 scripts/check_reference_links.py` 重跑檢查。
@@ -227,7 +235,7 @@ python -m pytest
 python3 scripts/validate_content.py
 ```
 
-目前覆蓋：前端 32 項測試、後端 29 項測試、347 個指標、3 個案例與 26 個資料來源的內容驗證，以及瀏覽器中的 API 整合測試。
+目前覆蓋：前端 36 項測試、後端 29 項測試、347 個指標、3 個案例與 26 個資料來源的內容驗證，以及瀏覽器中的 API 整合測試。
 
 ## 專案原則
 
@@ -259,7 +267,7 @@ LICENSE            Apache License 2.0
 
 ## 開發與版本控制
 
-靜態 CSS／JavaScript 使用 `?v=20261228-13` 版本參數，避免瀏覽器沿用舊快取；更新前端資源時請同步遞增版本參數。
+靜態 CSS／JavaScript 使用 `?v=20261228-14` 版本參數，避免瀏覽器沿用舊快取；更新前端資源時請同步遞增版本參數。
 
 每次完成一個可驗證的小變更，就提交並推送：
 

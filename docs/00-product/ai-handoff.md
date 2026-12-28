@@ -400,6 +400,8 @@ frontend/js/api.js	✅ 完成	fetch 封裝、超時、錯誤結構化、端點�
 frontend/js/utils/format.js	✅ 完成	數字/百分比/倍數/金額/日期/文字格式化
 frontend/js/utils/formula.js	✅ 完成	公式驗證、提取、美化、LaTeX、代入、安全求值、步驟
 frontend/js/components/header.js	✅ 完成	頂部導航、語言切換、aria-current、動態 mount
+frontend/models.html	✅ 完成	量化模型頁（5 個模型卡與方法論摘要）
+frontend/js/data/models.js	✅ 完成	由 content/models 產生
 frontend/js/components/view-tabs.js	✅ 完成	二級視圖 tabs、鍵盤導航、面板聯動、狀態同步
 frontend/js/components/indicator-card.js	✅ 完成	卡片渲染、標籤去重、行業徽章/提示、縮略圖 SVG
 frontend/js/components/formula-view.js	✅ 完成	公式/口徑/邊界展示、複製、百科區塊
@@ -540,7 +542,7 @@ index.html?ff_technical=1
 12. 常見陷阱與注意事項
 
 不要重新加入積分／付費字段：包括 YAML 的 access、前端徽章 badge--free/credit/pro、card-credit、◈、formatAccess。
-不要引入品牌：頂部導航只有網站標題（「金融指標計算服務」／「Financial Indicator Workbench」）與 5 個功能連結（首頁、技術分析、搜尋、案例庫、意見反饋）＋語言切換。
+不要引入品牌：頂部導航只有網站標題（「金融指標計算服務」／「Financial Indicator Workbench」）與 6 個功能連結（首頁、技術分析、模型、搜尋、案例庫、意見反饋）＋語言切換。
 標籤去重：任何新卡片渲染都應使用 FM.components.indicatorCard.renderCard 或等效 filterTags，避免「宏觀市場」徽章下再出現「宏觀」標籤。
 不要重複綁定語言切換：若同時載入 header.js 與頁面控制器，請依賴 FM.state 或事件機制，避免同一次點擊切換兩次。
 自動啟動隔離：pages/*.js 有 isXxxPage() 判斷；若新增頁面，需補對應判斷或明確呼叫 FM.pages.xxx.init({ force: true })。
