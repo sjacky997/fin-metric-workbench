@@ -10,8 +10,8 @@
 | 通用財務 | 19 | 完成 |
 | 行業板塊 | 20（6 個行業） | 完成 |
 | 估值與市場 | 21 | 完成 |
-| 技術分析 | 12 | 完成 |
-| 合計 | 80 | 完成 |
+| 技術分析 | 56 | 完成 |
+| 合計 | 124 | 完成 |
 
 ## 宏觀市場
 
@@ -70,6 +70,13 @@
 - [x] `technical-volume-ratio`
 - [x] `technical-volatility`
 
+技術分析五個子類：
+- [x] 趨勢與均線：`adx-dmi`、`sar`、`ichimoku`、`supertrend`、`donchian`、`aroon`、`vortex`、`trix`、`kst`、`hma`、`wma`、`vma`
+- [x] 動量與震盪：`kdj`、`cci`、`williams-r`、`mfi`、`cmo`、`mom`、`dpo`、`ultimate-oscillator`、`awesome-oscillator`
+- [x] 波動率與通道：`keltner`、`chaikin-volatility`、`natr`、`chop`、`hvr`、`mass-index`、`rvi`
+- [x] 成交量與資金流：`obv`、`vwap`、`vwma`、`cmf`、`volume-profile`、`vpt`、`adl`、`fve`、`volume-oscillator`
+- [x] 綜合與其他：`pivot-points`、`fibonacci-retracement`、`zigzag`、`envelopes`、`psychological-line`、`market-facilitation-index`、`bbibol`
+
 ## 估值與市場
 
 - [x] `valuation-pe`
@@ -112,17 +119,20 @@
 - [x] 案例頁：類型篩選、詳情面板
 - [x] 反饋頁：驗證、字數、防重複提交、本地降級
 - [x] 中英文切換與語言持久化
+- [x] 列表／卡片模式切換與持久化
+- [x] 設定頁、設定齒輪與功能偏好持久化
 - [x] 英文標題無重複片段；GDP 中文名稱為「國內生產總值」
 - [x] 公式顯示包含左側輸出符號與等號
-- [x] 12 個技術指標有概念圖解
+- [x] 56 個技術指標有圖解（12 個專屬、44 個分類示意）
+- [x] 技術分析頁有五個子類膠囊
 - [x] 14 個行業敏感指標有行業閾值表
-- [x] 技術分析模組與 12 個技術指標
+- [x] 技術分析模組、56 個技術指標與五個子類
 - [x] 每個指標都有判斷標準、短期影響與長期影響
 - [x] 主要指標有 key_terms，功能卡與百科顯示
 - [x] 指標百科有 References 多國資料來源
 - [x] References 26 條連結已檢查；21/26 直接成功，5 個官方站限制自動請求
 - [x] DCF 強制 r > g，並提供股權價值與每股價值橋接
-- [x] 公式引擎支援 gt/gte/lt/lte/eq/neq
+- [x] 公式引擎支援 gt/gte/lt/lte/eq/neq 與 log10
 - [x] API 失敗本地降級
 
 ## 約束

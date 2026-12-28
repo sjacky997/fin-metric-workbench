@@ -6,13 +6,15 @@
 
 目前完成方案一（MVP）的擴充版本：
 
-- 80 個指標：宏觀市場 8、通用財務 19、行業板塊 20、估值與市場 21、技術分析 12。
+- 124 個指標：宏觀市場 8、通用財務 19、行業板塊 20、估值與市場 21、技術分析 56。
 - 3 個案例、雙語介面、計算器、判斷標準、關鍵詞說明、References、搜尋、反饋與後端 API。
 - WACC、安全邊際、企業價值、格雷厄姆數、Beta、DCF、NNWC、NCAV 等估值工具；ROIC 沿用既有的 `general-roic`，並與 WACC 建立關聯。
 - 永續增長率、Piotroski F-Score、Beneish M-Score、Altman Z-Score、Greenblatt Earnings Yield、Yacktman Forward Rate of Return、Greenblatt ROC、Peter Lynch Fair Value、Median PS Value、FCFF、FCFE 等進階篩選工具。
 - DCF 明確標示為企業價值（FCFF）計算，另設 DCF 股權價值與 DCF 每股價值作為橋接；Interest Coverage 沿用既有的 `general-interest-coverage`，Days Inventory 新增一般財務版 `general-days-inventory`。
+- 技術分析擴充至 56 個，分為趨勢與均線、動量與震盪、波動率與通道、成交量與資金流、綜合與其他五組。
+- 指標列表可在卡片與精簡列表之間切換；設定頁可調整語言、預設顯示方式與功能開關。
 - 26 個涵蓋中國、美國、歐盟、日本、英國與國際機構的資料來源。
-- 12 個技術指標均附概念圖解；公式顯示包含輸出符號與等號（例如 `SGR = roe × retention_ratio ÷ 100`）。
+- 56 個技術指標均附圖解（原 12 個為專屬圖解，其餘為分類示意）；公式顯示包含輸出符號與等號（例如 `SGR = roe × retention_ratio ÷ 100`）。
 - 14 個行業敏感指標附「行業閾值」表，按銀行、SaaS、製造、零售、房地產與公用事業說明常見範圍。
 - 英文標題已清理重複字樣；GDP 中文名稱統一為「國內生產總值」。
 - Apache License 2.0。
@@ -45,6 +47,7 @@ uvicorn app.main:app --reload --port 8001
 - `search.html?q=ROE` — 搜尋與篩選
 - `cases.html` — 案例庫
 - `feedback.html` — 意見反饋
+- `settings.html` — 語言、版面與功能設定
 
 ## 只啟動前端
 
@@ -66,7 +69,7 @@ python3 -m http.server 8001
 - **頂部導航**：站點級功能：首頁、技術分析、搜尋、案例庫、意見反饋。
 - **第二行分類導航**：基本面分類專頁入口：全部、宏觀市場、通用財務、行業板塊、估值與市場；所有頁面都會保留這一行，切換到任何分類後仍可繼續前往其他分類。
 - **技術分析**：獨立頂部模組，入口為 `technical.html`。
-- **首頁「全部」**：列出全部 80 個指標，包括技術分析指標；搜尋頁可篩選五個分類。
+- **首頁「全部」**：列出全部 124 個指標，包括技術分析指標；搜尋頁可篩選五個分類。
 - 舊的 `index.html?category=macro` 等連結會自動轉到對應分類頁。
 
 技術分析入口目前預設顯示；可用 `?ff_technical=0` 或 `?ff=!technical` 隱藏，`featureFlags.technical` 的預設值為 `true`。
@@ -102,12 +105,12 @@ interpretation:
 
 ```text
 content/
-├── indicators/       80 個指標 YAML
+├── indicators/       124 個指標 YAML
 │   ├── macro/        8 個宏觀指標
 │   ├── general-finance/  19 個通用財務指標
 │   ├── sectors/      6 個行業、20 個專業指標
 │   ├── valuation/    21 個估值指標
-│   └── technical/    12 個技術分析指標
+│   └── technical/    56 個技術分析指標
 ├── data-sources.yaml 26 個多國資料來源
 └── cases/            3 個 Markdown 案例
 ```
@@ -149,6 +152,15 @@ python3 scripts/validate_content.py
 
 結果面板會以狀態標籤與說明文字區分兩者。
 
+## 列表模式與設定
+
+- 首頁與各分類／搜尋頁的工具列在「計算服務／指標百科」左側新增圖示按鈕，可在卡片與精簡列表間切換；列表模式會保留分類、頻率與類型。
+- 版面選擇儲存在 `fm_layout`，重新載入後仍保留。
+- 頂部導航「意見反饋」右側新增齒輪圖示，前往 `settings.html`。
+- 設定頁可調整介面語言、預設顯示方式（卡片／列表）、技術分析與行業提示開關；所有偏好只儲存在目前瀏覽器。
+- 技術分析頁新增五個子類膠囊，與使用者列出的趨勢、動量、波動率、成交量、綜合分類一致。
+- Policy rate 已更名為「實際政策利率 / Real policy rate」，公式顯示為 `實際政策利率 = policy_rate - inflation_rate`。
+
 ## References 連結核驗
 
 2026-12-28 已對 26 條資料來源做 HTTP 檢查：21 條直接回傳成功；IMF、OECD、World Bank、BLS 與 SEC 對自動化請求回傳 403，但它們都是官方機構網站，瀏覽器通常可正常開啟。原 FRED 連結在本次網絡環境逾時，已改用聯邦儲備局官方資料頁（FRED 亦提供相同系列）。References 仍保留這些來源，並建議點擊前先確認原始機構公告。可用 `python3 scripts/check_reference_links.py` 重跑檢查。
@@ -169,7 +181,7 @@ python3 scripts/validate_content.py
 
 ## 圖解與行業閾值
 
-- 技術分析詳情頁（計算服務與指標百科）提供 12 個技術指標的概念圖解；布林帶寬度圖會標示上軌、中軌、下軌與帶寬。
+- 技術分析詳情頁（計算服務與指標百科）提供 56 個技術指標的圖解；原 12 個有專屬圖解，其他為分類示意。布林帶寬度圖會標示上軌、中軌、下軌與帶寬。
 - 行業閾值以表格列於指標百科，說明不同行業的常見範圍；例如資產負債率會區分銀行、公用事業、房地產、製造、零售與 SaaS。
 - 表格是一般比較參考，會因商業模式、生命周期與監管而異，不是硬性標準。
 - 所有英文標題已移除重複的英文片段；GDP 的中文名稱統一為「國內生產總值」。
@@ -190,7 +202,7 @@ python -m pytest
 python3 scripts/validate_content.py
 ```
 
-目前覆蓋：前端 29 項測試、後端 29 項測試、80 個指標、3 個案例與 26 個資料來源的內容驗證，以及瀏覽器中的 API 整合測試。
+目前覆蓋：前端 30 項測試、後端 29 項測試、124 個指標、3 個案例與 26 個資料來源的內容驗證，以及瀏覽器中的 API 整合測試。
 
 ## 專案原則
 
@@ -222,7 +234,7 @@ LICENSE            Apache License 2.0
 
 ## 開發與版本控制
 
-靜態 CSS／JavaScript 使用 `?v=20261228-5` 版本參數，避免瀏覽器沿用舊快取；更新前端資源時請同步遞增版本參數。
+靜態 CSS／JavaScript 使用 `?v=20261228-6` 版本參數，避免瀏覽器沿用舊快取；更新前端資源時請同步遞增版本參數。
 
 每次完成一個可驗證的小變更，就提交並推送：
 

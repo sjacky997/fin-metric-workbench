@@ -44,6 +44,10 @@
 | `technical-stochastic-k` | close=105, lowest_low=95, highest_high=110 | (收盤−最低)/(最高−最低)×100 | 66.7 點 |
 | `technical-atr` | previous_atr=2.5, true_range=3, period=14 | 平滑平均 | 2.5357（貨幣） |
 | `technical-volatility` | daily_stddev=1.2, trading_days=252 | 日標準差×√交易日 | 19.05% |
+| `technical-adx-dmi` | +DI=28, −DI=18, prev ADX=24, period=14 | Wilder 更新 ADX | 23.84 點 |
+| `technical-chop` | low=90, high=110, period=14, sum ATR=80 | 對數比率 | 52.53 |
+| `technical-vwap` | 價格×量總和=10,000,000, 量總和=100,000 | 相除 | 100.00 |
+| `technical-bbibol` | SMA 3/6/12/24 = 101/100/98/95 | 四均線平均 | 98.50 |
 
 ## 錯誤案例
 
@@ -58,7 +62,7 @@
 
 ## 自動化覆蓋
 
-- `frontend/tests/calculator.test.js`：檢查所有 80 個公式皆可驗證、變量已聲明、以樣本值求值得到有限結果。
+- `frontend/tests/calculator.test.js`：檢查所有 124 個公式皆可驗證、變量已聲明、以樣本值求值得到有限結果。
 - `backend/tests/test_formulas.py`：同一組檢查的 Python 版本。
 - `backend/tests/test_calculation.py`：API 成功、缺輸入、除零、未知指標與英文步驟標籤。
 - `scripts/validate_content.py`：檢查公式字元白名單、變量與輸入宣告的一致性。
