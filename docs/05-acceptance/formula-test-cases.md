@@ -17,6 +17,14 @@
 | `sector-real-estate-three-red-lines` | 資產負債率=75, 淨負債率=110, 現金短債比=1.1 | 三者距門檻的平均 | -1.67 個百分點 |
 | `sector-energy-utilities-lcoe` | 資本開支=100, 營運=30, 燃料=20, 發電量=100 | 開支總和/發電量 | 1.50 USD/MWh |
 | `valuation-pe` | price=50, eps=2 | 相除 | 25.00× |
+| `valuation-wacc` | E=800M, D=200M, re=10%, rd=5%, tax=25% | 市值加權 | 8.75% |
+| `valuation-safety-margin` | intrinsic=120, price=90 | 折價/內在價值 | 25.00% |
+| `valuation-enterprise-value` | market cap=500M, debt=200M, cash=50M | 相加減 | 650,000,000 |
+| `valuation-graham-value` | eps=2, BVPS=10 | sqrt(22.5×EPS×BVPS) | 21.21 |
+| `valuation-beta` | covariance=0.012, variance=0.010 | 相除 | 1.20 |
+| `valuation-dcf` | FCF 100–146.41, WACC=10%, g=2% | 五年折現＋終值 | 1,613.64 |
+| `valuation-nnwc` | 流動項目 1,400, 總負債 700, 股數 100 | 相除 | 7.00 |
+| `valuation-ncav` | 流動資產 1,400, 總負債 700, 股數 100 | 相除 | 7.00 |
 | `technical-sma` | sum_of_closes=2000, period=20 | 相除 | 100.00（貨幣） |
 | `technical-rsi` | average_gain=2.5, average_loss=1.5 | 上漲/(上漲+下跌)×100 | 62.5 點 |
 | `technical-stochastic-k` | close=105, lowest_low=95, highest_high=110 | (收盤−最低)/(最高−最低)×100 | 66.7 點 |
@@ -35,7 +43,7 @@
 
 ## 自動化覆蓋
 
-- `frontend/tests/calculator.test.js`：檢查所有 58 個公式皆可驗證、變量已聲明、以樣本值求值得到有限結果。
+- `frontend/tests/calculator.test.js`：檢查所有 66 個公式皆可驗證、變量已聲明、以樣本值求值得到有限結果。
 - `backend/tests/test_formulas.py`：同一組檢查的 Python 版本。
 - `backend/tests/test_calculation.py`：API 成功、缺輸入、除零、未知指標與英文步驟標籤。
 - `scripts/validate_content.py`：檢查公式字元白名單、變量與輸入宣告的一致性。

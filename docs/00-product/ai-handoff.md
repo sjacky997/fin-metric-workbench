@@ -6,10 +6,10 @@
 
 > **2026-12-28 更新（優先於下方舊敘述）**
 >
-> - 指標總數更新為 58：宏觀 8、通用財務 14、行業 20、估值 4、技術分析 12。
+> - 指標總數更新為 66：宏觀 8、通用財務 14、行業 20、估值 12、技術分析 12。
 > - 技術分析已成為獨立頂部導航模組；`featureFlags.technical` 目前預設 `true`，可用 `?ff_technical=0` 或 `?ff=!technical` 隱藏入口。
-> - 頂部導航現為：首頁、技術分析、搜尋、案例庫、意見反饋。首頁中間的分類膠囊改為基本面分類入口：全部、宏觀市場、通用財務、行業板塊、估值與市場，分別前往 `index.html` / `macro.html` / `general.html` / `sector.html` / `valuation.html`。
-> - 指標 YAML 新增 `interpretation`（判斷標準、短期影響、長期影響），並在指標百科視圖顯示。
+> - 導航現為兩行：第一行為首頁、技術分析、搜尋、案例庫、意見反饋；第二行為全部、宏觀市場、通用財務、行業板塊、估值與市場，所有頁面都保留，分別前往 `index.html` / `macro.html` / `general.html` / `sector.html` / `valuation.html`。
+> - 指標 YAML 新增 `interpretation`（判斷標準、短期影響、長期影響）、`key_terms`（關鍵詞說明），並在指標百科視圖顯示；百科另有 References 多國資料來源。
 > - 本地測試埠改為 8001；專案採用 Apache License 2.0。
 > - 與下方舊條款衝突時，以本節與 `docs/00-product/project-status.md` 為準。
 
@@ -55,7 +55,7 @@ public/icons/ 與 public/thumbnails/ 只放通用圖標與中性示意圖，不�
 技術分析開關（2026-12-28 更新）
 
 featureFlags.technical 預設 true；技術分析為獨立頂部導航模組。
-首頁分類膠囊仍為全部／宏觀市場／通用財務／行業板塊／估值與市場；技術分析由頂部導航單獨進入。
+第二行分類導航為全部／宏觀市場／通用財務／行業板塊／估值與市場，所有頁面都保留；技術分析由第一行頂部導航單獨進入。
 可透過 FM_CONFIG.featureFlags.technical 或 URL ?ff_technical=0 / ?ff=!technical 隱藏入口。
 語言與文案
 

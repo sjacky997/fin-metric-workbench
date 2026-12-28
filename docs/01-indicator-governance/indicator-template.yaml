@@ -71,6 +71,13 @@ interpretation:
   long_term_zh: "這項指標變化在長期可能帶來的影響。"
   long_term_en: "How changes in this metric can matter over the long term."
 
+key_terms:
+  - term: "Example"
+    label_zh: "範例詞"
+    label_en: "Example term"
+    definition_zh: "說明這個詞在指標中的含義。"
+    definition_en: "Explain what this term means in the metric."
+
 ui:
   thumbnail_type: bars           # trend | bars | ring | grid | flow | formula
   thumbnail_asset: ""            # optional; leave empty to use inline SVG
